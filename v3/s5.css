@@ -1,0 +1,70 @@
+/* ===== V8: schermata di blocco del Management ===== */
+#mglock{position:fixed;inset:0;z-index:150;overflow:auto;background:radial-gradient(120% 80% at 50% -10%,#2a2c31 0%,#0d0e10 55%,#050506 100%);color:#f2f2f0;display:flex;flex-direction:column;align-items:center;padding:max(28px,env(safe-area-inset-top)) 18px 22px;font-family:inherit}
+#mglock .lk-card{width:100%;max-width:400px;margin:auto 0 0;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:26px;padding:26px 22px 22px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);text-align:center}
+#mglock .lk-logo{display:flex;justify-content:center;margin-bottom:10px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+#mglock .lk-brand{font-size:13px;letter-spacing:.3px;color:rgba(255,255,255,.55);margin-bottom:14px}
+#mglock .lk-brand b{color:#FFC800;font-weight:700}
+#mglock h2{font-size:23px;font-weight:800;letter-spacing:-.5px;margin:0 0 6px;color:#fff}
+#mglock .lk-p{font-size:14px;line-height:1.45;color:rgba(255,255,255,.62);margin:0 0 16px}
+#mglock .lk-p.sm{font-size:12px;margin:14px 0 0;color:rgba(255,255,255,.45)}
+#mglock .lk-p b{color:#fff}
+#mglock .field{margin:0 0 10px}
+#mglock input{width:100%;box-sizing:border-box;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:14px;padding:14px 15px;font-size:16px;outline:none;transition:border-color .2s,background .2s}
+#mglock input:focus{border-color:#FFC800;background:rgba(255,255,255,.1)}
+#mglock input::placeholder{color:rgba(255,255,255,.35)}
+#mglock .lk-code{text-align:center;font-size:30px;font-weight:700;letter-spacing:12px;padding:14px 10px 14px 22px;font-variant-numeric:tabular-nums;margin-bottom:10px}
+#mglock .lk-code.rec{font-size:22px;letter-spacing:4px;padding-left:14px;text-transform:uppercase}
+#mglock .err{color:#ff7b7b;font-size:13px;min-height:18px;margin:2px 0 8px}
+#mglock .btn.y{background:#FFC800;color:#111;border:0}
+#mglock .btn.y:disabled{opacity:.6}
+#mglock .btn.g{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.12)}
+#mglock .btn.full{margin-top:4px}
+#mglock .lk-link{display:block;width:100%;background:none;border:0;color:rgba(255,255,255,.55);font-size:13px;padding:12px 0 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#mglock .lk-foot{margin:18px 0 auto;font-size:11.5px;color:rgba(255,255,255,.38);display:flex;align-items:center;gap:6px;text-align:center}
+#mglock .lk-foot svg{stroke:currentColor;flex:none}
+#mglock .lk-meter{height:5px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin:-2px 0 6px}
+#mglock .lk-meter i{display:block;height:100%;width:0;border-radius:3px;transition:width .25s,background .25s;background:#ff5b5b}
+#mglock .lk-meter i.s2{background:#ffae3b}#mglock .lk-meter i.s3{background:#9bd65b}#mglock .lk-meter i.s4{background:#3ccf7a}
+#mglock .lk-hint{font-size:12px;color:rgba(255,255,255,.5);text-align:left;margin:0 0 12px}
+#mglock .lk-dots{display:flex;gap:6px;justify-content:center;margin:-6px 0 16px}
+#mglock .lk-dots i{width:26px;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}
+#mglock .lk-dots i.on{background:#FFC800}
+#mglock .lk-steps{text-align:left;font-size:14px;color:rgba(255,255,255,.75);padding-left:20px;margin:0 0 12px;line-height:1.5}
+#mglock .lk-steps b{color:#fff}
+.lk-qr{display:flex;justify-content:center;margin:4px 0 12px}
+.lk-qr svg{border-radius:14px;padding:0;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.lk-key{text-align:left;font-size:13px;margin:0 0 12px;color:rgba(255,255,255,.65)}
+.lk-key summary{cursor:pointer;color:rgba(255,255,255,.7);padding:4px 0}
+.lk-key code{display:block;font-size:15px;letter-spacing:1.5px;word-break:break-all;padding:12px;border-radius:12px;background:rgba(255,255,255,.08);margin:8px 0 6px;color:#FFC800;user-select:all}
+.lk-key span{font-size:12px;opacity:.7}
+.lk-key p{margin:10px 0 0}
+#mglock .lk-lab{font-size:13px;color:rgba(255,255,255,.6);margin:6px 0 8px;text-align:left}
+.lk-rec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
+.lk-rec code{font-size:15px;letter-spacing:1.5px;padding:11px 6px;border-radius:12px;background:rgba(127,127,127,.12);text-align:center;font-weight:600;user-select:all}
+#mglock .lk-rec code{color:#fff;background:rgba(255,255,255,.08)}
+#mglock .lk-chk{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.8);margin:14px 0 6px;text-align:left;cursor:pointer}
+#mglock .lk-chk input{width:20px;height:20px;flex:none;accent-color:#FFC800}
+#mglock .lk-wait{background:rgba(255,123,123,.12);color:#ffb0b0;border-radius:12px;padding:10px 12px;font-size:13px;margin:0 0 10px}
+.lk-spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(0,0,0,.25);border-top-color:#111;border-radius:50%;animation:lkspin .7s linear infinite;vertical-align:-2px}
+@keyframes lkspin{to{transform:rotate(360deg)}}
+#splash.mg{background:radial-gradient(120% 80% at 50% 0%,#2a2c31,#060607)}
+#splash.mg .sp-word{color:#fff}#splash.mg .sp-sl{color:rgba(255,255,255,.55)}
+#splash.mg .sp-road{background:#f4f4f2}#splash.mg .sp-road i{background:repeating-linear-gradient(90deg,#FFC800 0 14px,transparent 14px 26px);background-size:60px 2px}
+/* pannello sicurezza */
+.lk-sec h3{display:flex;align-items:center;gap:8px}
+.lk-sec h3 svg{width:20px;height:20px}
+.lk-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lk-row span{color:var(--muted)}
+.lk-row b.ok{color:var(--green)}.lk-row b.warn,.lk-sec .warn{color:var(--red)}
+.lk-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.lk-sec h4{font-size:14px;margin:16px 0 6px}
+.lk-log div{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13.5px;border-bottom:1px solid var(--line)}
+.lk-log div:last-child{border-bottom:0}
+.lk-log i{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.lk-log div.bad i{background:var(--red)}.lk-log div.bad span{color:var(--red)}
+.lk-log small{display:block;color:var(--muted);font-size:12px}
+.lk-log time{color:var(--muted);font-size:12px;white-space:nowrap}
+/* rifinitura grafica */
+.empty .e.ln{background:var(--glass2,rgba(0,0,0,.04));border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.empty .e.ln svg{stroke:currentColor;opacity:.8}
+.empty b{letter-spacing:-.2px}

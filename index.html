@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drivedar</title>
+<meta name="theme-color" content="#FFD60A">
+<style>
+:root{
+  --y:#FFD60A;--y2:#FFE766;--y3:#FFF6C7;--asph:#2E333B;--asph2:#3A3F47;--ink:#111418;--ink2:#3D434C;--muted:#737A85;
+  --line:rgba(17,20,24,.08);--green:#1FA971;--green2:#DDF5EA;--red:#E5484D;--red2:#FDE6E7;--blue:#1D8CF8;
+  --glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.78);--gb:rgba(255,255,255,.75);
+  --sh:0 1px 1px rgba(17,20,24,.03),0 8px 28px rgba(17,20,24,.07);
+  --hl:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.25);
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;color:var(--ink);background:#F3F1EA;-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.4}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 30% at 12% 8%,rgba(255,214,10,.55),transparent 70%),radial-gradient(30% 26% at 92% 18%,rgba(255,170,60,.28),transparent 70%),radial-gradient(40% 34% at 80% 92%,rgba(255,214,10,.35),transparent 70%),radial-gradient(34% 30% at 6% 86%,rgba(150,170,200,.25),transparent 70%)}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ---------- liquid glass ---------- */
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--gb);box-shadow:var(--sh),var(--hl)}
+.glass.strong{background:var(--glass2)}
+.card{border-radius:var(--r);padding:16px}
+.card+.card{margin-top:12px}
+
+/* ---------- layout ---------- */
+.shell{display:flex;min-height:100vh}
+.side,.rail{display:none}
+.main{flex:1;min-width:0;max-width:600px;margin:0 auto;padding-bottom:110px}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;margin:0 0 6px;
+  background:rgba(243,241,234,.66);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.6)}
+.bar h1.dt{display:none}
+.bar h1{font-size:23px;font-weight:800;letter-spacing:-.6px;flex:1;min-width:0}
+.bar .sub{font-size:13px;color:var(--muted);font-weight:500}
+.word{display:flex;align-items:center;gap:9px;flex:1;font-weight:800;font-size:23px;letter-spacing:-.8px}
+.ib{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.ib.g{background:var(--glass2);border:1px solid var(--gb);box-shadow:var(--hl)}
+.wrap{padding:6px 16px 18px}
+nav.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;max-width:520px;margin:0 auto;border-radius:28px;display:flex;padding:7px}
+nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:650;color:var(--muted);padding:6px 0;border-radius:20px;position:relative;transition:background .15s,color .15s}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button.on{color:var(--ink);background:rgba(255,214,10,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.pip{position:absolute;top:1px;left:calc(50% + 5px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+@media(min-width:920px){
+  nav.tabs{display:none}
+  .side{display:flex;flex-direction:column;width:248px;flex:none;position:sticky;top:0;height:100vh;padding:18px 12px;border-right:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+  .side .brand{display:flex;align-items:center;gap:10px;padding:6px 10px 24px;font-weight:800;font-size:22px;letter-spacing:-.7px}
+  .side .nv{display:flex;align-items:center;gap:13px;padding:11px 12px;border-radius:14px;font-weight:650;color:var(--ink2);position:relative;width:100%;text-align:left;margin-bottom:2px}
+  .side .nv svg{width:23px;height:23px}
+  .side .nv:hover{background:rgba(255,255,255,.6)}
+  .side .nv.on{background:rgba(255,214,10,.45);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+  .side .pip{position:static;margin-left:auto;border:none}
+  .side .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;cursor:pointer}
+  .side .me b{display:block;font-size:14px}.side .me span{font-size:12px;color:var(--muted)}
+  .main{padding:8px 24px 60px;max-width:640px}
+  .bar{background:transparent;border:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:14px 0}
+  .bar .word{display:none}
+  .bar h1.dt{display:block}
+  .wrap{padding:6px 0 18px}
+}
+@media(min-width:1260px){
+  .rail{display:block;width:330px;flex:none;padding:22px 24px 22px 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+}
+
+/* ---------- atoms ---------- */
+.sec{font-size:12.5px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin:22px 4px 10px;display:flex;justify-content:space-between;align-items:center}
+.sec a{text-transform:none;letter-spacing:0;color:var(--ink);font-weight:650;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border-radius:16px;font-weight:750;font-size:15px;transition:transform .1s,filter .15s}
+.btn:active{transform:scale(.97)}
+.btn.full{width:100%}
+.btn.y{background:linear-gradient(180deg,#FFE04A,#FFD10A);color:var(--ink);box-shadow:0 6px 18px rgba(255,200,0,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn.d{background:var(--asph);color:#fff;box-shadow:0 6px 16px rgba(46,51,59,.25)}
+.btn.g{background:var(--glass2);border:1px solid var(--gb);box-shadow:var(--hl),0 2px 8px rgba(17,20,24,.05);color:var(--ink)}
+.btn.r{background:var(--red2);color:var(--red)}
+.btn.sm{padding:9px 14px;font-size:14px;border-radius:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:0 2px 6px}
+.field input,.field select,.field textarea,.inp{width:100%;padding:13px 15px;border-radius:15px;border:1px solid rgba(17,20,24,.1);background:rgba(255,255,255,.82);font-size:16px;outline:none;transition:border-color .12s,box-shadow .12s}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus,.inp:focus{border-color:var(--asph);box-shadow:0 0 0 4px rgba(255,214,10,.35)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(17,20,24,.08);font-weight:650;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--asph);border-color:var(--asph);color:#fff}
+.note{font-size:13px;color:var(--muted);line-height:1.45}
+.err{color:var(--red);font-weight:650;font-size:14px;min-height:20px;margin-bottom:6px}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;color:var(--asph);background:linear-gradient(135deg,#ECEEF2,#DADDE3);overflow:hidden;position:relative}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.sq{border-radius:28%;background:linear-gradient(135deg,#FFE04A,#FFC800);color:var(--asph)}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:750;padding:4px 9px;border-radius:9px;white-space:nowrap}
+.tag.y{background:var(--y3);color:#7A5B00}.tag.g{background:var(--green2);color:#107A50}.tag.r{background:var(--red2);color:#B4232F}.tag.n{background:rgba(46,51,59,.08);color:var(--asph)}
+.list{border-radius:var(--r);overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:none}
+.li.click{cursor:pointer}.li.click:hover{background:rgba(255,255,255,.5)}
+.li b{display:block}.li .s{font-size:13px;color:var(--muted)}
+.empty{text-align:center;padding:34px 22px;color:var(--muted);line-height:1.5}
+.empty .e{width:62px;height:62px;border-radius:20px;background:rgba(255,214,10,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:28px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.sw{width:50px;height:30px;border-radius:30px;background:#D3D6DC;position:relative;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.sw.on{background:var(--green)}.sw.on::after{left:23px}
+.fab{position:fixed;right:max(20px,calc(50% - 280px));bottom:calc(96px + env(safe-area-inset-bottom));width:60px;height:60px;border-radius:21px;display:flex;align-items:center;justify-content:center;z-index:25}
+.fab svg{width:28px;height:28px}
+@media(min-width:920px){.fab{right:40px;bottom:40px}}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat>div{border-radius:18px;padding:13px 8px;text-align:center}
+.stat b{display:block;font-size:22px;letter-spacing:-.6px}
+.stat span{font-size:12px;color:var(--muted);font-weight:650}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border-bottom:none}.kv span{color:var(--muted)}.kv b{text-align:right}
+
+/* ---------- auth ---------- */
+.auth{min-height:100vh;display:flex}
+.auth .panel{width:100%;max-width:470px;margin:0 auto;padding:26px 22px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.auth .art{display:none}
+@media(min-width:920px){
+  .auth .art{display:flex;flex:1;flex-direction:column;justify-content:center;padding:70px;gap:22px;background:linear-gradient(160deg,#FFE04A,#FFC800);position:relative;overflow:hidden}
+  .auth .art h2{font-size:52px;line-height:1.02;letter-spacing:-2px;max-width:500px;position:relative}
+  .auth .art p{font-size:19px;max-width:440px;color:rgba(17,20,24,.72);position:relative}
+  .auth .art .road{position:absolute;right:-120px;bottom:-60px;opacity:.9}
+  .auth .panel{justify-content:center;padding:44px}
+}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:30px 0}
+.hero h1{font-size:40px;font-weight:850;letter-spacing:-1.6px}
+.hero p{color:var(--ink2);font-size:16px;max-width:320px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:var(--ink2);margin-bottom:20px}
+.h{font-size:28px;font-weight:850;letter-spacing:-.9px;margin-bottom:6px}
+.hs{color:var(--muted);margin-bottom:20px}
+.role{display:flex;gap:14px;align-items:center;padding:13px;border-radius:18px;text-align:left;width:100%;margin-bottom:9px;border:1.5px solid transparent}
+.role.on{border-color:var(--asph);background:rgba(255,255,255,.9)}
+.role .ic{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#FFE04A,#FFC800);display:flex;align-items:center;justify-content:center;flex:none;color:var(--asph)}
+.role .ic svg{width:24px;height:24px}
+.role b{display:block}.role span{font-size:13px;color:var(--muted)}
+.tick{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink2);margin:4px 2px 16px;line-height:1.4}
+.tick input{width:20px;height:20px;accent-color:#2E333B;flex:none;margin-top:1px}
+.dots{display:flex;gap:6px;margin-bottom:18px}
+.dots i{height:5px;flex:1;border-radius:5px;background:rgba(17,20,24,.1)}
+.dots i.on{background:var(--asph)}
+
+/* ---------- stories ---------- */
+.stories{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;flex:none;font-size:12px;font-weight:600;color:var(--ink2)}
+.ring{padding:3px;border-radius:50%;background:conic-gradient(from 210deg,#FFD60A,#FF9F0A,#FFD60A,#3A3F47,#FFD60A)}
+.ring.seen{background:rgba(17,20,24,.15)}
+.ring .av{border:3px solid #F3F1EA}
+.ring.sq{border-radius:30%}.ring.sq .av{border-radius:26%}
+
+/* ---------- posts ---------- */
+.post{border-radius:24px;overflow:hidden;margin-bottom:14px}
+.post .ph{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.post .ph b{display:flex;align-items:center;gap:4px;font-size:15px}
+.post .ph .s{font-size:12.5px;color:var(--muted)}
+.post .img{width:100%;max-height:620px;object-fit:cover;background:#E9E6DD}
+.post .body{padding:4px 14px 12px}
+.post .txt{white-space:pre-wrap;word-wrap:break-word;margin-top:6px}
+.post .acts{display:flex;align-items:center;gap:4px;padding:6px 8px 0}
+.act{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:12px;font-weight:700;font-size:14px;color:var(--ink2)}
+.act:hover{background:rgba(255,255,255,.6)}
+.act svg{width:24px;height:24px}
+.act.on{color:#B07D00}
+.act.on svg{fill:#FFD60A;stroke:#7A5B00}
+.act.pop svg{animation:pop .35s ease}
+@keyframes pop{40%{transform:scale(1.35) rotate(-8deg)}}
+.post .more{font-size:14px;color:var(--muted);margin-top:6px;cursor:pointer}
+.post.avviso{border:1.5px solid rgba(255,200,0,.6)}
+.post .flag{display:inline-flex;align-items:center;gap:6px;background:var(--y);color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:.6px;padding:5px 10px;border-radius:9px;margin:0 14px 4px}
+.passed{margin:0 14px 6px;border-radius:20px;padding:26px 18px;text-align:center;background:linear-gradient(150deg,#FFE04A,#FFC300);position:relative;overflow:hidden}
+.passed .big{font-size:13px;font-weight:850;letter-spacing:1.4px;color:rgba(17,20,24,.6)}
+.passed h3{font-size:28px;letter-spacing:-1px;margin:8px 0 2px}
+.passed .lic{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:var(--asph);color:#fff;padding:8px 14px;border-radius:12px;font-weight:750}
+.passed .conf{position:absolute;inset:0;pointer-events:none;opacity:.85}
+.composer-card{display:flex;align-items:center;gap:10px;padding:12px;border-radius:22px;margin-bottom:14px}
+.composer-card .fake{flex:1;padding:12px 15px;border-radius:999px;background:rgba(255,255,255,.75);color:var(--muted);cursor:pointer;border:1px solid rgba(17,20,24,.06)}
+.cmt{display:flex;gap:10px;padding:10px 0}
+.cmt .bb{background:rgba(255,255,255,.8);border-radius:16px;padding:8px 12px;flex:1}
+.cmt .bb b{font-size:13.5px}
+.cmt .bb p{white-space:pre-wrap}
+
+/* ---------- next lesson / semaforo ---------- */
+.next{background:linear-gradient(155deg,#3A3F47,#22262C);color:#fff;border-radius:26px;padding:20px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(34,38,44,.28)}
+.next .lbl{font-size:12px;font-weight:800;letter-spacing:.9px;color:var(--y)}
+.next .when{font-size:36px;font-weight:850;letter-spacing:-1.3px;margin:6px 0 2px}
+.next .what{color:rgba(255,255,255,.75)}
+.next .meta{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;position:relative}
+.next .meta span{background:rgba(255,255,255,.12);padding:7px 11px;border-radius:11px;font-size:13px;font-weight:650;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.next .lane{position:absolute;right:-10px;top:0;bottom:0;width:140px;opacity:.5}
+.status{display:flex;align-items:center;gap:14px;border-radius:22px;padding:15px;cursor:pointer;background:linear-gradient(160deg,#FFE04A,#FFCC00);box-shadow:0 8px 22px rgba(255,200,0,.28),inset 0 1px 0 rgba(255,255,255,.7)}
+.status .i{width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-size:23px;flex:none}
+.status small{font-size:11.5px;font-weight:800;color:rgba(17,20,24,.55);letter-spacing:.6px}
+.status b{display:block;font-size:18px}
+.sem{display:flex;align-items:center;gap:14px;border-radius:22px;padding:14px}
+.lights{display:flex;gap:6px;background:#22262C;padding:7px 9px;border-radius:16px;flex:none}
+.lights i{width:18px;height:18px;border-radius:50%;background:#3E434B;box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}
+.lights i.r.on{background:#FF4D4F;box-shadow:0 0 12px #FF4D4F,inset 0 -2px 3px rgba(0,0,0,.2)}
+.lights i.y.on{background:#FFD60A;box-shadow:0 0 12px #FFD60A,inset 0 -2px 3px rgba(0,0,0,.2)}
+.lights i.g.on{background:#22C55E;box-shadow:0 0 12px #22C55E,inset 0 -2px 3px rgba(0,0,0,.2)}
+.tip{border-radius:22px;padding:14px 16px;margin-top:12px;border-left:4px solid var(--y)}
+.tip small{font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--muted)}
+.tip p{margin-top:4px;font-size:15.5px}
+
+/* ---------- calendar ---------- */
+.week{display:flex;align-items:center;gap:6px;margin-bottom:12px;padding:8px;border-radius:22px}
+.week .days{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 10px;border-radius:15px;font-size:12px;color:var(--muted);font-weight:650;position:relative}
+.day b{font-size:18px;color:var(--ink)}
+.day.today b{color:#C99700}
+.day.on{background:var(--asph);color:rgba(255,255,255,.7)}.day.on b{color:#fff}
+.day .d{width:5px;height:5px;border-radius:50%;background:#FFB800;position:absolute;bottom:4px}
+.wk{width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.filters{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters .chip{padding:7px 12px;font-size:13px}
+.dayhead{display:flex;align-items:baseline;justify-content:space-between;margin:4px 4px 10px}
+.dayhead b{font-size:17px;letter-spacing:-.3px}
+.slot{display:flex;gap:12px;margin-bottom:10px;cursor:pointer}
+.slot .t{width:50px;flex:none;text-align:right;padding-top:13px}
+.slot .t b{display:block;font-size:15px}.slot .t span{font-size:12px;color:var(--muted)}
+.lesson{flex:1;border-radius:18px;padding:12px 14px;position:relative;overflow:hidden;transition:transform .12s}
+.lesson::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--y)}
+.lesson.teoria::before{background:var(--asph)}
+.lesson.assente::before{background:var(--red)}
+.lesson.fatta{opacity:.6}
+.lesson:hover{transform:translateX(2px)}
+.lesson .top2{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lesson b{font-size:16px}.lesson .s{font-size:13px;color:var(--muted);margin-top:2px}
+.pay{width:10px;height:10px;border-radius:50%;flex:none}
+.pay.ok{background:var(--green)}.pay.no{background:var(--red)}
+.big .slot .t b{font-size:21px}.big .lesson b{font-size:21px}.big .lesson .s{font-size:16px}
+.ldot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.ldot.r{background:#FF4D4F}.ldot.y{background:#FFC800}.ldot.g{background:#22C55E}
+
+/* ---------- chat (WhatsApp-like, redesigned) ---------- */
+.chats .li{padding:12px 14px}
+.chats .last{font-size:14px;color:var(--muted)}
+.chats .unread .last{color:var(--ink);font-weight:600}
+.chats .time{font-size:12px;color:var(--muted)}
+.chats .unread .time{color:#B07D00;font-weight:700}
+.ycount{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--y);color:var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.thread{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:#EFEBE1}
+@media(min-width:920px){.thread{position:static;height:100vh;margin:0 -24px -60px}}
+.thread .th{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(17,20,24,.06);z-index:2}
+.thread .th b{display:block;font-size:16px}.thread .th span{font-size:12.5px;color:var(--muted)}
+.wall{flex:1;overflow-y:auto;padding:12px 12px 8px;display:flex;flex-direction:column;gap:3px;
+  background-color:#EFEBE1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23D9D2BF' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 30h14M34 30h14' /%3E%3Cpath d='M70 90h14M94 90h14'/%3E%3Ccircle cx='96' cy='26' r='7'/%3E%3Cpath d='M20 82l8 8 8-8'/%3E%3Crect x='60' y='14' width='12' height='12' rx='3'/%3E%3C/g%3E%3C/svg%3E")}
+.dsep{align-self:center;margin:10px 0 6px;font-size:12px;font-weight:700;color:var(--ink2);background:rgba(255,255,255,.85);padding:5px 12px;border-radius:10px;box-shadow:0 1px 1px rgba(0,0,0,.05)}
+.bub{max-width:80%;padding:7px 10px 6px;border-radius:14px;line-height:1.38;white-space:pre-wrap;word-wrap:break-word;position:relative;box-shadow:0 1px 1px rgba(17,20,24,.08);font-size:15px}
+.bub.me{align-self:flex-end;background:#FFF0A8;border-top-right-radius:4px}
+.bub.them{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.bub.first.me::after{content:"";position:absolute;top:0;right:-7px;border:8px solid transparent;border-top-color:#FFF0A8;border-right:0}
+.bub.first.them::after{content:"";position:absolute;top:0;left:-7px;border:8px solid transparent;border-top-color:#fff;border-left:0}
+.bub.first{margin-top:6px}
+.bub .meta{float:right;margin:6px 0 -3px 10px;font-size:11px;color:rgba(17,20,24,.45);display:inline-flex;align-items:center;gap:3px}
+.bub .meta svg{width:16px;height:16px}
+.bub .meta .read{color:#1D8CF8}
+.bub img{border-radius:10px;max-height:320px;margin:-2px -5px 4px;max-width:calc(100% + 10px)}
+.bub.card{padding:0;overflow:hidden;min-width:250px}
+.bub.card .ch{background:var(--asph);color:var(--y);font-size:11.5px;font-weight:800;letter-spacing:.8px;padding:8px 12px;display:flex;align-items:center;gap:6px}
+.bub.card .cb{padding:10px 12px 8px}
+.bub.card .cb b{font-size:17px;display:block}
+.bub.card .cb .s{font-size:13.5px;color:var(--ink2)}
+.bub.card .meta{float:none;display:flex;justify-content:flex-end;margin:4px 0 0}
+.bub.card .cbtn{display:block;width:100%;padding:10px;border-top:1px solid rgba(17,20,24,.08);font-weight:750;color:#9A6E00}
+.bub.call{display:flex;align-items:center;gap:10px;padding:9px 12px}
+.bub.call .ci{width:36px;height:36px;border-radius:50%;background:rgba(17,20,24,.06);display:flex;align-items:center;justify-content:center}
+.qr{display:flex;gap:8px;overflow-x:auto;padding:8px 12px 0;scrollbar-width:none;background:transparent}
+.qr::-webkit-scrollbar{display:none}
+.qr .chip{background:rgba(255,255,255,.9);font-size:13px;padding:7px 12px}
+.cbar{display:flex;align-items:flex-end;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.cbar .box{flex:1;display:flex;align-items:center;gap:4px;background:#fff;border-radius:24px;padding:4px 6px 4px 14px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.cbar input{flex:1;border:none;outline:none;padding:10px 0;font-size:16px;background:transparent;min-width:0}
+.cbar .att{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.cbar .snd{width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,#FFE04A,#FFD10A);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 12px rgba(255,200,0,.4)}
+
+/* ---------- call screen ---------- */
+.call{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(60px + env(safe-area-inset-top)) 24px calc(56px + env(safe-area-inset-bottom));color:#fff;background:radial-gradient(80% 50% at 50% 30%,#4A505A,#16191E)}
+.call.open{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.call .who{text-align:center}
+.call .who .av{margin:0 auto 22px;box-shadow:0 0 0 10px rgba(255,214,10,.12),0 0 0 22px rgba(255,214,10,.06)}
+.call h2{font-size:30px;letter-spacing:-.8px}
+.call .who p{color:rgba(255,255,255,.65);margin-top:6px}
+.call .pulse .av{animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 16px rgba(255,214,10,.18),0 0 0 34px rgba(255,214,10,.07)}}
+.call .ctr{display:flex;gap:48px}
+.call .cb{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.8)}
+.call .cb span{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.call .cb.go span{background:#22C55E}.call .cb.no span{background:#FF4D4F}
+.call .cb svg{width:30px;height:30px}
+.call .hint{font-size:13px;color:rgba(255,255,255,.5);text-align:center;max-width:300px}
+
+/* ---------- school profile ---------- */
+.cover{height:170px;border-radius:26px;overflow:hidden;position:relative;background:linear-gradient(150deg,#FFE04A,#FFC300)}
+.cover img{width:100%;height:100%;object-fit:cover}
+.cover svg{position:absolute;inset:0}
+.pf{display:flex;align-items:flex-end;gap:14px;margin:-44px 14px 0;position:relative}
+.pf .av{border:4px solid #F3F1EA;box-shadow:0 6px 18px rgba(17,20,24,.12)}
+.pname{margin:12px 4px 2px;font-size:24px;font-weight:850;letter-spacing:-.8px;display:flex;align-items:center;gap:6px}
+.pstats{display:flex;gap:22px;margin:10px 4px 4px}
+.pstats b{font-size:18px;display:block;letter-spacing:-.4px}
+.pstats span{font-size:13px;color:var(--muted)}
+.ptabs{display:flex;border-bottom:1px solid var(--line);margin:18px 0 10px}
+.ptabs button{flex:1;padding:12px 0;font-weight:700;color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.ptabs button.on{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:18px;overflow:hidden}
+.grid div{aspect-ratio:1;background:#E5E1D6;cursor:pointer;overflow:hidden}
+.grid img{width:100%;height:100%;object-fit:cover}
+.grid .t{display:flex;align-items:center;justify-content:center;padding:10px;font-size:12px;font-weight:650;text-align:center;background:linear-gradient(150deg,#FFE04A,#FFC300)}
+
+/* ---------- sheets / alerts / stories viewer ---------- */
+.overlay{position:fixed;inset:0;background:rgba(17,20,24,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+@media(min-width:920px){.overlay{align-items:center}}
+.sheet{width:100%;max-width:540px;max-height:92vh;overflow-y:auto;border-radius:30px 30px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));animation:up .24s cubic-bezier(.2,.9,.3,1);background:rgba(247,245,239,.9);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:0 -10px 40px rgba(17,20,24,.15)}
+@media(min-width:920px){.sheet{border-radius:30px;padding:24px 26px}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.grab{width:40px;height:5px;border-radius:5px;background:rgba(17,20,24,.15);margin:0 auto 14px}
+@media(min-width:920px){.grab{display:none}}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sh b{font-size:21px;letter-spacing:-.5px}
+.x{width:34px;height:34px;border-radius:50%;background:rgba(17,20,24,.07);font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.alert{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-150%);width:calc(100% - 20px);max-width:440px;border-radius:24px;padding:13px 14px;z-index:95;display:flex;gap:12px;align-items:center;transition:transform .4s cubic-bezier(.2,.9,.3,1.2);background:rgba(34,38,44,.86);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);color:#fff;box-shadow:0 18px 44px rgba(17,20,24,.35),inset 0 1px 0 rgba(255,255,255,.15)}
+.alert.show{transform:translateX(-50%) translateY(0)}
+.alert .ic{width:44px;height:44px;border-radius:14px;flex:none;overflow:hidden}
+.alert b{display:block}.alert span{font-size:13px;color:rgba(255,255,255,.75)}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);background:rgba(34,38,44,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#fff;padding:11px 18px;border-radius:16px;font-size:14px;font-weight:650;z-index:99;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.sv{position:fixed;inset:0;z-index:92;background:#000;display:none;align-items:center;justify-content:center}
+.sv.open{display:flex}
+.sv .frame{position:relative;width:100%;max-width:480px;height:100%;max-height:900px;display:flex;align-items:center;justify-content:center;background:#111}
+.sv .frame img{width:100%;height:100%;object-fit:contain}
+.sv .frame .txtonly{padding:40px;font-size:26px;font-weight:800;text-align:center;letter-spacing:-.6px;color:var(--ink);background:linear-gradient(150deg,#FFE04A,#FFC300);width:100%;height:100%;display:flex;align-items:center;justify-content:center;white-space:pre-wrap}
+.sv .bars{position:absolute;top:calc(12px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:4px;z-index:2}
+.sv .bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.sv .bars i b{display:block;height:100%;width:0;background:#fff}
+.sv .bars i.done b{width:100%}
+.sv .bars i.now b{animation:fill 5s linear forwards}
+@keyframes fill{to{width:100%}}
+.sv .hd{position:absolute;top:calc(24px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:10px;color:#fff;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.sv .cap{position:absolute;bottom:0;left:0;right:0;padding:40px 18px calc(28px + env(safe-area-inset-bottom));color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:16px;white-space:pre-wrap}
+.sv .nav{position:absolute;top:0;bottom:0;width:40%;z-index:1}
+.steps .st{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer}
+.steps .k{width:32px;height:32px;border-radius:50%;background:rgba(17,20,24,.07);color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.steps .st.done .k{background:var(--asph);color:#fff}
+.steps .st.now .k{background:var(--y);color:var(--ink);box-shadow:0 0 0 4px rgba(255,214,10,.35)}
+.steps .st.later b{color:var(--muted);font-weight:500}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick button{padding:12px 6px;border-radius:16px;background:rgba(255,255,255,.8);border:1.5px solid transparent;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:13px}
+.pick button.on{border-color:var(--asph)}
+.pick .ldot{width:22px;height:22px}
+.preview{position:relative;border-radius:18px;overflow:hidden;margin-bottom:12px}
+.preview img{width:100%;max-height:340px;object-fit:cover}
+.preview .x{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.5);color:#fff}
+.logo-opts{display:flex;gap:10px}
+.logo-opts button{border-radius:20px;padding:4px;border:2px solid transparent}
+.logo-opts button.on{border-color:var(--asph)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="overlay" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="call" id="call"></div>
+<div class="sv" id="sv"></div>
+<div class="alert" id="alert"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= STORAGE ================= */
+const KEY="drivedar_v3";
+const BLANK={users:[],schools:[],members:[],lessons:[],msgs:[],posts:[],seen:{},fired:{},session:null,logo:"C",friends:[],calls:[],accounts:[],notified:{},usage:{},views:{},consent:null,admin:null,app:{}};
+function load(){try{const v=localStorage.getItem(KEY);return v?Object.assign(structuredClone(BLANK),JSON.parse(v)):structuredClone(BLANK)}catch(e){return structuredClone(BLANK)}}
+let db=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){toast("Memoria del prototipo piena: elimina qualche foto");return false}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ================= DOMAIN ================= */
+const ROLE={allievo:"Allievo",titolare:"Titolare",istruttore:"Istruttore",insegnante:"Insegnante di teoria",segreteria:"Segreteria"};
+const LIC=["AM","A1","A2","A","B"];
+const STEPS=["Iscritto","Visita medica","In teoria","Teoria superata","Foglio rosa","Guide","Esame pratico","Patentato"];
+const STEP_IC=["✍️","🩺","📚","✅","📄","🚗","🏁","🎉"];
+const LIGHT={r:["Rosso","Servono ancora guide"],y:["Giallo","Quasi pronto"],g:["Verde","Pronto per l'esame"]};
+const me=()=>db.users.find(u=>u.id===db.session);
+const user=id=>db.users.find(u=>u.id===id);
+const school=id=>db.schools.find(s=>s.id===id);
+const fullname=u=>u?(u.first+" "+u.last):"—";
+function myMembership(u=me()){return db.members.find(m=>m.user===u.id&&m.status!=="no")}
+function mySchool(u=me()){const m=myMembership(u);return m&&m.status==="ok"?school(m.school):null}
+const isStaff=u=>u&&u.role!=="allievo";
+const canManage=u=>u&&(u.role==="titolare"||u.role==="segreteria");
+function membersOf(sid,role){return db.members.filter(m=>m.school===sid&&m.status==="ok").map(m=>user(m.user)).filter(u=>u&&(!role||u.role===role))}
+function teachers(sid){return membersOf(sid).filter(u=>u.role==="istruttore"||u.role==="titolare")}
+
+/* ================= DATES ================= */
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>iso(new Date());
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const DOW=["Dom","Lun","Mar","Mer","Gio","Ven","Sab"];
+const DOWL=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+const MON=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const longDate=s=>{const d=parse(s);return DOWL[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()]};
+const shortDate=s=>{const d=parse(s);return DOW[d.getDay()].toLowerCase()+" "+d.getDate()+" "+MON[d.getMonth()].slice(0,3)};
+const startOf=l=>{const d=parse(l.date);const[h,m]=l.time.split(":").map(Number);d.setHours(h,m,0,0);return d};
+const endTime=l=>{const d=startOf(l);d.setMinutes(d.getMinutes()+(+l.dur));return pad(d.getHours())+":"+pad(d.getMinutes())};
+const hm=ts=>{const d=new Date(ts);return pad(d.getHours())+":"+pad(d.getMinutes())};
+function rel(l){
+  const min=Math.round((startOf(l)-Date.now())/60000);
+  if(min<-l.dur)return "conclusa";
+  if(min<=0)return "adesso";
+  if(min<60)return "tra "+min+" min";
+  if(l.date===today()){const h=Math.floor(min/60);return "tra "+h+" h"+(min%60?" "+(min%60)+" min":"")}
+  if(l.date===addDays(today(),1))return "domani alle "+l.time;
+  const d=Math.round((parse(l.date)-parse(today()))/86400000);
+  return d<7?DOWL[parse(l.date).getDay()]+" alle "+l.time:"tra "+d+" giorni";
+}
+function ago(ts){const m=Math.floor((Date.now()-ts)/60000);if(m<1)return"ora";if(m<60)return m+" min";const h=Math.floor(m/60);if(h<24)return h+" h";const d=Math.floor(h/24);return d===1?"ieri":d<7?d+" g":new Date(ts).toLocaleDateString("it-IT",{day:"numeric",month:"short"})}
+function dayLabel(ts){const s=iso(new Date(ts));if(s===today())return"Oggi";if(s===addDays(today(),-1))return"Ieri";return longDate(s).replace(/^\w/,c=>c.toUpperCase())}
+
+/* ================= GRAPHICS ================= */
+const LOGOS={
+  A:['M20 27V73Q38 66 57 50Q38 34 20 27Z','M80 27V73Q62 66 43 50Q62 34 80 27Z'],
+  B:['M14 27V73Q34 66 52 50Q34 34 14 27Z','M40 27V73Q60 66 78 50Q60 34 40 27Z'],
+  C:['M19 27H31A23 23 0 0 1 31 73H19Z','M81 27H69A23 23 0 0 0 69 73H81Z']};
+function logo(s=40,v=db.logo){
+  const[a,b]=LOGOS[v]||LOGOS.C;const small=s<36;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="Drivedar" style="flex:none;display:block"><rect width="100" height="100" rx="24" fill="#FFD60A"/><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${a}" stroke="#3A3F47" stroke-width="${small?13:11}"/><path d="${b}" stroke="#3A3F47" stroke-width="${small?13:11}"/>${small?"":`<path d="${a}" stroke="#fff" stroke-width="1.8" stroke-dasharray="4.2 3.6"/><path d="${b}" stroke="#fff" stroke-width="1.8" stroke-dasharray="4.2 3.6"/>`}</g></svg>`;
+}
+function badge(s=16){
+  const n=12,R=10,r=8.6,p=[];
+  for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2,k=i%2?r:R;p.push((12+k*Math.cos(a)).toFixed(2)+","+(12+k*Math.sin(a)).toFixed(2))}
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-label="Verificata" style="flex:none;display:inline-block;vertical-align:-2px"><polygon points="${p.join(" ")}" fill="#1D8CF8" stroke="#1D8CF8" stroke-width="2.2" stroke-linejoin="round"/><path d="M7.6 12.3l3 3 5.8-6.2" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+const ini=n=>esc((n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase());
+function av(x,s=40){
+  if(!x)return `<div class="av" style="width:${s}px;height:${s}px"></div>`;
+  const isS=!!x.owner;const img=isS?x.logo:x.photo;const name=isS?x.name:fullname(x);
+  return `<div class="av ${isS?"sq":""}" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.36)}px">${img?`<img src="${img}" alt="">`:ini(name)}</div>`;
+}
+const SV=(d,w=24,extra="")=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+const IC={
+  home:SV('<path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/>'),
+  cal:SV('<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>'),
+  chat:SV('<path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1121 12z"/>'),
+  users:SV('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.3 0 4 1.5 4.6 4"/>'),
+  school:SV('<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c1.5 1.5 3.2 2 5 2s3.5-.5 5-2v-4.5"/>'),
+  board:SV('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/>'),
+  user:SV('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/>'),
+  plus:SV('<path d="M12 5v14M5 12h14"/>'),
+  back:SV('<path d="M15 5l-7 7 7 7"/>',24),
+  left:SV('<path d="M15 6l-6 6 6 6"/>',18),
+  right:SV('<path d="M9 6l6 6-6 6"/>',18),
+  send:SV('<path d="M4 12l16-8-6 16-3-7z"/>',22),
+  bell:SV('<path d="M6 16V11a6 6 0 1112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/>'),
+  phone:SV('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',22),
+  hang:SV('<path d="M3 14c5-4.5 13-4.5 18 0l-2.5 2.5-3-1.5v-2.5c-2.3-.7-4.7-.7-7 0V15l-3 1.5z"/>',22),
+  car:SV('<path d="M5 17h14v-4l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>'),
+  book:SV('<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/>'),
+  desk:SV('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
+  key:SV('<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/>'),
+  big:SV('<path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>',22),
+  out:SV('<path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l4-4-4-4M14 12H4"/>',22),
+  swap:SV('<path d="M7 7h13l-3-3M17 17H4l3 3"/>',22),
+  mega:SV('<path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15 9a4 4 0 010 6M18 6a8 8 0 010 12"/>',22),
+  photo:SV('<rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 8"/>',22),
+  clip:SV('<path d="M21 11l-8.5 8.5a5 5 0 01-7-7L14 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 7"/>',22),
+  cmt:SV('<path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1121 12z"/>'),
+  horn:SV('<path d="M3 10v4h3l9 5V5L6 10z"/><path d="M18 9.5c.8.7 1.2 1.6 1.2 2.5s-.4 1.8-1.2 2.5"/>'),
+  gear:SV('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.6 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.6-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',22),
+  check:'<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5l3 3 6.5-7"/></svg>',
+  check2:'<svg viewBox="0 0 18 16" width="18" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8.5l3 3 6.5-7M7.5 11.5l.5.5 6.5-7.5"/></svg>'
+};
+const lane=`<svg class="lane" viewBox="0 0 140 200" preserveAspectRatio="none"><path d="M100 -10 Q60 100 100 210" stroke="#FFD60A" stroke-width="3" fill="none" stroke-dasharray="14 12"/><path d="M135 -10 Q95 100 135 210" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none"/></svg>`;
+
+/* ================= UI HELPERS ================= */
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2300)}
+function sheet(title,html,after){$("#sheet").innerHTML=`<div class="grab"></div><div class="sh"><b>${title}</b><button class="x" id="shx" aria-label="Chiudi">×</button></div>${html}`;$("#ov").classList.add("open");$("#shx").onclick=closeSheet;after&&after()}
+function closeSheet(){$("#ov").classList.remove("open")}
+$("#ov").onclick=e=>{if(e.target.id==="ov")closeSheet()};
+function pickImage(cb,max=1280){
+  const i=document.createElement("input");i.type="file";i.accept="image/*";i.style.display="none";document.body.appendChild(i);
+  i.onchange=()=>{const f=i.files[0];i.remove();if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(f)};
+  i.click();
+}
+
+/* ================= SOUND ================= */
+let actx=null;
+function ac(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();return actx}catch(e){return null}}
+function chime(){
+  const a=ac();if(!a)return;const now=a.currentTime;
+  [[880,0],[1175,.18],[1568,.36],[1175,.75],[1568,.93]].forEach(([f,t])=>{
+    const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.value=f;
+    g.gain.setValueAtTime(0,now+t);g.gain.linearRampToValueAtTime(.25,now+t+.02);g.gain.exponentialRampToValueAtTime(.001,now+t+.45);
+    o.connect(g).connect(a.destination);o.start(now+t);o.stop(now+t+.5);
+  });
+}
+function honk(){
+  const a=ac();if(!a)return;const now=a.currentTime;
+  [[0,.12],[.16,.14]].forEach(([t,d])=>{[392,494].forEach(f=>{const o=a.createOscillator(),g=a.createGain();o.type="square";o.frequency.value=f;g.gain.setValueAtTime(0,now+t);g.gain.linearRampToValueAtTime(.06,now+t+.01);g.gain.setValueAtTime(.06,now+t+d);g.gain.linearRampToValueAtTime(0,now+t+d+.03);o.connect(g).connect(a.destination);o.start(now+t);o.stop(now+t+d+.05)})});
+}
+
+/* ================= REMINDERS ================= */
+let aq=[],abusy=false;
+function showAlert(title,text){aq.push([title,text]);if(!abusy)nextAlert()}
+function nextAlert(){
+  const it=aq.shift();if(!it){abusy=false;return}
+  abusy=true;const[title,text]=it;const el=$("#alert");
+  el.innerHTML=`<div class="ic">${logo(44)}</div><div class="grow"><b>${esc(title)}</b><span>${esc(text)}</span></div><button class="x" style="background:rgba(255,255,255,.14);color:#fff" id="alx">×</button>`;
+  el.classList.add("show");chime();
+  const hide=()=>{clearTimeout(el._t);el.classList.remove("show");setTimeout(nextAlert,450)};
+  $("#alx").onclick=hide;el._t=setTimeout(hide,8000);
+  try{if("Notification" in window&&Notification.permission==="granted")new Notification(title,{body:text})}catch(e){}
+}
+const STAGES=[[0,"È l'ora della guida"],[30,"Tra 30 minuti hai la guida"],[1440,"Domani hai la guida"],[2880,"Tra 2 giorni hai la guida"]];
+function myLessons(u=me()){
+  if(!u)return[];const s=mySchool(u);if(!s)return[];
+  if(u.role==="allievo")return db.lessons.filter(l=>l.student===u.id||(l.type==="teoria"&&l.school===s.id&&(!l.lic||l.lic===u.lic)));
+  if(u.role==="istruttore")return db.lessons.filter(l=>l.school===s.id&&l.instructor===u.id);
+  if(u.role==="insegnante")return db.lessons.filter(l=>l.school===s.id&&l.type==="teoria");
+  return db.lessons.filter(l=>l.school===s.id);
+}
+function checkReminders(){
+  const u=me();if(!u)return;const now=Date.now();
+  myLessons(u).filter(l=>l.status==="prog").forEach(l=>{
+    const min=(startOf(l)-now)/60000;if(min<-5)return;
+    const due=STAGES.filter(([th])=>min<=th);if(!due.length)return;
+    const[th,title]=due[0];const k=u.id+"|"+l.id+"|"+th;if(db.fired[k])return;
+    STAGES.forEach(([t])=>{if(t>=th)db.fired[u.id+"|"+l.id+"|"+t]=1});save();
+    const who=u.role==="allievo"?(l.type==="teoria"?"Lezione di teoria":"Con "+fullname(user(l.instructor))):(l.type==="teoria"?"Teoria"+(l.topic?" · "+l.topic:""):"Con "+fullname(user(l.student)));
+    showAlert(l.type==="teoria"?title.replace("la guida","teoria"):title,`${who} · ore ${l.time}`);
+  });
+}
+setInterval(checkReminders,20000);
+
+/* ================= ROUTER ================= */
+let V={tab:"home"};
+let after=[];const then=f=>after.push(f);
+function go(v){V=typeof v==="string"?{tab:v}:v;render();window.scrollTo(0,0)}
+function unreadCount(u){return db.msgs.filter(m=>m.to===u.id&&!m.read).length}
+function tabsFor(u){
+  const un=unreadCount(u);const s=mySchool(u);
+  const pend=canManage(u)&&s?db.members.filter(m=>m.school===s.id&&m.status==="pending").length:0;
+  if(u.role==="allievo")return[["home","Home",IC.home],["agenda","Agenda",IC.cal],["chat","Chat",IC.chat,un],["community","Compagni",IC.users],["me","Profilo",IC.user]];
+  return[["home","Agenda",IC.cal],["people","Allievi",IC.users,pend],["feed","Bacheca",IC.board],["chat","Chat",IC.chat,un],["school","Autoscuola",IC.school]];
+}
+const ACTIVE={thread:"chat",student:"people",schoolp:null};
+function render(){
+  const u=me();
+  if(!u)return authView();
+  const m=myMembership(u);
+  if(!m||m.status!=="ok")return pendingView(u,m);
+  const tabs=tabsFor(u);
+  const map={home:u.role==="allievo"?studentHome:staffToday,feed:feedView,agenda:studentAgenda,chat:chatList,thread:chatThread,community:community,people:people,student:studentCard,school:()=>schoolProfile(mySchool(u).id),schoolp:()=>schoolProfile(V.id),me:profileView};
+  const html=(map[V.tab]||map.home)();
+  const s=mySchool(u);
+  const act=k=>V.tab===k||ACTIVE[V.tab]===k||(V.tab==="schoolp"&&k===(isStaff(u)?"school":"home"));
+  $("#app").innerHTML=`<div class="shell">
+    <aside class="side"><div class="brand">${logo(36)} Drivedar</div>
+      ${tabs.map(([k,t,i,n])=>`<button class="nv ${act(k)?"on":""}" data-go="${k}">${i}${t}${n?`<span class="pip">${n}</span>`:""}</button>`).join("")}
+      <div class="me glass" data-go="me">${av(u,40)}<div class="grow"><b class="ell">${esc(fullname(u))}</b><span class="ell">${ROLE[u.role]} · ${esc(s.name)}</span></div></div>
+    </aside>
+    <main class="main">${html}</main>
+    <aside class="rail">${rail(u)}</aside>
+  </div>
+  ${V.tab==="thread"?"":`<nav class="tabs glass strong">${tabs.map(([k,t,i,n])=>`<button class="${act(k)?"on":""}" data-go="${k}">${i}<span>${t}</span>${n?`<span class="pip">${n}</span>`:""}</button>`).join("")}</nav>`}`;
+  $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  const fs=after;after=[];fs.forEach(f=>f());
+  checkReminders();
+}
+
+/* ---------- desktop right rail ---------- */
+function rail(u){
+  const s=mySchool(u);
+  const up=myLessons(u).filter(l=>l.status==="prog"&&startOf(l).getTime()+l.dur*60000>Date.now()).sort((a,b)=>startOf(a)-startOf(b));
+  then(()=>{$$(".rail [data-l]").forEach(b=>b.onclick=()=>lessonSheet(db.lessons.find(x=>x.id===b.dataset.l)));const sp=$(".rail [data-sp]");if(sp)sp.onclick=()=>go({tab:"schoolp",id:s.id})});
+  return `<div class="glass card" style="cursor:pointer" data-sp="1"><div class="row">${av(s,52)}<div class="grow"><b class="ell" style="font-size:16px">${esc(s.name)} ${s.verified?badge(15):""}</b><div class="note">${esc(s.city)} · ${membersOf(s.id,"allievo").length} allievi</div></div></div></div>
+  <div class="sec">${isStaff(u)?"Prossimi appuntamenti":"Le tue prossime guide"}</div>
+  ${up.length?`<div class="glass list">${up.slice(0,5).map(l=>`<div class="li click" data-l="${l.id}"><div class="av" style="width:40px;height:40px;border-radius:13px;font-size:18px;background:${l.type==="teoria"?"rgba(46,51,59,.1)":"rgba(255,214,10,.35)"}">${l.type==="teoria"?"📚":"🚗"}</div><div class="grow"><b class="ell">${l.type==="teoria"?"Teoria":isStaff(u)?esc(fullname(user(l.student))):"Guida"}</b><div class="s">${esc(rel(l))}</div></div></div>`).join("")}</div>`:`<div class="glass card note">Niente in programma.</div>`}
+  ${u.role==="allievo"?`<div class="sec">Semaforo</div>${semaforo(u)}`:""}
+  <p class="note" style="margin:22px 4px">Drivedar · prototipo · i dati restano su questo dispositivo</p>`;
+}
+
+/* ================= AUTH ================= */
+let R={};
+function authFrame(inner){
+  $("#app").innerHTML=`<div class="auth"><div class="art">${logo(84)}<h2>Il radar delle tue guide.</h2><p>Agenda, promemoria, chat e bacheca tra autoscuola e allievi. Con Drivedar non fai mai brutta figura.</p>
+    <svg class="road" width="560" height="560" viewBox="0 0 100 100"><g fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".18"><path d="${LOGOS[db.logo][0]}" stroke="#2E333B" stroke-width="11"/><path d="${LOGOS[db.logo][1]}" stroke="#2E333B" stroke-width="11"/></g></svg></div><div class="panel">${inner}</div></div>`;
+}
+function authView(){
+  const step=R.step||"welcome";
+  if(step==="welcome"){
+    authFrame(`<div class="hero">${logo(104)}<h1>Drivedar</h1><p>Il radar delle tue guide. Con Drivedar non fai mai brutta figura.</p></div>
+      <div style="display:flex;flex-direction:column;gap:10px"><button class="btn y full" id="reg">Crea un account</button><button class="btn g full" id="log">Accedi</button>
+      ${db.users.length?`<button class="note" id="quick" style="margin-top:8px;text-decoration:underline">Prova: cambia account su questo dispositivo</button>`:""}</div>`);
+    $("#reg").onclick=()=>{R={step:"role"};authView()};
+    $("#log").onclick=()=>{R={step:"login"};authView()};
+    const q=$("#quick");if(q)q.onclick=switcher;return;
+  }
+  if(step==="login"){
+    authFrame(`<button class="back" id="bk">${IC.back} Indietro</button><div class="h">Bentornato</div><p class="hs">Accedi con email o numero di telefono.</p>
+      <div class="field"><label>Email o telefono</label><input id="li" autocomplete="username"></div>
+      <div class="field"><label>Password</label><input id="pw" type="password" autocomplete="current-password"></div>
+      <div class="err" id="er"></div><button class="btn d full" id="go">Accedi</button>`);
+    $("#bk").onclick=()=>{R={};authView()};
+    const t=()=>{const id=$("#li").value.trim().toLowerCase().replace(/\s+/g,"");const u=db.users.find(x=>x.login===id&&x.pw===$("#pw").value);if(!u)return $("#er").textContent="Credenziali non corrette.";db.session=u.id;save();R={};go("home")};
+    $("#go").onclick=t;$("#pw").onkeydown=e=>{if(e.key==="Enter")t()};return;
+  }
+  if(step==="role"){
+    const o=[["allievo","Sono un allievo","Mi sto prendendo la patente",IC.car],["titolare","Sono il titolare","Voglio aggiungere la mia autoscuola",IC.key],["istruttore","Sono un istruttore","Faccio le guide",IC.car],["insegnante","Insegno teoria","Tengo le lezioni in aula",IC.book],["segreteria","Lavoro in segreteria","Iscrizioni, agenda e pagamenti",IC.desk]];
+    authFrame(`<button class="back" id="bk">${IC.back} Indietro</button><div class="dots"><i class="on"></i><i></i><i></i></div>
+      <div class="h">Qual è il tuo ruolo?</div><p class="hs">Ogni ruolo vede quello che gli serve.</p>
+      ${o.map(([k,t,s,i])=>`<button class="role glass ${R.role===k?"on":""}" data-r="${k}"><div class="ic">${i}</div><div><b>${t}</b><span>${s}</span></div></button>`).join("")}
+      <div style="height:8px"></div><button class="btn d full" id="nx" ${R.role?"":"disabled"}>Continua</button>`);
+    $("#bk").onclick=()=>{R={};authView()};
+    $$(".role").forEach(b=>b.onclick=()=>{R.role=b.dataset.r;authView()});
+    $("#nx").onclick=()=>{R.step="account";authView()};return;
+  }
+  if(step==="account"){
+    const st=R.role==="allievo";
+    authFrame(`<button class="back" id="bk">${IC.back} Indietro</button><div class="dots"><i class="on"></i><i class="on"></i><i></i></div>
+      <div class="h">I tuoi dati</div><p class="hs">Nome e cognome veri: così l'autoscuola ti riconosce.</p>
+      <div class="two"><div class="field"><label>Nome</label><input id="fn" value="${esc(R.fn)}" autocomplete="given-name"></div><div class="field"><label>Cognome</label><input id="ln" value="${esc(R.ln)}" autocomplete="family-name"></div></div>
+      <div class="field"><label>Email o telefono</label><input id="li" value="${esc(R.li)}" autocomplete="username" placeholder="nome@email.it oppure 333 123 4567"></div>
+      <div class="field"><label>Password</label><input id="pw" type="password" autocomplete="new-password" placeholder="Almeno 6 caratteri"></div>
+      ${st?`<div class="field"><label>Patente che stai prendendo</label><div class="chips" id="lc">${LIC.map(l=>`<button class="chip ${(R.lic||"B")===l?"on":""}" data-l="${l}">${l}</button>`).join("")}</div></div>
+      <label class="tick"><input type="checkbox" id="ag"> Ho almeno 14 anni. Se sono minorenne, un mio genitore sa che uso Drivedar.</label>`
+      :`<label class="tick"><input type="checkbox" id="ag"> Lavoro davvero in un'autoscuola con questo ruolo.</label>`}
+      <div class="err" id="er"></div><button class="btn d full" id="nx">Continua</button>
+      <p class="note" style="text-align:center;margin-top:12px">La foto profilo non è obbligatoria. Prototipo: l'account resta su questo dispositivo.</p>`);
+    $("#bk").onclick=()=>{R.step="role";authView()};
+    $$("#lc .chip").forEach(b=>b.onclick=()=>{R.fn=$("#fn").value;R.ln=$("#ln").value;R.li=$("#li").value;R.lic=b.dataset.l;authView()});
+    $("#nx").onclick=()=>{
+      const fn=$("#fn").value.trim(),ln=$("#ln").value.trim(),li=$("#li").value.trim().toLowerCase().replace(/\s+/g,""),pw=$("#pw").value;Object.assign(R,{fn,ln,li});const er=$("#er");
+      if(!fn||!ln)return er.textContent="Scrivi nome e cognome.";
+      if(!/^\S+@\S+\.\S+$/.test(li)&&!/^\+?\d{8,13}$/.test(li))return er.textContent="Scrivi un'email o un numero di telefono valido.";
+      if(db.users.some(u=>u.login===li))return er.textContent="Esiste già un account con questi dati.";
+      if(pw.length<6)return er.textContent="La password deve avere almeno 6 caratteri.";
+      if(!$("#ag").checked)return er.textContent="Conferma la casella per continuare.";
+      const u={id:uid(),role:R.role,first:fn,last:ln,login:li,phone:/^\+?\d/.test(li)?li:"",pw,lic:R.lic||"B",step:0,light:null,photo:"",priv:{showStep:true,showSchool:true},created:Date.now()};
+      db.users.push(u);db.session=u.id;save();R={};render();
+    };
+  }
+}
+function pendingView(u,m){
+  if(u.role==="titolare"&&!m)return newSchoolView(u);
+  if(!m)return joinView(u);
+  const s=school(m.school);
+  authFrame(`<div class="hero"><div class="empty" style="padding:0"><div class="e" style="width:84px;height:84px;font-size:38px;border-radius:28px">⏳</div></div>
+      <div class="h" style="margin:0">Richiesta inviata</div>
+      <p>${esc(s.name)} ${s.verified?badge(16):""} deve confermare che sei ${u.role==="allievo"?"un suo allievo":"nello staff come "+ROLE[u.role].toLowerCase()}. Ti avvisiamo appena succede.</p></div>
+    <div style="display:flex;flex-direction:column;gap:10px"><button class="btn g full" id="cn">Annulla richiesta</button><button class="btn g full" id="sw">${IC.swap} Cambia account</button><button class="note" id="lo" style="margin-top:6px">Esci</button></div>`);
+  $("#cn").onclick=()=>{db.members=db.members.filter(x=>x!==m);save();render()};
+  $("#sw").onclick=switcher;$("#lo").onclick=logout;
+}
+let jq="";
+function joinView(u){
+  const list=db.schools.filter(s=>!jq||(s.name+" "+s.city).toLowerCase().includes(jq.toLowerCase())).sort((a,b)=>(b.verified-a.verified)||a.name.localeCompare(b.name));
+  authFrame(`<div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="h">Di quale autoscuola fai parte?</div><p class="hs">Scegli e premi "Entra a far parte". Solo le autoscuole con la spunta blu sono verificate.</p>
+    <div class="field"><input id="q" placeholder="Cerca per nome o città" value="${esc(jq)}"></div>
+    <div class="glass list">${list.length?list.map(s=>`<div class="li">${av(s,48)}<div class="grow"><b class="ell">${esc(s.name)} ${s.verified?badge(15):""}</b><div class="s ell">${esc(s.city)}${s.verified?"":" · non ancora verificata"}</div></div><button class="btn y sm" data-j="${s.id}">Entra a far parte</button></div>`).join("")
+      :`<div class="empty"><div class="e">🏫</div><b>${db.schools.length?"Nessun risultato":"Nessuna autoscuola ancora"}</b>${db.schools.length?"Prova con un altro nome.":"La tua autoscuola compare qui quando il titolare la aggiunge."}</div>`}</div>
+    <div class="two" style="margin-top:16px"><button class="btn g" id="sw">${IC.swap} Cambia account</button><button class="btn g" id="lo">Esci</button></div>`);
+  const q=$("#q");q.oninput=e=>{jq=e.target.value;const p=e.target.selectionStart;joinView(u);const n=$("#q");n.focus();n.setSelectionRange(p,p)};
+  $$("[data-j]").forEach(b=>b.onclick=()=>{db.members.push({id:uid(),user:u.id,school:b.dataset.j,status:"pending",ts:Date.now()});save();render()});
+  $("#sw").onclick=switcher;$("#lo").onclick=logout;
+}
+function newSchoolView(u){
+  R.lics=R.lics||["B"];
+  authFrame(`<div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="h">Aggiungi la tua autoscuola</div><p class="hs">Dopo inviti istruttori, segreteria e allievi.</p>
+    <div class="field"><label>Nome dell'autoscuola</label><input id="sn"></div>
+    <div class="two"><div class="field"><label>Città</label><input id="sc"></div><div class="field"><label>Telefono</label><input id="sp" type="tel"></div></div>
+    <div class="field"><label>Indirizzo</label><input id="sa"></div>
+    <div class="field"><label>Patenti che insegnate</label><div class="chips" id="lc">${LIC.map(l=>`<button class="chip ${R.lics.includes(l)?"on":""}" data-l="${l}">${l}</button>`).join("")}</div></div>
+    <div class="err" id="er"></div><button class="btn y full" id="ok">Crea l'autoscuola</button><button class="note" id="lo" style="margin-top:14px">Esci</button>`);
+  $$("#lc .chip").forEach(b=>b.onclick=()=>{const l=b.dataset.l;R.lics=R.lics.includes(l)?R.lics.filter(x=>x!==l):LIC.filter(x=>R.lics.includes(x)||x===l);b.classList.toggle("on")});
+  $("#lo").onclick=logout;
+  $("#ok").onclick=()=>{
+    const name=$("#sn").value.trim(),city=$("#sc").value.trim();
+    if(!name||!city)return $("#er").textContent="Scrivi almeno nome e città.";
+    if(!R.lics.length)return $("#er").textContent="Scegli almeno una patente.";
+    const s={id:uid(),owner:u.id,name,city,phone:$("#sp").value.trim(),addr:$("#sa").value.trim(),lic:R.lics,verified:false,bio:"",hours:"",logo:"",cover:"",created:Date.now()};
+    db.schools.push(s);db.members.push({id:uid(),user:u.id,school:s.id,status:"ok",ts:Date.now()});save();R={};go("school");toast("Autoscuola creata");
+  };
+}
+function switcher(){
+  const cur=db.session;
+  sheet("Cambia account",`<p class="note" style="margin-bottom:12px">Solo per la prova: gli account creati su questo dispositivo.</p>
+    <div class="glass list">${db.users.map(u=>{const s=mySchool(u);return `<div class="li click" data-u="${u.id}">${av(u,42)}<div class="grow"><b class="ell">${esc(fullname(u))}</b><div class="s ell">${ROLE[u.role]}${s?" · "+esc(s.name):""}</div></div>${u.id===cur?'<span class="tag n">attuale</span>':""}</div>`}).join("")}</div>
+    <button class="btn y full" style="margin-top:14px" id="swnew">Crea un nuovo account</button>`,()=>{
+    $$("[data-u]").forEach(r=>r.onclick=()=>{$("#toast").classList.remove("show");db.session=r.dataset.u;save();closeSheet();V={tab:"home"};render()});
+    $("#swnew").onclick=()=>{db.session=null;save();closeSheet();R={step:"role"};render()};
+  });
+}
+function logout(){$("#toast").classList.remove("show");db.session=null;save();R={};V={tab:"home"};render()}
+
+/* ================= FEED ================= */
+function schoolPosts(sid){return db.posts.filter(p=>p.school===sid).sort((a,b)=>b.ts-a.ts)}
+function storiesRow(s){
+  const recent=schoolPosts(s.id).filter(p=>Date.now()-p.ts<86400000);
+  const authors=[...new Set(recent.map(p=>p.by))];
+  const u=me();
+  const seenAll=ids=>ids.every(id=>db.seen[u.id+"|"+id]);
+  then(()=>{$$("[data-story]").forEach(b=>b.onclick=()=>{const k=b.dataset.story;const items=k==="school"?recent.slice().reverse():recent.filter(p=>p.by===k).reverse();items.length?openStories(items):go({tab:"schoolp",id:s.id})});
+    const a=$("#addstory");if(a)a.onclick=()=>postForm(true)});
+  return `<div class="stories">
+    ${isStaff(u)?`<button class="story" id="addstory"><div class="ring seen" style="background:rgba(17,20,24,.08)"><div class="av" style="width:62px;height:62px;border:3px solid #F3F1EA;background:rgba(255,255,255,.8);font-size:26px">＋</div></div><span>Pubblica</span></button>`:""}
+    <button class="story" data-story="school"><div class="ring sq ${recent.length&&!seenAll(recent.map(p=>p.id))?"":"seen"}">${av(s,62)}</div><span class="ell" style="max-width:72px">${esc(s.name.split(" ").slice(-1)[0])}</span></button>
+    ${authors.map(id=>{const a=user(id);const ids=recent.filter(p=>p.by===id).map(p=>p.id);return `<button class="story" data-story="${id}"><div class="ring ${seenAll(ids)?"seen":""}">${av(a,62)}</div><span class="ell" style="max-width:72px">${esc(a.first)}</span></button>`}).join("")}
+  </div>`;
+}
+function openStories(items,i=0){
+  const el=$("#sv");const u=me();
+  const show=()=>{
+    const p=items[i];if(!p){el.classList.remove("open");clearTimeout(el._t);render();return}
+    db.seen[u.id+"|"+p.id]=1;save();
+    const a=user(p.by),s=school(p.school);
+    el.innerHTML=`<div class="frame"><div class="bars">${items.map((_,k)=>`<i class="${k<i?"done":k===i?"now":""}"><b></b></i>`).join("")}</div>
+      <div class="hd">${av(s,36)}<div class="grow"><b>${esc(s.name)}</b> <span style="opacity:.8">· ${esc(a?.first||"")} · ${ago(p.ts)}</span></div><button class="x" id="svx" style="background:rgba(255,255,255,.2);color:#fff">×</button></div>
+      ${p.img?`<img src="${p.img}" alt="">`:`<div class="txtonly">${p.kind==="patentato"?"🎉 "+esc(fullname(user(p.student)))+"\nè patentato!":esc(p.text)}</div>`}
+      ${p.img&&p.text?`<div class="cap">${esc(p.text)}</div>`:""}
+      <div class="nav" style="left:0" id="svp"></div><div class="nav" style="right:0" id="svn"></div></div>`;
+    el.classList.add("open");
+    $("#svx").onclick=()=>{i=items.length;show()};
+    $("#svp").onclick=()=>{i=Math.max(0,i-1);show()};
+    $("#svn").onclick=()=>{i++;show()};
+    clearTimeout(el._t);el._t=setTimeout(()=>{i++;show()},5000);
+  };
+  show();
+}
+function postCard(p){
+  const s=school(p.school),a=user(p.by),u=me();
+  const bip=p.bips.includes(u.id);
+  const ncm=p.comments.length;
+  let body="";
+  if(p.kind==="patentato"){const st=user(p.student);body=`<div class="passed"><svg class="conf" viewBox="0 0 300 160" preserveAspectRatio="none">${[...Array(28)].map((_,k)=>{const x=(k*53)%300,y=(k*37)%160,c=["#2E333B","#fff","#FF9F0A","#1D8CF8"][k%4];return `<rect x="${x}" y="${y}" width="6" height="3" rx="1" fill="${c}" transform="rotate(${k*29} ${x} ${y})"/>`}).join("")}</svg>
+    <div class="big">NUOVO PATENTATO</div><div style="margin:12px auto 0;width:max-content">${av(st,74)}</div><h3>${esc(fullname(st))}</h3><div class="note" style="color:rgba(17,20,24,.7)">ha preso la patente con ${esc(s.name)}</div><div class="lic">🚗 Patente ${esc(p.lic||st?.lic||"")}</div></div>`}
+  return `<article class="post glass ${p.kind==="avviso"?"avviso":""}" id="p-${p.id}">
+    <div class="ph"><div data-sp="${s.id}" style="cursor:pointer">${av(s,40)}</div><div class="grow"><b>${esc(s.name)} ${s.verified?badge(15):""}</b><div class="s">${esc(a?.first||"")} · ${ROLE[a?.role]||""} · ${ago(p.ts)}</div></div>
+      ${(canManage(u)||p.by===u.id)?`<button class="ib" data-pdel="${p.id}" title="Elimina" style="color:var(--muted);font-size:20px">⋯</button>`:""}</div>
+    ${p.kind==="avviso"?`<div class="flag">${IC.mega} AVVISO</div>`:""}
+    ${body}
+    ${p.img?`<img class="img" src="${p.img}" alt="" loading="lazy">`:""}
+    ${!p.img&&p.kind!=="patentato"&&p.text?`<div class="txt" style="padding:2px 14px 4px;font-size:${p.text.length<90?"19px;font-weight:650;letter-spacing:-.3px":"16px"}">${esc(p.text)}</div>`:""}
+    <div class="acts"><button class="act ${bip?"on":""}" data-bip="${p.id}">${IC.horn}<span>${p.bips.length?p.bips.length+" ":""}Bip</span></button><button class="act" data-cm="${p.id}">${IC.cmt}<span>${ncm||""}</span></button></div>
+    <div class="body">${p.text&&p.img?`<div class="txt"><b>${esc(s.name)}</b> ${esc(p.text)}</div>`:""}
+      ${ncm?`<div class="more" data-cm="${p.id}">${ncm>1?"Vedi tutti i "+ncm+" commenti":"Vedi 1 commento"}</div>`:""}
+      ${ncm?(()=>{const c=p.comments[ncm-1];return `<div class="txt" style="font-size:14px"><b>${esc(user(c.by)?.first)}</b> ${esc(c.text)}</div>`})():""}</div>
+  </article>`;
+}
+function bindPosts(){
+  $$("[data-bip]").forEach(b=>b.onclick=()=>{const p=db.posts.find(x=>x.id===b.dataset.bip);const u=me();const i=p.bips.indexOf(u.id);if(i<0){p.bips.push(u.id);honk()}else p.bips.splice(i,1);save();
+    b.classList.toggle("on",i<0);b.classList.remove("pop");void b.offsetWidth;if(i<0)b.classList.add("pop");b.querySelector("span").textContent=(p.bips.length?p.bips.length+" ":"")+"Bip"});
+  $$("[data-cm]").forEach(b=>b.onclick=()=>commentsSheet(b.dataset.cm));
+  $$("[data-sp]").forEach(b=>b.onclick=()=>go({tab:"schoolp",id:b.dataset.sp}));
+  $$("[data-pdel]").forEach(b=>b.onclick=()=>{const id=b.dataset.pdel;sheet("Post",`<button class="btn r full" id="pd">Elimina il post</button>`,()=>{$("#pd").onclick=()=>{db.posts=db.posts.filter(x=>x.id!==id);save();closeSheet();render();toast("Post eliminato")}})});
+}
+function commentsSheet(id){
+  const p=db.posts.find(x=>x.id===id);const u=me();
+  const draw=()=>sheet("Commenti",`<div id="cl">${p.comments.length?p.comments.map(c=>{const a=user(c.by);return `<div class="cmt">${av(a,34)}<div class="bb"><b>${esc(fullname(a))}</b> <span class="note">${ago(c.ts)}</span><p>${esc(c.text)}</p></div></div>`}).join(""):`<div class="empty" style="padding:20px">Nessun commento. Scrivi il primo.</div>`}</div>
+    <div class="row" style="margin-top:10px">${av(u,36)}<input class="inp" id="ci" placeholder="Aggiungi un commento"><button class="btn y sm" id="cs">Invia</button></div>`,()=>{
+    const send=()=>{const t=$("#ci").value.trim();if(!t)return;p.comments.push({id:uid(),by:u.id,text:t,ts:Date.now()});save();draw();render()};
+    $("#cs").onclick=send;$("#ci").onkeydown=e=>{if(e.key==="Enter")send()};
+  });
+  draw();
+}
+function postForm(withPhoto){
+  const u=me(),s=mySchool(u);let img="",avviso=false;
+  const draw=()=>sheet("Nuovo post",`<div class="row" style="margin-bottom:12px">${av(s,42)}<div><b>${esc(s.name)} ${s.verified?badge(14):""}</b><div class="note">Pubblichi come autoscuola · lo vedono tutti gli allievi</div></div></div>
+    ${img?`<div class="preview"><img src="${img}" alt=""><button class="x" id="rmimg">×</button></div>`:""}
+    <div class="field"><textarea id="pt" placeholder="${img?"Scrivi una didascalia…":"Racconta qualcosa: un nuovo patentato, un esame, una novità…"}">${esc($("#pt")?.value||"")}</textarea></div>
+    <div class="row" style="margin-bottom:14px"><button class="btn g sm" id="addimg">${IC.photo} ${img?"Cambia foto":"Aggiungi foto"}</button><div class="grow"></div><span class="note">Avviso importante</span><button class="sw ${avviso?"on":""}" id="avv" aria-label="Avviso"></button></div>
+    <button class="btn y full" id="pub">Pubblica</button>`,()=>{
+    $("#addimg").onclick=()=>pickImage(d=>{img=d;draw()});
+    const r=$("#rmimg");if(r)r.onclick=()=>{img="";draw()};
+    $("#avv").onclick=()=>{avviso=!avviso;$("#avv").classList.toggle("on",avviso)};
+    $("#pub").onclick=()=>{const t=$("#pt").value.trim();if(!t&&!img)return toast("Scrivi qualcosa o aggiungi una foto");
+      db.posts.push({id:uid(),school:s.id,by:u.id,kind:avviso?"avviso":"foto",text:t,img,ts:Date.now(),bips:[],comments:[]});
+      if(!save()){db.posts.pop();return}closeSheet();go(u.role==="allievo"?"home":"feed");toast("Pubblicato")};
+  });
+  draw();if(withPhoto)pickImage(d=>{img=d;draw()});
+}
+function feedView(){
+  const u=me(),s=mySchool(u);const ps=schoolPosts(s.id);
+  then(()=>{bindPosts();const c=$("#cmp");if(c)c.onclick=()=>postForm();const cp=$("#cmpp");if(cp)cp.onclick=()=>postForm(true)});
+  return `<div class="bar"><div class="word">${logo(30)} Bacheca</div><h1 class="dt">Bacheca</h1></div>
+  <div class="wrap">${storiesRow(s)}
+    <div class="composer-card glass">${av(u,42)}<div class="fake" id="cmp">Cosa vuoi pubblicare, ${esc(u.first)}?</div><button class="ib g" id="cmpp" title="Foto">${IC.photo}</button></div>
+    ${ps.length?ps.map(postCard).join(""):`<div class="glass card empty"><div class="e">📸</div><b>La bacheca è vuota</b>Pubblica le foto dei nuovi patentati, gli avvisi e le novità: gli allievi le vedono nella loro Home.</div>`}
+  </div>`;
+}
+
+/* ================= STUDENT HOME ================= */
+function semaforo(u){
+  const l=u.light;
+  return `<div class="sem glass"><div class="lights"><i class="r ${l==="r"?"on":""}"></i><i class="y ${l==="y"?"on":""}"></i><i class="g ${l==="g"?"on":""}"></i></div>
+    <div class="grow"><small style="font-size:11.5px;font-weight:800;letter-spacing:.6px;color:var(--muted)">PRONTO PER L'ESAME?</small><b style="display:block">${l?LIGHT[l][1]:"L'istruttore non l'ha ancora acceso"}</b>${u.lightBy?`<div class="note">Acceso da ${esc(user(u.lightBy)?.first||"")} · ${ago(u.lightTs)}</div>`:""}</div></div>`;
+}
+function studentHome(){
+  const u=me(),s=mySchool(u);
+  const up=myLessons(u).filter(l=>l.status==="prog"&&startOf(l).getTime()+l.dur*60000>Date.now()).sort((a,b)=>startOf(a)-startOf(b));
+  const nx=up[0];
+  const lastTip=db.lessons.filter(l=>l.student===u.id&&l.tip).sort((a,b)=>startOf(b)-startOf(a))[0];
+  const unpaid=db.lessons.filter(l=>l.student===u.id&&l.type==="guida"&&owed(l)).length;
+  const ps=schoolPosts(s.id);const un=unreadCount(u);
+  then(()=>{bindPosts();
+    $("#st").onclick=()=>stepSheet();
+    const nl=$("#nl");if(nl)nl.onclick=()=>lessonSheet(nx);
+    $("#hc").onclick=()=>go("chat");
+  });
+  return `<div class="bar"><div class="word">${logo(32)} Drivedar</div><h1 class="dt">Ciao ${esc(u.first)}</h1><button class="ib g" id="hc" aria-label="Chat">${IC.chat}${un?`<span class="pip" style="top:-4px;left:auto;right:-4px">${un}</span>`:""}</button></div>
+  <div class="wrap">
+    ${storiesRow(s)}
+    ${nx?`<div class="next" id="nl" style="cursor:pointer">${lane}
+      <div class="lbl">${nx.type==="teoria"?"PROSSIMA LEZIONE DI TEORIA":"PROSSIMA GUIDA"}</div>
+      <div class="when">${esc(rel(nx))}</div>
+      <div class="what">${esc(longDate(nx.date))} · ${nx.time}–${endTime(nx)}</div>
+      <div class="meta">${nx.type==="guida"?`<span>👤 ${esc(fullname(user(nx.instructor)))}</span><span>🚗 Patente ${esc(nx.lic)}</span>`:`<span>📚 ${esc(nx.topic||"Teoria")}</span>`}${nx.place?`<span>📍 ${esc(nx.place)}</span>`:""}</div></div>`
+    :`<div class="next">${lane}<div class="lbl">PROSSIMA GUIDA</div><div class="when" style="font-size:27px">Nessuna in programma</div><div class="what">Quando l'autoscuola ti fissa una guida la trovi qui, con i promemoria.</div></div>`}
+    <div class="two" style="margin-top:12px;grid-template-columns:1fr">
+      <div class="status" id="st"><div class="i">${STEP_IC[u.step]}</div><div class="grow"><small>STATO PATENTE ${esc(u.lic)}</small><b>${STEPS[u.step]}</b></div>${IC.right}</div>
+      ${semaforo(u)}
+    </div>
+    ${lastTip?`<div class="tip glass"><small>IL CONSIGLIO DI ${esc((user(lastTip.instructor)?.first||"").toUpperCase())} · ${esc(shortDate(lastTip.date))}</small><p>“${esc(lastTip.tip)}”</p></div>`:""}
+    ${unpaid?`<div class="glass card" style="margin-top:12px;display:flex;align-items:center;gap:12px"><span class="pay no" style="width:12px;height:12px"></span><div class="grow"><b>${unpaid} ${unpaid===1?"guida da pagare":"guide da pagare"}</b><div class="note">Passa in segreteria quando puoi.</div></div></div>`:""}
+    <div class="sec">Dalla tua autoscuola</div>
+    ${ps.length?ps.map(postCard).join(""):`<div class="glass card note">Qui trovi foto, avvisi e nuovi patentati di ${esc(s.name)}.</div>`}
+  </div>`;
+}
+function stepSheet(target){
+  const u=target||me();const self=!target;
+  sheet((self?"Il tuo stato patente ":"Stato patente di "+esc(u.first)+" · ")+esc(u.lic),`<p class="note" style="margin-bottom:8px">${self?"Tocca la tappa in cui sei. "+(u.priv.showStep?"I compagni la vedono nel tuo profilo.":"Per ora la vedi solo tu."):"Quando segni Patentato puoi festeggiarlo in bacheca."}</p>
+    <div class="steps">${STEPS.map((t,i)=>`<div class="st ${i<u.step?"done":i===u.step?"now":"later"}" data-s="${i}"><div class="k">${i<u.step?"✓":i+1}</div><b>${STEP_IC[i]} ${t}</b></div>`).join("")}</div>`,()=>{
+    $$("[data-s]").forEach(b=>b.onclick=()=>{
+      const n=+b.dataset.s;u.step=n;save();closeSheet();
+      if(!self&&n===7){
+        sheet("🎉 "+esc(fullname(u))+" è patentato!",`<p style="margin-bottom:16px">Vuoi festeggiarlo nella bacheca di ${esc(mySchool().name)}? Lo vedono tutti gli allievi.</p>${u.priv.showStep?"":`<p class="note" style="margin-bottom:12px">${esc(u.first)} ha scelto di non mostrare il suo stato: chiediglielo prima.</p>`}
+          <button class="btn y full" id="cel" ${u.priv.showStep?"":"disabled"}>Pubblica in bacheca</button><button class="btn g full" style="margin-top:10px" id="nocel">No, grazie</button>`,()=>{
+          $("#cel").onclick=()=>{const s=mySchool();db.posts.push({id:uid(),school:s.id,by:me().id,kind:"patentato",student:u.id,lic:u.lic,text:"",img:"",ts:Date.now(),bips:[],comments:[]});save();closeSheet();render();toast("Festeggiato in bacheca 🎉")};
+          $("#nocel").onclick=()=>{closeSheet();render()};
+        });
+      }
+      render();toast("Stato: "+STEPS[n]);
+    });
+  });
+}
+
+/* ================= STUDENT AGENDA ================= */
+function lessonRow(l,staff){
+  const st=user(l.student);
+  return `<div class="slot" data-l="${l.id}"><div class="t"><b>${l.time}</b><span>${staff?endTime(l):parse(l.date).getDate()+" "+MON[parse(l.date).getMonth()].slice(0,3)}</span></div>
+    <div class="lesson glass ${l.type} ${l.status}"><div class="top2"><b class="ell">${l.type==="teoria"?"Teoria"+(l.topic?" · "+esc(l.topic):""):staff?esc(fullname(st)):"Guida · patente "+esc(l.lic)}</b>${l.type==="guida"?`<span class="pay ${l.paid?"ok":"no"}" title="${l.paid?"Pagata":"Da pagare"}"></span>`:""}</div>
+    <div class="s ell">${l.type==="guida"?(staff?`Patente ${esc(l.lic)} · ${esc(user(l.instructor)?.first||"")}${st?.light?` · <span class="ldot ${st.light}"></span>`:""}`:"con "+esc(fullname(user(l.instructor)))):"Patente "+esc(l.lic||"tutte")} · ${l.dur} min${l.status==="fatta"?" · ✓ fatta":l.status==="assente"?" · assente":""}</div></div></div>`;
+}
+function studentAgenda(){
+  const u=me();const all=myLessons(u).sort((a,b)=>startOf(a)-startOf(b));
+  const fut=all.filter(l=>startOf(l).getTime()+l.dur*60000>Date.now()&&l.status==="prog");
+  const past=all.filter(l=>!fut.includes(l)).reverse();
+  then(()=>$$("[data-l]").forEach(b=>b.onclick=()=>lessonSheet(db.lessons.find(x=>x.id===b.dataset.l))));
+  return `<div class="bar"><h1>Agenda</h1></div><div class="wrap">
+    <div class="stat"><div class="glass"><b>${all.filter(l=>l.type==="guida"&&l.status==="fatta").length}</b><span>guide fatte</span></div><div class="glass"><b>${all.filter(l=>l.type==="teoria"&&l.status==="fatta").length}</b><span>lezioni teoria</span></div><div class="glass"><b style="${all.some(l=>l.type==="guida"&&owed(l))?"color:var(--red)":""}">${all.filter(l=>l.type==="guida"&&owed(l)).length}</b><span>da pagare</span></div></div>
+    <div class="sec">In programma</div>
+    ${fut.length?fut.map(l=>lessonRow(l)).join(""):`<div class="glass card note">Nessuna guida in programma.</div>`}
+    ${past.length?`<div class="sec">Passate</div>${past.slice(0,20).map(l=>lessonRow(l)).join("")}`:""}
+  </div>`;
+}
+
+/* ================= STAFF AGENDA ================= */
+let cal={day:null,who:"all",big:false};
+function staffToday(){
+  const u=me(),s=mySchool(u);cal.day=cal.day||today();
+  const d0=parse(cal.day);const mon=addDays(cal.day,-((d0.getDay()+6)%7));const week=[...Array(7)].map((_,i)=>addDays(mon,i));
+  const base=myLessons(u);const teach=teachers(s.id);
+  const shown=base.filter(l=>l.date===cal.day&&(cal.who==="all"||l.instructor===cal.who||(cal.who==="teoria"&&l.type==="teoria"))).sort((a,b)=>a.time.localeCompare(b.time));
+  const dayCount=d=>base.filter(l=>l.date===d).length;
+  const toCollect=base.filter(l=>l.type==="guida"&&owed(l)).length;
+  then(()=>{
+    $$("[data-d]").forEach(b=>b.onclick=()=>{cal.day=b.dataset.d;render()});
+    $("#pw").onclick=()=>{cal.day=addDays(cal.day,-7);render()};$("#nw").onclick=()=>{cal.day=addDays(cal.day,7);render()};
+    $("#td").onclick=()=>{cal.day=today();render()};$("#bg").onclick=()=>{cal.big=!cal.big;render()};
+    $$("[data-w]").forEach(b=>b.onclick=()=>{cal.who=b.dataset.w;render()});
+    $$("[data-l]").forEach(b=>b.onclick=()=>lessonSheet(db.lessons.find(x=>x.id===b.dataset.l)));
+    $("#fab").onclick=()=>lessonForm();
+  });
+  return `<div class="bar"><div class="grow"><h1>${cal.day===today()?"Oggi":esc(longDate(cal.day).replace(/^\w/,c=>c.toUpperCase()))}</h1><div class="sub">${esc(s.name)} ${s.verified?badge(13):""}</div></div>
+    <button class="ib g" id="td" title="Vai a oggi" style="width:auto;padding:0 13px;font-weight:750;font-size:13px">Oggi</button>
+    <button class="ib g" id="bg" title="Scritte grandi" style="${cal.big?"background:var(--asph);color:#fff":""}">${IC.big}</button></div>
+  <div class="wrap ${cal.big?"big":""}">
+    <div class="week glass"><button class="wk" id="pw" aria-label="Settimana precedente">${IC.left}</button><div class="days">
+      ${week.map(d=>{const x=parse(d);return `<button class="day ${d===cal.day?"on":""} ${d===today()?"today":""}" data-d="${d}">${DOW[x.getDay()]}<b>${x.getDate()}</b>${dayCount(d)?'<i class="d"></i>':""}</button>`}).join("")}
+    </div><button class="wk" id="nw" aria-label="Settimana successiva">${IC.right}</button></div>
+    ${canManage(u)&&(teach.length>1||base.some(l=>l.type==="teoria"))?`<div class="filters"><button class="chip ${cal.who==="all"?"on":""}" data-w="all">Tutti</button>${teach.map(t=>`<button class="chip ${cal.who===t.id?"on":""}" data-w="${t.id}">${esc(t.first)}</button>`).join("")}<button class="chip ${cal.who==="teoria"?"on":""}" data-w="teoria">Teoria</button></div>`:""}
+    <div class="dayhead"><b>${shown.length} ${shown.length===1?"appuntamento":"appuntamenti"}</b>${canManage(u)&&toCollect?`<span class="tag r">${toCollect} da incassare</span>`:""}</div>
+    ${shown.length?shown.map(l=>lessonRow(l,true)).join(""):`<div class="glass card empty"><div class="e">🗓️</div><b>Giornata libera</b>Premi + per aggiungere una guida o una lezione di teoria.</div>`}
+  </div>
+  <button class="fab btn y" id="fab" aria-label="Nuovo appuntamento">${IC.plus}</button>`;
+}
+function sysMsg(from,to,kind,lesson,text){db.msgs.push({id:uid(),from,to,kind,lesson,text,ts:Date.now(),read:false})}
+function lessonForm(edit,presetStudent){
+  const u=me(),s=mySchool(u);const studs=membersOf(s.id,"allievo");const teach=teachers(s.id);
+  const canG=u.role!=="insegnante",canT=u.role!=="istruttore";
+  let type=edit?edit.type:(canG?"guida":"teoria");
+  const draw=()=>{const l=edit||{student:presetStudent};
+    sheet(edit?"Sposta o modifica":"Nuovo appuntamento",`
+      ${canG&&canT&&!edit?`<div class="chips" style="margin-bottom:14px"><button class="chip ${type==="guida"?"on":""}" data-t="guida">🚗 Guida</button><button class="chip ${type==="teoria"?"on":""}" data-t="teoria">📚 Teoria</button></div>`:""}
+      ${type==="guida"?`<div class="field"><label>Allievo</label><select id="fs">${studs.length?studs.map(x=>`<option value="${x.id}" ${l.student===x.id?"selected":""}>${esc(fullname(x))} · ${esc(x.lic)}</option>`).join(""):`<option value="">Nessun allievo confermato</option>`}</select></div>
+        <div class="field"><label>Istruttore</label><select id="fi">${teach.map(x=>`<option value="${x.id}" ${(l.instructor||(u.role==="istruttore"?u.id:""))===x.id?"selected":""}>${esc(fullname(x))}</option>`).join("")}</select></div>`
+      :`<div class="field"><label>Argomento</label><input id="ft" value="${esc(l.topic)}" placeholder="Es. Segnali di pericolo"></div>
+        <div class="field"><label>Per la patente</label><select id="fl"><option value="">Tutte</option>${s.lic.map(x=>`<option ${l.lic===x?"selected":""}>${x}</option>`).join("")}</select></div>`}
+      <div class="two"><div class="field"><label>Giorno</label><input id="fd" type="date" value="${l.date||cal.day||today()}"></div><div class="field"><label>Ora</label><input id="fh" type="time" step="900" value="${l.time||"15:00"}"></div></div>
+      <div class="field"><label>Durata</label><div class="chips" id="fdur">${[30,45,60,90].map(m=>`<button class="chip ${(+l.dur||60)===m?"on":""}" data-m="${m}">${m} min</button>`).join("")}</div></div>
+      <div class="field"><label>Ritrovo (facoltativo)</label><input id="fp" value="${esc(l.place)}" placeholder="Es. davanti all'autoscuola"></div>
+      ${type==="guida"&&canManage(u)?`<div class="row" style="justify-content:space-between;margin:4px 2px 16px"><div><b>Già pagata</b><div class="note">Verde pagata, rossa da pagare</div></div><button class="sw ${l.paid?"on":""}" id="fpd" aria-label="Pagata"></button></div>`:""}
+      <div class="err" id="er"></div>
+      <button class="btn y full" id="fok">${edit?"Salva e avvisa":"Aggiungi e avvisa"}</button>
+      <p class="note" style="text-align:center;margin-top:10px">${type==="guida"?"L'allievo riceve la guida in chat e i promemoria 2 giorni prima, il giorno prima e 30 minuti prima.":"Gli allievi della patente scelta ricevono i promemoria."}</p>`,()=>{
+      $$("[data-t]").forEach(b=>b.onclick=()=>{type=b.dataset.t;draw()});
+      let dur=+l.dur||60;$$("#fdur .chip").forEach(b=>b.onclick=()=>{dur=+b.dataset.m;$$("#fdur .chip").forEach(x=>x.classList.toggle("on",x===b))});
+      let paid=!!l.paid;const p=$("#fpd");if(p)p.onclick=()=>{paid=!paid;p.classList.toggle("on",paid)};
+      $("#fok").onclick=()=>{
+        const date=$("#fd").value,time=$("#fh").value;if(!date||!time)return $("#er").textContent="Scegli giorno e ora.";
+        const was=edit?{date:edit.date,time:edit.time}:null;
+        const obj=edit||{id:uid(),school:s.id,status:"prog",created:Date.now(),by:u.id};
+        const prev=Object.assign({},obj);
+        Object.assign(obj,{type,date,time,dur,place:$("#fp").value.trim()});
+        if(type==="guida"){
+          const sid=$("#fs").value;if(!sid){Object.assign(obj,prev);return $("#er").textContent="Serve un allievo confermato: confermalo in Allievi."}
+          obj.student=sid;obj.instructor=$("#fi").value;obj.lic=user(sid).lic;obj.paid=paid;
+          const clash=db.lessons.find(x=>x!==obj&&x.type==="guida"&&x.status==="prog"&&x.date===date&&x.instructor===obj.instructor&&Math.abs(startOf(x)-startOf(obj))<Math.max(x.dur,dur)*60000);
+          if(clash){Object.assign(obj,prev);return $("#er").textContent="L'istruttore ha già una guida alle "+clash.time+"."}
+        } else {obj.topic=$("#ft").value.trim();obj.lic=$("#fl").value}
+        if(!edit)db.lessons.push(obj);
+        Object.keys(db.fired).filter(k=>k.includes("|"+obj.id+"|")).forEach(k=>delete db.fired[k]);
+        if(type==="guida"){if(!edit)sysMsg(u.id,obj.student,"lesson",obj.id,"Guida fissata");else if(was.date!==date||was.time!==time)sysMsg(u.id,obj.student,"moved",obj.id,"Guida spostata")}
+        save();closeSheet();cal.day=date;render();toast(edit?"Salvato":"Aggiunto: l'allievo lo trova in chat");
+      };
+    });
+  };
+  draw();
+}
+function lessonSheet(l){
+  if(!l)return;const u=me();const st=user(l.student),ins=user(l.instructor);const staff=isStaff(u);
+  const canEdit=staff&&(canManage(u)||l.instructor===u.id||(u.role==="insegnante"&&l.type==="teoria"));
+  sheet(l.type==="teoria"?"Lezione di teoria":"Guida",`
+    <div class="next" style="margin-bottom:12px">${lane}<div class="lbl">${esc(rel(l)).toUpperCase()}</div><div class="when" style="font-size:30px">${l.time} – ${endTime(l)}</div><div class="what">${esc(longDate(l.date))}</div></div>
+    <div class="glass card">
+      ${l.type==="guida"?`<div class="kv"><span>Allievo</span><b>${esc(fullname(st))}</b></div><div class="kv"><span>Istruttore</span><b>${esc(fullname(ins))}</b></div><div class="kv"><span>Patente</span><b>${esc(l.lic)}</b></div>`
+      :`<div class="kv"><span>Argomento</span><b>${esc(l.topic||"—")}</b></div><div class="kv"><span>Patente</span><b>${esc(l.lic||"Tutte")}</b></div>`}
+      ${l.place?`<div class="kv"><span>Ritrovo</span><b>${esc(l.place)}</b></div>`:""}
+      ${l.type==="guida"?`<div class="kv"><span>Pagamento</span><b>${l.paid?'<span class="tag g">Pagata</span>':'<span class="tag r">Da pagare</span>'}</b></div>`:""}
+      <div class="kv"><span>Stato</span><b>${l.status==="fatta"?'<span class="tag g">Fatta</span>':l.status==="assente"?'<span class="tag r">Assente</span>':'<span class="tag y">In programma</span>'}</b></div>
+      ${l.tip?`<div class="kv"><span>Consiglio</span><b style="max-width:65%">“${esc(l.tip)}”</b></div>`:""}
+    </div>
+    ${l.type==="guida"?`<div class="two" style="margin-top:12px"><button class="btn g" id="cl">${IC.phone} Chiama</button><button class="btn g" id="msg">${IC.chat} Messaggio</button></div>`:""}
+    ${canEdit&&l.status==="prog"?`<div class="two" style="margin-top:10px"><button class="btn d" id="done">✓ Fatta</button><button class="btn r" id="abs">Assente</button></div>`:""}
+    ${canEdit&&l.status!=="prog"?`<button class="btn g full" style="margin-top:10px" id="reopen">Rimetti in programma</button>`:""}
+    ${canManage(u)&&l.type==="guida"?`<button class="btn ${l.paid?"g":"y"} full" style="margin-top:10px" id="pay">${l.paid?"Segna come da pagare":"Segna come pagata"}</button>`:""}
+    ${canEdit?`<div class="two" style="margin-top:10px"><button class="btn g" id="ed">Sposta o modifica</button><button class="btn g" id="del" style="color:var(--red)">Elimina</button></div>`:""}`,()=>{
+    const other=staff?st:ins;
+    const m=$("#msg");if(m)m.onclick=()=>{closeSheet();openThread(other.id)};
+    const c=$("#cl");if(c)c.onclick=()=>{closeSheet();callScreen(other)};
+    const set=(k,v)=>{l[k]=v;save();closeSheet();render()};
+    const d=$("#done");if(d)d.onclick=()=>{l.status="fatta";save();closeSheet();render();if(l.type==="guida")feedbackSheet(l)};
+    const a=$("#abs");if(a)a.onclick=()=>set("status","assente");
+    const r=$("#reopen");if(r)r.onclick=()=>set("status","prog");
+    const p=$("#pay");if(p)p.onclick=()=>{set("paid",!l.paid);toast(l.paid?"Segnata come pagata":"Segnata da pagare")};
+    const e=$("#ed");if(e)e.onclick=()=>lessonForm(l);
+    const x=$("#del");if(x)x.onclick=()=>{if(x.dataset.c){if(l.type==="guida"&&l.status==="prog")sysMsg(u.id,l.student,"text",null,"La guida di "+shortDate(l.date)+" alle "+l.time+" è annullata.");db.lessons=db.lessons.filter(y=>y!==l);save();closeSheet();render();toast("Eliminato")}else{x.dataset.c=1;x.textContent="Tocca di nuovo"}};
+  });
+}
+function feedbackSheet(l){
+  const st=user(l.student);let light=st.light||"";
+  sheet("Com'è andata con "+esc(st.first)+"?",`<p class="note" style="margin-bottom:12px">Il semaforo e il consiglio compaiono nella Home di ${esc(st.first)}.</p>
+    <div class="pick" id="pk">${["r","y","g"].map(k=>`<button class="${light===k?"on":""}" data-k="${k}"><span class="ldot ${k}"></span>${LIGHT[k][1]}</button>`).join("")}</div>
+    <div class="field" style="margin-top:14px"><label>Un consiglio per la prossima guida (facoltativo)</label><input id="tp" placeholder="Es. Guarda di più gli specchietti in rotonda"></div>
+    <button class="btn y full" id="fbok">Salva</button><button class="btn g full" style="margin-top:10px" id="fbno">Salta</button>`,()=>{
+    $$("#pk button").forEach(b=>b.onclick=()=>{light=b.dataset.k;$$("#pk button").forEach(x=>x.classList.toggle("on",x===b))});
+    $("#fbok").onclick=()=>{if(light){st.light=light;st.lightBy=me().id;st.lightTs=Date.now()}const t=$("#tp").value.trim();if(t)l.tip=t;save();closeSheet();render();toast("Salvato")};
+    $("#fbno").onclick=closeSheet;
+  });
+}
+
+/* ================= PEOPLE ================= */
+let pq="";
+function people(){
+  const u=me(),s=mySchool(u);
+  const pend=db.members.filter(m=>m.school===s.id&&m.status==="pending").map(m=>({m,u:user(m.user)})).filter(x=>x.u);
+  const all=membersOf(s.id,"allievo");const studs=all.filter(x=>!pq||fullname(x).toLowerCase().includes(pq.toLowerCase()));
+  then(()=>{
+    $$("[data-ok]").forEach(b=>b.onclick=()=>{const m=db.members.find(x=>x.id===b.dataset.ok);m.status="ok";save();render();toast("Confermato")});
+    $$("[data-no]").forEach(b=>b.onclick=()=>{const m=db.members.find(x=>x.id===b.dataset.no);m.status="no";save();render()});
+    $$("[data-s]").forEach(r=>r.onclick=()=>go({tab:"student",id:r.dataset.s}));
+    const q=$("#q");if(q)q.oninput=e=>{pq=e.target.value;const p=e.target.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)};
+  });
+  return `<div class="bar"><h1>Allievi</h1></div><div class="wrap">
+    ${pend.length?`<div class="sec" style="margin-top:4px">Da confermare · ${pend.length}</div><div class="glass list">${pend.map(({m,u:x})=>`<div class="li">${av(x,46)}<div class="grow"><b class="ell">${esc(fullname(x))}</b><div class="s ell">${ROLE[x.role]}${x.role==="allievo"?" · patente "+esc(x.lic):""} · ${ago(m.ts)}</div></div>
+      ${canManage(u)?`<button class="btn d sm" data-ok="${m.id}">Conferma</button><button class="btn g sm" data-no="${m.id}">No</button>`:`<span class="tag y">in attesa</span>`}</div>`).join("")}</div>`:""}
+    <div class="sec">Allievi · ${all.length}</div>
+    <input class="inp glass" id="q" placeholder="Cerca un allievo" value="${esc(pq)}" style="margin-bottom:10px">
+    ${studs.length?`<div class="glass list">${studs.map(x=>{const ls=db.lessons.filter(l=>l.student===x.id&&l.type==="guida");const nx=ls.filter(l=>l.status==="prog"&&startOf(l)>Date.now()).sort((a,b)=>startOf(a)-startOf(b))[0];const due=ls.filter(l=>owed(l)).length;
+      return `<div class="li click" data-s="${x.id}"><div style="position:relative">${av(x,48)}${x.light?`<span class="ldot ${x.light}" style="position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border:2.5px solid #fff"></span>`:""}</div><div class="grow"><b class="ell">${esc(fullname(x))}</b><div class="s ell">${esc(x.lic)} · ${STEP_IC[x.step]} ${STEPS[x.step]}${nx?" · "+esc(rel(nx)):""}</div></div>${due?`<span class="tag r">${due} da pagare</span>`:""}</div>`}).join("")}</div>`
+      :`<div class="glass card empty"><div class="e">👋</div><b>Nessun allievo ancora</b>Gli allievi si registrano su Drivedar, cercano ${esc(s.name)} e premono "Entra a far parte". Tu confermi qui.</div>`}
+  </div>`;
+}
+function studentCard(){
+  const u=me(),x=user(V.id);if(!x)return people();
+  const ls=db.lessons.filter(l=>l.student===x.id&&l.type==="guida").sort((a,b)=>startOf(b)-startOf(a));
+  then(()=>{
+    $("#bk").onclick=()=>go("people");$("#ms").onclick=()=>openThread(x.id);$("#cl").onclick=()=>callScreen(x);
+    $("#nl").onclick=()=>lessonForm(null,x.id);
+    $("#stp").onclick=()=>stepSheet(x);
+    $$("[data-lt]").forEach(b=>b.onclick=()=>{x.light=b.dataset.lt;x.lightBy=u.id;x.lightTs=Date.now();save();render();toast("Semaforo: "+LIGHT[x.light][1])});
+    $$("[data-l]").forEach(b=>b.onclick=()=>lessonSheet(db.lessons.find(y=>y.id===b.dataset.l)));
+  });
+  return `<div class="bar"><button class="ib g" id="bk">${IC.back}</button><h1 style="font-size:19px">${esc(fullname(x))}</h1></div><div class="wrap">
+    <div class="glass card" style="display:flex;align-items:center;gap:14px">${av(x,72)}<div class="grow"><b style="font-size:19px">${esc(fullname(x))}</b><div class="note">${esc(x.login)}</div><div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap"><span class="tag n">Patente ${esc(x.lic)}</span></div></div></div>
+    <div class="two" style="margin-top:10px"><button class="btn g" id="cl">${IC.phone} Chiama</button><button class="btn g" id="ms">${IC.chat} Messaggio</button></div>
+    <button class="btn y full" style="margin-top:10px" id="nl">${IC.plus} Fissa una guida</button>
+    <div class="status" id="stp" style="margin-top:12px"><div class="i">${STEP_IC[x.step]}</div><div class="grow"><small>STATO PATENTE</small><b>${STEPS[x.step]}</b></div>${IC.right}</div>
+    <div class="sec">Semaforo per l'esame</div>
+    <div class="pick">${["r","y","g"].map(k=>`<button class="glass ${x.light===k?"on":""}" data-lt="${k}"><span class="ldot ${k}"></span>${LIGHT[k][1]}</button>`).join("")}</div>
+    <div class="stat" style="margin-top:14px"><div class="glass"><b>${ls.filter(l=>l.status==="fatta").length}</b><span>fatte</span></div><div class="glass"><b>${ls.filter(l=>l.status==="prog").length}</b><span>in programma</span></div><div class="glass"><b style="color:var(--red)">${ls.filter(l=>owed(l)).length}</b><span>da pagare</span></div></div>
+    <div class="sec">Guide</div>
+    ${ls.length?ls.map(l=>`<div class="slot" data-l="${l.id}"><div class="t"><b>${l.time}</b><span>${parse(l.date).getDate()}/${parse(l.date).getMonth()+1}</span></div><div class="lesson glass ${l.status}"><div class="top2"><b>${esc(user(l.instructor)?.first||"")} · ${l.dur} min</b><span class="pay ${l.paid?"ok":"no"}"></span></div><div class="s ell">${l.status==="fatta"?"Fatta"+(l.tip?" · “"+esc(l.tip)+"”":""):l.status==="assente"?"Assente":esc(rel(l))}</div></div></div>`).join(""):`<div class="glass card note">Ancora nessuna guida.</div>`}
+  </div>`;
+}
+
+/* ================= CHAT ================= */
+function threads(u){
+  const ids=new Set();db.msgs.forEach(m=>{if(m.from===u.id)ids.add(m.to);if(m.to===u.id)ids.add(m.from)});
+  return [...ids].map(id=>{const ms=db.msgs.filter(m=>(m.from===u.id&&m.to===id)||(m.to===u.id&&m.from===id));const last=ms[ms.length-1];return{id,last,unread:ms.filter(m=>m.to===u.id&&!m.read).length}}).sort((a,b)=>b.last.ts-a.last.ts);
+}
+function preview(m){
+  if(m.kind==="lesson"){const l=db.lessons.find(x=>x.id===m.lesson);return "🚗 Guida fissata"+(l?" · "+shortDate(l.date)+" "+l.time:"")}
+  if(m.kind==="moved"){const l=db.lessons.find(x=>x.id===m.lesson);return "🔁 Guida spostata"+(l?" · "+shortDate(l.date)+" "+l.time:"")}
+  if(m.kind==="img")return "📷 Foto";
+  if(m.kind==="call")return "📞 Chiamata";
+  return m.text;
+}
+let cq="";
+function chatList(){
+  const u=me();const th=threads(u).filter(t=>!cq||fullname(user(t.id)).toLowerCase().includes(cq.toLowerCase()));
+  then(()=>{
+    $$("[data-t]").forEach(r=>r.onclick=()=>openThread(r.dataset.t));
+    $("#new").onclick=newChat;
+    const q=$("#cq");q.oninput=e=>{cq=e.target.value;const p=e.target.selectionStart;render();const n=$("#cq");n.focus();n.setSelectionRange(p,p)};
+  });
+  return `<div class="bar"><h1>Chat</h1><button class="ib g" id="new" title="Nuova chat">${IC.plus}</button></div><div class="wrap">
+    <input class="inp glass" id="cq" placeholder="Cerca" value="${esc(cq)}" style="margin-bottom:12px">
+    ${th.length?`<div class="glass list chats">${th.map(t=>{const o=user(t.id);const mine=t.last.from===u.id;return `<div class="li click ${t.unread?"unread":""}" data-t="${t.id}">${av(o,52)}<div class="grow"><div class="row" style="gap:8px"><b class="ell grow">${esc(fullname(o))}</b><span class="time">${ago(t.last.ts)}</span></div>
+      <div class="row" style="gap:6px;margin-top:2px">${mine?`<span style="color:${t.last.read?"#1D8CF8":"var(--muted)"};display:flex">${IC.check2}</span>`:""}<span class="last ell grow">${esc(preview(t.last))}</span>${t.unread?`<span class="ycount">${t.unread}</span>`:""}</div></div></div>`}).join("")}</div>`
+      :`<div class="glass card empty"><div class="e">💬</div><b>${cq?"Nessun risultato":"Nessuna chat"}</b>${cq?"":isStaff(me())?"Scrivi a un allievo con il tasto +.":"Scrivi alla tua autoscuola con il tasto +."}</div>`}
+  </div>`;
+}
+function newChat(){
+  const u=me(),s=mySchool(u);
+  const ppl=membersOf(s.id).filter(x=>x.id!==u.id&&(isStaff(u)||isStaff(x)));
+  sheet("Nuova chat",ppl.length?`<div class="glass list">${ppl.map(x=>`<div class="li click" data-p="${x.id}">${av(x,44)}<div class="grow"><b>${esc(fullname(x))}</b><div class="s">${ROLE[x.role]}</div></div></div>`).join("")}</div>`:`<div class="empty">Nessuno a cui scrivere per ora.</div>`,()=>$$("[data-p]").forEach(r=>r.onclick=()=>{closeSheet();openThread(r.dataset.p)}));
+}
+function openThread(id){go({tab:"thread",id})}
+function bubble(m,u,first){
+  const mine=m.from===u.id;const cls=`bub ${mine?"me":"them"} ${first?"first":""}`;
+  const meta=`<span class="meta">${hm(m.ts)}${mine?`<span class="${m.read?"read":""}" style="display:flex">${IC.check2}</span>`:""}</span>`;
+  if(m.kind==="lesson"||m.kind==="moved"){
+    const l=db.lessons.find(x=>x.id===m.lesson);
+    return `<div class="${cls} card"><div class="ch">${m.kind==="moved"?"🔁 GUIDA SPOSTATA":"🚗 GUIDA FISSATA"}</div><div class="cb">${l?`<b>${esc(longDate(l.date).replace(/^\w/,c=>c.toUpperCase()))}</b><div class="s">ore ${l.time}–${endTime(l)} · con ${esc(fullname(user(l.instructor)))}${l.place?" · "+esc(l.place):""}</div><div class="s" style="margin-top:4px">🔔 Promemoria attivi</div>`:`<b>Guida non più in agenda</b>`}${meta}</div>${l?`<button class="cbtn" data-ol="${l.id}">Vedi la guida</button>`:""}</div>`;
+  }
+  if(m.kind==="call")return `<div class="${cls} call"><div class="ci">${IC.phone}</div><div class="grow"><b style="font-size:14.5px">Chiamata vocale</b><div class="note" style="font-size:12.5px">${mine?"In uscita":"In arrivo"} · dal telefono</div></div>${meta}</div>`;
+  if(m.kind==="img")return `<div class="${cls}"><img src="${m.img}" alt="">${m.text?esc(m.text):""}${meta}</div>`;
+  return `<div class="${cls}">${esc(m.text)}${meta}</div>`;
+}
+function chatThread(){
+  const u=me(),o=user(V.id);if(!o)return chatList();
+  db.msgs.forEach(m=>{if(m.from===o.id&&m.to===u.id)m.read=true});save();
+  const ms=db.msgs.filter(m=>(m.from===u.id&&m.to===o.id)||(m.to===u.id&&m.from===o.id));
+  let html="",lastDay="",lastFrom="";
+  ms.forEach(m=>{const d=dayLabel(m.ts);if(d!==lastDay){html+=`<div class="dsep">${d}</div>`;lastDay=d;lastFrom=""}html+=bubble(m,u,m.from!==lastFrom);lastFrom=m.from});
+  then(()=>{
+    $("#bk").onclick=()=>go("chat");$("#cl").onclick=()=>callScreen(o);
+    const w=$("#wall");w.scrollTop=w.scrollHeight;
+    const send=()=>{const t=$("#ti").value.trim();if(!t)return;db.msgs.push({id:uid(),from:u.id,to:o.id,kind:"text",text:t,ts:Date.now(),read:false});save();render();setTimeout(()=>$("#ti").focus(),0)};
+    $("#sd").onclick=send;$("#ti").onkeydown=e=>{if(e.key==="Enter")send()};
+    $("#at").onclick=()=>pickImage(d=>{db.msgs.push({id:uid(),from:u.id,to:o.id,kind:"img",img:d,text:"",ts:Date.now(),read:false});if(save())render();else db.msgs.pop()},1080);
+    $$("[data-q]").forEach(b=>b.onclick=()=>{$("#ti").value=b.dataset.q;$("#ti").focus()});
+    $$("[data-ol]").forEach(b=>b.onclick=()=>lessonSheet(db.lessons.find(x=>x.id===b.dataset.ol)));
+  });
+  const quick=isStaff(u)?["Ti ricordo la guida di domani","Puoi passare in segreteria?","Ricordati il foglio rosa"]:["Posso spostare la guida?","Arrivo 5 minuti in ritardo","Grazie!"];
+  return `<div class="thread"><div class="th"><button class="ib" id="bk" aria-label="Indietro">${IC.back}</button>${av(o,40)}<div class="grow"><b class="ell">${esc(fullname(o))}</b><span>${ROLE[o.role]}${isStaff(o)?" · "+esc(mySchool(o)?.name||""):""}</span></div><button class="ib" id="cl" aria-label="Chiama">${IC.phone}</button></div>
+    <div class="wall" id="wall">${ms.length?html:`<div class="dsep">🔒 Chat tra ${esc(u.first)} e ${esc(o.first)} dentro ${esc(mySchool(u).name)}</div>`}</div>
+    <div class="qr">${quick.map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+    <div class="cbar"><div class="box"><input id="ti" placeholder="Messaggio" autocomplete="off"><button class="att" id="at" aria-label="Foto">${IC.clip}</button></div><button class="snd" id="sd" aria-label="Invia">${IC.send}</button></div></div>`;
+}
+function callScreen(o){
+  const el=$("#call");const u=me();
+  el.innerHTML=`<div class="who pulse">${av(o,128)}<h2>${esc(fullname(o))}</h2><p>${ROLE[o.role]}${o.phone?" · "+esc(o.phone):""}</p></div>
+    <p class="hint">${o.phone?"La chiamata parte dal tuo telefono, con il tuo piano. Drivedar la segna nella chat.":"Si è registrato con l'email: non c'è un numero da chiamare. Scrivigli in chat."}</p>
+    <div class="ctr"><button class="cb no" id="cx"><span>${IC.hang}</span>Chiudi</button>${o.phone?`<a class="cb go" id="cg" href="tel:${esc(o.phone)}"><span>${IC.phone}</span>Chiama</a>`:`<button class="cb go" id="cm"><span>${IC.chat}</span>Scrivi</button>`}</div>`;
+  el.classList.add("open");
+  $("#cx").onclick=()=>el.classList.remove("open");
+  const g=$("#cg");if(g)g.onclick=()=>{db.msgs.push({id:uid(),from:u.id,to:o.id,kind:"call",text:"",ts:Date.now(),read:false});save();setTimeout(()=>{el.classList.remove("open");if(V.tab==="thread")render()},600)};
+  const m=$("#cm");if(m)m.onclick=()=>{el.classList.remove("open");openThread(o.id)};
+}
+
+/* ================= SCHOOL PROFILE ================= */
+let ptab="post";
+function schoolProfile(sid){
+  const u=me(),s=school(sid);const mine=isStaff(u)&&mySchool(u)?.id===sid;
+  const ps=schoolPosts(sid);const pat=ps.filter(p=>p.kind==="patentato");
+  const staff=membersOf(sid).filter(x=>x.role!=="allievo");
+  const toCollect=db.lessons.filter(l=>l.school===sid&&l.type==="guida"&&owed(l)).length;
+  then(()=>{
+    $$("[data-pt]").forEach(b=>b.onclick=()=>{ptab=b.dataset.pt;render()});
+    $$("[data-gp]").forEach(b=>b.onclick=()=>{const p=db.posts.find(x=>x.id===b.dataset.gp);openStories([p])});
+    const e=$("#ed");if(e)e.onclick=()=>editSchool(s);
+    const v=$("#ver");if(v)v.onclick=()=>{s.verified=true;save();render();toast("Autoscuola verificata")};
+    const p=$("#pp");if(p)p.onclick=()=>postForm();
+    const m=$("#mm");if(m)m.onclick=()=>{const t=membersOf(sid).find(x=>x.role==="segreteria")||user(s.owner);openThread(t.id)};
+    const c=$("#cc");if(c)c.onclick=()=>s.phone?callScreen({first:s.name,last:"",role:"titolare",phone:s.phone,photo:s.logo}):toast("Nessun telefono inserito");
+    const st=$("#set");if(st)st.onclick=()=>go("me");
+    const bk=$("#bk");if(bk)bk.onclick=()=>go(isStaff(u)?"feed":"home");
+  });
+  const coverArt=`<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-linecap="round"><path d="M-20 140 C 100 60, 260 200, 420 70" stroke="#2E333B" stroke-width="34" opacity=".9"/><path d="M-20 140 C 100 60, 260 200, 420 70" stroke="#fff" stroke-width="3" stroke-dasharray="16 14"/></g></svg>`;
+  return `<div class="bar">${V.tab==="schoolp"?`<button class="ib g" id="bk">${IC.back}</button>`:""}<h1 class="ell">${esc(s.name)}</h1>${mine?`<button class="ib g" id="set" title="Il mio account">${IC.gear}</button>`:""}</div>
+  <div class="wrap">
+    <div class="cover">${s.cover?`<img src="${s.cover}" alt="">`:coverArt}</div>
+    <div class="pf">${av(s,96)}<div class="grow"></div></div>
+    <div class="pname">${esc(s.name)} ${s.verified?badge(22):""}</div>
+    <div class="note" style="margin:0 4px">Autoscuola · ${esc(s.city)} · Patenti ${s.lic.join(", ")}</div>
+    ${s.bio?`<p style="margin:10px 4px 0;white-space:pre-wrap">${esc(s.bio)}</p>`:mine?`<p class="note" style="margin:10px 4px 0">Aggiungi una descrizione da "Modifica profilo".</p>`:""}
+    <div class="pstats"><div><b>${ps.length}</b><span>post</span></div><div><b>${membersOf(sid,"allievo").length}</b><span>allievi</span></div><div><b>${pat.length}</b><span>patentati</span></div>${mine&&canManage(u)?`<div><b style="${toCollect?"color:var(--red)":""}">${toCollect}</b><span>da incassare</span></div>`:""}</div>
+    <div class="two" style="margin-top:12px">${mine?`<button class="btn g" id="ed">Modifica profilo</button><button class="btn y" id="pp">${IC.plus} Pubblica</button>`:`<button class="btn y" id="mm">${IC.chat} Messaggio</button><button class="btn g" id="cc">${IC.phone} Chiama</button>`}</div>
+    ${mine&&!s.verified&&u.role==="titolare"?`<div class="glass card" style="margin-top:12px"><div class="row"><div style="flex:none">${badge(36)}</div><div class="grow"><b>Ottieni la spunta blu</b><div class="note">Nella versione vera ci mandi un documento che prova che l'autoscuola è tua. Nel prototipo basta un tocco.</div></div></div><button class="btn d full" style="margin-top:12px" id="ver">Richiedi la verifica</button></div>`:""}
+    <div class="ptabs"><button class="${ptab==="post"?"on":""}" data-pt="post">Post</button><button class="${ptab==="pat"?"on":""}" data-pt="pat">Patentati</button><button class="${ptab==="info"?"on":""}" data-pt="info">Info</button></div>
+    ${ptab==="post"?(ps.length?`<div class="grid">${ps.map(p=>`<div data-gp="${p.id}">${p.img?`<img src="${p.img}" alt="">`:`<div class="t" style="width:100%;height:100%">${p.kind==="patentato"?"🎉 "+esc(user(p.student)?.first||""):esc(p.text.slice(0,60))}</div>`}</div>`).join("")}</div>`:`<div class="glass card empty"><div class="e">📸</div><b>Ancora nessun post</b>${mine?"Pubblica la prima foto: un nuovo patentato, la sede, le auto.":""}</div>`)
+    :ptab==="pat"?(pat.length?`<div class="glass list">${pat.map(p=>{const st=user(p.student);return `<div class="li">${av(st,48)}<div class="grow"><b>${esc(fullname(st))}</b><div class="s">Patente ${esc(p.lic||"")} · ${ago(p.ts)}</div></div><span class="tag y">🎉 ${p.bips.length} Bip</span></div>`}).join("")}</div>`:`<div class="glass card empty"><div class="e">🎉</div><b>Il muro dei patentati</b>Quando un allievo passa l'esame, lo staff lo segna Patentato e lo festeggia qui.</div>`)
+    :`<div class="glass card">${s.addr?`<div class="kv"><span>Indirizzo</span><b>${esc(s.addr)}</b></div>`:""}<div class="kv"><span>Città</span><b>${esc(s.city)}</b></div>${s.phone?`<div class="kv"><span>Telefono</span><b>${esc(s.phone)}</b></div>`:""}${s.hours?`<div class="kv"><span>Orari</span><b style="white-space:pre-wrap">${esc(s.hours)}</b></div>`:""}<div class="kv"><span>Patenti</span><b>${s.lic.join(" · ")}</b></div></div>
+      <div class="sec">Staff · ${staff.length}</div><div class="glass list">${staff.map(x=>`<div class="li">${av(x,44)}<div class="grow"><b>${esc(fullname(x))}</b><div class="s">${ROLE[x.role]}</div></div>${x.id===u.id?'<span class="tag n">tu</span>':""}</div>`).join("")}</div>
+      ${mine?`<p class="note" style="margin:10px 4px">Istruttori, insegnanti e segreteria si registrano con il loro ruolo e chiedono di entrare. Li confermi in Allievi.</p>`:""}`}
+  </div>`;
+}
+function editSchool(s){
+  let lics=[...s.lic],logoImg=s.logo,cover=s.cover;
+  const draw=()=>sheet("Modifica profilo",`
+    <div class="row" style="margin-bottom:14px"><div id="lg" style="cursor:pointer">${av(Object.assign({},s,{logo:logoImg}),72)}</div><div class="grow"><button class="btn g sm" id="lgb">${IC.photo} Logo</button> <button class="btn g sm" id="cvb">${IC.photo} Copertina</button>${cover?` <button class="btn g sm" id="cvx">Togli copertina</button>`:""}</div></div>
+    <div class="field"><label>Nome</label><input id="en" value="${esc(s.name)}"></div>
+    <div class="field"><label>Descrizione</label><textarea id="eb" placeholder="Chi siete, da quanti anni, cosa vi rende diversi">${esc(s.bio)}</textarea></div>
+    <div class="two"><div class="field"><label>Città</label><input id="ec" value="${esc(s.city)}"></div><div class="field"><label>Telefono</label><input id="ep" value="${esc(s.phone)}"></div></div>
+    <div class="field"><label>Indirizzo</label><input id="ea" value="${esc(s.addr)}"></div>
+    <div class="field"><label>Orari</label><input id="eh" value="${esc(s.hours)}" placeholder="Es. Lun–Ven 9–13 e 16–20"></div>
+    <div class="field"><label>Patenti</label><div class="chips" id="el">${LIC.map(l=>`<button class="chip ${lics.includes(l)?"on":""}" data-l="${l}">${l}</button>`).join("")}</div></div>
+    <button class="btn y full" id="es">Salva</button>`,()=>{
+    const keep=()=>{s._d={name:$("#en").value,bio:$("#eb").value,city:$("#ec").value,phone:$("#ep").value,addr:$("#ea").value,hours:$("#eh").value}};
+    $("#lgb").onclick=()=>{keep();pickImage(d=>{logoImg=d;draw();fill()},512)};
+    $("#cvb").onclick=()=>{keep();pickImage(d=>{cover=d;draw();fill()},1400)};
+    const cx=$("#cvx");if(cx)cx.onclick=()=>{keep();cover="";draw();fill()};
+    $$("#el .chip").forEach(b=>b.onclick=()=>{const l=b.dataset.l;lics=lics.includes(l)?lics.filter(x=>x!==l):LIC.filter(x=>lics.includes(x)||x===l);b.classList.toggle("on")});
+    $("#es").onclick=()=>{if(!lics.length)return toast("Scegli almeno una patente");const old=JSON.stringify(s);
+      Object.assign(s,{name:$("#en").value.trim()||s.name,bio:$("#eb").value.trim(),city:$("#ec").value.trim()||s.city,phone:$("#ep").value.trim(),addr:$("#ea").value.trim(),hours:$("#eh").value.trim(),lic:lics,logo:logoImg,cover});delete s._d;
+      if(!save()){Object.assign(s,JSON.parse(old));return}closeSheet();render();toast("Profilo salvato")};
+  });
+  const fill=()=>{if(!s._d)return;$("#en").value=s._d.name;$("#eb").value=s._d.bio;$("#ec").value=s._d.city;$("#ep").value=s._d.phone;$("#ea").value=s._d.addr;$("#eh").value=s._d.hours};
+  draw();
+}
+
+/* ================= COMMUNITY ================= */
+function community(){
+  const u=me(),s=mySchool(u);
+  const mates=membersOf(s.id,"allievo").filter(x=>x.id!==u.id);
+  const others=db.users.filter(x=>x.role==="allievo"&&x.id!==u.id&&!mates.includes(x)&&mySchool(x)&&x.priv.showSchool);
+  const card=x=>{const xs=mySchool(x);return `<div class="li">${av(x,50)}<div class="grow"><b class="ell">${esc(fullname(x))}</b><div class="s ell">${x.priv.showSchool&&xs?esc(xs.name)+" · ":""}patente ${esc(x.lic)}</div></div>${x.priv.showStep?`<span class="tag y">${STEP_IC[x.step]} ${STEPS[x.step]}</span>`:""}</div>`};
+  const rank=STEPS.map((t,i)=>({t,i,n:mates.filter(x=>x.priv.showStep&&x.step===i).length})).filter(x=>x.n);
+  return `<div class="bar"><h1>Compagni</h1></div><div class="wrap">
+    <div class="glass card" style="background:linear-gradient(150deg,rgba(255,224,74,.6),rgba(255,200,0,.45))"><b>Lo stato patente</b><div class="note" style="color:rgba(17,20,24,.7)">Come lo stato sentimentale, ma per la patente: "In teoria", "Foglio rosa", "Patentato". Lo cambi dalla Home e scegli chi lo vede.</div></div>
+    ${rank.length?`<div class="sec">A che punto siete</div><div class="filters">${rank.map(r=>`<span class="chip">${STEP_IC[r.i]} ${r.t} · ${r.n}</span>`).join("")}</div>`:""}
+    <div class="sec">In ${esc(s.name)} · ${mates.length}</div>
+    ${mates.length?`<div class="glass list">${mates.map(card).join("")}</div>`:`<div class="glass card note">Quando altri allievi entrano nella tua autoscuola li vedi qui.</div>`}
+    ${others.length?`<div class="sec">Altre autoscuole</div><div class="glass list">${others.map(card).join("")}</div>`:""}
+  </div>`;
+}
+
+/* ================= PERSONAL PROFILE ================= */
+function profileView(){
+  const u=me(),s=mySchool(u);
+  const done=db.lessons.filter(l=>l.student===u.id&&l.type==="guida"&&l.status==="fatta").length;
+  then(()=>{
+    $$("[data-pv]").forEach(b=>b.onclick=()=>{u.priv[b.dataset.pv]=!u.priv[b.dataset.pv];save();render()});
+    $("#tr").onclick=()=>showAlert("Tra 30 minuti hai la guida","Prova del promemoria · con Drivedar non fai mai brutta figura");
+    $("#nt").onclick=async()=>{try{const p=await Notification.requestPermission();toast(p==="granted"?"Notifiche attive":"Notifiche non concesse")}catch(e){toast("Qui le notifiche non sono disponibili")}};
+    $("#sw").onclick=switcher;$("#lo").onclick=logout;
+    $("#ph").onclick=()=>pickImage(d=>{const o=u.photo;u.photo=d;if(!save())u.photo=o;render()},512);
+    const rp=$("#rp");if(rp)rp.onclick=()=>{u.photo="";save();render()};
+    const lv=$("#lv");if(lv)lv.onclick=()=>{const m=myMembership(u);if(lv.dataset.c){db.members=db.members.filter(x=>x!==m);save();render()}else{lv.dataset.c=1;lv.textContent="Tocca di nuovo per confermare"}};
+    const st=$("#stp");if(st)st.onclick=()=>stepSheet();
+    const sp=$("#mysch");if(sp)sp.onclick=()=>go({tab:"schoolp",id:s.id});
+    $$("[data-logo]").forEach(b=>b.onclick=()=>{db.logo=b.dataset.logo;save();render()});
+    const bk=$("#bk");if(bk)bk.onclick=()=>go("school");
+  });
+  return `<div class="bar">${isStaff(u)?`<button class="ib g" id="bk">${IC.back}</button>`:""}<h1>${isStaff(u)?"Il mio account":"Profilo"}</h1></div><div class="wrap">
+    <div class="glass card" style="text-align:center;padding:24px 16px">
+      <div style="width:max-content;margin:0 auto;position:relative;cursor:pointer" id="ph">${av(u,96)}<span style="position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;border:3px solid #fff">${SV('<path d="M12 5v14M5 12h14"/>',16)}</span></div>
+      <div style="font-size:23px;font-weight:850;letter-spacing:-.7px;margin-top:12px">${esc(fullname(u))}</div>
+      <div class="note">${ROLE[u.role]} · <span id="mysch" style="cursor:pointer;color:var(--ink);font-weight:650">${esc(s.name)} ${s.verified?badge(13):""}</span></div>
+      ${u.photo?`<button class="note" id="rp" style="margin-top:8px;text-decoration:underline">Togli la foto</button>`:`<div class="note" style="margin-top:6px">La foto è facoltativa</div>`}
+      ${u.role==="allievo"?`<div class="pstats" style="justify-content:center"><div><b>${done}</b><span>guide fatte</span></div><div><b>${esc(u.lic)}</b><span>patente</span></div><div><b><span class="ldot ${u.light||""}" style="width:14px;height:14px;${u.light?"":"background:#D3D6DC"}"></span></b><span>semaforo</span></div></div>`:""}
+    </div>
+    ${u.role==="allievo"?`<div class="status" id="stp" style="margin-top:12px"><div class="i">${STEP_IC[u.step]}</div><div class="grow"><small>STATO PATENTE ${esc(u.lic)}</small><b>${STEPS[u.step]}</b></div>${IC.right}</div>
+    <div class="sec">Cosa vedono i compagni</div>
+    <div class="glass card"><div class="row" style="justify-content:space-between"><div><b>Lo stato patente</b><div class="note">"In teoria", "Foglio rosa"…</div></div><button class="sw ${u.priv.showStep?"on":""}" data-pv="showStep" aria-label="Mostra stato"></button></div>
+      <div class="row" style="justify-content:space-between;margin-top:14px"><div><b>La mia autoscuola</b><div class="note">Visibile agli allievi di altre autoscuole</div></div><button class="sw ${u.priv.showSchool?"on":""}" data-pv="showSchool" aria-label="Mostra autoscuola"></button></div></div>`:""}
+    <div class="sec">Promemoria</div>
+    <div class="glass card"><div class="note" style="margin-bottom:12px">${u.role==="allievo"?"Ti avvisiamo 2 giorni prima, il giorno prima, 30 minuti prima e con un suono all'ora della guida.":"Ti avvisiamo prima di ogni appuntamento della tua agenda."}</div>
+      <div class="two"><button class="btn g" id="tr">${IC.bell} Prova</button><button class="btn g" id="nt">Attiva notifiche</button></div></div>
+    <div class="sec">Logo (prova)</div>
+    <div class="glass card"><div class="logo-opts">${["A","B","C"].map(k=>`<button class="${db.logo===k?"on":""}" data-logo="${k}">${logo(64,k)}</button>`).join("")}</div><div class="note" style="margin-top:8px">Scegli la proposta da vedere in tutta l'app.</div></div>
+    <div class="sec">Account</div>
+    <div class="glass list"><div class="li click" id="sw">${IC.swap}<b class="grow">Cambia account (prova)</b></div><div class="li click" id="lo">${IC.out}<b class="grow">Esci</b></div></div>
+    ${u.role!=="titolare"?`<button class="btn g full" style="margin-top:12px;color:var(--red)" id="lv">Lascia ${esc(s.name)}</button>`:""}
+    <p class="note" style="text-align:center;margin-top:18px">Drivedar · prototipo v2. I dati restano su questo dispositivo.</p>
+  </div>`;
+}
+
+</script>
+<!--V3-->
+</body>
+</html>
