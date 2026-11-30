@@ -163,4 +163,4 @@ const EIC={"🗓️":'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path
 function polishDom(){$$("#app .empty .e").forEach(e=>{const k=e.textContent.trim();if(EIC[k]){e.innerHTML=SV(EIC[k],26);e.classList.add("ln")}});
   $$("#app .empty").forEach(e=>{if(e.innerHTML.includes("Premi + per aggiungere una guida"))e.innerHTML=e.innerHTML.replace("Premi + per aggiungere una guida o una lezione di teoria.","Tocca «Fissa una guida» qui sotto per aggiungerne una.")})}
 const _r10b=render;render=function(){_r10b();try{polishDom()}catch(e){}};
-splash();render();
+if(!(typeof DD_SB!=="undefined"&&window.supabase)){splash();render()}

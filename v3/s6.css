@@ -1,0 +1,7 @@
+/* ===== V9: server ===== */
+.ddnet{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 8px);z-index:200;background:#2E333B;color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+img.sbwait{background:rgba(127,127,127,.12)}
+.lk-spin.dark{border-color:rgba(0,0,0,.18);border-top-color:#2E333B}
+.ddsrv{margin-bottom:14px}
+.ddsrv.ok{border-left:4px solid #1FA971}
+.ddsrv .lk-qr svg,.ddsrv .lk-qr img{width:196px;height:196px;background:#fff;padding:6px;border-radius:10px}
