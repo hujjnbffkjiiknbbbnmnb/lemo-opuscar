@@ -275,7 +275,8 @@ authView=function(){
     authFrame(`<div class="hero w3"><div data-l5="1" class="pop">${logo(108)}</div><h1>Drivedar</h1><p>${esc(db.app.slogan)}</p>
       <div class="feat"><span>🚗 Guide e promemoria</span><span>👥 Amici e bacheca</span><span>🏷️ Offerte delle autoscuole</span></div></div>
       ${kn.length?`<div class="sec" style="margin-top:0">Account usati su questo telefono</div><div class="glass list" style="margin-bottom:14px">${kn.map(x=>`<div class="li click" data-ke="${esc(x.email)}">${av(x,40)}<div class="grow"><b class="ell">${esc(x.first+" "+x.last)}</b><div class="s ell">${esc(x.email)}</div></div>${IC.right}</div>`).join("")}</div>`:""}
-      <div style="display:flex;flex-direction:column;gap:10px"><button class="btn y full" id="reg">Crea un account</button><button class="btn g full" id="log">Accedi</button></div>`);
+      <div style="display:flex;flex-direction:column;gap:10px"><button class="btn y full" id="reg">Crea un account</button><button class="btn g full" id="log">Accedi</button></div>
+      <p class="note" style="text-align:center;margin-top:14px;opacity:.7">Versione 2 · collegata al server</p>`);
     $("#reg").onclick=()=>{R={step:"role"};authView()};$("#log").onclick=()=>{R={step:"login"};authView()};
     $$("[data-ke]").forEach(b=>b.onclick=()=>{R={step:"login",pre:b.dataset.ke};authView()});return;
   }
