@@ -3554,7 +3554,12 @@ const errIt=e=>{const m=(e&&(e.code||e.message)||"")+"";
   if(/rate|too many|429|over_email_send/i.test(m))return"Troppi tentativi: riprova tra qualche minuto.";
   if(/not authorized|address/i.test(m))return"Il server non può ancora mandare email a questo indirizzo: va attivato l'invio email (SMTP).";
   if(/fetch|network|Failed/i.test(m))return"Nessuna connessione. Controlla internet e riprova.";
-  return"Qualcosa non ha funzionato. Riprova.";};
+  if(/sending|smtp|confirmation email/i.test(m))return"Il server non riesce a mandare l'email di conferma (invio email da configurare in Supabase).";
+  if(/signups? not allowed|disabled/i.test(m))return"Le registrazioni sono disattivate in Supabase (Authentication → Sign In / Providers → Allow new users to sign up).";
+  if(/captcha/i.test(m))return"Supabase chiede il captcha: disattivalo in Authentication → Attack Protection.";
+  if(/is invalid|invalid format|validate email/i.test(m))return"Supabase non accetta questa email: usane una vera.";
+  if(/already registered|exists/i.test(m))return"Esiste già un account con questa email: premi Accedi.";
+  return"Qualcosa non ha funzionato. Dettaglio dal server: "+(((e&&e.message)||m)+"").slice(0,160)+((e&&e.status)?" ("+e.status+")":"");};
 const busyBtn=(b,t)=>{if(!b)return()=>{};const o=b.innerHTML;b.disabled=true;b.innerHTML=`<span class="lk-spin"></span> ${t}`;return()=>{b.disabled=false;b.innerHTML=o}};
 const goodPw=p=>p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p);
 
