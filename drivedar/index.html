@@ -978,7 +978,7 @@ function checkReminders(){
     const due=STAGES.filter(([th])=>min<=th);if(!due.length)return;
     const[th,title]=due[0];const k=u.id+"|"+l.id+"|"+th;if(db.fired[k])return;
     STAGES.forEach(([t])=>{if(t>=th)db.fired[u.id+"|"+l.id+"|"+t]=1});save();
-    const who=u.role==="allievo"?(l.type==="teoria"?"Lezione di teoria":"Con "+fullname(user(l.instructor))):(l.type==="teoria"?"Teoria"+(l.topic?" · "+l.topic:""):"Con "+fullname(user(l.student)));
+    const who=u.role==="allievo"?(l.type==="teoria"?"Lezione di teoria":"Con "+fullname(user(l.instructor))):(l.type==="teoria"?"Teoria"+(l.topic?" · "+l.topic:""):"Con "+lname(l));
     showAlert(l.type==="teoria"?title.replace("la guida","teoria"):title,`${who} · ore ${l.time}`);
   });
 }
@@ -1027,7 +1027,7 @@ function rail(u){
   then(()=>{$$(".rail [data-l]").forEach(b=>b.onclick=()=>lessonSheet(db.lessons.find(x=>x.id===b.dataset.l)));const sp=$(".rail [data-sp]");if(sp)sp.onclick=()=>go({tab:"schoolp",id:s.id})});
   return `<div class="glass card" style="cursor:pointer" data-sp="1"><div class="row">${av(s,52)}<div class="grow"><b class="ell" style="font-size:16px">${esc(s.name)} ${s.verified?badge(15):""}</b><div class="note">${esc(s.city)} · ${membersOf(s.id,"allievo").length} allievi</div></div></div></div>
   <div class="sec">${isStaff(u)?"Prossimi appuntamenti":"Le tue prossime guide"}</div>
-  ${up.length?`<div class="glass list">${up.slice(0,5).map(l=>`<div class="li click" data-l="${l.id}"><div class="av" style="width:40px;height:40px;border-radius:13px;font-size:18px;background:${l.type==="teoria"?"rgba(46,51,59,.1)":"rgba(255,214,10,.35)"}">${l.type==="teoria"?"📚":"🚗"}</div><div class="grow"><b class="ell">${l.type==="teoria"?"Teoria":isStaff(u)?esc(fullname(user(l.student))):"Guida"}</b><div class="s">${esc(rel(l))}</div></div></div>`).join("")}</div>`:`<div class="glass card note">Niente in programma.</div>`}
+  ${up.length?`<div class="glass list">${up.slice(0,5).map(l=>`<div class="li click" data-l="${l.id}"><div class="av" style="width:40px;height:40px;border-radius:13px;font-size:18px;background:${l.type==="teoria"?"rgba(46,51,59,.1)":"rgba(255,214,10,.35)"}">${l.type==="teoria"?"📚":"🚗"}</div><div class="grow"><b class="ell">${l.type==="teoria"?"Teoria":isStaff(u)?esc(lname(l)):"Guida"}</b><div class="s">${esc(rel(l))}</div></div></div>`).join("")}</div>`:`<div class="glass card note">Niente in programma.</div>`}
   ${u.role==="allievo"?`<div class="sec">Semaforo</div>${semaforo(u)}`:""}
   <p class="note" style="margin:22px 4px">Drivedar · prototipo · i dati restano su questo dispositivo</p>`;
 }
@@ -1302,8 +1302,8 @@ function stepSheet(target){
 function lessonRow(l,staff){
   const st=user(l.student);
   return `<div class="slot" data-l="${l.id}"><div class="t"><b>${l.time}</b><span>${staff?endTime(l):parse(l.date).getDate()+" "+MON[parse(l.date).getMonth()].slice(0,3)}</span></div>
-    <div class="lesson glass ${l.type} ${l.status}"><div class="top2"><b class="ell">${l.type==="teoria"?"Teoria"+(l.topic?" · "+esc(l.topic):""):staff?esc(fullname(st)):"Guida · patente "+esc(l.lic)}</b>${l.type==="guida"?`<span class="pay ${l.paid?"ok":"no"}" title="${l.paid?"Pagata":"Da pagare"}"></span>`:""}</div>
-    <div class="s ell">${l.type==="guida"?(staff?`Patente ${esc(l.lic)} · ${esc(user(l.instructor)?.first||"")}${st?.light?` · <span class="ldot ${st.light}"></span>`:""}`:"con "+esc(fullname(user(l.instructor)))):"Patente "+esc(l.lic||"tutte")} · ${l.dur} min${l.status==="fatta"?" · ✓ fatta":l.status==="assente"?" · assente":""}</div></div></div>`;
+    <div class="lesson glass ${l.type} ${l.status}"><div class="top2"><b class="ell">${l.type==="teoria"?"Teoria"+(l.topic?" · "+esc(l.topic):""):staff?esc(lname(l)):"Guida · patente "+esc(l.lic)}</b>${l.type==="guida"?`<span class="pay ${l.paid?"ok":"no"}" title="${l.paid?"Pagata":"Da pagare"}"></span>`:""}</div>
+    <div class="s ell">${l.type==="guida"?(staff?`Patente ${esc(l.lic)}${l.guest&&!l.student?" · senza app":""} · ${esc(user(l.instructor)?.first||"")}${st?.light?` · <span class="ldot ${st.light}"></span>`:""}`:"con "+esc(fullname(user(l.instructor)))):"Patente "+esc(l.lic||"tutte")} · ${l.dur} min${l.status==="fatta"?" · ✓ fatta":l.status==="assente"?" · assente":""}</div></div></div>`;
 }
 function studentAgenda(){
   const u=me();const all=myLessons(u).sort((a,b)=>startOf(a)-startOf(b));
@@ -1691,6 +1691,8 @@ save=function(){
   try{sessionStorage.setItem("dd_s",db.session||"");localStorage.setItem(KEY+"_last",db.session||"")}catch(e){}
   try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){toast("Memoria piena: elimina qualche foto");return false}
 };
+/* nome dell'allievo di una guida: registrato oppure "senza app" (solo nome) */
+function lname(l){return l&&l.guest&&!l.student?l.guest.n:fullname(user(l&&l.student))}
 function owed(l){return l.type==="guida"&&!l.paid&&(l.status==="fatta"||(l.status==="disdetta"&&l.charged))}
 const isGuest=u=>u&&u.role==="ospite";
 function resetAlerts(){aq=[];abusy=false;const a=document.getElementById("alert");if(a){clearTimeout(a._t);a.classList.remove("show")}}
@@ -1877,16 +1879,19 @@ authView=function(){
     $("#go").onclick=t;$("#pw").onkeydown=e=>{if(e.key==="Enter")t()};return;
   }
   if(step==="role"){
-    const o=[["allievo","Sono iscritto a un'autoscuola","Mi sto prendendo la patente",IC.car],["ospite","Sto solo guardando","Patente, rinnovo, offerte e amici",IC.compass]];
-    const st=[["titolare","Sono il titolare","Aggiungo la mia autoscuola",IC.key],["istruttore","Sono un istruttore","Faccio le guide",IC.car],["insegnante","Insegno teoria","Lezioni in aula",IC.book],["segreteria","Lavoro in segreteria","Iscrizioni, agenda, pagamenti",IC.desk]];
+    const work=R.grp==="work";
+    const o=[["allievo","Sono un allievo","Sono iscritto a un'autoscuola",IC.car],["ospite","Sto solo guardando","Patente, rinnovo, offerte e amici",IC.compass],["_work","Faccio parte di un'autoscuola","Titolare, segreteria, istruttore",IC.key]];
+    const st=[["titolare","Creo la mia autoscuola","Sono il titolare",IC.key],["segreteria","Sono segretario/a","Iscrizioni, agenda, pagamenti",IC.desk],["istruttore","Sono un istruttore","Faccio le guide",IC.car],["insegnante","Insegno teoria","Lezioni in aula",IC.book]];
     const btn=([k,t,s,i])=>`<button class="role glass ${R.role===k?"on":""}" data-r="${k}"><div class="ic">${i}</div><div><b>${t}</b><span>${s}</span></div></button>`;
     authFrame(`<button class="back" id="bk">${IC.back} Indietro</button><div class="dots"><i class="on"></i><i></i><i></i></div>
-      <div class="h">Come usi Drivedar?</div><p class="hs">Ognuno vede quello che gli serve.</p>
-      ${o.map(btn).join("")}<div class="sec">Lavoro in un'autoscuola</div>${st.map(btn).join("")}
-      <div style="height:8px"></div><button class="btn d full" id="nx" ${R.role?"":"disabled"}>Continua</button>`);
-    $("#bk").onclick=()=>{R={};authView()};
-    $$(".role").forEach(b=>b.onclick=()=>{R.role=b.dataset.r;authView()});
-    $("#nx").onclick=()=>{R.step="account";authView()};return;
+      <div class="h">${work?"Che ruolo hai?":"Come usi Drivedar?"}</div><p class="hs">${work?"Scegli quello che ti descrive meglio.":"Ognuno vede quello che gli serve."}</p>
+      ${(work?st:o).map(btn).join("")}
+      ${work?`<div style="height:8px"></div><button class="btn d full" id="nx" ${R.role?"":"disabled"}>Continua</button>`:""}`);
+    $("#bk").onclick=()=>{if(work){R.grp="";R.role="";authView()}else{R={};authView()}};
+    $$(".role").forEach(b=>b.onclick=()=>{const k=b.dataset.r;
+      if(k==="_work"){R.grp="work";R.role="";authView();return}
+      R.role=k;if(work)authView();else{R.step="account";authView()}});
+    const nx=$("#nx");if(nx)nx.onclick=()=>{R.step="account";authView()};return;
   }
   if(step==="account"){
     const st=R.role==="allievo",staff=!["allievo","ospite"].includes(R.role);
@@ -2924,59 +2929,124 @@ lessonForm=function(edit,presetStudent){
   const u=me();if(edit||u.role==="insegnante")return _lf5(edit,presetStudent);
   quickBook(presetStudent);
 };
-function quickBook(preset){
+function quickBook(preset,opt){
+  opt=opt||{};const mv=opt.move||null;
   const u=me(),s=mySchool(u);const studs=membersOf(s.id,"allievo").sort((a,b)=>fullname(a).localeCompare(fullname(b)));const teach=teachers(s.id);
-  const B={step:preset?2:1,st:preset||null,day:cal.day&&cal.day>=today()?cal.day:today(),time:null,dur:60,ins:u.role==="istruttore"?u.id:(teach[0]&&teach[0].id),q:""};
-  const days=[...Array(14)].map((_,i)=>addDays(today(),i));
+  const B={step:mv||preset?2:1,st:preset||null,guest:mv?mv.guest:null,move:mv,gd:null,day:cal.day&&cal.day>=today()?cal.day:today(),time:null,dur:60,ins:u.role==="istruttore"?u.id:(teach[0]&&teach[0].id),q:""};
+  if(mv){B.day=mv.date;B.time=mv.time;B.dur=+mv.dur||60;B.ins=mv.instructor||B.ins}
+  const days=[...Array(14)].map((_,i)=>addDays(today(),i));if(mv&&!days.includes(B.day))days.unshift(B.day);
   const dl=d=>{const x=parse(d);return{w:d===today()?"Oggi":d===addDays(today(),1)?"Domani":x.toLocaleDateString("it-IT",{weekday:"short"}).replace(".",""),n:x.getDate(),m:x.toLocaleDateString("it-IT",{month:"short"}).replace(".","")}};
-  const busy=(d,t,dur)=>{const st=new Date(d+"T"+t);return db.lessons.find(x=>x.type==="guida"&&x.status==="prog"&&x.date===d&&(x.instructor===B.ins||x.student===B.st)&&Math.abs(startOf(x)-st)<Math.max(+x.dur,dur)*60000)};
+  const sameG=x=>B.guest&&x.guest&&!x.student&&x.guest.n.toLowerCase()===B.guest.n.toLowerCase();
+  const busy=(d,t,dur)=>{const st=new Date(d+"T"+t);return db.lessons.find(x=>x!==B.move&&x.type==="guida"&&x.status==="prog"&&x.date===d&&(x.instructor===B.ins||(B.st&&x.student===B.st)||sameG(x))&&Math.abs(startOf(x)-st)<Math.max(+x.dur,dur)*60000)};
   const times=[];for(let h=7;h<=20;h++)for(const m of["00","30"])times.push((h<10?"0":"")+h+":"+m);
   const past=(d,t)=>new Date(d+"T"+t).getTime()<Date.now()+10*60000;
   const head=n=>`<div class="bk-steps">${["Allievo","Giorno e ora","Conferma"].map((t,i)=>`<span class="${i+1===n?"on":i+1<n?"done":""}">${i+1}. ${t}</span>`).join("")}</div>`;
+  const who=()=>B.guest?{first:B.guest.n,last:"",lic:B.guest.lic||"B",photo:"",light:null,_g:1}:user(B.st);
+  const GK=[];{const seen=new Set();db.lessons.filter(l=>l.school===s.id&&l.guest&&!l.student).sort((a,b)=>(b.created||0)-(a.created||0)).forEach(l=>{const k=l.guest.n.toLowerCase();if(!seen.has(k)){seen.add(k);GK.push({n:l.guest.n,p:l.guest.p||"",lic:l.lic||"B"})}})}
   const draw=()=>{
-    if(B.step===1){
+    if(B.step===0){
+      const g=B.gd||{n:"",p:"",lic:"B"};
+      sheet("Allievo senza app",`<p class="note" style="margin-bottom:12px">Per chi non ha ancora l'app: la guida resta nella tua agenda e la vedono solo i colleghi della tua autoscuola. Questo allievo non riceve messaggi.</p>
+        <div class="field"><label>Nome e cognome</label><input class="inp" id="gn" autocomplete="off" value="${esc(g.n)}" placeholder="Mario Rossi"></div>
+        <div class="field"><label>Telefono (facoltativo)</label><input class="inp" id="gp" type="tel" inputmode="tel" autocomplete="off" value="${esc(g.p)}" placeholder="333 123 4567"></div>
+        <div class="field"><label>Patente</label><div class="chips" id="gl">${LIC.map(l=>`<button class="chip ${g.lic===l?"on":""}" data-l="${l}">${l}</button>`).join("")}</div></div>
+        <div class="err" id="er"></div><button class="btn d full" id="gok">Continua</button><button class="btn g full" style="margin-top:10px" id="gbk">Indietro</button>`,()=>{
+        const keep=()=>{B.gd={n:$("#gn").value,p:$("#gp").value,lic:(B.gd&&B.gd.lic)||g.lic}};
+        $$("#gl .chip").forEach(b=>b.onclick=()=>{keep();B.gd.lic=b.dataset.l;draw()});
+        $("#gbk").onclick=()=>{B.step=1;draw()};
+        $("#gok").onclick=()=>{keep();const n=B.gd.n.replace(/\s+/g," ").trim(),p=B.gd.p.replace(/[^\d+]/g,"");
+          if(n.length<3||!/[A-Za-zÀ-ÿ]{2}/.test(n))return $("#er").textContent="Scrivi nome e cognome.";
+          if(p&&!/^\+?\d{8,13}$/.test(p))return $("#er").textContent="Il numero di telefono non sembra giusto.";
+          B.guest={n:n.slice(0,60),p,lic:B.gd.lic||"B"};B.st=null;B.step=2;draw()};
+        setTimeout(()=>{const f=$("#gn");if(f&&!f.value)f.focus()},50);
+      });
+    } else if(B.step===1){
       const L=studs.filter(x=>fullname(x).toLowerCase().includes(B.q.toLowerCase()));
-      sheet("Fissa una guida",`${head(1)}<div class="bk-q">Con chi?</div>${studs.length>6?`<input class="inp" id="bq" placeholder="Cerca un allievo" value="${esc(B.q)}" style="margin-bottom:10px">`:""}
+      const G=GK.filter(x=>x.n.toLowerCase().includes(B.q.toLowerCase()));
+      sheet("Fissa una guida",`${head(1)}<div class="bk-q">Con chi?</div>${studs.length+GK.length>6?`<input class="inp" id="bq" placeholder="Cerca un allievo" value="${esc(B.q)}" style="margin-bottom:10px">`:""}
         <div class="glass list">${L.length?L.map(x=>`<button class="li click bk-st" data-st="${x.id}">${av(x,46)}<div class="grow" style="text-align:left"><b style="font-size:17px">${esc(fullname(x))}</b><div class="s">Patente ${esc(x.lic)}${x.light?" · "+LIGHT[x.light][1]:""}</div></div>${IC.right}</button>`).join(""):`<div class="li note">${studs.length?"Nessun allievo con questo nome.":"Non hai ancora allievi confermati: li confermi in Allievi."}</div>`}</div>
-        <button class="btn g full" style="margin-top:14px" id="bth">Lezione di teoria</button>`,()=>{
-        $$("[data-st]").forEach(b=>b.onclick=()=>{B.st=b.dataset.st;B.step=2;draw()});
+        ${G.length?`<div class="sec">Senza app</div><div class="glass list">${G.map((x,i)=>`<button class="li click bk-st" data-gk="${GK.indexOf(x)}">${av({first:x.n,last:"",photo:""},46)}<div class="grow" style="text-align:left"><b style="font-size:17px">${esc(x.n)}</b><div class="s">Patente ${esc(x.lic)}${x.p?" · "+esc(x.p):""}</div></div>${IC.right}</button>`).join("")}</div>`:""}
+        <button class="btn y full" style="margin-top:14px" id="bgu">＋ Allievo senza app</button>
+        <button class="btn g full" style="margin-top:10px" id="bth">Lezione di teoria</button>`,()=>{
+        $$("[data-st]").forEach(b=>b.onclick=()=>{B.st=b.dataset.st;B.guest=null;B.step=2;draw()});
+        $$("[data-gk]").forEach(b=>b.onclick=()=>{B.guest=Object.assign({},GK[+b.dataset.gk]);B.st=null;B.step=2;draw()});
+        $("#bgu").onclick=()=>{B.gd={n:B.q&&!studs.length?B.q:"",p:"",lic:"B"};B.step=0;draw()};
         const q=$("#bq");if(q)q.oninput=e=>{B.q=e.target.value;const p=e.target.selectionStart;draw();const n=$("#bq");n.focus();n.setSelectionRange(p,p)};
         $("#bth").onclick=()=>{closeSheet();setTimeout(()=>_lf5(),60)};
       });
     } else if(B.step===2){
-      const x=user(B.st);
-      sheet("Fissa una guida",`${head(2)}<div class="bk-who">${av(x,34)}<b>${esc(fullname(x))}</b><button class="bk-chg" id="bch">Cambia</button></div>
+      const x=who();
+      sheet(mv?"Sposta la guida":"Fissa una guida",`${head(2)}<div class="bk-who">${av(x,34)}<b>${esc(fullname(x).trim())}</b>${B.guest?`<span class="note" style="margin-left:6px">senza app</span>`:""}${mv?"":`<button class="bk-chg" id="bch">Cambia</button>`}</div>
         <div class="bk-q">Che giorno?</div><div class="bk-days">${days.map(d=>{const o=dl(d);return `<button class="${B.day===d?"on":""}" data-d="${d}"><small>${o.w}</small><b>${o.n}</b><small>${o.m}</small></button>`}).join("")}</div>
         <div class="bk-q">A che ora?</div><div class="bk-times">${times.map(t=>{const bz=busy(B.day,t,B.dur),ps=past(B.day,t);return `<button class="${B.time===t?"on":""} ${bz||ps?"off":""}" data-t="${t}" ${bz||ps?"disabled":""}>${t}${bz?"<small>occupato</small>":""}</button>`}).join("")}</div>
 `,()=>{
-        $("#bch").onclick=()=>{B.step=1;draw()};
+        const bc=$("#bch");if(bc)bc.onclick=()=>{B.step=1;draw()};
         $$("[data-d]").forEach(b=>b.onclick=()=>{B.day=b.dataset.d;if(B.time&&(busy(B.day,B.time,B.dur)||past(B.day,B.time)))B.time=null;draw()});
         $$(".bk-times [data-t]").forEach(b=>b.onclick=()=>{B.time=b.dataset.t;B.step=3;draw()});
         const on=$(".bk-days .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
       });
     } else {
-      const x=user(B.st);const o=dl(B.day);const end=new Date(new Date(B.day+"T"+B.time).getTime()+B.dur*6e4);const e2=String(end.getHours()).padStart(2,"0")+":"+String(end.getMinutes()).padStart(2,"0");
-      sheet("Fissa una guida",`${head(3)}<div class="bk-sum glass">${av(x,56)}<div class="grow"><b style="font-size:19px">${esc(fullname(x))}</b><div class="note">Patente ${esc(x.lic)}</div></div></div>
+      const x=who();const o=dl(B.day);const end=new Date(new Date(B.day+"T"+B.time).getTime()+B.dur*6e4);const e2=String(end.getHours()).padStart(2,"0")+":"+String(end.getMinutes()).padStart(2,"0");
+      const nm=B.guest?B.guest.n:x.first;
+      sheet(mv?"Sposta la guida":"Fissa una guida",`${head(3)}<div class="bk-sum glass">${av(x,56)}<div class="grow"><b style="font-size:19px">${esc(fullname(x).trim())}</b><div class="note">Patente ${esc(x.lic)}${B.guest?" · senza app":""}</div></div></div>
         <div class="glass list" style="margin-top:12px">
           <button class="li click" id="bdy"><span class="pic">${IC.cal}</span><div class="grow" style="text-align:left"><b>${o.w==="Oggi"||o.w==="Domani"?o.w+", ":""}${esc(longDate(B.day))}</b><div class="s">${B.time} – ${e2}</div></div><span class="note">Cambia</span></button>
           <div class="li"><span class="pic">${ICd.clock}</span><div class="grow"><b>Quanto dura?</b><div class="bk-dur" style="margin:8px 0 0">${[30,45,60,90,120].map(m=>`<button class="${B.dur===m?"on":""}" data-m="${m}">${m<60?m+" min":m===60?"1 ora":m===90?"1 ora e ½":"2 ore"}</button>`).join("")}</div></div></div>
           ${teach.length>1?`<div class="li"><span class="pic">${ICd.user}</span><div class="grow"><b>Istruttore</b><div class="chips" style="margin-top:8px">${teach.map(t=>`<button class="chip ${B.ins===t.id?"on":""}" data-i="${t.id}">${esc(t.first)}</button>`).join("")}</div></div></div>`:""}
         </div>
         <div class="err" id="er" style="margin-top:10px"></div>
-        <button class="btn y full big2" id="bok" style="margin-top:14px">Conferma e avvisa ${esc(x.first)}</button>
-        <p class="note" style="text-align:center;margin-top:10px">${esc(x.first)} la trova in chat e riceve i promemoria 2 giorni prima, il giorno prima e 30 minuti prima.</p>`,()=>{
+        ${mv?`<button class="btn y full big2" id="bok" style="margin-top:14px">Sposta la guida</button>`
+         :B.guest?`<button class="btn y full big2" id="bok" style="margin-top:14px">Conferma la guida</button><p class="note" style="text-align:center;margin-top:10px">${esc(nm)} non ha l'app: non riceve messaggi. Potrai chiamarlo o scrivergli su WhatsApp dalla scheda della guida.</p>`
+         :`<button class="btn y full big2" id="bok" style="margin-top:14px">Conferma e avvisa ${esc(nm)}</button><button class="btn g full" style="margin-top:10px" id="bsl">Conferma senza avvisare</button><p class="note" style="text-align:center;margin-top:10px">Se non lo avvisi, ${esc(nm)} vede comunque la guida nella sua agenda, ma non riceve il messaggio in chat.</p>`}`,()=>{
         $("#bdy").onclick=()=>{B.step=2;draw()};
         $$("[data-i]").forEach(b=>b.onclick=()=>{B.ins=b.dataset.i;draw()});
         $$("[data-m]").forEach(b=>b.onclick=()=>{B.dur=+b.dataset.m;draw()});
-        $("#bok").onclick=()=>{
+        const fin=notify=>{
           if(busy(B.day,B.time,B.dur))return $("#er").textContent="Quell'ora è appena stata occupata: scegline un'altra.";
-          const obj={id:uid(),school:s.id,status:"prog",created:Date.now(),by:u.id,type:"guida",date:B.day,time:B.time,dur:B.dur,place:"",student:B.st,instructor:B.ins,lic:x.lic,paid:false};
-          db.lessons.push(obj);sysMsg(u.id,obj.student,"lesson",obj.id,"Guida fissata");save();closeSheet();cal.day=B.day;render();toast("Fatto: "+x.first+" è stato avvisato");
+          if(mv){mv.date=B.day;mv.time=B.time;mv.dur=B.dur;mv.instructor=B.ins;save();closeSheet();cal.day=B.day;render();toast("Guida spostata");return}
+          const obj={id:uid(),school:s.id,status:"prog",created:Date.now(),by:u.id,type:"guida",date:B.day,time:B.time,dur:B.dur,place:"",instructor:B.ins,lic:x.lic,paid:false};
+          if(B.guest)obj.guest={n:B.guest.n,p:B.guest.p||""};else obj.student=B.st;
+          db.lessons.push(obj);if(!B.guest&&notify)sysMsg(u.id,obj.student,"lesson",obj.id,"Guida fissata");
+          save();closeSheet();cal.day=B.day;render();
+          toast(B.guest?"Guida fissata per "+B.guest.n:notify?"Fatto: "+x.first+" è stato avvisato":"Guida fissata: "+x.first+" non è stato avvisato");
         };
+        $("#bok").onclick=()=>fin(true);const sl=$("#bsl");if(sl)sl.onclick=()=>fin(false);
       });
     }
   };
   draw();
+}
+
+/* ---------- scheda di una guida per un allievo senza app ---------- */
+const _ls7=lessonSheet;
+lessonSheet=function(l){if(l&&l.type==="guida"&&l.guest&&!l.student)return guestSheet(l);return _ls7(l)};
+function guestSheet(l){
+  const u=me(),ins=user(l.instructor);const canEdit=isStaff(u)&&(canManage(u)||l.instructor===u.id);
+  const ph=(l.guest.p||"").replace(/[^\d+]/g,"");const wa=ph?(ph.startsWith("+")?ph.slice(1):ph.startsWith("00")?ph.slice(2):ph.startsWith("3")&&ph.length<=10?"39"+ph:ph):"";
+  sheet("Guida · allievo senza app",`
+    <div class="next" style="margin-bottom:12px">${lane}<div class="lbl">${esc(rel(l)).toUpperCase()}</div><div class="when" style="font-size:30px">${l.time} – ${endTime(l)}</div><div class="what">${esc(longDate(l.date))}</div></div>
+    <div class="glass card">
+      <div class="kv"><span>Allievo</span><b>${esc(l.guest.n)}</b></div>${ph?`<div class="kv"><span>Telefono</span><b>${esc(l.guest.p)}</b></div>`:""}
+      <div class="kv"><span>Istruttore</span><b>${esc(fullname(ins))}</b></div><div class="kv"><span>Patente</span><b>${esc(l.lic)}</b></div>
+      <div class="kv"><span>Pagamento</span><b>${l.paid?'<span class="tag g">Pagata</span>':'<span class="tag r">Da pagare</span>'}</b></div>
+      <div class="kv"><span>Stato</span><b>${l.status==="fatta"?'<span class="tag g">Fatta</span>':l.status==="assente"?'<span class="tag r">Assente</span>':'<span class="tag y">In programma</span>'}</b></div>
+    </div>
+    <p class="note" style="margin-top:10px">Non ha l'app: non riceve messaggi né promemoria. Questa guida la vede solo la tua autoscuola.</p>
+    ${ph?`<div class="two" style="margin-top:12px"><button class="btn g" id="gcl">${IC.phone} Chiama</button><button class="btn g" id="gwa">${IC.chat} WhatsApp</button></div>`:""}
+    ${canEdit&&l.status==="prog"?`<div class="two" style="margin-top:10px"><button class="btn d" id="done">✓ Fatta</button><button class="btn r" id="abs">Assente</button></div>`:""}
+    ${canEdit&&l.status!=="prog"?`<button class="btn g full" style="margin-top:10px" id="reopen">Rimetti in programma</button>`:""}
+    ${canManage(u)?`<button class="btn ${l.paid?"g":"y"} full" style="margin-top:10px" id="pay">${l.paid?"Segna come da pagare":"Segna come pagata"}</button>`:""}
+    ${canEdit?`<div class="two" style="margin-top:10px"><button class="btn g" id="ed">Sposta</button><button class="btn g" id="del" style="color:var(--red)">Elimina</button></div>`:""}`,()=>{
+    const set=(k,v)=>{l[k]=v;save();closeSheet();render()};
+    const c=$("#gcl");if(c)c.onclick=()=>{location.href="tel:"+ph};
+    const w=$("#gwa");if(w)w.onclick=()=>{window.open("https://wa.me/"+wa,"_blank","noopener")};
+    const d=$("#done");if(d)d.onclick=()=>set("status","fatta");
+    const a=$("#abs");if(a)a.onclick=()=>set("status","assente");
+    const r=$("#reopen");if(r)r.onclick=()=>set("status","prog");
+    const p=$("#pay");if(p)p.onclick=()=>{set("paid",!l.paid);toast(l.paid?"Segnata come pagata":"Segnata da pagare")};
+    const e=$("#ed");if(e)e.onclick=()=>{closeSheet();setTimeout(()=>quickBook(null,{move:l}),60)};
+    const x=$("#del");if(x)x.onclick=()=>{if(x.dataset.c){db.lessons=db.lessons.filter(y=>y!==l);save();closeSheet();render();toast("Eliminato")}else{x.dataset.c=1;x.textContent="Tocca di nuovo"}};
+  });
 }
 
 /* ---------- vetro: barre che si riducono scorrendo ---------- */
@@ -3019,13 +3089,13 @@ function aiAnswer(q){
   const u=me(),s=mySchool(u);if(!s)return "Prima devi essere in un'autoscuola.";
   const t=q.toLowerCase();const mineOnly=u.role==="istruttore";
   const ls=d=>db.lessons.filter(l=>l.school===s.id&&l.date===d&&l.status==="prog"&&l.type==="guida"&&(!mineOnly||l.instructor===u.id)).sort((a,b)=>a.time.localeCompare(b.time));
-  const list=L=>L.map(l=>`• <b>${l.time}</b> ${esc(fullname(user(l.student))||"—")} · ${l.dur} min${mineOnly?"":" con "+esc(user(l.instructor)?.first||"")}${owed(l)?" · <span style='color:var(--red)'>da pagare</span>":""}`).join("<br>");
+  const list=L=>L.map(l=>`• <b>${l.time}</b> ${esc(lname(l)||"—")} · ${l.dur} min${mineOnly?"":" con "+esc(user(l.instructor)?.first||"")}${owed(l)?" · <span style='color:var(--red)'>da pagare</span>":""}`).join("<br>");
   const studs=membersOf(s.id,"allievo");
   if(/oggi|stamattina|stasera/.test(t)&&!/pag/.test(t)){const L=ls(today());return L.length?`Oggi ${L.length===1?"hai 1 guida":"hai "+L.length+" guide"}:<br>${list(L)}`:"Oggi non hai guide in programma."}
   if(/domani/.test(t)){const L=ls(addDays(today(),1));return L.length?`Domani ${L.length===1?"1 guida":L.length+" guide"}:<br>${list(L)}`:"Domani non ci sono guide."}
-  if(/pag|soldi|debit|incass/.test(t)){const m={};db.lessons.filter(l=>l.school===s.id&&l.type==="guida"&&owed(l)).forEach(l=>{m[l.student]=(m[l.student]||0)+1});const E=Object.entries(m).sort((a,b)=>b[1]-a[1]);
+  if(/pag|soldi|debit|incass/.test(t)){const m={};db.lessons.filter(l=>l.school===s.id&&l.type==="guida"&&owed(l)).forEach(l=>{const k=l.student||("g:"+(l.guest?l.guest.n:"?"));m[k]=(m[k]||0)+1});const E=Object.entries(m).sort((a,b)=>b[1]-a[1]);
     if(!E.length)return "Nessuno deve pagare: tutte le guide fatte sono saldate.";const tot=E.reduce((a,[,n])=>a+n,0);
-    return `Devono pagare ${E.length} allievi, ${tot} guide in tutto${s.price?" (circa "+euro(tot*s.price)+")":""}:<br>`+E.map(([id,n])=>`• ${esc(fullname(user(id)))}: ${n} ${n===1?"guida":"guide"}${s.price?" · "+euro(n*s.price):""}`).join("<br>")}
+    return `Devono pagare ${E.length} allievi, ${tot} guide in tutto${s.price?" (circa "+euro(tot*s.price)+")":""}:<br>`+E.map(([id,n])=>`• ${esc(id.startsWith("g:")?id.slice(2):fullname(user(id)))}: ${n} ${n===1?"guida":"guide"}${s.price?" · "+euro(n*s.price):""}`).join("<br>")}
   if(/foglio|scaden/.test(t)){const L=studs.map(x=>{const iss=x.frIss||(x.frExp?addMonths(x.frExp,-12):"");if(!iss)return null;const exp=addMonths(iss,12);return{x,exp,left:Math.round((parse(exp)-parse(today()))/864e5)}}).filter(o=>o&&o.left<=60).sort((a,b)=>a.left-b.left);
     return L.length?"Fogli rosa in scadenza nei prossimi 60 giorni:<br>"+L.map(o=>`• ${esc(fullname(o.x))}: ${o.left<0?"scaduto":"scade il "+esc(shortDate(o.exp))+" ("+o.left+" giorni)"} · esami ${o.x.frTries||0}/3`).join("<br>"):"Nessun foglio rosa in scadenza nei prossimi 60 giorni."}
   if(/pront|esame|semafor/.test(t)){const g=studs.filter(x=>x.light==="g"),y=studs.filter(x=>x.light==="y");
@@ -3042,7 +3112,7 @@ function aiAnswer(q){
   return null;
 }
 function aiContext(){const u=me(),s=mySchool(u);return JSON.stringify({autoscuola:s.name,oggi:today(),allievi:membersOf(s.id,"allievo").map(x=>({nome:fullname(x),patente:x.lic,stato:STEPS[x.step],semaforo:x.light||""})),
-  guide:db.lessons.filter(l=>l.school===s.id&&l.date>=addDays(today(),-14)).map(l=>({allievo:fullname(user(l.student)),data:l.date,ora:l.time,durata:l.dur,stato:l.status,pagata:!!l.paid}))}).slice(0,12000)}
+  guide:db.lessons.filter(l=>l.school===s.id&&l.date>=addDays(today(),-14)).map(l=>({allievo:lname(l),data:l.date,ora:l.time,durata:l.dur,stato:l.status,pagata:!!l.paid}))}).slice(0,12000)}
 async function aiAsk(q){
   AIC.push({me:1,t:esc(q)});let a=aiAnswer(q);
   if(a===null&&AI){AIC.push({t:"…",wait:1});aiDraw();
