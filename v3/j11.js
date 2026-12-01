@@ -449,6 +449,11 @@ consoleView=function(){
     db.lessons=[].concat(...Object.entries(S.lessons7||{}).map(([sid,n])=>fake(n,{school:sid,created:Date.now()})),fake(Math.max(0,S.lessons-Object.values(S.lessons7||{}).reduce((a,b)=>a+b,0)),{school:"",created:0}))}
   try{_cv9()}finally{if(restore)Object.assign(db,restore)}
   if(!UNLOCK||!CS.in)return;
+  if(CS.tab==="look"||CS.tab==="set"){
+    const sc=$("#app .con section")||$("#app .con");
+    if(sc&&(ST.need||!SBX.user)){sc.insertAdjacentHTML("afterbegin",`<div class="cbox" style="border:2px solid var(--red,#C81E2B)"><b>⚠️ Non sei collegato al server</b><div class="note" style="margin-top:4px">Quello che cambi qui resta solo su questo telefono: gli altri non lo vedono. Collega il server dalla pagina Home del Management (email amministratore + codice a 6 cifre).</div></div>`)}
+    $$("[data-th]").forEach(b=>b.addEventListener("click",()=>toast(ST.need||!SBX.user?"Salvato solo su questo telefono: collega il server":"Logo cambiato per tutti")));
+  }
   const sec=$("#app .con section")||$("#app .con");if(sec&&CS.tab==="home"){sec.insertAdjacentHTML("afterbegin",box());bindBox();
     $$("#app .note").forEach(n=>{if(/Numeri di questo dispositivo|Ora conta chi usa l'app da questo dispositivo/.test(n.textContent))n.textContent=S?"Numeri veri dal server, da tutti i telefoni. I messaggi restano privati: qui vedi solo quanti sono.":"Collega il server per vedere i numeri veri."})}
 };
