@@ -4647,6 +4647,8 @@ const MEM={};
 const vaultStore={getItem:k=>(db&&db._sb&&db._sb[k])||null,setItem:(k,v)=>{db._sb=db._sb||{};db._sb[k]=v;save()},removeItem:k=>{if(db&&db._sb){delete db._sb[k];save()}}};
 SB=supabase.createClient(DD_SB.url,DD_SB.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:!MGMT,flowType:"implicit",storageKey:MGMT?"dd_sb_mgmt":"dd_sb",storage:MGMT?vaultStore:undefined},realtime:{params:{eventsPerSecond:4}}});
 try{localStorage.removeItem("drivedar_v3");localStorage.removeItem("drivedar_v3_last")}catch(e){}
+const REC0=!MGMT&&/[#&?]type=recovery/.test(location.hash+location.search);
+const LNKERR=!MGMT&&/error_code=otp_expired|error=access_denied/.test(location.hash+location.search);
 
 /* ---------- utilità ---------- */
 const stable=v=>v===null||typeof v!=="object"?JSON.stringify(v===undefined?null:v):Array.isArray(v)?"["+v.map(stable).join(",")+"]":"{"+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+":"+stable(v[k])).join(",")+"}";
@@ -5004,13 +5006,16 @@ pendingView=function(u,m){_pend9(u,m);if(m&&m.status==="pending"){const p=$(".pa
 /* avvio dell'app ufficiale */
 (async()=>{
   SB.auth.onAuthStateChange((ev,s)=>{
-    if(ev==="PASSWORD_RECOVERY"){R={step:"newpw"};db.session=null;setTimeout(render,0)}
-    if(ev==="SIGNED_OUT"&&SBX.user){live(false);wipe();R={};setTimeout(render,0)}
+    if(ev==="PASSWORD_RECOVERY"){R={step:"newpw"};db.session=null;SBX.connecting=false;setTimeout(render,0)}
+    if(ev==="SIGNED_OUT"&&SBX.user){live(false);wipe();if(R.step!=="newpw")R={};setTimeout(render,0)}
   });
   let sess=null;try{sess=(await SB.auth.getSession()).data.session}catch(e){}
   const hasCache=sess&&db.session===sess.user.id&&db.users.some(u=>u.id===sess.user.id);
+  if(REC0&&sess){R={step:"newpw"}}
+  else if(LNKERR){R={step:"login",msg:"Il link non è più valido o è scaduto. Scrivi la tua email e tocca «Password dimenticata?» per riceverne uno nuovo."}}
   if(!sess){if(db.session||db.users.length)wipe();db.session=null}
   else if(!hasCache){wipe();SBX.connecting=true}
+  if(R.step==="newpw"){db.session=null;SBX.connecting=false}
   splash();render();
   if(sess&&R.step!=="newpw"){const u=await afterLogin(sess.user);SBX.connecting=false;if(!u){await SB.auth.signOut({scope:"local"});wipe()}render()}
 })();
