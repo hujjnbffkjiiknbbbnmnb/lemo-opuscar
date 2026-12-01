@@ -252,7 +252,7 @@ async function afterLogin(user){
 function known(u){try{const L=JSON.parse(localStorage.getItem("dd_known")||"[]").filter(x=>x.id!==u.id);L.unshift({id:u.id,first:u.first,last:u.last,role:u.role,email:u.login});localStorage.setItem("dd_known",JSON.stringify(L.slice(0,5)))}catch(e){}}
 const knownList=()=>{try{return JSON.parse(localStorage.getItem("dd_known")||"[]")}catch(e){return[]}};
 const errIt=e=>{const m=(e&&(e.code||e.message)||"")+"";
-  if(/invalid_credentials|Invalid login/i.test(m))return"Email o password sbagliate.";
+  if(/invalid_credentials|Invalid login/i.test(m))return"Email o password sbagliate. Tocca l'occhio 👁 per vedere cosa scrivi; se non la ricordi usa «Password dimenticata?».";
   if(/email_not_confirmed|not confirmed/i.test(m))return"Prima conferma l'email: apri il link che ti abbiamo mandato.";
   if(/weak_password|at least/i.test(m))return"Password troppo debole: almeno 8 caratteri, con lettere e numeri.";
   if(/rate|too many|429|over_email_send/i.test(m))return"Troppi tentativi: riprova tra qualche minuto.";
@@ -400,7 +400,7 @@ async function mgConnectState(){
 }
 async function mgOpen(){
   await mgConnectState();
-  if(!ST.need){await pull(true);const ok=await adminStats();if(!ok){ST.msg="Questo account non è l'amministratore. Controlla l'email scritta nel SQL e che sia confermata.";ST.need="noadmin"}else{live(true);ST.msg=""}}
+  if(!ST.need){await pull(true);const ok=await adminStats();if(!ok){ST.msg="L'account con cui sei entrato ("+((SBX.user&&SBX.user.email)||(await SB.auth.getUser()).data.user.email)+") non è l'amministratore del server. Tocca «Cambia account» ed entra con l'email amministratore.";ST.need="noadmin"}else{live(true);ST.msg=""}}
   if(V.tab==="console")consoleView();
 }
 SBX.mgOpen=mgOpen;
@@ -409,15 +409,19 @@ const box=()=>{
   if(ST.need==="login")return `<div class="cbox ddsrv"><h3>Collega il server</h3><p class="note">Entra con l'account Drivedar dell'amministratore (la stessa email scritta nel SQL).</p>
     <div class="field"><input id="se" type="email" autocomplete="username" placeholder="Email"></div><div class="field"><input id="sp" type="password" autocomplete="current-password" placeholder="Password"></div>
     <div class="err" id="ser">${esc(ST.msg)}</div><div class="row" style="gap:8px"><button class="btn y" id="sgo">Entra</button><button class="btn g" id="snew">Crea l'account admin</button></div></div>`;
-  if(ST.need==="enroll")return `<div class="cbox ddsrv"><h3>Proteggi l'account admin</h3><p class="note">Il server vuole anche il codice dal telefono. Apri Google Authenticator, tocca + e inquadra questo codice (è diverso da quello del Management).</p>
-    <div class="lk-qr">${ST.qr||'<span class="lk-spin dark"></span>'}</div>${ST.secret?`<details class="lk-key"><summary>Scrivi la chiave a mano</summary><code>${esc(ST.secret)}</code></details>`:""}
+  if(ST.need==="enroll")return `<div class="cbox ddsrv"><h3>Proteggi l'account admin</h3><p class="note">Il server vuole anche un codice di 6 cifre dall'app di autenticazione. Si imposta una volta sola.</p>
+    ${ST.uri?`<a class="btn y" id="sapp" href="${esc(ST.uri)}" style="display:block;text-align:center;margin:8px 0">1 · Apri l'app di autenticazione</a>`:""}
+    ${ST.secret?`<p class="note">Se non si apre da sola: copia questa chiave e incollala in Google Authenticator → + → «Inserisci chiave di configurazione» (tipo: basata sul tempo).</p><div class="lk-key" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><code id="skey" style="word-break:break-all;user-select:all">${esc(ST.secret)}</code><button class="btn g sm" id="scp" type="button">Copia chiave</button></div>`:""}
+    <details class="lk-qr-d" style="margin:8px 0"><summary class="note">Hai un altro schermo? Inquadra il QR</summary><div class="lk-qr">${ST.qr||'<span class="lk-spin dark"></span>'}</div></details>
+    <p class="note" style="margin-top:8px">2 · Scrivi qui le 6 cifre che ti mostra l'app (cambiano ogni 30 secondi).</p>
     <div class="field"><input id="sc" class="lk-code" inputmode="numeric" maxlength="6" placeholder="Codice di 6 cifre"></div><div class="err" id="ser">${esc(ST.msg)}</div><button class="btn y" id="sgo">Conferma</button></div>`;
   if(ST.need==="code")return `<div class="cbox ddsrv"><h3>Codice del server</h3><p class="note">Apri Google Authenticator e scrivi il codice di <b>Drivedar server</b>.</p>
     <div class="field"><input id="sc" class="lk-code" inputmode="numeric" maxlength="6" placeholder="••••••"></div><div class="err" id="ser">${esc(ST.msg)}</div><button class="btn y" id="sgo">Entra</button></div>`;
-  return `<div class="cbox ddsrv"><h3>Server</h3><p class="err">${esc(ST.msg)}</p><button class="btn g" id="srvx">Scollega</button></div>`;
+  return `<div class="cbox ddsrv"><h3>Server</h3><p class="err">${esc(ST.msg)}</p><button class="btn y" id="srvx">Cambia account</button></div>`;
 };
 function bindBox(){
-  const g=$("#sgo"),x=$("#srvx"),r=$("#srvr"),n=$("#snew");
+  const g=$("#sgo"),x=$("#srvx"),r=$("#srvr"),n=$("#snew"),cp=$("#scp");
+  if(cp)cp.onclick=async()=>{const k=ST.secret||"";try{await navigator.clipboard.writeText(k);cp.textContent="Copiata ✓"}catch(e){const el=$("#skey");if(el){const rg=document.createRange();rg.selectNodeContents(el);const sl=getSelection();sl.removeAllRanges();sl.addRange(rg);cp.textContent="Tieni premuto e copia"}}};
   if(x)x.onclick=async()=>{live(false);await SB.auth.signOut({scope:"local"});SBX.user=null;SBX.ready=false;SBX.base=null;SBX.raw=null;SBX.stats=null;
     ["users","schools","members","lessons","msgs","posts","friends","calls","reports"].forEach(k=>db[k]=[]);ST.need="login";ST.msg="";save();consoleView()};
   if(r)r.onclick=async()=>{const done=busyBtn(r,"…");await pull(true);await adminStats();done();consoleView();toast("Numeri aggiornati")};
@@ -427,7 +431,8 @@ function bindBox(){
     if(error)return $("#ser").textContent=errIt(error);
     ST.msg=data.session?"":"Ti è arrivata un'email: conferma il link, poi torna qui e premi Entra.";if(data.session){await mgOpen()}else consoleView()};
   if(!g)return;
-  if(ST.need==="login")g.onclick=async()=>{const email=$("#se").value.trim().toLowerCase(),password=$("#sp").value;const done=busyBtn(g,"Entro…");
+  if(ST.need==="login")g.onclick=async()=>{const email=$("#se").value.trim().toLowerCase(),password=$("#sp").value;
+    if(!/^\S+@\S+\.\S+$/.test(email))return $("#ser").textContent="Scrivi la tua email.";if(!password)return $("#ser").textContent="Scrivi la password.";const done=busyBtn(g,"Entro…");
     const {error}=await SB.auth.signInWithPassword({email,password});done();if(error){ST.msg=errIt(error);return consoleView()}
     ST.msg="";await mgConnectState();if(ST.need==="enroll")await startEnroll();consoleView();if(!ST.need)mgOpen()};
   const code=()=>($("#sc").value||"").replace(/\D/g,"");
@@ -442,7 +447,7 @@ function bindBox(){
 async function startEnroll(){
   const {data:f}=await SB.auth.mfa.listFactors();for(const x of (f&&f.all||[]))if(x.status!=="verified")await SB.auth.mfa.unenroll({factorId:x.id});
   const {data,error}=await SB.auth.mfa.enroll({factorType:"totp",friendlyName:"Drivedar server",issuer:"Drivedar server"});
-  if(error){ST.msg=errIt(error);return}ST.factor=data.id;ST.qr=data.totp.qr_code&&data.totp.qr_code.startsWith("<svg")?data.totp.qr_code:`<img src="${data.totp.qr_code}" width="196" height="196" alt="QR">`;ST.secret=data.totp.secret;
+  if(error){ST.msg=errIt(error);return}ST.factor=data.id;ST.qr=data.totp.qr_code&&data.totp.qr_code.startsWith("<svg")?data.totp.qr_code:`<img src="${data.totp.qr_code}" width="196" height="196" alt="QR">`;ST.secret=data.totp.secret;ST.uri=data.totp.uri||"";
 }
 /* i numeri veri (conteggi dal server: i contenuti dei messaggi restano privati) */
 const _cv9=consoleView;
@@ -469,3 +474,20 @@ render=function(){_r9m();if(UNLOCK&&!_wasUnlocked){_wasUnlocked=true;ST.need="";
 splash();render();
 }
 }
+
+/* occhio «mostra password» su ogni campo password (accesso, registrazione, nuova password, Management) */
+(function(){
+  function eye(inp){
+    if(inp.dataset.eye)return;inp.dataset.eye="1";
+    const f=inp.closest(".field")||inp.parentElement;if(!f)return;
+    if(getComputedStyle(f).position==="static")f.style.position="relative";
+    inp.style.paddingRight="52px";
+    const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Mostra o nascondi la password");b.textContent="👁";
+    b.style.cssText="position:absolute;right:2px;bottom:0;width:46px;height:"+(inp.offsetHeight||46)+"px;background:none;border:0;box-shadow:none;font-size:18px;line-height:1;opacity:.75;padding:0;cursor:pointer";
+    b.onclick=e=>{e.preventDefault();const show=inp.type==="password";inp.type=show?"text":"password";b.textContent=show?"🙈":"👁"};
+    inp.insertAdjacentElement("afterend",b);
+  }
+  const scan=()=>document.querySelectorAll("input[type=password]:not([data-eye])").forEach(eye);
+  const go=()=>{new MutationObserver(()=>{clearTimeout(scan._t);scan._t=setTimeout(scan,30)}).observe(document.body,{childList:true,subtree:true});scan()};
+  if(document.body)go();else addEventListener("DOMContentLoaded",go);
+})();
