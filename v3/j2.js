@@ -120,16 +120,19 @@ authView=function(){
     $("#go").onclick=t;$("#pw").onkeydown=e=>{if(e.key==="Enter")t()};return;
   }
   if(step==="role"){
-    const o=[["allievo","Sono iscritto a un'autoscuola","Mi sto prendendo la patente",IC.car],["ospite","Sto solo guardando","Patente, rinnovo, offerte e amici",IC.compass]];
-    const st=[["titolare","Sono il titolare","Aggiungo la mia autoscuola",IC.key],["istruttore","Sono un istruttore","Faccio le guide",IC.car],["insegnante","Insegno teoria","Lezioni in aula",IC.book],["segreteria","Lavoro in segreteria","Iscrizioni, agenda, pagamenti",IC.desk]];
+    const work=R.grp==="work";
+    const o=[["allievo","Sono un allievo","Sono iscritto a un'autoscuola",IC.car],["ospite","Sto solo guardando","Patente, rinnovo, offerte e amici",IC.compass],["_work","Faccio parte di un'autoscuola","Titolare, segreteria, istruttore",IC.key]];
+    const st=[["titolare","Creo la mia autoscuola","Sono il titolare",IC.key],["segreteria","Sono segretario/a","Iscrizioni, agenda, pagamenti",IC.desk],["istruttore","Sono un istruttore","Faccio le guide",IC.car],["insegnante","Insegno teoria","Lezioni in aula",IC.book]];
     const btn=([k,t,s,i])=>`<button class="role glass ${R.role===k?"on":""}" data-r="${k}"><div class="ic">${i}</div><div><b>${t}</b><span>${s}</span></div></button>`;
     authFrame(`<button class="back" id="bk">${IC.back} Indietro</button><div class="dots"><i class="on"></i><i></i><i></i></div>
-      <div class="h">Come usi Drivedar?</div><p class="hs">Ognuno vede quello che gli serve.</p>
-      ${o.map(btn).join("")}<div class="sec">Lavoro in un'autoscuola</div>${st.map(btn).join("")}
-      <div style="height:8px"></div><button class="btn d full" id="nx" ${R.role?"":"disabled"}>Continua</button>`);
-    $("#bk").onclick=()=>{R={};authView()};
-    $$(".role").forEach(b=>b.onclick=()=>{R.role=b.dataset.r;authView()});
-    $("#nx").onclick=()=>{R.step="account";authView()};return;
+      <div class="h">${work?"Che ruolo hai?":"Come usi Drivedar?"}</div><p class="hs">${work?"Scegli quello che ti descrive meglio.":"Ognuno vede quello che gli serve."}</p>
+      ${(work?st:o).map(btn).join("")}
+      ${work?`<div style="height:8px"></div><button class="btn d full" id="nx" ${R.role?"":"disabled"}>Continua</button>`:""}`);
+    $("#bk").onclick=()=>{if(work){R.grp="";R.role="";authView()}else{R={};authView()}};
+    $$(".role").forEach(b=>b.onclick=()=>{const k=b.dataset.r;
+      if(k==="_work"){R.grp="work";R.role="";authView();return}
+      R.role=k;if(work)authView();else{R.step="account";authView()}});
+    const nx=$("#nx");if(nx)nx.onclick=()=>{R.step="account";authView()};return;
   }
   if(step==="account"){
     const st=R.role==="allievo",staff=!["allievo","ospite"].includes(R.role);

@@ -14,6 +14,8 @@ save=function(){
   try{sessionStorage.setItem("dd_s",db.session||"");localStorage.setItem(KEY+"_last",db.session||"")}catch(e){}
   try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){toast("Memoria piena: elimina qualche foto");return false}
 };
+/* nome dell'allievo di una guida: registrato oppure "senza app" (solo nome) */
+function lname(l){return l&&l.guest&&!l.student?l.guest.n:fullname(user(l&&l.student))}
 function owed(l){return l.type==="guida"&&!l.paid&&(l.status==="fatta"||(l.status==="disdetta"&&l.charged))}
 const isGuest=u=>u&&u.role==="ospite";
 function resetAlerts(){aq=[];abusy=false;const a=document.getElementById("alert");if(a){clearTimeout(a._t);a.classList.remove("show")}}

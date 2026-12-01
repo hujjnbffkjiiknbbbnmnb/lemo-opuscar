@@ -31,13 +31,13 @@ function aiAnswer(q){
   const u=me(),s=mySchool(u);if(!s)return "Prima devi essere in un'autoscuola.";
   const t=q.toLowerCase();const mineOnly=u.role==="istruttore";
   const ls=d=>db.lessons.filter(l=>l.school===s.id&&l.date===d&&l.status==="prog"&&l.type==="guida"&&(!mineOnly||l.instructor===u.id)).sort((a,b)=>a.time.localeCompare(b.time));
-  const list=L=>L.map(l=>`• <b>${l.time}</b> ${esc(fullname(user(l.student))||"—")} · ${l.dur} min${mineOnly?"":" con "+esc(user(l.instructor)?.first||"")}${owed(l)?" · <span style='color:var(--red)'>da pagare</span>":""}`).join("<br>");
+  const list=L=>L.map(l=>`• <b>${l.time}</b> ${esc(lname(l)||"—")} · ${l.dur} min${mineOnly?"":" con "+esc(user(l.instructor)?.first||"")}${owed(l)?" · <span style='color:var(--red)'>da pagare</span>":""}`).join("<br>");
   const studs=membersOf(s.id,"allievo");
   if(/oggi|stamattina|stasera/.test(t)&&!/pag/.test(t)){const L=ls(today());return L.length?`Oggi ${L.length===1?"hai 1 guida":"hai "+L.length+" guide"}:<br>${list(L)}`:"Oggi non hai guide in programma."}
   if(/domani/.test(t)){const L=ls(addDays(today(),1));return L.length?`Domani ${L.length===1?"1 guida":L.length+" guide"}:<br>${list(L)}`:"Domani non ci sono guide."}
-  if(/pag|soldi|debit|incass/.test(t)){const m={};db.lessons.filter(l=>l.school===s.id&&l.type==="guida"&&owed(l)).forEach(l=>{m[l.student]=(m[l.student]||0)+1});const E=Object.entries(m).sort((a,b)=>b[1]-a[1]);
+  if(/pag|soldi|debit|incass/.test(t)){const m={};db.lessons.filter(l=>l.school===s.id&&l.type==="guida"&&owed(l)).forEach(l=>{const k=l.student||("g:"+(l.guest?l.guest.n:"?"));m[k]=(m[k]||0)+1});const E=Object.entries(m).sort((a,b)=>b[1]-a[1]);
     if(!E.length)return "Nessuno deve pagare: tutte le guide fatte sono saldate.";const tot=E.reduce((a,[,n])=>a+n,0);
-    return `Devono pagare ${E.length} allievi, ${tot} guide in tutto${s.price?" (circa "+euro(tot*s.price)+")":""}:<br>`+E.map(([id,n])=>`• ${esc(fullname(user(id)))}: ${n} ${n===1?"guida":"guide"}${s.price?" · "+euro(n*s.price):""}`).join("<br>")}
+    return `Devono pagare ${E.length} allievi, ${tot} guide in tutto${s.price?" (circa "+euro(tot*s.price)+")":""}:<br>`+E.map(([id,n])=>`• ${esc(id.startsWith("g:")?id.slice(2):fullname(user(id)))}: ${n} ${n===1?"guida":"guide"}${s.price?" · "+euro(n*s.price):""}`).join("<br>")}
   if(/foglio|scaden/.test(t)){const L=studs.map(x=>{const iss=x.frIss||(x.frExp?addMonths(x.frExp,-12):"");if(!iss)return null;const exp=addMonths(iss,12);return{x,exp,left:Math.round((parse(exp)-parse(today()))/864e5)}}).filter(o=>o&&o.left<=60).sort((a,b)=>a.left-b.left);
     return L.length?"Fogli rosa in scadenza nei prossimi 60 giorni:<br>"+L.map(o=>`• ${esc(fullname(o.x))}: ${o.left<0?"scaduto":"scade il "+esc(shortDate(o.exp))+" ("+o.left+" giorni)"} · esami ${o.x.frTries||0}/3`).join("<br>"):"Nessun foglio rosa in scadenza nei prossimi 60 giorni."}
   if(/pront|esame|semafor/.test(t)){const g=studs.filter(x=>x.light==="g"),y=studs.filter(x=>x.light==="y");
@@ -54,7 +54,7 @@ function aiAnswer(q){
   return null;
 }
 function aiContext(){const u=me(),s=mySchool(u);return JSON.stringify({autoscuola:s.name,oggi:today(),allievi:membersOf(s.id,"allievo").map(x=>({nome:fullname(x),patente:x.lic,stato:STEPS[x.step],semaforo:x.light||""})),
-  guide:db.lessons.filter(l=>l.school===s.id&&l.date>=addDays(today(),-14)).map(l=>({allievo:fullname(user(l.student)),data:l.date,ora:l.time,durata:l.dur,stato:l.status,pagata:!!l.paid}))}).slice(0,12000)}
+  guide:db.lessons.filter(l=>l.school===s.id&&l.date>=addDays(today(),-14)).map(l=>({allievo:lname(l),data:l.date,ora:l.time,durata:l.dur,stato:l.status,pagata:!!l.paid}))}).slice(0,12000)}
 async function aiAsk(q){
   AIC.push({me:1,t:esc(q)});let a=aiAnswer(q);
   if(a===null&&AI){AIC.push({t:"…",wait:1});aiDraw();

@@ -541,7 +541,7 @@ function checkReminders(){
     const due=STAGES.filter(([th])=>min<=th);if(!due.length)return;
     const[th,title]=due[0];const k=u.id+"|"+l.id+"|"+th;if(db.fired[k])return;
     STAGES.forEach(([t])=>{if(t>=th)db.fired[u.id+"|"+l.id+"|"+t]=1});save();
-    const who=u.role==="allievo"?(l.type==="teoria"?"Lezione di teoria":"Con "+fullname(user(l.instructor))):(l.type==="teoria"?"Teoria"+(l.topic?" · "+l.topic:""):"Con "+fullname(user(l.student)));
+    const who=u.role==="allievo"?(l.type==="teoria"?"Lezione di teoria":"Con "+fullname(user(l.instructor))):(l.type==="teoria"?"Teoria"+(l.topic?" · "+l.topic:""):"Con "+lname(l));
     showAlert(l.type==="teoria"?title.replace("la guida","teoria"):title,`${who} · ore ${l.time}`);
   });
 }
@@ -590,7 +590,7 @@ function rail(u){
   then(()=>{$$(".rail [data-l]").forEach(b=>b.onclick=()=>lessonSheet(db.lessons.find(x=>x.id===b.dataset.l)));const sp=$(".rail [data-sp]");if(sp)sp.onclick=()=>go({tab:"schoolp",id:s.id})});
   return `<div class="glass card" style="cursor:pointer" data-sp="1"><div class="row">${av(s,52)}<div class="grow"><b class="ell" style="font-size:16px">${esc(s.name)} ${s.verified?badge(15):""}</b><div class="note">${esc(s.city)} · ${membersOf(s.id,"allievo").length} allievi</div></div></div></div>
   <div class="sec">${isStaff(u)?"Prossimi appuntamenti":"Le tue prossime guide"}</div>
-  ${up.length?`<div class="glass list">${up.slice(0,5).map(l=>`<div class="li click" data-l="${l.id}"><div class="av" style="width:40px;height:40px;border-radius:13px;font-size:18px;background:${l.type==="teoria"?"rgba(46,51,59,.1)":"rgba(255,214,10,.35)"}">${l.type==="teoria"?"📚":"🚗"}</div><div class="grow"><b class="ell">${l.type==="teoria"?"Teoria":isStaff(u)?esc(fullname(user(l.student))):"Guida"}</b><div class="s">${esc(rel(l))}</div></div></div>`).join("")}</div>`:`<div class="glass card note">Niente in programma.</div>`}
+  ${up.length?`<div class="glass list">${up.slice(0,5).map(l=>`<div class="li click" data-l="${l.id}"><div class="av" style="width:40px;height:40px;border-radius:13px;font-size:18px;background:${l.type==="teoria"?"rgba(46,51,59,.1)":"rgba(255,214,10,.35)"}">${l.type==="teoria"?"📚":"🚗"}</div><div class="grow"><b class="ell">${l.type==="teoria"?"Teoria":isStaff(u)?esc(lname(l)):"Guida"}</b><div class="s">${esc(rel(l))}</div></div></div>`).join("")}</div>`:`<div class="glass card note">Niente in programma.</div>`}
   ${u.role==="allievo"?`<div class="sec">Semaforo</div>${semaforo(u)}`:""}
   <p class="note" style="margin:22px 4px">Drivedar · prototipo · i dati restano su questo dispositivo</p>`;
 }
@@ -865,8 +865,8 @@ function stepSheet(target){
 function lessonRow(l,staff){
   const st=user(l.student);
   return `<div class="slot" data-l="${l.id}"><div class="t"><b>${l.time}</b><span>${staff?endTime(l):parse(l.date).getDate()+" "+MON[parse(l.date).getMonth()].slice(0,3)}</span></div>
-    <div class="lesson glass ${l.type} ${l.status}"><div class="top2"><b class="ell">${l.type==="teoria"?"Teoria"+(l.topic?" · "+esc(l.topic):""):staff?esc(fullname(st)):"Guida · patente "+esc(l.lic)}</b>${l.type==="guida"?`<span class="pay ${l.paid?"ok":"no"}" title="${l.paid?"Pagata":"Da pagare"}"></span>`:""}</div>
-    <div class="s ell">${l.type==="guida"?(staff?`Patente ${esc(l.lic)} · ${esc(user(l.instructor)?.first||"")}${st?.light?` · <span class="ldot ${st.light}"></span>`:""}`:"con "+esc(fullname(user(l.instructor)))):"Patente "+esc(l.lic||"tutte")} · ${l.dur} min${l.status==="fatta"?" · ✓ fatta":l.status==="assente"?" · assente":""}</div></div></div>`;
+    <div class="lesson glass ${l.type} ${l.status}"><div class="top2"><b class="ell">${l.type==="teoria"?"Teoria"+(l.topic?" · "+esc(l.topic):""):staff?esc(lname(l)):"Guida · patente "+esc(l.lic)}</b>${l.type==="guida"?`<span class="pay ${l.paid?"ok":"no"}" title="${l.paid?"Pagata":"Da pagare"}"></span>`:""}</div>
+    <div class="s ell">${l.type==="guida"?(staff?`Patente ${esc(l.lic)}${l.guest&&!l.student?" · senza app":""} · ${esc(user(l.instructor)?.first||"")}${st?.light?` · <span class="ldot ${st.light}"></span>`:""}`:"con "+esc(fullname(user(l.instructor)))):"Patente "+esc(l.lic||"tutte")} · ${l.dur} min${l.status==="fatta"?" · ✓ fatta":l.status==="assente"?" · assente":""}</div></div></div>`;
 }
 function studentAgenda(){
   const u=me();const all=myLessons(u).sort((a,b)=>startOf(a)-startOf(b));

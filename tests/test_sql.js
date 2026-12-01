@@ -80,6 +80,18 @@ const ids = (d, t) => d[t].map(x => x.id);
   r = await push(T2, [up('dd_lessons', { id: 'l4' + sfx, school_id: S1, student: A.id, type: 'guida', data: {} })]); ok(r.err.length === 1, 'un\'altra autoscuola non scrive nella tua agenda');
   d = await sync(B); ok(!d.dd_lessons.length, 'le guide non sono visibili ad altri');
   d = await sync(A); ok(d.dd_lessons.filter(l => l.student === A.id).length === 2, 'l\'allievo vede le sue guide');
+  // allievo senza app: guida con solo nome e telefono, visibile solo allo staff della sua autoscuola
+  const G1 = 'g1' + sfx;
+  r = await push(I, [up('dd_lessons', { id: G1, school_id: S1, student: null, instructor: I.id, type: 'guida', data: { date: day(tomorrow), time: hm(tomorrow), dur: 60, status: 'prog', paid: false, lic: 'B', guest: { n: 'Mario Rossi', p: '3331112222' } } })]);
+  ok(r.err.length === 0, 'lo staff fissa una guida per un allievo senza app');
+  let dg = await sync(I); ok(dg.dd_lessons.some(l => l.id === G1 && l.data.guest.n === 'Mario Rossi'), 'lo staff la rivede dopo la sincronizzazione');
+  dg = await sync(A); ok(!dg.dd_lessons.some(l => l.id === G1), 'gli allievi non vedono le guide degli allievi senza app');
+  dg = await sync(B); ok(!dg.dd_lessons.some(l => l.id === G1), 'nemmeno chi è di un\'altra autoscuola vede nome e telefono');
+  dg = await sync(T2); ok(!dg.dd_lessons.some(l => l.id === G1), 'né lo staff di un\'altra autoscuola');
+  r = await push(T2, [up('dd_lessons', { id: 'g2' + sfx, school_id: S1, student: null, type: 'guida', data: { guest: { n: 'Intruso' } } })]); ok(r.err.length === 1, 'un\'altra autoscuola non può scrivere guide nella tua agenda');
+  r = await push(A, [up('dd_lessons', { id: 'g3' + sfx, school_id: S1, student: null, type: 'guida', data: { guest: { n: 'Io' } } })]); ok(r.err.length === 1, 'un allievo non può fissare guide, nemmeno senza allievo');
+  r = await push(I, [up('dd_lessons', { id: G1, data: { date: day(tomorrow), time: hm(tomorrow), dur: 90, status: 'prog', paid: true, lic: 'B', guest: { n: 'Mario Rossi', p: '3331112222' } } })]); ok(r.err.length === 0, 'lo staff sposta e segna pagata la guida senza app');
+  r = await push(I, [{ t: 'dd_lessons', op: 'del', row: { id: G1 } }]); ok(r.err.length === 0, 'lo staff può eliminarla');
   r = await push(A, [up('dd_lessons', { id: L1, data: Object.assign({}, d.dd_lessons.find(l => l.id === L1).data, { paid: true }) })]); ok(r.err.length === 1, 'l\'allievo non può segnarsi "pagata"');
   r = await push(A, [up('dd_lessons', { id: L1, data: Object.assign({}, d.dd_lessons.find(l => l.id === L1).data, { status: 'disdetta', charged: true }) }),
     up('dd_lessons', { id: L2, data: Object.assign({}, d.dd_lessons.find(l => l.id === L2).data, { status: 'disdetta', charged: false }) })]);
