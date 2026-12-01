@@ -1,5 +1,5 @@
 /* ================= V3 · CORE ================= */
-const APP_DEF={theme:"classico",slogan:"La tua patente, prima di tutto",banner:"",visitorHours:2,subPrice:0,feat:{stories:true,friends:true,stickers:true}};
+const APP_DEF={theme:"auto",slogan:"La tua patente, prima di tutto",banner:"",visitorHours:2,subPrice:0,feat:{stories:true,friends:true,stickers:true}};
 function fixDb(){
   db.app=Object.assign({},APP_DEF,db.app||{});db.app.feat=Object.assign({},APP_DEF.feat,db.app.feat||{});
   ["friends","calls","accounts"].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
@@ -29,9 +29,15 @@ const THEMES={
   estate:{n:"Estate",bg:["#FFC24D","#FF8A00"],d:"#2E333B",dot:"#FFF3B0"},
   notte:{n:"Notte",bg:["#3A4250","#1C2027"],d:"#FFD60A",dot:"#fff",dash:"#2E333B"}
 };
+/* logo a tema: "auto" lo cambia da solo in base al periodo dell'anno */
+function seasonTheme(d){const m=d.getMonth()+1,g=d.getDate();
+  if(m===12||(m===1&&g<=6))return"natale";
+  if((m===6&&g>=15)||m===7||m===8||(m===9&&g<=15))return"estate";
+  return"classico"}
+function curTheme(){const t=db.app&&db.app.theme;return t&&t!=="auto"&&THEMES[t]?t:seasonTheme(new Date())}
 let _lg=0;
 logo=function(s=40,theme){
-  const t=THEMES[theme||db.app.theme]||THEMES.classico;const id="lg"+(++_lg);const small=s<34;
+  const t=THEMES[theme||curTheme()]||THEMES.classico;const id="lg"+(++_lg);const small=s<34;
   return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="Drivedar" style="flex:none;display:block"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.bg[0]}"/><stop offset="1" stop-color="${t.bg[1]}"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#${id})"/>${t.snow?'<g fill="#fff" opacity=".85"><circle cx="80" cy="16" r="2.4"/><circle cx="88" cy="30" r="1.6"/><circle cx="72" cy="84" r="2"/><circle cx="86" cy="70" r="1.5"/><circle cx="14" cy="12" r="1.5"/></g>':""}<path d="M24 20h22a30 30 0 0 1 0 60H24z" fill="${t.d}"/>${small?`<path d="M33 72V28h12a22 22 0 0 1 0 44" fill="none" stroke="${t.dash||"#fff"}" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>`:`<path d="M33 72V28h12a22 22 0 0 1 0 44" fill="none" stroke="${t.dash||"#fff"}" stroke-width="2.8" stroke-dasharray="6 5" stroke-linecap="round"/>`}<circle cx="45" cy="72" r="5.5" fill="${t.dot}"/></svg>`;
 };
 

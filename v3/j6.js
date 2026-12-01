@@ -16,7 +16,7 @@ function setTheme(p){try{localStorage.setItem(TM_KEY,p)}catch(e){}applyTheme();r
 /* ---------- logo: la strada a forma di D ---------- */
 const DROAD="M31 23H47A27 27 0 0 1 47 77H31Z";
 logo=function(s=40,theme){
-  const t=THEMES[theme||db.app.theme]||THEMES.classico;const id="lg"+(++_lg);const sm=s<34;
+  const t=THEMES[theme||curTheme()]||THEMES.classico;const id="lg"+(++_lg);const sm=s<34;
   return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="Drivedar" style="flex:none;display:block"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.bg[0]}"/><stop offset="1" stop-color="${t.bg[1]}"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#${id})"/>${t.snow?'<g fill="#fff" opacity=".85"><circle cx="82" cy="14" r="2.4"/><circle cx="90" cy="28" r="1.6"/><circle cx="80" cy="88" r="2"/><circle cx="12" cy="12" r="1.5"/></g>':""}<path d="${DROAD}" fill="none" stroke="${t.d}" stroke-width="${sm?17:15}" stroke-linejoin="round"/><path d="${DROAD}" fill="none" stroke="${t.dash||"#fff"}" stroke-width="${sm?3.4:2.4}" stroke-dasharray="${sm?"8 6":"5.5 4.5"}"/></svg>`;
 };
 

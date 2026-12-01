@@ -44,7 +44,7 @@ function consoleView(){
     $$("[data-blk]").forEach(b=>b.onclick=()=>{const u=user(b.dataset.blk);u.blocked=!u.blocked;save();consoleView()});return;
   }
   if(T==="look"){
-    conFrame(`<div class="cbox"><h3>Logo dell'app</h3><p class="note">Cambia in tutta l'app, per tutti.</p><div class="themes">${Object.entries(THEMES).map(([k,t])=>`<button class="${db.app.theme===k?"on":""}" data-th="${k}">${logo(72,k)}<span>${t.n}</span></button>`).join("")}</div></div>
+    conFrame(`<div class="cbox"><h3>Logo dell'app</h3><p class="note">Cambia in tutta l'app, per tutti.</p><div class="themes"><button class="${(db.app.theme||"auto")==="auto"?"on":""}" data-th="auto">${logo(72,curTheme())}<span>Automatico</span></button>${Object.entries(THEMES).map(([k,t])=>`<button class="${db.app.theme===k?"on":""}" data-th="${k}">${logo(72,k)}<span>${t.n}</span></button>`).join("")}</div><p class="note" style="margin-top:8px">Automatico: da solo Natale dall'1 dicembre al 6 gennaio, Estate dal 15 giugno al 15 settembre, negli altri periodi Classico.</p></div>
       <div class="cbox"><h3>Slogan</h3><div class="field"><input id="sl" value="${esc(db.app.slogan)}"></div><button class="btn y" id="sls">Salva</button></div>`);
     $$("[data-th]").forEach(b=>b.onclick=()=>{db.app.theme=b.dataset.th;save();consoleView()});
     $("#sls").onclick=()=>{db.app.slogan=$("#sl").value.trim()||APP_DEF.slogan;save();toast("Slogan salvato")};return;
