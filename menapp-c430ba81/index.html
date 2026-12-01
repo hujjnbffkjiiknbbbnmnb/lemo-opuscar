@@ -78,7 +78,7 @@ a{color:var(--p)}
 .docs{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .docs .dh{display:flex;gap:6px;align-items:center;width:100%;font-size:13px}
 .dfile{display:flex;align-items:center;gap:2px}
-.chip{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer;color:var(--p)}
+.dchip{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer;color:var(--p)}
 .docimg{width:100%;max-height:70vh;object-fit:contain;border-radius:12px;margin-top:12px;background:#000}
 .lock{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#0B3A47,#0F4C5C 60%,#16697D)}
 .lock.show{display:flex}
@@ -86,6 +86,15 @@ a{color:var(--p)}
 .lockc .lb{display:flex;justify-content:center}.lockc h2{margin:0;font-size:22px;display:block}.lockc p{margin:0;color:#5B7077;font-size:14px}
 .lockc .err{color:#C0392B;font-size:13.5px;min-height:18px}
 .lockc .link{color:#0F4C5C}
+.dchip+.dchip{margin-left:0}
+details.card>summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;align-items:center;gap:8px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary:after{content:"›";margin-left:auto;transition:transform .2s}details[open].card>summary:after{transform:rotate(90deg)}
+details.more{grid-column:1/-1}details.more>summary{cursor:pointer;color:var(--p);font-weight:600;padding:6px 0}
+.alr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card2);margin-bottom:8px}
+.alr input[type=checkbox]{width:22px;height:22px;accent-color:#0F4C5C}
+.alr select,.alr input[type=number],.alr input[type=time]{border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;background:var(--card2);color:var(--ink);min-height:40px}
+.alr input[type=number]{width:64px}
 .top{display:none}
 .bnav{display:none}
 main{margin-left:248px;padding:28px clamp(18px,3vw,40px) 60px;max-width:1340px}
@@ -372,9 +381,10 @@ keys:'Le chiavi vi aspettano nella cassetta di sicurezza accanto all’ingresso:
 keysEn:'Your keys are in the lockbox next to the entrance: we will send you the code on your arrival day.',
 extra:'🚗 Parcheggio privato interno, incluso nel prezzo.\n🏖 Il Lido Signorino è a circa 500 metri.',
 extraEn:'🚗 Private on-site parking, included in the price.\n🏖 Lido Signorino beach is about 500 metres away.',
-checklist:CHECK.slice(),fee:{Booking:15,Airbnb:15,Diretto:0}}}
+checklist:CHECK.slice(),fee:{Booking:15,Airbnb:15,Diretto:0},alerts:[{id:'a7',on:true,ref:'in',days:7,time:'09:00'},{id:'a1',on:true,ref:'in',days:1,time:'09:00'},{id:'o0',on:true,ref:'out',days:0,time:'08:00'}]}}
 const P0=o=>Object.assign({tipo:'16',cognome:'',nome:'',sesso:'',nascita:'',natoIt:true,comune:'',prov:'',stato:'100000100',citt:'100000100',doc:'IDENT',num:'',ril:''},o);
 function normB(b){return Object.assign({guests:2,phone:'',lang:'it',channel:'Diretto',kind:'famiglia',total:0,deposit:0,paid:false,docs:'da_inviare',taxPaid:false,taxRemitted:false,notes:'',people:[],rem:{}},b)}
+function emptyData(){const d=demoData();d.bookings=[];d.tasks={};d.issues=[];d.archive={};d.social={};d.demo=false;return d}
 function demoData(){const t=TD(),y=new Date().getFullYear(),s=defSettings();
  const past=(m,d)=>iso(new Date(y,m,d));
  const b=[
@@ -392,10 +402,10 @@ function demoData(){const t=TD(),y=new Date().getFullYear(),s=defSettings();
  const issues=[{id:uid(),text:'Il rubinetto della doccia in Camera 2 gocciola',type:'guasto',pri:'alta',done:false,date:t},{id:uid(),text:'Capsule caffè e bustine di tè per i kit benvenuto',type:'acquisto',pri:'media',done:false,date:t},{id:uid(),text:'Lampadina esterna vicino al parcheggio',type:'guasto',pri:'media',done:false,date:add(t,-1)}];
  const social={};social[y]={6:4200,7:6100,8:2800,10:1500};
  return{v:2,settings:s,bookings:b,tasks,issues,archive:{},social,demo:true,updatedAt:0}}
-function hydrate(d){d.settings=Object.assign(defSettings(),d.settings||{});d.bookings=(d.bookings||[]).map(normB);d.lock=d.lock||null;d.tasks=d.tasks||{};d.issues=d.issues||[];d.archive=d.archive||{};d.social=d.social||{};d.v=2;d.updatedAt=d.updatedAt||0;return d}
+function hydrate(d){d.settings=Object.assign(defSettings(),d.settings||{});d.bookings=(d.bookings||[]).map(normB);d.lock=d.lock||null;if(d.demo){d.bookings=[];d.tasks={};d.issues=[];d.archive={};d.social={};d.demo=false}d.tasks=d.tasks||{};d.issues=d.issues||[];d.archive=d.archive||{};d.social=d.social||{};d.v=2;d.updatedAt=d.updatedAt||0;return d}
 let st=null,canSave=true;
 try{st=JSON.parse(localStorage.getItem(KEY)||'null')||JSON.parse(localStorage.getItem(OLD)||'null')}catch(e){canSave=false}
-st=st&&st.settings?hydrate(st):demoData();
+st=st&&st.settings?hydrate(st):emptyData();
 const S=()=>st.settings;
 
 /* ================= sync cloud (db privato per utente) ================= */
@@ -480,14 +490,14 @@ function monthStats(y,m,list=st.bookings){const dn=new Date(y,m+1,0).getDate(),f
  return{occ:n/((S().rooms.length||1)*dn),rev,n}}
 
 /* ================= UI shell ================= */
-const ui={tab:'home',cal:{y:new Date().getFullYear(),m:new Date().getMonth(),mode:'month',q:''},gf:'soon',lang:{},year:new Date().getFullYear(),chat:[],busy:false,ctl:null,undo:null};
-const NAV=[['home','Oggi','home'],['cal','Calendario','cal'],['guests','Ospiti','key'],['clean','Pulizie','broom'],['agent','Agente AI','spark']];
-const MORE=[['year','Anno','chart'],['social','Social','video'],['data','Impostazioni','gear']];
+const ui={tab:'cal',cal:{y:new Date().getFullYear(),m:new Date().getMonth(),mode:'month',q:''},gf:'soon',lang:{},year:new Date().getFullYear(),chat:[],busy:false,ctl:null,undo:null};
+const NAV=[['cal','Calendario','cal'],['guests','Ospiti','key'],['clean','Pulizie','broom'],['year','Conti','chart'],['data','Impostazioni','gear']];
+const MORE=[];
 const cloudTag=`<div class="foot" data-cloud><i class="dotc"></i><span>Salvato su questo dispositivo</span></div>`;
 function shell(){const A=alerts(),urg=A.filter(a=>a.lv===3).length,ds=sistemare().length;
- const badge=k=>k==='home'&&urg?`<span class="cnt">${urg}</span>`:k==='guests'&&ds?`<span class="cnt" style="background:var(--orange)">${ds}</span>`:'';
+ const badge=k=>k==='cal'&&urg?`<span class="cnt">${urg}</span>`:k==='guests'&&ds?`<span class="cnt" style="background:var(--orange)">${ds}</span>`:'';
  const nv=([k,l,i])=>`<button class="nv ${ui.tab===k?'on':''} ${k==='agent'?'ai':''}" data-a="tab" data-v="${k}">${ic(i)}<span>${l}</span>${badge(k)}</button>`;
- $('#side').innerHTML=`<div class="brand">${LOGO}<div>Men<b>App</b><small>${h(S().name)}</small></div></div>${NAV.map(nv).join('')}<div class="grp">Gestione</div>${MORE.map(nv).join('')}${st.lock?`<button class="nv" data-a="lock">${ic('lock')}<span>Blocca</span></button>`:''}<div style="margin-top:16px"><button class="btn pri" style="width:100%" data-a="new">${ic('plus')} Nuova prenotazione</button></div>${cloudTag}`;
+ $('#side').innerHTML=`<div class="brand">${LOGO}<div>Men<b>App</b><small>${h(S().name)}</small></div></div>${NAV.map(nv).join('')}${st.lock?`<button class="nv" data-a="lock">${ic('lock')}<span>Blocca</span></button>`:''}<div style="margin-top:16px"><button class="btn pri" style="width:100%" data-a="new">${ic('plus')} Nuova prenotazione</button></div>${cloudTag}`;
  $('#top').innerHTML=`<div class="brand">${LOGO}<div>Men<b>App</b></div></div><span class="sp"></span>${MORE.map(([k,l,i])=>`<button class="ib ${ui.tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${l}">${ic(i)}</button>`).join('')}${st.lock?`<button class="ib" data-a="lock" aria-label="Blocca">${ic('lock')}</button>`:''}<button class="ib" style="background:var(--pS);color:#fff;border:0" data-a="new" aria-label="Nuova prenotazione">${ic('plus')}</button>`;
  $('#bnav').innerHTML=NAV.map(nv).join('').replace('Agente AI','Agente');
  setCloud(cloud.status)}
@@ -543,7 +553,7 @@ function planGrid(days){const t=TD(),f=days[0],l=add(days[days.length-1],1),n=da
 
 /* ================= CALENDARIO ================= */
 function vCal(){const c=ui.cal,{y,m}=c;
- const head=`${demoBar()}<div class="bar2"><h1 class="sp">Calendario</h1><div class="seg">${[['month','Mese'],['plan','Planning'],['list','Lista']].map(([k,l])=>`<button class="${c.mode===k?'on':''}" data-a="cmode" data-v="${k}">${l}</button>`).join('')}</div></div>
+ const head=`${todayStrip()}${calBanner()}${emptyHint()}<div class="bar2"><h1 class="sp">Calendario</h1><div class="seg">${[['month','Mese'],['plan','Planning'],['list','Lista']].map(([k,l])=>`<button class="${c.mode===k?'on':''}" data-a="cmode" data-v="${k}">${l}</button>`).join('')}</div></div>
  ${c.mode!=='list'?`<div class="bar2"><button class="btn sm" data-a="mv" data-v="-1" aria-label="Mese precedente">‹</button><div class="mt">${MESI[m]} ${y}</div><button class="btn sm" data-a="mv" data-v="1" aria-label="Mese successivo">›</button><button class="btn sm" data-a="mv" data-v="0">Oggi</button><span class="sp"></span><span class="mut hide-m">Occupazione ${Math.round(monthStats(y,m).occ*100)}% · ${eur(monthStats(y,m).rev)}</span></div>`:''}`;
  const leg=`<div class="legend">${['confermata','attesa','checkin','pulizie'].map(k=>`<span class="pill" style="--c:${STA[k][1]}">${STA[k][0]}</span>`).join('')}</div>`;
  if(c.mode==='plan'){const dn=new Date(y,m+1,0).getDate();return head+`<section class="card">${planGrid([...Array(dn)].map((_,i)=>iso(new Date(y,m,i+1))))}${leg}</section>`}
@@ -559,7 +569,16 @@ function vCal(){const c=ui.cal,{y,m}=c;
  for(let d=1;d<=dn;d++){const ds=iso(new Date(y,m,d));
   const occ=st.bookings.filter(b=>b.checkin<=ds&&ds<b.checkout).sort((a,b)=>ridx(a.room)-ridx(b.room)),co=st.bookings.filter(b=>b.checkout===ds);
   g+=`<div class="day ${ds===t?'td':''}" data-a="new" data-d="${ds}" role="button" tabindex="0" aria-label="${d} ${MESI[m]}"><div class="num">${d}</div>${occ.map(b=>`<button class="chip" style="--c:${col(b)}" data-a="open" data-id="${b.id}">${b.checkin===ds?'→ ':''}${ridx(b.room)+1} · ${h(sur(b.guest))}</button>`).join('')}${co.map(b=>`<button class="chip co" data-a="open" data-id="${b.id}">← ${ridx(b.room)+1} · out ${h(S().outTime)}</button>`).join('')}</div>`}
- return head+`<section class="card"><div class="month">${g}</div>${leg}<p class="mut" style="margin:10px 0 0">Tocca un giorno libero per aggiungere una prenotazione, o una barra per aprire la scheda. Il numero è la camera.</p></section>`}
+ return head+`<section class="card"><div class="month">${g}</div>${leg}<p class="mut" style="margin:10px 0 0">Tocca un giorno libero per aggiungere una prenotazione, o una barra per aprire la scheda. Il numero è la camera.</p></section>
+ ${(()=>{const nx=st.bookings.filter(b=>b.checkout>=t).sort((a,b)=>a.checkin<b.checkin?-1:1).slice(0,6);return nx.length?`<h2 style="margin-top:18px">Prossime prenotazioni</h2><div class="lst">${nx.map(bkRow).join('')}</div>`:''})()}`}
+function todayStrip(){const t=TD(),B=st.bookings,s=S();
+ const ev=[...B.filter(b=>b.checkin===t).map(b=>['Arriva oggi',b,'dalle '+s.inTime]),...B.filter(b=>b.checkout===t).map(b=>['Parte oggi',b,'entro le '+s.outTime])];
+ const A=alerts().slice(0,4);if(!ev.length&&!A.length)return'';
+ return `<section class="card" style="margin-bottom:14px"><h2>${ic('bell')} Oggi</h2>${ev.map(([l,b,w])=>`<button class="al" data-a="open" data-id="${b.id}"><span class="lv" style="--c:var(--blue)"></span><div><b>${l}: ${h(b.guest)}</b><span>${h(room(b.room).name)} · ${b.guests} ospiti · ${w}</span></div></button>`).join('')}${A.length?`<div class="sec">Da fare</div>${A.map(alRow).join('')}`:''}</section>`}
+const calKey=b=>[b.guest,b.room,b.checkin,b.checkout,b.guests,b.phone].join('|')+'|'+(S().alerts||[]).filter(a=>a.on).map(a=>a.ref+a.days+a.time).join(',');
+function calBanner(){const n=st.bookings.filter(b=>b.checkout>=TD()&&b.calKey!==calKey(b)).length;if(!n||!(S().alerts||[]).some(a=>a.on))return'';
+ return `<div class="demo">${ic('bell',20)}<div class="sp"><b>${n} ${n===1?'prenotazione non è':'prenotazioni non sono'}</b> ancora nel calendario del telefono: senza, non ti arrivano le notifiche.</div><button class="btn sm gold" data-a="ics">Metti nel calendario</button></div>`}
+const emptyHint=()=>st.bookings.length?'':`<section class="card" style="margin-bottom:14px"><h2>Inizia da qui</h2><p class="mut" style="margin:0 0 12px">Non hai ancora prenotazioni. Tocca un giorno sul calendario, oppure il tasto qui sotto, e scrivi il nome dell’ospite e le date: bastano 10 secondi.</p><button class="btn pri" data-a="new">${ic('plus')} Nuova prenotazione</button></section>`;
 const bkRow=b=>`<button class="bk" style="--c:${col(b)}" data-a="open" data-id="${b.id}"><div><b>${h(b.guest)}</b><small>${fd(b.checkin)} → ${fd(b.checkout)} · ${nights(b)} notti</small></div><div class="hm"><b>${h(room(b.room).name)}</b><small>${b.guests} ospiti · ${h(b.channel)}</small></div><div class="hm">${pill(b)}</div><div class="amt">${eur(b.total)}<small>${bal(b)>0?'da incassare '+eur(bal(b)):'saldato'}</small></div></button>`;
 
 /* ================= OSPITI ================= */
@@ -634,7 +653,7 @@ function openGuest(id){const b=st.bookings.find(x=>x.id===id);if(!b)return;const
   ${pf(i,'stato','Codice stato di nascita','text','inputmode="numeric" maxlength="9"')}${pf(i,'citt','Codice cittadinanza','text','inputmode="numeric" maxlength="9"')}
   ${['16','17','18'].includes(p.tipo)?`${sel(i,'doc','Documento',DOCS)}${pf(i,'num','Numero documento','text','maxlength="20"')}${pf(i,'ril','Codice luogo di rilascio','text','inputmode="numeric" maxlength="9"')}`:''}</div>
   ${errs[i].length?`<p class="mut" style="margin:8px 0 0">Manca: ${errs[i].join(', ')}</p>`:''}
-  <div class="docs"><div class="dh">${ic('lock',16)}<b>Foto del documento</b>${(p.files||[]).length?'':'<span class="mut">nessuna caricata</span>'}</div>${(p.files||[]).map((f,j)=>`<div class="dfile"><button class="chip" data-a="dview" data-id="${b.id}" data-i="${i}" data-j="${j}">${h(f.name)}</button><button class="x" data-a="ddel" data-id="${b.id}" data-i="${i}" data-j="${j}" aria-label="Elimina documento">✕</button></div>`).join('')}${st.lock?`<label class="btn sm"><input type="file" accept="image/*" hidden data-a="dup" data-id="${b.id}" data-i="${i}">${ic('plus')} Carica foto</label>`:`<button class="btn sm" data-a="tab" data-v="data">${ic('lock',16)} Imposta la password per caricare</button>`}</div></div>`).join('')}
+  <div class="docs"><div class="dh">${ic('lock',16)}<b>Foto del documento</b>${(p.files||[]).length?'':'<span class="mut">nessuna caricata</span>'}</div>${(p.files||[]).map((f,j)=>`<div class="dfile"><button class="dchip" data-a="dview" data-id="${b.id}" data-i="${i}" data-j="${j}">${h(f.name)}</button><button class="x" data-a="ddel" data-id="${b.id}" data-i="${i}" data-j="${j}" aria-label="Elimina documento">✕</button></div>`).join('')}${st.lock?`<label class="btn sm"><input type="file" accept="image/*" hidden data-a="dup" data-id="${b.id}" data-i="${i}">${ic('plus')} Carica foto</label>`:`<button class="btn sm" data-a="tab" data-v="data">${ic('lock',16)} Imposta la password per caricare</button>`}</div></div>`).join('')}
  <div class="row" style="margin-top:10px"><button class="btn sm" data-a="padd" data-id="${b.id}">${ic('plus')} Aggiungi persona</button>${filesOf(b).length?`<button class="btn sm dan" data-a="ddelall" data-id="${b.id}">Elimina tutti i documenti</button>`:''}<span class="sp"></span><button class="btn sm pri" data-a="sched1" data-id="${b.id}" ${k.length?'':'disabled'}>${ic('doc')} Prepara schedina</button></div>
  <p class="mut" style="margin-top:8px">I codici di comuni e stati sono quelli delle tabelle ufficiali Alloggiati Web (Italia: 100000100). Il file si carica dal portale con “Invio file”: MenApp lo prepara, l’invio resta tuo. Le foto dei documenti sono cifrate: senza la tua password nessuno le apre. Dopo l’invio della schedina conviene cancellarle (verifica con il tuo consulente per quanto tenerle).</p>
  <div class="sec">Messaggi</div><div class="msgs">${[['remind','bell','Conferma'],['arrive','pin','Arrivo'],['welcome','pin','Benvenuto'],['self','key','Self check-in'],['out','out','Check-out']].map(([v,i,l])=>`<button class="btn" data-a="msg" data-id="${b.id}" data-v="${v}">${ic(i)}${l}</button>`).join('')}</div>
@@ -790,6 +809,7 @@ function vData(){const s=S();
  const ta=(k,l)=>`<label class="f">${l}<textarea data-a="set" data-k="${k}">${h(s[k])}</textarea></label>`;
  return `${demoBar()}<div class="hd"><div><h1>Impostazioni</h1><p class="sub">Si salva tutto da solo.</p></div></div>
  <div class="set">
+ ${notifCard()}
  <section class="card"><h2>La struttura</h2><div class="fg">
   ${fld('name','Nome struttura')}${fld('owner','Il tuo nome')}${fld('inTime','Orario check-in','time')}${fld('outTime','Orario check-out','time')}
   ${fld('taxRate','Tassa di soggiorno € a persona/notte','number','step="0.1" min="0"')}${fld('taxMax','Notti massime tassabili','number','min="1"')}
@@ -799,34 +819,34 @@ function vData(){const s=S();
  <section class="card"><h2>Camere (fino a 10)</h2>${s.rooms.map((r,i)=>`<div class="row" style="margin-bottom:8px"><input class="in sp" data-a="rname" data-i="${i}" value="${h(r.name)}" aria-label="Nome camera ${i+1}"><button class="x" data-a="rdel" data-i="${i}" aria-label="Elimina camera">✕</button></div>`).join('')}
   ${s.rooms.length<10?'<button class="btn sm" data-a="radd">＋ Aggiungi camera</button>':''}
   <h2 style="margin-top:20px">Checklist pulizie</h2><label class="f">Una voce per riga (vale per i nuovi check-out)<textarea data-a="setck" style="min-height:200px">${h(s.checklist.join('\n'))}</textarea></label></section>
- <section class="card"><h2>Testi dei messaggi</h2><div class="g">${ta('keys','Istruzioni chiavi (IT)')}${ta('keysEn','Istruzioni chiavi (EN)')}${ta('extra','Info extra benvenuto (IT)')}${ta('extraEn','Info extra benvenuto (EN)')}</div></section>
+ <details class="card"><summary>Testi dei messaggi WhatsApp</summary><div style="margin-top:12px"><div class="g">${ta('keys','Istruzioni chiavi (IT)')}${ta('keysEn','Istruzioni chiavi (EN)')}${ta('extra','Info extra benvenuto (IT)')}${ta('extraEn','Info extra benvenuto (EN)')}</div></div></details>
  <section class="card"><h2>${ic('lock')} Password e documenti</h2>${st.lock?`<p class="mut" style="margin:0 0 10px">Password attiva. Le foto dei documenti vengono cifrate nel tuo telefono o computer prima del caricamento: senza la password nessuno può aprirle. L’app si blocca da sola dopo 5 minuti senza uso. <b>Se la dimentichi i documenti non si recuperano</b> (i dati delle prenotazioni sì).</p><label class="f">Nuova password (almeno 8 caratteri)<input type="password" id="pw1" autocomplete="new-password"></label><div class="row" style="margin-top:10px"><button class="btn" data-a="pwchange">Cambia password</button><button class="btn" data-a="lock">Blocca ora</button><button class="btn dan" data-a="pwoff">Disattiva</button></div>`:`<p class="mut" style="margin:0 0 10px">Con la password l’app si apre solo a chi la conosce e puoi caricare le foto dei documenti degli ospiti, cifrate. Scegli una password lunga e che non usi altrove: se la dimentichi i documenti non si recuperano.</p><div class="fg"><label class="f">Password (almeno 8 caratteri)<input type="password" id="pw1" autocomplete="new-password"></label><label class="f">Ripeti la password<input type="password" id="pw2" autocomplete="new-password"></label></div><div class="row" style="margin-top:10px"><button class="btn pri" data-a="pwon">Attiva password</button></div>`}</section>
- <section class="card"><h2>Notifiche sul telefono</h2><p class="mut" style="margin:0 0 8px">Un controllo automatico ogni mattina guarda gli arrivi e ti manda una notifica <b>7 giorni prima</b> e <b>il giorno prima</b> dell’arrivo di ogni ospite. Usa i dati che l’app salva nel tuo spazio, quindi con i dati demo non parte. Gli stessi avvisi li trovi in “Oggi”.</p></section>
+ <section class="card" hidden><h2>Notifiche sul telefono</h2><p class="mut" style="margin:0 0 8px">Un controllo automatico ogni mattina guarda gli arrivi e ti manda una notifica <b>7 giorni prima</b> e <b>il giorno prima</b> dell’arrivo di ogni ospite. Usa i dati che l’app salva nel tuo spazio, quindi con i dati demo non parte. Gli stessi avvisi li trovi in “Oggi”.</p></section>
  <section class="card"><h2>Dati e backup</h2><div class="row" data-cloud style="margin-bottom:12px"><i class="dotc"></i><span class="mut">Salvato su questo dispositivo</span></div>
   <p class="mut">${st.bookings.length} prenotazioni attive · ${Object.keys(st.archive).length} anni archiviati · ${st.issues.length} voci di manutenzione${st.demo?' · <b>modalità demo</b>':''}</p>
-  <div class="row" style="margin-bottom:16px"><button class="btn gold" data-a="clear">Svuota dati demo</button><button class="btn" data-a="redemo">Ricarica dati demo</button></div>
   <div class="row" style="margin-bottom:10px"><button class="btn" data-a="bcopy">${ic('copy')} Copia backup</button><button class="btn" data-a="bdl">Scarica backup</button><label class="btn">Importa file<input type="file" accept=".json,.txt" id="bfile" hidden></label></div>
   <textarea class="in" id="bimp" placeholder="Oppure incolla qui un backup…" aria-label="Backup da incollare"></textarea><button class="btn sm" style="margin-top:8px" data-a="bimp">Ripristina dal testo</button>
-  <p class="mut">I dati degli ospiti (anche i documenti) restano nel tuo spazio privato: li vedi solo tu, con il tuo account.</p></section></div>`}
+  <p class="mut">I dati restano su questo telefono: scarica ogni tanto un backup (non include le foto dei documenti, che restano solo qui).</p><p class="mut">MenApp v4 · 1 dicembre 2026</p></section></div>`}
 
 /* ================= prenotazione: modulo ================= */
 function bookForm(id,pre={}){const b=id?st.bookings.find(x=>x.id===id):null,t=TD();
- const v=b||{guest:'',guests:2,phone:'',lang:'it',channel:'Booking',room:pre.r||S().rooms[0]?.id,checkin:pre.d||t,checkout:add(pre.d||t,2),total:'',deposit:0,notes:''};
+ const v=b||{guest:'',guests:2,phone:'',lang:'it',channel:'Diretto',room:pre.r||S().rooms[0]?.id,checkin:pre.d||t,checkout:add(pre.d||t,2),total:'',deposit:0,notes:''};
  if(!b&&!pre.r){const fr=freeRooms(v.checkin,v.checkout);if(fr[0])v.room=fr[0].id}
  const opt=(a,s)=>a.map(([k,l])=>`<option value="${k}" ${k===s?'selected':''}>${l}</option>`).join('');
- modal(`<h3>${b?'Modifica prenotazione':'Nuova prenotazione'}</h3><p class="mut" style="margin-bottom:14px">Il controllo sovrapposizioni lavora in tempo reale.</p><form id="bf" class="fg" novalidate>
- <label class="f w">Nome ospite<input name="guest" required value="${h(v.guest)}" placeholder="Es. Giulia Bianchi" autocomplete="off"></label>
- <label class="f">Numero ospiti<input name="guests" type="number" min="1" max="20" value="${h(v.guests)}"></label>
- <label class="f">Telefono / WhatsApp<input name="phone" type="tel" value="${h(v.phone)}" placeholder="+39 …"></label>
- <label class="f">Canale<select name="channel">${opt([['Booking','Booking'],['Airbnb','Airbnb'],['Diretto','Diretto']],v.channel)}</select></label>
- <label class="f">Lingua messaggi<select name="lang">${opt([['it','Italiano'],['en','English']],v.lang)}</select></label>
- <label class="f">Data check-in<input name="checkin" type="date" value="${v.checkin}" required></label>
- <label class="f">Data check-out<input name="checkout" type="date" value="${v.checkout}" required></label>
- <label class="f w">Camera<select name="room">${opt(S().rooms.map(r=>[r.id,r.name]),v.room)}</select></label>
+ modal(`<h3>${b?'Modifica prenotazione':'Nuova prenotazione'}</h3><form id="bf" class="fg" novalidate>
+ <label class="f w">Nome ospite<input name="guest" required value="${h(v.guest)}" placeholder="Es. Giulia Bianchi" autocomplete="off" ${b?'':'autofocus'}></label>
+ <label class="f">Arrivo<input name="checkin" type="date" value="${v.checkin}" required></label>
+ <label class="f">Partenza<input name="checkout" type="date" value="${v.checkout}" required></label>
+ <label class="f">Camera<select name="room">${opt(S().rooms.map(r=>[r.id,r.name]),v.room)}</select></label>
+ <label class="f">Ospiti<input name="guests" type="number" min="1" max="20" value="${h(v.guests)}"></label>
  <div class="w" id="cbox"></div>
+ <label class="f w">Telefono WhatsApp<input name="phone" type="tel" value="${h(v.phone)}" placeholder="+39 …"></label>
  <label class="f">Prezzo totale €<input name="total" type="number" min="0" step="1" value="${h(v.total)}"></label>
  <label class="f">Acconto versato €<input name="deposit" type="number" min="0" step="1" value="${h(v.deposit)}"></label>
- <label class="f w">Note e richieste<textarea name="notes" placeholder="Orario di arrivo, letti, culla, allergie…">${h(v.notes)}</textarea></label>
+ <details class="more"><summary>Altro (canale, lingua, note)</summary><div class="fg" style="margin-top:8px">
+ <label class="f">Canale<select name="channel">${opt([['Booking','Booking'],['Airbnb','Airbnb'],['Diretto','Diretto']],v.channel)}</select></label>
+ <label class="f">Lingua messaggi<select name="lang">${opt([['it','Italiano'],['en','English']],v.lang)}</select></label>
+ <label class="f w">Note<textarea name="notes" placeholder="Orario di arrivo, letti, culla…">${h(v.notes)}</textarea></label></div></details>
  <div class="w row" style="margin-top:6px">${b?`<button type="button" class="btn dan" data-a="bdel" data-id="${b.id}">Elimina</button>`:''}<span class="sp"></span><button type="button" class="btn" data-a="close">Annulla</button><button class="btn pri" id="bsave">${b?'Salva':'Aggiungi prenotazione'}</button></div></form>`);
  const F=$('#bf');
  const chk=()=>{const ci=F.checkin.value,co=F.checkout.value,r=F.room.value,box=$('#cbox'),sv=$('#bsave');let bad=false,html='';
@@ -849,6 +869,38 @@ let modalCtx=null;
 function modal(html){$('#sheet').innerHTML=html;$('#mod').classList.add('show')}
 function closeModal(){$('#mod').classList.remove('show');modalCtx=null}
 function ask(text,yes,fn){modal(`<h3>${h(text)}</h3><div class="row" style="margin-top:16px"><span class="sp"></span><button class="btn" data-a="close">Annulla</button><button class="btn pri" id="yes">${h(yes)}</button></div>`);$('#yes').onclick=()=>{closeModal();fn()}}
+/* ===== notifiche: promemoria nel calendario del telefono (.ics) ===== */
+const icsEsc=t=>String(t||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+const icsFold=l=>{let o='';while(l.length>60){o+=l.slice(0,60)+'\r\n ';l=l.slice(60)}return o+l};
+const icsD=d=>d.replace(/-/g,'');
+const lt=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}00`;
+const stampNow=()=>new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+function icsWrap(events){return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MenApp//IT','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:MenApp',...events.flat(),'END:VCALENDAR'].map(icsFold).join('\r\n')+'\r\n'}
+function icsEvent(uid,lines,alarmText){const e=['BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+stampNow(),...lines];if(alarmText)e.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(alarmText),'TRIGGER:PT0M','END:VALARM');e.push('END:VEVENT');return e}
+function icsBuild(){const now=new Date(),t=TD(),ev=[];
+ for(const b of st.bookings.filter(x=>x.checkout>=t)){const r=room(b.room).name,debt=bal(b)>0?`\nDa incassare: ${eur(bal(b))} + tassa ${eur(tax(b))}`:'';
+  const info=`${b.guests} ospiti · ${r}${b.phone?'\nTel: '+b.phone:''}${debt}${b.notes?'\n'+b.notes:''}`;
+  ev.push(icsEvent(`menapp-${b.id}-stay@menapp`,[`DTSTART;VALUE=DATE:${icsD(b.checkin)}`,`DTEND;VALUE=DATE:${icsD(b.checkout)}`,'SUMMARY:'+icsEsc(`🛏 ${b.guest} · ${r}`),'DESCRIPTION:'+icsEsc(info).replace(/\\\\n/g,'\\n'),'TRANSP:TRANSPARENT']));
+  for(const a of (S().alerts||[]).filter(x=>x.on)){const base=a.ref==='in'?b.checkin:b.checkout,d=add(base,-(+a.days||0)),start=new Date(`${d}T${a.time||'09:00'}:00`);if(start<now)continue;
+   const end=new Date(start.getTime()+15*60000),when=a.days==0?'Oggi':a.days==1?'Domani':`Tra ${a.days} giorni`;
+   const sum=a.ref==='in'?`${when} arriva ${b.guest} · ${r} · ${b.guests} ospiti`:`${when} parte ${b.guest} · pulizie ${r}`;
+   ev.push(icsEvent(`menapp-${b.id}-${a.id}@menapp`,[`DTSTART:${lt(start)}`,`DTEND:${lt(end)}`,'SUMMARY:'+icsEsc('🔔 '+sum),'DESCRIPTION:'+icsEsc(a.ref==='in'?`Arrivo ${fd(b.checkin)} dalle ${S().inTime}`:`Check-out ${fd(b.checkout)} entro le ${S().outTime}`)+'\\n'+icsEsc(info).replace(/\\\\n/g,'\\n')],'🔔 '+sum))}}
+ return icsWrap(ev)}
+async function shareIcs(txt,name){const file=new File([txt],name,{type:'text/calendar'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'MenApp'});return true}}catch(e){if(e&&e.name==='AbortError')return false}
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return true}
+async function exportIcs(){const todo=st.bookings.filter(b=>b.checkout>=TD());if(!todo.length){toast('Nessuna prenotazione da mettere nel calendario');return}
+ if(!(S().alerts||[]).some(a=>a.on)){toast('Attiva almeno una notifica in Impostazioni');return}
+ if(await shareIcs(icsBuild(),'menapp-promemoria.ics')){todo.forEach(b=>b.calKey=calKey(b));persist();render();toast('Apri il file e scegli “Aggiungi tutto” nel Calendario')}}
+async function testIcs(){const s0=new Date(Date.now()+3*60000),e0=new Date(s0.getTime()+15*60000),t='🔔 Prova MenApp: questa notifica è arrivata';
+ await shareIcs(icsWrap([icsEvent('menapp-prova-'+Date.now()+'@menapp',[`DTSTART:${lt(s0)}`,`DTEND:${lt(e0)}`,'SUMMARY:'+icsEsc(t)],t)]),'menapp-prova.ics')&&toast('Aggiungila al Calendario: tra 3 minuti dovrebbe suonare')}
+const alLabel=a=>a.days==0?'Lo stesso giorno':a.days==1?'giorno prima':'giorni prima';
+function notifCard(){const L=S().alerts||[];
+ return `<section class="card"><h2>${ic('bell')} Notifiche</h2><p class="mut" style="margin:0 0 12px">Scegli quando vuoi essere avvisato. Poi tocca “Metti nel calendario”: il Calendario del telefono ti avvisa all’ora scelta, anche con l’app chiusa. Su iPhone, iPad e Mac con lo stesso iCloud arriva su tutti. Su Android l’avviso lo dà Google Calendar.</p>
+ ${L.map((a,i)=>`<div class="alr"><input type="checkbox" data-a="alset" data-i="${i}" data-k="on" ${a.on?'checked':''} aria-label="Attiva"><select data-a="alset" data-i="${i}" data-k="ref" aria-label="Rispetto a"><option value="in" ${a.ref==='in'?'selected':''}>Arrivo</option><option value="out" ${a.ref==='out'?'selected':''}>Partenza</option></select><input type="number" min="0" max="60" data-a="alset" data-i="${i}" data-k="days" value="${h(a.days)}" aria-label="Giorni"><span>${alLabel(a)}, alle</span><input type="time" data-a="alset" data-i="${i}" data-k="time" value="${h(a.time)}" aria-label="Ora"><span class="sp"></span><button class="x" data-a="aldel" data-i="${i}" aria-label="Elimina notifica">✕</button></div>`).join('')}
+ <div class="row" style="margin-top:6px"><button class="btn sm" data-a="aladd">${ic('plus')} Aggiungi notifica</button><span class="sp"></span></div>
+ <div class="row" style="margin-top:12px"><button class="btn pri" data-a="ics">${ic('bell')} Metti nel calendario</button><button class="btn" data-a="icstest">Prova (tra 3 minuti)</button></div>
+ <p class="mut" style="margin:10px 0 0">Dopo ogni nuova prenotazione o modifica ripeti “Metti nel calendario”: gli avvisi già inseriti si aggiornano. Se cancelli una prenotazione, tolgila anche dal Calendario del telefono.</p></section>`}
 /* ===== password e documenti cifrati (AES-GCM nel browser) ===== */
 const TE=new TextEncoder();
 const b64=u=>{let t='';for(let i=0;i<u.length;i+=0x8000)t+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(t)};
@@ -868,18 +920,19 @@ function startIdle(){clearTimeout(idleT);if(DK)idleT=setTimeout(lockNow,5*60*100
 function lockScreen(){const L=$('#lock'),on=!!(st.lock&&!DK);L.classList.toggle('show',on);if(on){L.querySelector('.lb').innerHTML=LOGO;if(!$('#lockpw').value)setTimeout(()=>$('#lockpw').focus(),50)}return on}
 $('#lockf').addEventListener('submit',async e=>{e.preventDefault();const i=$('#lockpw'),er=$('#lockerr');er.textContent='';if(!cryptoOk()){er.textContent='Questo browser non supporta la cifratura.';return}const ok=await unlock(i.value);i.value='';if(ok)render();else er.textContent='Password errata.'});
 const filesOf=b=>(b.people||[]).flatMap(p=>(p.files||[]).map(f=>f.id));
-async function dropAssets(ids){if(!ids.length)return 0;let A=null;try{A=window.claude?await claude.use('assets'):null}catch(e){}if(!A)return 0;let n=0;for(const id of ids){try{await A.delete(id);n++}catch(e){}}return n}
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('menapp_docs',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function idbOp(mode,fn){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})}
+async function dropAssets(ids){let n=0;for(const id of ids){try{await idbOp('readwrite',o=>o.delete(id));n++}catch(e){}}return n}
 async function shrink(file){const bm=await createImageBitmap(file),k=Math.min(1,1800/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return new Uint8Array(await blob.arrayBuffer())}
 async function addDoc(bid,pi,file){
  if(!DK){toast('Imposta prima la password in Impostazioni');return}
  if(!/^image\//.test(file.type)){toast('Carica una foto del documento (JPG o PNG)');return}
- let A=null;try{A=window.claude?await claude.use('assets'):null}catch(e){}
- if(!A){toast('Il caricamento dei file non è disponibile qui');return}
- toast('Cifro e carico il documento…');
- try{const bytes=await shrink(file),o=await seal(DK,bytes),blob=new Blob([JSON.stringify({v:1,mime:'image/jpeg',iv:o.iv,ct:o.ct})],{type:'application/json'}),r=await A.upload(blob);
-  const b=st.bookings.find(x=>x.id===bid),p=b.people[pi];p.files=p.files||[];p.files.push({id:r.id,name:'Documento '+(p.files.length+1),size:bytes.length,date:TD()});persist();openGuest(bid);toast('Documento salvato e cifrato ✓')}catch(e){toast('Caricamento non riuscito')}}
+ toast('Cifro e salvo il documento…');
+ try{const bytes=await shrink(file),o=await seal(DK,bytes),id='d'+uid()+Date.now().toString(36);
+  await idbOp('readwrite',st_=>st_.put(JSON.stringify({v:1,mime:'image/jpeg',iv:o.iv,ct:o.ct}),id));
+  const b=st.bookings.find(x=>x.id===bid),p=b.people[pi];p.files=p.files||[];p.files.push({id,name:'Documento '+(p.files.length+1),size:bytes.length,date:TD()});persist();openGuest(bid);toast('Documento salvato e cifrato ✓')}catch(e){toast('Salvataggio non riuscito')}}
 async function viewDoc(bid,pi,fi){const f=st.bookings.find(x=>x.id===bid).people[pi].files[fi];if(!DK||!f)return;toast('Apro il documento…');
- try{const r=await fetch('/_blob/'+f.id);if(!r.ok)throw 0;const o=await r.json(),bytes=await unseal(DK,o);
+ try{const txt=await idbOp('readonly',o=>o.get(f.id));if(!txt)throw 0;const o=JSON.parse(txt),bytes=await unseal(DK,o);
   const url=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(new Blob([bytes],{type:o.mime||'image/jpeg'}))});
   modalCtx=null;modal(`<div class="row"><h3 class="sp">${h(st.bookings.find(x=>x.id===bid).people[pi].nome||'Ospite')} · ${h(f.name)}</h3><button class="btn" data-a="back" data-id="${bid}">Chiudi</button></div><img class="docimg" alt="Documento" src="${url}">`)}catch(e){toast('Non riesco ad aprire il documento')}}
 function fixTipi(b){const k=b.people||[],g=b.kind==='gruppo';k.forEach((p,i)=>{p.tipo=k.length<2?'16':i===0?(g?'18':'17'):(g?'20':'19')})}
@@ -949,6 +1002,10 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  case'bimp':restore($('#bimp').value);break;
  case'archive':{const y=ui.year;ask(`Archiviare il ${y}? Le prenotazioni del ${y} escono da calendario e liste e restano consultabili qui.`,'Archivia',()=>{const L=st.bookings.filter(b=>P(b.checkin).getFullYear()===y&&b.checkout<=TD());st.archive[y]={closedAt:TD(),bookings:L};st.bookings=st.bookings.filter(b=>!L.includes(b));persist();render();toast(`Anno ${y} archiviato`)});break}
  case'ask':askAgent(v);break;
+ case'ics':exportIcs();break;
+ case'icstest':testIcs();break;
+ case'aladd':S().alerts.push({id:'a'+uid(),on:true,ref:'in',days:3,time:'09:00'});persist();render();break;
+ case'aldel':S().alerts.splice(+el.dataset.i,1);persist();render();break;
  case'stop':ui.ctl&&ui.ctl.abort();break;
  case'undo':try{st=hydrate(JSON.parse(ui.undo));ui.undo=null;persist();render();toast('Modifiche dell’agente annullate')}catch(_){}break}});
 document.addEventListener('change',e=>{const el=e.target,a=el.dataset.a;if(!a)return;
@@ -960,6 +1017,7 @@ document.addEventListener('change',e=>{const el=e.target,a=el.dataset.a;if(!a)re
  else if(a==='setck'){const L=el.value.split('\n').map(x=>x.trim()).filter(Boolean);if(L.length){S().checklist=L;persist();toast('Checklist aggiornata')}}
  else if(a==='year'){ui.year=+el.value;render()}
  else if(a==='soc'){const y=ui.year;st.social[y]=st.social[y]||{};if(el.value==='')delete st.social[y][el.dataset.m];else st.social[y][el.dataset.m]=+el.value;persist();render()}
+ else if(a==='alset'){const r=S().alerts[+el.dataset.i],k=el.dataset.k;if(!r)return;r[k]=k==='on'?el.checked:k==='days'?Math.max(0,Math.min(60,Math.round(+el.value)||0)):el.value;persist();render()}
  else if(a==='dup'){const f=el.files&&el.files[0];el.value='';if(f)addDoc(el.dataset.id,+el.dataset.i,f)}
  else if(a==='pf'){const sheetB=$('#sheet [data-a="padd"]');if(!sheetB)return;const b=st.bookings.find(x=>x.id===sheetB.dataset.id),p=b.people[+el.dataset.i],k=el.dataset.k;
   p[k]=k==='natoIt'?el.value==='true':(k==='prov'?el.value.toUpperCase():el.value);if(k==='natoIt'&&p.natoIt){p.stato=p.stato||'100000100'}
@@ -967,7 +1025,7 @@ document.addEventListener('change',e=>{const el=e.target,a=el.dataset.a;if(!a)re
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('day')&&!e.target.classList.contains('out')){e.preventDefault();bookForm(null,{d:e.target.dataset.d})}});
 $('#mod').addEventListener('click',e=>{if(e.target.id==='mod')closeModal()});
 
-ensureTasks();render();initCloud();
+ensureTasks();persist();render();initCloud();
 try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 }
 </script>
