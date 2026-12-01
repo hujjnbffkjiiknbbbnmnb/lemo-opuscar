@@ -5,7 +5,7 @@ const SECRET = 'test-secret-test-secret-test-secret-123';
 const pool = new Pool({ host: '/tmp/pg', port: 5433, user: 'postgres', database: 'sb', max: 20 });
 const PORT = +process.env.PORT || 54321; const STATIC = process.env.STATIC || '/home/claude/drivedar/out';
 const FILES = '/tmp/sbfiles'; fs.mkdirSync(FILES, { recursive: true });
-const refresh = new Map(); const signed = new Map(); const factors = new Map(); let LOG = [];
+let AUTOCONFIRM = false; const refresh = new Map(); const signed = new Map(); const factors = new Map(); let LOG = [];
 const tok = (u, aal = 'aal1') => {
   const exp = Math.floor(Date.now() / 1000) + 3600;
   const access_token = jwt.sign({ sub: u.id, email: u.email, role: 'authenticated', aal, amr: [{ method: aal === 'aal2' ? 'totp' : 'password', timestamp: Math.floor(Date.now() / 1000) }], session_id: 's' + u.id, exp }, SECRET);
@@ -33,6 +33,7 @@ http.createServer(async (req, res) => {
     const b = await body(req); const j = (() => { try { return JSON.parse(b.toString() || '{}') } catch (e) { return {} } })();
     LOG.push(req.method + ' ' + p);
     // ---- auth
+    if (p === '/test/autoconfirm') { AUTOCONFIRM = !!j.on; return send(res, 200, { ok: 1, on: AUTOCONFIRM }) }
     if (p === '/test/confirm') { await pool.query('update auth.users set email_confirmed_at=now() where lower(email)=lower($1)', [j.email]); return send(res, 200, { ok: 1 }) }
     if (p === '/test/log') { const l = LOG; LOG = []; return send(res, 200, l) }
     if (p === '/auth/v1/signup') {
@@ -40,6 +41,7 @@ http.createServer(async (req, res) => {
       const ex = (await pool.query('select * from auth.users where lower(email)=lower($1)', [j.email])).rows[0];
       if (ex) return send(res, 200, userJson(ex)); // come Supabase: non rivela se esiste
       const r = await pool.query("insert into auth.users(email,encrypted_password,raw_user_meta_data) values (lower($1),$2,$3) returning *", [j.email, crypto.createHash('sha256').update(j.password).digest('hex'), j.data || {}]);
+      if (AUTOCONFIRM) { await pool.query('update auth.users set email_confirmed_at=now() where id=$1', [r.rows[0].id]); const u2 = await getUser(r.rows[0].id); return send(res, 200, tok(u2)); }
       return send(res, 200, userJson(r.rows[0]));
     }
     if (p === '/auth/v1/token') {

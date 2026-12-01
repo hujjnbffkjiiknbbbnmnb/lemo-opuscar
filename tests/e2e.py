@@ -166,6 +166,7 @@ with sync_playwright() as p:
     ok(psql(f"select verified from dd_schools where id='{sid}'") == "t", "spunta blu data dal Management")
     T.wait_for_timeout(13000); ok(js(T, "mySchool().verified") == True, "il titolare vede la spunta blu"); js(T, "go('school')"); T.wait_for_timeout(600); snap(T, "17_spunta")
     print("Management non collegato: avviso")
+    psql("update dd_app set data=data-'theme' where id='app'")
     M2 = br.new_context(viewport={"width": 1280, "height": 900}).new_page(); M2.errs = []; M2.on("pageerror", lambda e: M2.errs.append(str(e))); M2.goto(MG); M2.wait_for_timeout(1500)
     M2.fill("#p1", "Il-mare-di-Mozia-alle-7!"); M2.fill("#p2", "Il-mare-di-Mozia-alle-7!"); M2.click("#pg"); M2.wait_for_timeout(9000)
     sec2 = M2.eval_on_selector(".lk-key code", "e=>e.textContent") if M2.query_selector(".lk-key code") else M2.eval_on_selector("a[href^='otpauth']", "a=>new URL(a.href).searchParams.get('secret')")
