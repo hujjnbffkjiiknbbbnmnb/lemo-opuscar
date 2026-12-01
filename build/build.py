@@ -4,7 +4,7 @@ Uso:  python3 build/build.py [cartella_sito]        (dalla cartella dei sorgenti
       SB_URL=... SB_KEY=... per un server diverso (i test usano un server finto)."""
 import re, base64, io, json, os, sys
 from PIL import Image
-SB_URL = os.environ.get("SB_URL", "https://tvcqtfargaazugnekxty.supabase.co")
+SB_URL = os.environ.get("SB_URL", "https://zukyunsdujbohfitiocg.supabase.co")
 SB_KEY = os.environ.get("SB_KEY", "sb_publishable_kwRar7n6xyJJ3LGWL6Wz9A_VL39Tttr")
 SITE = sys.argv[1] if len(sys.argv) > 1 else None
 s0 = open('index.html').read()
