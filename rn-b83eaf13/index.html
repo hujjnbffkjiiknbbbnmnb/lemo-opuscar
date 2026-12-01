@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>RivaNet</title>
+<meta name="theme-color" content="#0A0E26">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RivaNet">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+/* VOICE: la casa madre, sobria e sicura di sé: poche parole, le app parlano da sole
+   IDEA: la schermata home di un gruppo di aziende, come un telefono personale
+   PICTURE: i loghi delle app, grandi, su notte blu con un'orbita d'oro
+   COLOUR and TYPE: blu notte, bianco, oro; caratteri di sistema
+   LAYOUT: intestazione, griglia di icone, poi le app una sotto l'altra con lo stato */
+:root{--bg:#070A1F;--bg2:#0E1538;--ink:#F4F5FB;--muted:#A3AAC8;--faint:#6B7399;--line:rgba(255,255,255,.09);--gold:#E9C67A;--card:rgba(255,255,255,.05);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 520px at 10% -10%,#1E2C78 0%,transparent 60%),radial-gradient(700px 500px at 110% 20%,rgba(201,151,63,.22) 0%,transparent 60%),linear-gradient(180deg,var(--bg),#05071A)}
+.wrap{max-width:620px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+header img{width:56px;height:56px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+header h1{margin:0;font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1}
+header p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.hello{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.home{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 12px;margin-bottom:30px}
+.home a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;text-align:center}
+.home img{width:76px;height:76px;border-radius:19px;box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.06)}
+.home a:active img{transform:scale(.94)}
+.sec{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 4px 10px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-bottom:22px;overflow:hidden}
+.app{display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}
+.app:first-child{border-top:0}
+.app img{width:48px;height:48px;border-radius:13px;flex:none}
+.app .t{flex:1;min-width:0}
+.app b{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.app small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.tag{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:4px 9px;white-space:nowrap}
+.live{background:rgba(90,211,148,.14);color:#6FE0A4}.test{background:rgba(255,196,77,.14);color:#FFCF6B}.new{background:rgba(233,198,122,.16);color:var(--gold)}.lab{background:rgba(255,255,255,.08);color:var(--muted)}
+.note{color:var(--faint);font-size:12px;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header><img src="icon-192.png" alt=""><div><h1>RivaNet</h1><p>Le app di Riccardo Valenti</p></div></header>
+ <p class="hello" id="hello">Buongiorno</p>
+ <nav class="home" aria-label="App">
+  <a href="../drivedar/"><img src="../drivedar/icon-192.png" alt="">Drivedar</a>
+  <a href="../m-69136f9e/"><img src="../m-69136f9e/icon-192.png" alt="">Management</a>
+  <a href="../spogliatoio/"><img src="../spogliatoio/icon-192.png" alt="">Spogliatoio</a>
+  <a href="../menapp-c430ba81/"><img src="../menapp-c430ba81/icon-192.png" alt="">MenApp</a>
+  <a href="https://claude.ai/artifact/9Ca7wyW7uNtc6MBaYkXQu5" target="_blank" rel="noopener"><img src="img/deadlineradar.png" alt="">DeadlineRadar</a>
+  <a href="https://claude.ai/artifact/R34JZVp4qxvvfyU2PkvtDB" target="_blank" rel="noopener"><img src="img/mozia.png" alt="">Mozia</a>
+ </nav>
+
+ <div class="sec">Le aziende</div>
+ <div class="list">
+  <a class="app" href="../drivedar/"><img src="../drivedar/icon-192.png" alt=""><span class="t"><b>Drivedar</b><small>L'app dell'autoscuola per allievi e istruttori: guide, messaggi, esami.</small></span><span class="tag test">In prova</span></a>
+  <a class="app" href="../m-69136f9e/"><img src="../m-69136f9e/icon-192.png" alt=""><span class="t"><b>Drivedar Management</b><small>Il pannello privato per gestire la scuola.</small></span><span class="tag test">In prova</span></a>
+  <a class="app" href="../spogliatoio/"><img src="../spogliatoio/icon-192.png" alt=""><span class="t"><b>Spogliatoio</b><small>La lega di fantacalcio: formazioni confermate, multe, bacheca, albo d'oro.</small></span><span class="tag new">Nuova</span></a>
+  <a class="app" href="../menapp-c430ba81/"><img src="../menapp-c430ba81/icon-192.png" alt=""><span class="t"><b>MenApp</b><small>Il gestionale della casa vacanze.</small></span><span class="tag live">In uso</span></a>
+ </div>
+
+ <div class="sec">Nel laboratorio</div>
+ <div class="list">
+  <a class="app" href="https://claude.ai/artifact/9Ca7wyW7uNtc6MBaYkXQu5" target="_blank" rel="noopener"><img src="img/deadlineradar.png" alt=""><span class="t"><b>DeadlineRadar</b><small>Tutte le scadenze su un radar: le più vicine in rosso.</small></span><span class="tag lab">Finita</span></a>
+  <a class="app" href="https://claude.ai/artifact/R34JZVp4qxvvfyU2PkvtDB" target="_blank" rel="noopener"><img src="img/mozia.png" alt=""><span class="t"><b>Il Mistero di Mozia</b><small>Un reperto sparito, sei sospettati: il giallo archeologico.</small></span><span class="tag lab">Da finire</span></a>
+ </div>
+ <p class="note">Pagina privata: non è collegata da nessuna parte e i motori di ricerca non la mostrano.</p>
+</div>
+<script>
+const h=new Date().getHours();document.getElementById("hello").textContent=h<5?"Buonanotte, Riccardo":h<13?"Buongiorno, Riccardo":h<18?"Buon pomeriggio, Riccardo":"Buonasera, Riccardo";
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
