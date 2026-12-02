@@ -3628,7 +3628,7 @@ const knownList=()=>{try{return JSON.parse(localStorage.getItem("dd_known")||"[]
 const errIt=e=>{const m=(e&&(e.code||e.message)||"")+"";
   if(/invalid_credentials|Invalid login/i.test(m))return"Email o password sbagliate. Tocca l'occhio 👁 per vedere cosa scrivi; se non la ricordi usa «Password dimenticata?».";
   if(/email_not_confirmed|not confirmed/i.test(m))return"Prima conferma l'email: apri il link che ti abbiamo mandato.";
-  if(/weak_password|at least/i.test(m))return"Password troppo debole: almeno 8 caratteri, con lettere e numeri.";
+  if(/weak_password|at least/i.test(m))return"Password troppo corta: scrivine almeno 6 caratteri.";
   if(/rate|too many|429|over_email_send/i.test(m))return"Troppi tentativi: riprova tra qualche minuto.";
   if(/not authorized|address/i.test(m))return"Il server non può ancora mandare email a questo indirizzo: va attivato l'invio email (SMTP).";
   if(/fetch|network|Failed/i.test(m))return"Nessuna connessione. Controlla internet e riprova.";
@@ -3639,7 +3639,7 @@ const errIt=e=>{const m=(e&&(e.code||e.message)||"")+"";
   if(/already registered|exists/i.test(m))return"Esiste già un account con questa email: premi Accedi.";
   return"Qualcosa non ha funzionato. Dettaglio dal server: "+(((e&&e.message)||m)+"").slice(0,160)+((e&&e.status)?" ("+e.status+")":"");};
 const busyBtn=(b,t)=>{if(!b)return()=>{};const o=b.innerHTML;b.disabled=true;b.innerHTML=`<span class="lk-spin"></span> ${t}`;return()=>{b.disabled=false;b.innerHTML=o}};
-const goodPw=p=>p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p);
+const goodPw=p=>p.length>=6;
 
 if(!MGMT){
 const _authV9=authView;
@@ -3681,9 +3681,9 @@ authView=function(){
   }
   if(step==="newpw"){
     authFrame(`<div class="h">Nuova password</div><p class="hs">Scegli la nuova password del tuo account.</p>
-      <div class="field"><label>Nuova password</label><input id="p1" type="password" autocomplete="new-password" placeholder="Almeno 8 caratteri, lettere e numeri"></div>
+      <div class="field"><label>Nuova password</label><input id="p1" type="password" autocomplete="new-password" placeholder="Almeno 6 caratteri"></div>
       <div class="err" id="er"></div><button class="btn d full" id="go">Salva</button>`);
-    $("#go").onclick=async()=>{const p=$("#p1").value;if(!goodPw(p))return $("#er").textContent="Almeno 8 caratteri, con lettere e numeri.";
+    $("#go").onclick=async()=>{const p=$("#p1").value;if(!goodPw(p))return $("#er").textContent="Almeno 6 caratteri.";
       const done=busyBtn($("#go"),"Salvo…");const {error}=await SB.auth.updateUser({password:p});done();if(error)return $("#er").textContent=errIt(error);
       toast("Password cambiata");const {data}=await SB.auth.getUser();R={};SBX.connecting=true;authView();await afterLogin(data.user);SBX.connecting=false;go("home")};return;
   }
@@ -3698,7 +3698,7 @@ authView=function(){
     const st=R.role==="allievo",staff=!["allievo","ospite"].includes(R.role);
     const f=$("#li");if(f){f.type="email";f.inputMode="email";f.autocapitalize="off";f.placeholder="nome@email.it";const lb=f.closest(".field").querySelector("label");if(lb)lb.textContent="Email";
       f.closest(".field").insertAdjacentHTML("afterend",`<div class="field"><label>Telefono ${staff?"":"(facoltativo: lo vede solo la tua autoscuola)"}</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" value="${esc(R.ph||"")}" placeholder="333 123 4567"></div>`)}
-    const pw=$("#pw");if(pw)pw.placeholder="Almeno 8 caratteri, lettere e numeri";
+    const pw=$("#pw");if(pw)pw.placeholder="Almeno 6 caratteri";
     const note=$(".panel .note:last-child");if(note&&/facoltativa/.test(note.textContent))note.innerHTML="La foto profilo è facoltativa. I tuoi dati restano sul server di Drivedar: li vedono solo le persone giuste.";
     const keep=()=>{R.fn=$("#fn").value;R.ln=$("#ln").value;R.li=$("#li").value;R.ph=$("#ph").value};
     $$("#lc .chip").forEach(b=>b.onclick=()=>{keep();R.lic=b.dataset.l;authView()});
@@ -3708,7 +3708,7 @@ authView=function(){
       if(!fn||!ln)return er.textContent="Scrivi nome e cognome.";
       if(!/^\S+@\S+\.\S+$/.test(email))return er.textContent="Scrivi un'email valida: serve per confermare l'account.";
       if(ph&&!/^\+?\d{8,13}$/.test(ph))return er.textContent="Il numero di telefono non sembra giusto.";
-      if(!goodPw(pwv))return er.textContent="La password deve avere almeno 8 caratteri, con lettere e numeri.";
+      if(!goodPw(pwv))return er.textContent="La password deve avere almeno 6 caratteri.";
       if(!staff&&!R.age)return er.textContent="Scegli la tua età.";
       if(!$("#ag").checked)return er.textContent="Conferma la casella per continuare.";
       if(R.age==="13"&&!($("#par")&&$("#par").checked))return er.textContent="Sotto i 14 anni serve il consenso di un genitore.";
