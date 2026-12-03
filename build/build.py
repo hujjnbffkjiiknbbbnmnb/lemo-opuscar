@@ -42,7 +42,7 @@ def build(mode):
     if EDITION == "valenti":
         a = s.index('<style>'); b = s.index('</style>', a)
         s = s[:a] + recolor(s[a:b]) + s[b:]
-        s = s.replace('<meta name="theme-color" content="#FFD60A">', '<meta name="theme-color" content="#164486">')
+        s = s.replace('<meta name="theme-color" content="#FFD60A">', '<meta name="theme-color" content="#FFC800">')
     s = s.replace('</head>', (head(ib, "Management") if mode == "mgmt" else head(ig, "Gestione") if mode in ("gest", "gprova") else head(iy, "Drivedar")) + '</head>', 1)
     cloud = mode in ("ufficiale", "mgmt", "gest")
     if mode == "ufficiale":
@@ -86,7 +86,7 @@ def online(s, mgmt):
            "worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
     extra = '<meta name="robots" content="noindex,nofollow">\n<meta name="referrer" content="no-referrer">\n<script>if(top!==self)top.location=self.location</script>\n' if mgmt else ''
     s = s.replace('<meta charset="utf-8">', f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n{extra}<meta charset="utf-8">', 1)
-    s = s.replace('</head>', '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="%s">\n%s</head>' % ("#060607" if mgmt else "#164486", '<meta name="robots" content="noindex,nofollow">\n' if mgmt else ''), 1)
+    s = s.replace('</head>', '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="%s">\n%s</head>' % ("#060607" if mgmt else "#FFC800", '<meta name="robots" content="noindex,nofollow">\n' if mgmt else ''), 1)
     s = s.replace('<script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications"]}</script>', '', 1)
     s = s.replace('</body>', '<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>\n</body>', 1) if '</body>' in s else s + '\n<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>\n'
     return s
