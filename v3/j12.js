@@ -13,13 +13,15 @@ const prettyPhone=p=>{const d=p.replace(/\D/g,"");return d.length===10?d.slice(0
 
 /* ---------- stemma: la V-spunta di Autoscuola Valenti (blu e celeste) ---------- */
 const GEST=typeof DD_GEST!=="undefined";
-const DV_C="M26 49L44 70L73 31";
+const DV_C="M20 30L42 74L80 24";
 logo=function(s=40){
-  const id="lv"+(++_lg),sm=s<34;
-  const bg=GEST?["#1A3F7A","#0B1E40"]:["#2A6BC9","#123A7C"];
-  const ck=GEST?["#8FD6F7","#3AA6E0"]:["#FFE14D","#FFC800"],rd=GEST?"#FFD60A":"#7CCBF2";
-  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="Drivedar" style="flex:none;display:block"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient><linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ck[0]}"/><stop offset="1" stop-color="${ck[1]}"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#${id}b)"/><path d="${DV_C}" fill="none" stroke="url(#${id}c)" stroke-width="${sm?13:12}" stroke-linecap="round" stroke-linejoin="round"/>${sm?"":`<path d="M24 83H76" stroke="${rd}" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 7" opacity=".95"/>`}</svg>`;
+  const id="lv"+(++_lg);
+  const bg=GEST?["#1A3F7A","#0B1E40"]:["#FFE766","#FFC800"];
+  const ck=GEST?["#FFE766","#FFC800"]:["#5CC4F5","#1F86D1"],sh=GEST?"#000":"#0B3A66";
+  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="Drivedar" style="flex:none;display:block"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient><linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ck[0]}"/><stop offset="1" stop-color="${ck[1]}"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#${id}b)"/><path d="${DV_C}" fill="none" stroke="${sh}" stroke-opacity=".16" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 3)"/><path d="${DV_C}" fill="none" stroke="url(#${id}c)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 };
+/* scritta: la V di Valenti è la spunta, poi "alenti" in nero */
+const wordmark=(extra="",box="")=>`<span class="wm ${extra}"><span class="wm-vw">${box?'<i class="vy-box"></i>':""}<svg class="wm-v" viewBox="0 0 66 54" aria-hidden="true"><path d="M8 11L29 46L60 6" fill="none" stroke="#1F86D1" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b class="wm-a">alenti</b></span>`;
 
 /* ---------- testi di benvenuto ---------- */
 const _af=authFrame;
@@ -38,9 +40,13 @@ authFrame=function(inner){_af(inner);
   }
 };
 splash=function(){
-  const el=document.createElement("div");el.id="splash";el.className="vsplash";
-  el.innerHTML=`<div class="vs-glow"></div><div class="vs-logo">${logo(118)}</div><div class="vs-word">Drivedar${GEST?` <span>Gestione</span>`:""}</div><div class="vs-road"><i></i></div><div class="vs-sl">${esc(SINGLE.name)}</div><div class="vs-foot">${esc(SINGLE.city)}</div>`;
-  document.body.appendChild(el);setTimeout(()=>el.classList.add("out"),1500);setTimeout(()=>el.remove(),2100);
+  const el=document.createElement("div");el.id="splash";
+  if(GEST){el.className="vsplash";
+    el.innerHTML=`<div class="vs-glow"></div><div class="vs-logo">${logo(118)}</div><div class="vs-word">Drivedar <span>Gestione</span></div><div class="vs-road"><i></i></div><div class="vs-sl">${esc(SINGLE.name)}</div><div class="vs-foot">${esc(SINGLE.city)}</div>`;
+    document.body.appendChild(el);setTimeout(()=>el.classList.add("out"),1500);setTimeout(()=>el.remove(),2100);return}
+  el.className="vsplash vy-splash";
+  el.innerHTML=`<div class="vy-s1">AUTOSCUOLA</div><div class="vy-s2">${wordmark("big",1)}</div><div class="vy-s3">Drivedar</div><div class="vs-foot dark">${esc(SINGLE.city)}</div>`;
+  document.body.appendChild(el);setTimeout(()=>el.classList.add("out"),2250);setTimeout(()=>el.remove(),2600);
 };
 const MAPS_LINK=`https://www.google.com/maps/search/?api=1&query=${SINGLE.lat},${SINGLE.lng}&query_place_id=${SINGLE.pid}`;
 const MAPS_EMB=`https://www.google.com/maps?q=${SINGLE.lat},${SINGLE.lng}&z=16&output=embed`;
@@ -51,12 +57,16 @@ const SCH0={id:"",name:SINGLE.name,city:SINGLE.city,phone:SINGLE.phone,addr:SING
 const WROAD='<svg class="vw-road" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M-20 260C80 150 180 270 280 170S400 90 430 60" fill="none" stroke="#FFD60A" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 12" opacity=".55"/><path d="M-20 290C100 190 200 300 300 210S410 130 430 110" fill="none" stroke="#7CCBF2" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity=".4"/></svg>';
 function welcomeView(){
   let kn=[];try{kn=typeof knownList==="function"?knownList().map(x=>({k:x.email,n:x.first,t:"e"})):db.accounts.map(user).filter(Boolean).map(x=>({k:x.login,n:x.first,t:"l"}))}catch(e){}
-  $("#app").innerHTML=`<div class="vw">${WROAD}<div class="vw-top"><div class="vw-logo">${logo(104)}</div><h1>Drivedar${GEST?` <span>Gestione</span>`:""}</h1><div class="vw-sch">${esc(SINGLE.name.toUpperCase())}</div><p>${GEST?"Agenda, allievi e conti, in un posto solo":"La tua patente, prima di tutto"}</p></div>
-    <div class="vw-mid">${(GEST?["📅 Agenda e guide","👥 Allievi","💶 Conti"]:["🚗 Guide e promemoria","💬 Chat con la segreteria","🏷️ Offerte","👥 Amici"]).map(x=>`<span>${x}</span>`).join("")}</div>
-    <div class="vw-bot">${kn.length?`<div class="vw-kn">${kn.slice(0,1).map(x=>`<button data-k="${esc(x.k)}" data-t="${x.t}">Continua come <b>${esc(x.n)}</b></button>`).join("")}</div>`:""}
-      <button class="vw-b y" id="log">Accedi</button><button class="vw-b g" id="reg">Crea un account</button>
-      ${GEST?"":`<button class="vw-l" id="look">Guarda l'autoscuola senza account</button>`}
-      <div class="vw-f">${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div></div></div>`;
+  const knh=kn.length?`<button class="vy-kn" data-k="${esc(kn[0].k)}">Continua come <b>${esc(kn[0].n)}</b></button>`:"";
+  if(GEST){
+    $("#app").innerHTML=`<div class="vw">${WROAD}<div class="vw-top"><div class="vw-logo">${logo(104)}</div><h1>Drivedar <span>Gestione</span></h1><div class="vw-sch">${esc(SINGLE.name.toUpperCase())}</div><p>Agenda, allievi e conti, in un posto solo</p></div>
+      <div class="vw-mid">${["📅 Agenda e guide","👥 Allievi","💶 Conti"].map(x=>`<span>${x}</span>`).join("")}</div>
+      <div class="vw-bot">${kn.length?`<div class="vw-kn"><button data-k="${esc(kn[0].k)}">Continua come <b>${esc(kn[0].n)}</b></button></div>`:""}<button class="vw-b y" id="log">Accedi</button><button class="vw-b g" id="reg">Crea un account</button><div class="vw-f">${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div></div></div>`;
+  }else{
+    $("#app").innerHTML=`<div class="vy"><div class="vy-top"><div class="vy-small">AUTOSCUOLA</div>${wordmark("big")}<div class="vy-app">Drivedar</div><p>La tua patente, prima di tutto</p>
+      <div class="vy-chips">${["🚗 Guide e promemoria","💬 Chat con la segreteria","🏷️ Offerte"].map(x=>`<span>${x}</span>`).join("")}</div></div>
+      <div class="vy-sheet">${knh}<button class="vy-b a" id="log">Accedi</button><button class="vy-b b" id="reg">Crea un account</button><button class="vy-l" id="look">Guarda l'autoscuola senza account</button><div class="vy-f">${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div></div></div>`;
+  }
   $("#reg").onclick=()=>{R={step:"role"};authView()};$("#log").onclick=()=>{R={step:"login"};authView()};
   const lk=$("#look");if(lk)lk.onclick=()=>{R={step:"lobby"};authView()};
   $$("[data-k]").forEach(b=>b.onclick=()=>{R={step:"login",pre:b.dataset.k};authView()});
@@ -238,6 +248,34 @@ if(GEST){
 }
 /* ---------- piccoli dettagli ---------- */
 document.head.insertAdjacentHTML("beforeend",`<style>
+.wm{display:inline-flex;align-items:baseline;font-weight:900;letter-spacing:-.045em;color:#111418;line-height:1}.wm-v{height:.7em;width:.84em;overflow:visible;flex:none;display:block}.wm-a{font-weight:900}
+.wm.big{font-size:74px}
+.vy-splash{background:linear-gradient(165deg,#FFE766,#FFC800)!important;gap:0;transition:opacity .3s,transform .3s!important}
+.vy-s1{font-size:13px;font-weight:800;letter-spacing:7px;color:#12294F;opacity:0;animation:up3 .5s .1s forwards;margin-right:-7px}
+.vy-s2{position:relative;display:flex;align-items:center;margin:8px 0 6px}
+.wm-vw{position:relative;display:inline-flex;flex:none;margin-right:.03em}.wm-vw .wm-v{margin-right:0;position:relative}
+.vy-box{position:absolute;left:50%;top:48%;width:1.2em;height:1.2em;border-radius:.3em;background:#fff;box-shadow:0 14px 36px rgba(18,41,79,.28);animation:vyb 1.5s .1s both}
+@keyframes vyb{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}22%{transform:translate(-50%,-50%) scale(1);opacity:1}62%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1.3);opacity:0}}
+.vy-s2 .wm-v path{stroke-dasharray:90;stroke-dashoffset:90;opacity:0;animation:vyd .5s .55s forwards cubic-bezier(.5,0,.2,1)}
+@keyframes vyd{0%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+.vy-s2 .wm-a{display:inline-block;overflow:hidden;max-width:0;opacity:0;white-space:nowrap;padding-right:.05em;animation:vya .7s 1.15s forwards cubic-bezier(.2,.8,.2,1)}
+@keyframes vya{to{max-width:4em;opacity:1}}
+.vy-s3{font-size:15px;font-weight:800;letter-spacing:3px;color:#12294F;opacity:0;animation:up3 .5s 1.6s forwards;text-transform:uppercase}
+.vs-foot.dark{color:rgba(18,41,79,.55)}
+.vy{min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(165deg,#FFE766,#FFC800);color:#12294F}
+.vy-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(40px + env(safe-area-inset-top)) 22px 24px;gap:0;animation:up3 .6s both}
+.vy-small{font-size:13px;font-weight:800;letter-spacing:7px;margin-right:-7px;margin-bottom:6px}
+.vy-app{margin-top:10px;font-size:15px;font-weight:800;letter-spacing:3px;text-transform:uppercase;opacity:.8}
+.vy-top p{margin-top:16px;font-size:17px;font-weight:600;opacity:.85}
+.vy-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px;max-width:380px}
+.vy-chips span{padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);font-size:13.5px;font-weight:700;color:#12294F}
+.vy-sheet{background:#fff;border-radius:32px 32px 0 0;padding:22px 22px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(18,41,79,.14);display:flex;flex-direction:column;gap:10px;align-items:stretch;width:100%;max-width:520px;margin:0 auto;animation:up3 .6s .15s both}
+.vy-b{height:56px;border-radius:18px;font-size:17px;font-weight:800;transition:transform .15s}.vy-b:active{transform:scale(.97)}
+.vy-b.a{background:#12294F;color:#fff;box-shadow:0 10px 24px rgba(18,41,79,.28)}.vy-b.b{background:#E8F5FD;color:#12294F}
+.vy-kn{padding:13px;border-radius:16px;background:#F4F6FA;font-size:15px;color:#12294F}
+.vy-l{padding:8px;font-size:14.5px;font-weight:700;color:#1B6AAE;text-decoration:underline;text-underline-offset:4px}
+.vy-f{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:#8A94A6;text-align:center}
+@media(min-width:700px){.vy{align-items:center;justify-content:center}.vy-top{flex:none}.vy-sheet{border-radius:32px;margin:0 auto 40px}}
 #splash.vsplash{background:radial-gradient(65% 45% at 50% 40%,#2A6BC9 0,#123A7C 52%,#0A1F45 100%);gap:0;z-index:300;transition:opacity .6s,transform .6s}
 #splash.vsplash.out{opacity:0;transform:scale(1.06)}
 .vs-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(124,203,242,.45),transparent);animation:vsg 2s ease-in-out infinite alternate;top:calc(50% - 230px)}
