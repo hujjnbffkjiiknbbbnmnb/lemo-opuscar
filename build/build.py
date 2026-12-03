@@ -8,11 +8,11 @@ SB_URL = os.environ.get("SB_URL", "https://zukyunsdujbohfitiocg.supabase.co")
 SB_KEY = os.environ.get("SB_KEY", "sb_publishable_kwRar7n6xyJJ3LGWL6Wz9A_VL39Tttr")
 SITE = sys.argv[1] if len(sys.argv) > 1 else None
 EDITION = os.environ.get("EDITION", "")   # "valenti" = versione solo Autoscuola Valenti
-SINGLE = {"name": "Autoscuola Valenti", "city": "Marsala", "phone": "3276943462", "lic": ["AM", "A", "B", "C", "D", "CQC"]}
+SINGLE = {"name": "Autoscuola Valenti", "city": "Marsala", "phone": "3276943462", "lic": ["AM", "A", "B", "C", "D", "CQC"], "addr": "", "hours": "Lun–Gio · 17:00–20:00", "lat": 37.7505107, "lng": 12.4810053, "pid": "ChIJO3KanTPCGxMRZImvGpVnUD0"}
 s0 = open('index.html').read()
 css = "".join(open('v3/s%s.css' % x).read() for x in ['', '2', '3', '4', '5', '6'])
-RECOLOR = [("#FFD60A","#4DB2E6"),("#FFE04A","#7CC8F0"),("#2E94D6","#2E94D6"),("#FFC300","#2A8FD0"),("#FFE14D","#7CC8F0"),("#FFB800","#1F7FC2"),("#FFD10A","#4DB2E6"),("#FFF0A8","#CDEBFA"),("#FFF3B0","#D6EEFB"),("#FFE9A0","#CDEBFA"),("#FFF8D6","#E8F5FD"),("#FFF4C2","#DDF1FC"),("#FFE36B","#9AD6F3"),("#FFE766","#8FD3F4"),("#FFF6C7","#DDF1FC"),("#7A5B00","#0F3F7A"),("#B98A00","#1B6AAE"),("#B07D00","#1B6AAE"),("#FF9F0A","#1B4F9C"),
- ("rgba(255,214,10","rgba(77,178,230"),("rgba(255,200,0","rgba(46,148,214"),("rgba(200,150,0","rgba(20,80,150"),("rgba(255,190,0","rgba(46,148,214"),("rgba(255,170,60","rgba(27,79,156"),
+RECOLOR = [
+ ("rgba(255,170,60","rgba(77,178,230"),("rgba(150,170,200","rgba(77,178,230"),
  ("#2E333B","#12294F"),("#3A3F47","#1B3A6B"),("#22262C","#0F2347"),("#262A31","#132B52"),("#16191E","#0C1B38"),("#0F1114","#0A1730"),("#14171B","#0E1F40"),("#F3F1EA","#EEF3F9"),("#EFEBE1","#E4ECF5")]
 def recolor(t):
     out = []
@@ -42,7 +42,7 @@ def build(mode):
     if EDITION == "valenti":
         a = s.index('<style>'); b = s.index('</style>', a)
         s = s[:a] + recolor(s[a:b]) + s[b:]
-        s = s.replace('<meta name="theme-color" content="#FFD60A">', '<meta name="theme-color" content="#4DB2E6">')
+        s = s.replace('<meta name="theme-color" content="#FFD60A">', '<meta name="theme-color" content="#164486">')
     s = s.replace('</head>', (head(ib, "Management") if mode == "mgmt" else head(ig, "Gestione") if mode in ("gest", "gprova") else head(iy, "Drivedar")) + '</head>', 1)
     cloud = mode in ("ufficiale", "mgmt", "gest")
     if mode == "ufficiale":
@@ -82,11 +82,11 @@ for m, f in OUT.items():
 def online(s, mgmt):
     sb = SB_URL.rstrip('/'); wss = re.sub(r'^http', 'ws', sb)
     csp = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
-           f"img-src 'self' data: blob: {sb}; font-src 'self' data:; connect-src 'self' {sb} {wss}; "
+           f"img-src 'self' data: blob: {sb}; frame-src https://www.google.com; font-src 'self' data:; connect-src 'self' {sb} {wss}; "
            "worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
     extra = '<meta name="robots" content="noindex,nofollow">\n<meta name="referrer" content="no-referrer">\n<script>if(top!==self)top.location=self.location</script>\n' if mgmt else ''
     s = s.replace('<meta charset="utf-8">', f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n{extra}<meta charset="utf-8">', 1)
-    s = s.replace('</head>', '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="%s">\n%s</head>' % ("#060607" if mgmt else "#2E94D6", '<meta name="robots" content="noindex,nofollow">\n' if mgmt else ''), 1)
+    s = s.replace('</head>', '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="%s">\n%s</head>' % ("#060607" if mgmt else "#164486", '<meta name="robots" content="noindex,nofollow">\n' if mgmt else ''), 1)
     s = s.replace('<script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications"]}</script>', '', 1)
     s = s.replace('</body>', '<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>\n</body>', 1) if '</body>' in s else s + '\n<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>\n'
     return s

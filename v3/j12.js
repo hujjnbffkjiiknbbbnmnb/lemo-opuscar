@@ -17,7 +17,8 @@ const DV_C="M26 49L44 70L73 31";
 logo=function(s=40){
   const id="lv"+(++_lg),sm=s<34;
   const bg=GEST?["#1A3F7A","#0B1E40"]:["#2A6BC9","#123A7C"];
-  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="Drivedar" style="flex:none;display:block"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient><linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7CCBF2"/><stop offset="1" stop-color="#3AA6E0"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#${id}b)"/><path d="${DV_C}" fill="none" stroke="${GEST?`url(#${id}c)`:"#fff"}" stroke-width="${sm?13:12}" stroke-linecap="round" stroke-linejoin="round"/>${sm?"":`<path d="M24 83H76" stroke="${GEST?"#fff":`url(#${id}c)`}" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 7" opacity=".9"/>`}</svg>`;
+  const ck=GEST?["#8FD6F7","#3AA6E0"]:["#FFE14D","#FFC800"],rd=GEST?"#FFD60A":"#7CCBF2";
+  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="Drivedar" style="flex:none;display:block"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient><linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ck[0]}"/><stop offset="1" stop-color="${ck[1]}"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#${id}b)"/><path d="${DV_C}" fill="none" stroke="url(#${id}c)" stroke-width="${sm?13:12}" stroke-linecap="round" stroke-linejoin="round"/>${sm?"":`<path d="M24 83H76" stroke="${rd}" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 7" opacity=".95"/>`}</svg>`;
 };
 
 /* ---------- testi di benvenuto ---------- */
@@ -36,8 +37,52 @@ authFrame=function(inner){_af(inner);
     if(f&&f.children[2])f.children[2].textContent="🏷️ Le offerte della scuola";
   }
 };
-const _sp=splash;
-splash=function(){_sp();if(GEST){const w=$("#splash .sp-word");if(w)w.innerHTML='Drivedar <span style="opacity:.6;font-weight:600">Gestione</span>';const s=$("#splash .sp-sl");if(s)s.textContent="Autoscuola Valenti"}};
+splash=function(){
+  const el=document.createElement("div");el.id="splash";el.className="vsplash";
+  el.innerHTML=`<div class="vs-glow"></div><div class="vs-logo">${logo(118)}</div><div class="vs-word">Drivedar${GEST?` <span>Gestione</span>`:""}</div><div class="vs-road"><i></i></div><div class="vs-sl">${esc(SINGLE.name)}</div><div class="vs-foot">${esc(SINGLE.city)}</div>`;
+  document.body.appendChild(el);setTimeout(()=>el.classList.add("out"),1500);setTimeout(()=>el.remove(),2100);
+};
+const MAPS_LINK=`https://www.google.com/maps/search/?api=1&query=${SINGLE.lat},${SINGLE.lng}&query_place_id=${SINGLE.pid}`;
+const MAPS_EMB=`https://www.google.com/maps?q=${SINGLE.lat},${SINGLE.lng}&z=16&output=embed`;
+const mapBox=s=>`<div class="glass card vmap"><iframe loading="lazy" title="Mappa" src="${MAPS_EMB}" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="vm-row"><span>${IC.school}</span><div class="grow"><b>${esc(s.name)}</b><div class="note">${esc([s.addr,s.city].filter(Boolean).join(", "))}${(s.hours||SINGLE.hours)?" · "+esc(s.hours||SINGLE.hours):""}</div></div></div><a class="btn g full" href="${MAPS_LINK}" target="_blank" rel="noopener">Indicazioni, foto e recensioni su Google Maps</a></div>`;
+const SCH0={id:"",name:SINGLE.name,city:SINGLE.city,phone:SINGLE.phone,addr:SINGLE.addr,lic:SINGLE.lic,hours:SINGLE.hours,price:0};
+
+/* ---------- schermata iniziale ---------- */
+const WROAD='<svg class="vw-road" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M-20 260C80 150 180 270 280 170S400 90 430 60" fill="none" stroke="#FFD60A" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 12" opacity=".55"/><path d="M-20 290C100 190 200 300 300 210S410 130 430 110" fill="none" stroke="#7CCBF2" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10" opacity=".4"/></svg>';
+function welcomeView(){
+  let kn=[];try{kn=typeof knownList==="function"?knownList().map(x=>({k:x.email,n:x.first,t:"e"})):db.accounts.map(user).filter(Boolean).map(x=>({k:x.login,n:x.first,t:"l"}))}catch(e){}
+  $("#app").innerHTML=`<div class="vw">${WROAD}<div class="vw-top"><div class="vw-logo">${logo(104)}</div><h1>Drivedar${GEST?` <span>Gestione</span>`:""}</h1><div class="vw-sch">${esc(SINGLE.name.toUpperCase())}</div><p>${GEST?"Agenda, allievi e conti, in un posto solo":"La tua patente, prima di tutto"}</p></div>
+    <div class="vw-mid">${(GEST?["📅 Agenda e guide","👥 Allievi","💶 Conti"]:["🚗 Guide e promemoria","💬 Chat con la segreteria","🏷️ Offerte","👥 Amici"]).map(x=>`<span>${x}</span>`).join("")}</div>
+    <div class="vw-bot">${kn.length?`<div class="vw-kn">${kn.slice(0,1).map(x=>`<button data-k="${esc(x.k)}" data-t="${x.t}">Continua come <b>${esc(x.n)}</b></button>`).join("")}</div>`:""}
+      <button class="vw-b y" id="log">Accedi</button><button class="vw-b g" id="reg">Crea un account</button>
+      ${GEST?"":`<button class="vw-l" id="look">Guarda l'autoscuola senza account</button>`}
+      <div class="vw-f">${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div></div></div>`;
+  $("#reg").onclick=()=>{R={step:"role"};authView()};$("#log").onclick=()=>{R={step:"login"};authView()};
+  const lk=$("#look");if(lk)lk.onclick=()=>{R={step:"lobby"};authView()};
+  $$("[data-k]").forEach(b=>b.onclick=()=>{R={step:"login",pre:b.dataset.k};authView()});
+}
+/* ---------- l'autoscuola senza account ---------- */
+function lobbyView(){
+  const ph=SINGLE.phone;
+  $("#app").innerHTML=`<div class="vl"><div class="vl-bar"><button class="ib g" id="lb" aria-label="Indietro">${IC.back}</button><div class="word">${logo(28)} ${esc(SINGLE.name)}</div></div><div class="wrap hub">
+    <div class="glass card hubhero"><div class="hubtop">${logo(54)}<div class="grow"><small>${hello(null)}</small><b>${esc(SINGLE.name)}</b><div class="note">${esc(SINGLE.city)}${SINGLE.hours?" · "+esc(SINGLE.hours):""}</div></div></div><div class="sch-s" style="margin-top:12px"><span>da quasi <b>20</b> anni</span><span>patenti <b>AM · A · B · C · D</b></span></div></div>
+    <div class="hubgrid"><button class="glass hubbtn wa" id="hwa"><span>${IC.chat}</span><b>Scrivi a Rosalinda</b><small>Segreteria · WhatsApp</small></button><button class="glass hubbtn" id="hcl"><span>${IC.phone}</span><b>Chiama</b><small>${esc(prettyPhone(ph))}</small></button></div>
+    <button class="glass card hubask" id="hfq"><span class="hubic">💬</span><div class="grow" style="text-align:left"><b>Chiedi alla scuola</b><div class="note">Rinnovo patente, iscrizione, prezzi, guide…</div></div>${IC.right}</button>
+    <div class="sec">Cosa facciamo</div><div class="chips">${[...SINGLE.lic.map(l=>l==="CQC"?"Corso CQC":"Patente "+l),"Rinnovo patente"].map(x=>`<span class="chip on" style="pointer-events:none">${esc(x)}</span>`).join("")}</div>
+    <div class="sec">Dove siamo</div>${mapBox(SCH0)}
+    <div class="glass card hubjoin"><b>Sei un nostro allievo?</b><div class="note">Entra per vedere guide, promemoria, chat e offerte.</div><button class="btn y full" id="hgo" style="margin-top:12px">Accedi o crea un account</button></div>
+  </div></div>`;
+  $("#lb").onclick=()=>{R={};authView()};$("#hgo").onclick=()=>{R={};authView()};
+  $("#hwa").onclick=()=>window.open("https://wa.me/"+waOf(ph),"_blank","noopener");$("#hcl").onclick=()=>{location.href="tel:"+phoneOf(SCH0)};
+  $("#hfq").onclick=()=>faqSheet(SCH0);window.scrollTo(0,0);
+}
+const _av0=authView;
+authView=function(){
+  const st=R.step||"welcome";
+  if(st==="lobby"&&!GEST)return lobbyView();
+  if(st==="welcome"&&!(typeof SBX!=="undefined"&&SBX.connecting))return welcomeView();
+  return _av0();
+};
 
 /* ---------- chi entra: c'è una sola scuola ---------- */
 joinView=function(u){
@@ -51,11 +96,13 @@ joinView=function(u){
   $("#sw").onclick=switcher;$("#lo").onclick=logout;
 };
 /* il titolare crea la scuola una volta sola, con i dati già pronti */
-const _ns=newSchoolView;
 newSchoolView=function(u){
   if(theSchool())return joinView(u);
-  R.lics=R.lics||SINGLE.lic.slice();_ns(u);
-  const set=(i,v)=>{const e=$(i);if(e&&!e.value)e.value=v};set("#sn",SINGLE.name);set("#sc",SINGLE.city);set("#sp",prettyPhone(SINGLE.phone));
+  if(u.role!=="titolare")return joinView(u);
+  const s={id:uid(),owner:u.id,name:SINGLE.name,city:SINGLE.city,phone:prettyPhone(SINGLE.phone),addr:SINGLE.addr||"",lic:SINGLE.lic.slice(),verified:true,bio:"",hours:SINGLE.hours||"",logo:"",cover:"",created:Date.now()};
+  db.schools.push(s);db.members.push({id:uid(),user:u.id,school:s.id,status:"ok",ts:Date.now()});save();R={};
+  setTimeout(()=>{go("home");toast("L'autoscuola è pronta")},0);
+  authFrame(`<div class="hero">${logo(80)}<h1 style="font-size:24px">Preparo l'autoscuola…</h1></div>`);
 };
 
 /* ---------- la scheda "La scuola" al posto di Scopri ---------- */
@@ -93,6 +140,7 @@ function faqSheet(s,pre){
     if(pre){const f=L[pre];show(f.q,f.a)}
   });
 }
+const sec0=t=>`<div class="sec">${t}</div>`;
 const hello=u=>{const h=new Date().getHours();return(h<5?"Buonanotte":h<13?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera")+(u&&u.first?", "+esc(u.first):"")};
 scopriView=function(){
   const u=me(),s=theSchool();
@@ -112,13 +160,13 @@ scopriView=function(){
     $$("[data-hq]").forEach(b=>b.onclick=()=>faqSheet(s,+b.dataset.hq));
   });
   return `${bar}<div class="wrap hub">
-    <div class="glass card hubhero"><div class="hubtop">${logo(54)}<div class="grow"><small>${hello(u)}</small><b>${esc(s.name)} ${s.verified?badge(16):""}</b><div class="note">${esc([s.addr,s.city].filter(Boolean).join(", ")||s.city)}</div></div></div>
+    <div class="glass card hubhero"><div class="hubtop">${logo(54)}<div class="grow"><small>${hello(u)}</small><b>${esc(s.name)} ${badge(16)}</b><div class="note">${esc(s.city)} · ${esc(s.hours||SINGLE.hours||"")}</div></div></div>
       <div class="sch-s" style="margin-top:12px"><span><b>${n}</b> allievi</span><span><b>${pat}</b> patentati</span><span>da quasi <b>20</b> anni</span></div></div>
     ${ph?`<div class="hubgrid"><button class="glass hubbtn wa" id="hwa"><span>${IC.chat}</span><b>Scrivi a Rosalinda</b><small>Segreteria · WhatsApp</small></button><button class="glass hubbtn" id="hcl"><span>${IC.phone}</span><b>Chiama</b><small>${esc(prettyPhone(ph))}</small></button></div>`:""}
     <button class="glass card hubask" id="hfq"><span class="hubic">💬</span><div class="grow" style="text-align:left"><b>Chiedi alla scuola</b><div class="note">Rinnovo patente, iscrizione, prezzi, guide…</div></div>${IC.right}</button>
     <div class="sec">Cosa facciamo</div><div class="chips">${svc.map(x=>`<span class="chip on" style="pointer-events:none">${esc(x)}</span>`).join("")}</div>
     ${promos.length?`<div class="sec">Offerte del momento</div>${promos.slice(0,4).map(postCard).join("")}`:""}
-    ${s.addr?mapCard(s):""}
+    ${sec0("Dove siamo")}${mapBox(s)}
     ${isGuest(u)?`<div class="glass card hubjoin"><b>Ti stai prendendo la patente?</b><div class="note">Entra come allievo: guide, promemoria e chat con la segreteria.</div><button class="btn y full" id="hjn" style="margin-top:12px">Entra come allievo</button></div>`
      :!mine?`<div class="glass card hubjoin"><b>Sei un nostro allievo?</b><div class="note">Chiedi di entrare: la segreteria ti conferma.</div></div>`:""}
     <button class="btn g full" id="hin" style="margin-top:12px">${IC.send} Scrivi alla segreteria in chat</button>
@@ -190,7 +238,37 @@ if(GEST){
 }
 /* ---------- piccoli dettagli ---------- */
 document.head.insertAdjacentHTML("beforeend",`<style>
-#splash .sp-logo svg rect{display:block}
+#splash.vsplash{background:radial-gradient(65% 45% at 50% 40%,#2A6BC9 0,#123A7C 52%,#0A1F45 100%);gap:0;z-index:300;transition:opacity .6s,transform .6s}
+#splash.vsplash.out{opacity:0;transform:scale(1.06)}
+.vs-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(124,203,242,.45),transparent);animation:vsg 2s ease-in-out infinite alternate;top:calc(50% - 230px)}
+@keyframes vsg{from{transform:scale(.85);opacity:.6}to{transform:scale(1.1);opacity:1}}
+.vs-logo{position:relative;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45));animation:vspop .9s cubic-bezier(.2,.9,.2,1) both}
+@keyframes vspop{from{transform:scale(.6) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.vs-word{position:relative;margin-top:22px;font-size:40px;font-weight:900;letter-spacing:-1.6px;color:#fff;animation:up3 .6s .35s both}.vs-word span{font-weight:600;opacity:.65;font-size:26px;letter-spacing:-.5px}
+.vs-road{position:relative;width:150px;height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin:14px 0 12px;overflow:hidden;animation:up3 .6s .5s both}
+.vs-road i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#FFD60A 0 18px,transparent 18px 32px);background-size:64px 100%;animation:vsd .7s linear infinite}
+@keyframes vsd{to{background-position:64px 0}}
+.vs-sl{position:relative;font-size:13px;font-weight:800;letter-spacing:3.2px;text-transform:uppercase;color:#9ADAF7;animation:up3 .6s .65s both}
+.vs-foot{position:absolute;bottom:calc(34px + env(safe-area-inset-bottom));font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.5);text-transform:uppercase;animation:up3 .6s .9s both}
+.vw{min-height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;padding:calc(54px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(80% 50% at 50% 0,#2F78D8 0,#164486 42%,#0A1F45 100%);color:#fff;text-align:center}
+.vw-road{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;pointer-events:none;z-index:0;opacity:.7}
+.vw>*{position:relative;z-index:1}.vw>.vw-road{position:absolute;z-index:0}
+.vw-top{display:flex;flex-direction:column;align-items:center;gap:4px;animation:up3 .6s both}
+.vw-logo{filter:drop-shadow(0 16px 34px rgba(0,0,0,.4));animation:vspop .8s cubic-bezier(.2,.9,.2,1) both;margin-bottom:12px}
+.vw-top h1{font-size:46px;font-weight:900;letter-spacing:-2px;line-height:1}.vw-top h1 span{font-size:28px;font-weight:600;opacity:.7;letter-spacing:-.6px}
+.vw-sch{font-size:12.5px;font-weight:800;letter-spacing:3.4px;color:#9ADAF7;margin-top:10px}
+.vw-top p{margin-top:12px;font-size:17px;color:rgba(255,255,255,.82)}
+.vw-mid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:380px;animation:up3 .6s .15s both}
+.vw-mid span{padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:13.5px;font-weight:650}
+.vw-bot{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;animation:up3 .6s .3s both}
+.vw-b{height:56px;border-radius:18px;font-size:17px;font-weight:800;transition:transform .15s}.vw-b:active{transform:scale(.97)}
+.vw-b.y{background:linear-gradient(180deg,#FFE14D,#FFC800);color:#12294F;box-shadow:0 10px 28px rgba(255,200,0,.35)}
+.vw-b.g{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.vw-l{padding:10px;font-size:14.5px;font-weight:700;color:#9ADAF7;text-decoration:underline;text-underline-offset:4px}
+.vw-f{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:2px}
+.vw-kn{display:flex;flex-direction:column;gap:8px}.vw-kn button{padding:12px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:15px}
+.vl-bar{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 4px;max-width:560px;margin:0 auto}.vl-bar .word{display:flex;align-items:center;gap:9px;font-weight:850;font-size:18px}
+.vmap{padding:10px;display:flex;flex-direction:column;gap:10px}.vmap iframe{width:100%;height:200px;border:0;border-radius:16px;background:#dfe7f1}.vm-row{display:flex;gap:10px;align-items:center;padding:0 4px}.vm-row>span{width:36px;height:36px;border-radius:12px;background:var(--y);display:grid;place-items:center;color:#12294F}
 .hub>*{animation:hubin .5s cubic-bezier(.2,.8,.2,1) both}.hub>*:nth-child(2){animation-delay:.05s}.hub>*:nth-child(3){animation-delay:.1s}.hub>*:nth-child(4){animation-delay:.15s}.hub>*:nth-child(5){animation-delay:.2s}.hub>*:nth-child(6){animation-delay:.25s}
 @keyframes hubin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hubhero{padding:18px}.hubtop{display:flex;gap:14px;align-items:center}.hubtop small{display:block;font-size:12px;font-weight:800;letter-spacing:.5px;color:var(--muted);text-transform:uppercase}.hubtop b{font-size:20px;letter-spacing:-.3px}
