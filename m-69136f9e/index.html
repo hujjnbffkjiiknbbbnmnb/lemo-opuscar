@@ -3959,7 +3959,7 @@ function welcomeView(){
 function lobbyView(){
   const ph=SINGLE.phone;
   $("#app").innerHTML=`<div class="vl"><div class="vl-bar"><button class="ib g" id="lb" aria-label="Indietro">${IC.back}</button><div class="word">${logo(28)} ${esc(SINGLE.name)}</div></div><div class="wrap hub">
-    <div class="glass card hubhero"><div class="hubtop">${logo(54)}<div class="grow"><small>${hello(null)}</small><b>${esc(SINGLE.name)}</b><div class="note">${esc(SINGLE.city)}${SINGLE.hours?" · "+esc(SINGLE.hours):""}</div></div></div><div class="sch-s" style="margin-top:12px"><span>da quasi <b>20</b> anni</span><span>patenti <b>AM · A · B · C · D</b></span></div></div>
+    <div class="glass card hubhero"><div class="hubtop">${logo(54)}<div class="grow"><small>${hello(null)}</small><b>${esc(SINGLE.name)}</b><div class="note">${esc(SINGLE.city)}${SINGLE.hours?" · "+esc(SINGLE.hours):""}</div>${openChip()}</div></div><div class="sch-s" style="margin-top:12px"><span>da quasi <b>20</b> anni</span><span>patenti <b>AM · A · B · C · D</b></span></div></div>
     <div class="hubgrid"><button class="glass hubbtn wa" id="hwa"><span>${IC.chat}</span><b>Scrivi a Rosalinda</b><small>Segreteria · WhatsApp</small></button><button class="glass hubbtn" id="hcl"><span>${IC.phone}</span><b>Chiama</b><small>${esc(prettyPhone(ph))}</small></button></div>
     <button class="glass card hubask" id="hfq"><span class="hubic">💬</span><div class="grow" style="text-align:left"><b>Chiedi alla scuola</b><div class="note">Rinnovo patente, iscrizione, prezzi, guide…</div></div>${IC.right}</button>
     <div class="sec">Cosa facciamo</div><div class="chips">${[...SINGLE.lic.map(l=>l==="CQC"?"Corso CQC":"Patente "+l),"Rinnovo patente"].map(x=>`<span class="chip on" style="pointer-events:none">${esc(x)}</span>`).join("")}</div>
@@ -4054,7 +4054,7 @@ scopriView=function(){
     $$("[data-hq]").forEach(b=>b.onclick=()=>faqSheet(s,+b.dataset.hq));
   });
   return `${bar}<div class="wrap hub">
-    <div class="glass card hubhero"><div class="hubtop">${logo(54)}<div class="grow"><small>${hello(u)}</small><b>${esc(s.name)} ${badge(16)}</b><div class="note">${esc(s.city)} · ${esc(s.hours||SINGLE.hours||"")}</div></div></div>
+    <div class="glass card hubhero"><div class="hubtop">${logo(54)}<div class="grow"><small>${hello(u)}</small><b>${esc(s.name)} ${badge(16)}</b><div class="note">${esc(s.city)} · ${esc(s.hours||SINGLE.hours||"")}</div>${openChip()}</div></div>
       <div class="sch-s" style="margin-top:12px"><span><b>${n}</b> allievi</span><span><b>${pat}</b> patentati</span><span>da quasi <b>20</b> anni</span></div></div>
     ${ph?`<div class="hubgrid"><button class="glass hubbtn wa" id="hwa"><span>${IC.chat}</span><b>Scrivi a Rosalinda</b><small>Segreteria · WhatsApp</small></button><button class="glass hubbtn" id="hcl"><span>${IC.phone}</span><b>Chiama</b><small>${esc(prettyPhone(ph))}</small></button></div>`:""}
     <button class="glass card hubask" id="hfq"><span class="hubic">💬</span><div class="grow" style="text-align:left"><b>Chiedi alla scuola</b><div class="note">Rinnovo patente, iscrizione, prezzi, guide…</div></div>${IC.right}</button>
@@ -4130,6 +4130,57 @@ if(GEST){
     </div>`;
   }
 }
+/* ---------- dettagli da autoscuola seria ---------- */
+/* orari reali da Google Maps: lun–gio 17:00–20:00 */
+const HRS={1:[17,20],2:[17,20],3:[17,20],4:[17,20]};
+const DAYN=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+function openState(){
+  const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,t=HRS[d];
+  if(t&&h>=t[0]&&h<t[1])return{open:true,txt:"Aperto ora · chiude alle "+t[1]+":00"};
+  if(t&&h<t[0])return{open:false,txt:"Chiuso · apre oggi alle "+t[0]+":00"};
+  for(let i=1;i<=7;i++){const dd=(d+i)%7;if(HRS[dd])return{open:false,txt:"Chiuso · apre "+(i===1?"domani":DAYN[dd])+" alle "+HRS[dd][0]+":00"}}
+  return{open:false,txt:"Chiuso"};
+}
+const openChip=()=>{const o=openState();return `<div class="opn ${o.open?"on":""}"><i></i>${o.txt}</div>`};
+/* il percorso verso la patente */
+function journeyCard(u){
+  const n=STEPS.length-1,i=Math.max(0,Math.min(n,+u.step||0)),pct=Math.round(i/n*100);
+  return `<div class="glass card jr"><div class="jr-h"><div><small>Il tuo percorso · patente ${esc(u.lic||"B")}</small><b>${esc(STEPS[i])}</b></div><span class="jr-n">${i+1}<em>/${n+1}</em></span></div><div class="jr-t"><u style="width:${pct}%"></u>${STEPS.map((x,k)=>`<i class="${k<i?"d":k===i?"c":""}"></i>`).join("")}</div><div class="jr-f">${i<n?`<span>Prossimo passo</span><b>${esc(STEPS[i+1])}</b>`:`<b>Hai la patente. Buona strada! 🎉</b>`}</div></div>`;
+}
+const _pb12=patenteBlock;
+patenteBlock=function(u){return journeyCard(u)+_pb12(u)};
+/* Allievi (staff): chi va bene e chi va seguito, dai dati veri dell'app */
+const _pp12=people;
+people=function(){
+  const h=_pp12();const u=me(),s=mySchool(u);if(!s)return h;
+  const all=membersOf(s.id,"allievo");if(!all.length)return h;
+  const now=Date.now(),D=864e5;
+  const info=all.map(x=>{
+    const ls=db.lessons.filter(l=>l.student===x.id&&l.type==="guida");
+    const done=ls.filter(l=>l.status==="fatta").sort((a,b)=>startOf(b)-startOf(a));
+    const last=done[0]?Math.floor((now-startOf(done[0]))/D):null;
+    const nxt=ls.some(l=>l.status==="prog"&&startOf(l)>now);
+    const why=[];let bad=0;
+    if(x.light==="r"){why.push("Semaforo rosso");bad+=3}
+    if(x.step>=5&&last!==null&&last>=14&&!nxt){why.push("Ferma da "+last+" giorni");bad+=2}
+    if(x.step>=5&&last===null&&!nxt){why.push("Nessuna guida fissata");bad+=1}
+    if(x.frIss||x.frExp){const iss=x.frIss||addMonths(x.frExp,-12);const left=Math.round((parse(addMonths(iss,12))-parse(today()))/D);
+      if(left<0){why.push("Foglio rosa scaduto");bad+=3}else if(left<=30){why.push("Foglio rosa scade tra "+left+" gg");bad+=2}}
+    if((x.frTries||0)>=2){why.push((x.frTries)+" esami su 3 usati");bad+=2}
+    const due=ls.filter(l=>owed(l)).length;if(due>=3){why.push(due+" guide da pagare");bad+=1}
+    const good=x.light==="g"&&!bad;
+    return{x,why,bad,good,last,done:done.length};
+  });
+  const ok=info.filter(i=>i.good),watch=info.filter(i=>i.bad).sort((a,b)=>b.bad-a.bad),
+    mid=info.filter(i=>!i.good&&!i.bad),yel=mid.filter(i=>i.x.light==="y");
+  const row=(i,tag)=>`<div class="li click" data-s="${i.x.id}"><div style="position:relative">${av(i.x,44)}${i.x.light?`<span class="ldot ${i.x.light}" style="position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border:2.5px solid #fff"></span>`:""}</div><div class="grow"><b class="ell">${esc(fullname(i.x))}</b><div class="s ell">${i.why.length?esc(i.why.join(" · ")):esc(STEPS[i.x.step])+" · "+i.done+" guide fatte"}</div></div>${tag||""}${IC.right}</div>`;
+  const sum=`<div class="trend"><div class="g"><b>${ok.length}</b><span>vanno bene</span></div><div class="y"><b>${mid.length}</b><span>in corso</span></div><div class="r"><b>${watch.length}</b><span>da seguire</span></div></div>`;
+  const blk=`<div class="sec" style="margin-top:4px">Andamento</div>${sum}
+    ${watch.length?`<div class="sec">Da seguire · ${watch.length}</div><div class="glass list">${watch.map(i=>row(i,'<span class="tag r">attenzione</span>')).join("")}</div>`:""}
+    ${ok.length?`<div class="sec">Vanno bene · ${ok.length}</div><div class="glass list">${ok.map(i=>row(i,'<span class="tag g">pronto</span>')).join("")}</div>`:""}
+    <div class="glass card sidac"><span class="sidai">${IC.chat}</span><div class="grow"><b>Quiz e risultati teoria</b><div class="note">Dal gestionale SIDA · non ancora collegato</div></div><span class="tag n">presto</span></div>`;
+  return h.replace('<div class="wrap">','<div class="wrap">'+blk);
+};
 /* ---------- piccoli dettagli ---------- */
 document.head.insertAdjacentHTML("beforeend",`<style>
 .wm{display:inline-flex;align-items:baseline;font-weight:900;letter-spacing:-.045em;color:#111418;line-height:1}.wm-v{height:.7em;width:.84em;overflow:visible;flex:none;display:block}.wm-a{font-weight:900}
@@ -4212,6 +4263,17 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 .hubbtn span{width:38px;height:38px;border-radius:13px;background:var(--y);display:grid;place-items:center;margin-bottom:6px}.hubbtn.wa span{background:#25D366;color:#fff}.hubbtn span svg{width:20px;height:20px}
 .hubbtn b{font-size:15px}.hubbtn small{color:var(--muted);font-size:12px}
 .hubask{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;transition:transform .15s}.hubic{width:42px;height:42px;border-radius:14px;background:var(--y3);display:grid;place-items:center;font-size:20px}
+.opn{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:4px 10px 4px 8px;border-radius:99px;background:rgba(17,20,24,.06);font-size:12px;font-weight:700;color:var(--muted)}.opn i{width:8px;height:8px;border-radius:50%;background:#B8BDC6}.opn.on{background:rgba(52,199,89,.14);color:#15803D}.opn.on i{background:#22C55E;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:opnp 2s infinite}
+@keyframes opnp{70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.jr{padding:16px 16px 14px;margin:12px 0 4px}.jr-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.jr-h small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.5px;color:var(--muted);text-transform:uppercase}.jr-h b{font-size:21px;letter-spacing:-.3px}
+.jr-n{font-size:26px;font-weight:900;color:#1F86D1;line-height:1}.jr-n em{font-size:13px;font-style:normal;color:var(--muted);font-weight:700}
+.jr-t{position:relative;display:flex;justify-content:space-between;align-items:center;margin:16px 4px 12px;height:14px}.jr-t:before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:rgba(17,20,24,.09)}
+.jr-t u{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,#FFC800,#1F86D1);text-decoration:none;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.jr-t i{position:relative;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid rgba(17,20,24,.14)}.jr-t i.d{background:#1F86D1;border-color:#1F86D1}.jr-t i.c{width:18px;height:18px;background:#FFC800;border-color:#fff;box-shadow:0 0 0 3px #FFC800,0 4px 10px rgba(255,200,0,.5)}
+.jr-f{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}.jr-f b{color:var(--ink,#111418);font-size:14px}
+.trend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.trend>div{border-radius:20px;padding:14px 8px;text-align:center;background:rgba(255,255,255,.7);border:1px solid rgba(17,20,24,.05)}.trend b{display:block;font-size:28px;font-weight:900;letter-spacing:-.5px}.trend span{font-size:12px;font-weight:700;color:var(--muted)}
+.trend .g b{color:#16A34A}.trend .y b{color:#B7791F}.trend .r b{color:#DC2626}.trend .r{background:rgba(239,68,68,.08)}.trend .g{background:rgba(34,197,94,.09)}
+.sidac{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px;border:1px dashed rgba(17,20,24,.18);background:transparent!important;box-shadow:none!important}.sidai{width:38px;height:38px;border-radius:13px;background:#E8F5FD;color:#1F86D1;display:grid;place-items:center}.sidai svg{width:19px;height:19px}.sidac b{font-size:14.5px}
 .faq-a{margin-top:6px;animation:hubin .3s both}.hubjoin{margin-top:12px}
 </style>`);
 /* se l'app è già partita (versione locale), rifai splash e schermata col nuovo stemma */
