@@ -206,7 +206,7 @@ authView=function(){
 };
 function wrongPlace(toGest){
   authFrame(`<div class="hero">${logo(96)}<h1 style="font-size:26px">${toGest?"Questa è l'app per gli allievi":"Questa è la Gestione"}</h1><p>${toGest?"Il tuo account è dello staff: agenda, allievi e conti sono nella Gestione.":"Il tuo account è da allievo: guide, chat e offerte sono nell'app Drivedar."}</p></div>
-    <div style="display:flex;flex-direction:column;gap:10px"><a class="btn y full" href="${toGest?"../m-69136f9e/":"../drivedar/"}" style="text-align:center">${toGest?"Apri la Gestione":"Apri l'app Drivedar"}</a><button class="btn g full" id="lo">Esci</button></div>`);
+    <div style="display:flex;flex-direction:column;gap:10px"><a class="btn y full" href="${typeof DD_DEMO!=="undefined"?(toGest?"../prova-gestione-c41d/":"../prova-allievo-c41d/"):(toGest?"../m-69136f9e/":"../drivedar/")}" style="text-align:center">${toGest?"Apri la Gestione":"Apri l'app Drivedar"}</a><button class="btn g full" id="lo">Esci</button></div>`);
   $("#lo").onclick=logout;
 }
 const _rd=render;

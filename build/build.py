@@ -43,7 +43,7 @@ def build(mode):
         a = s.index('<style>'); b = s.index('</style>', a)
         s = s[:a] + recolor(s[a:b]) + s[b:]
         s = s.replace('<meta name="theme-color" content="#FFD60A">', '<meta name="theme-color" content="#FFC800">')
-    s = s.replace('</head>', (head(ib, "Management") if mode == "mgmt" else head(ig, "Gestione") if mode in ("gest", "gprova") else head(iy, "Drivedar")) + '</head>', 1)
+    s = s.replace('</head>', (head(ib, "Management") if mode == "mgmt" else head(ig, "Gestione") if mode in ("gest", "gprova", "dgest") else head(iy, "Drivedar")) + '</head>', 1)
     cloud = mode in ("ufficiale", "mgmt", "gest")
     if mode == "ufficiale":
         s = s.replace('const KEY="drivedar_v3";', 'const KEY="drivedar_cloud";const DD_OFFICIAL=1;' + SBCONF, 1)
@@ -58,6 +58,10 @@ def build(mode):
         seed = open('build/seed.json').read()
         s = s.replace('const KEY="drivedar_v3";', 'const KEY="drivedar_gprova";const DD_PROVA=1;const DD_GEST=1;try{if(!localStorage.getItem(KEY))localStorage.setItem(KEY,' + json.dumps(seed) + ')}catch(e){}', 1)
         s = s.replace('<title>Drivedar</title>', '<title>Gestione · Prova</title>')
+    if mode in ("dapp", "dgest"):
+        who = "app" if mode == "dapp" else "gest"
+        s = s.replace('const KEY="drivedar_v3";', 'const KEY="drivedar_demo_%s";const DD_PROVA=1;const DD_DEMO=1;%s%s\n' % (who, "const DD_GEST=1;" if who == "gest" else "", open('build/demo.js').read()) + 'try{demoEnsure(KEY,"%s")}catch(e){}' % who, 1)
+        s = s.replace('<title>Drivedar</title>', '<title>Prova · Autoscuola Valenti</title>' if who == "app" else '<title>Prova · Gestione Autoscuola Valenti</title>')
     if mode == "mgmt":
         s = s.replace('const KEY="drivedar_v3";', 'const KEY="drivedar_management";const DD_MGMT=1;' + SBCONF, 1)
         s = s.replace('<title>Drivedar</title>', '<title>Drivedar Management</title>')
@@ -69,7 +73,7 @@ def build(mode):
     return s
 SUF = "-valenti" if EDITION == "valenti" else ""
 if EDITION == "valenti":
-    OUT = {"ufficiale": "drivedar-valenti-app.html", "prova": "drivedar-valenti-prova.html", "gest": "drivedar-valenti-gestione.html", "gprova": "drivedar-valenti-gestione-prova.html"}
+    OUT = {"ufficiale": "drivedar-valenti-app.html", "prova": "drivedar-valenti-prova.html", "gest": "drivedar-valenti-gestione.html", "gprova": "drivedar-valenti-gestione-prova.html", "dapp": "drivedar-valenti-demo-app.html", "dgest": "drivedar-valenti-demo-gestione.html"}
 else:
     OUT = {"ufficiale": "drivedar-ufficiale.html", "prova": "drivedar-prova.html", "mgmt": "drivedar-management.html"}
 MG = "gest" if EDITION == "valenti" else "mgmt"
@@ -93,4 +97,12 @@ def online(s, mgmt):
 if SITE:
     open(os.path.join(SITE, 'drivedar/index.html'), 'w').write(online(pages["ufficiale"], False))
     open(os.path.join(SITE, 'm-69136f9e/index.html'), 'w').write(online(pages[MG], True).replace("#060607", "#12294F"))
+    if EDITION == "valenti":
+        import shutil, json as _j
+        for key, folder, src, color, nm in (("dapp", "prova-allievo-c41d", "drivedar", "#FFC800", "Drivedar Prova"), ("dgest", "prova-gestione-c41d", "m-69136f9e", "#12294F", "Gestione Prova")):
+            d = os.path.join(SITE, folder); os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, 'index.html'), 'w').write(online(pages[key], True).replace("#060607", color))
+            for f in ("icon-180.png", "icon-192.png", "icon-512.png", "maskable-512.png", "sw.js"): shutil.copy(os.path.join(SITE, src, f), d)
+            m = _j.load(open(os.path.join(SITE, src, "manifest.webmanifest"))); m["name"] = nm; m["short_name"] = nm; m["start_url"] = "./"; m["scope"] = "./"; m.pop("id", None)
+            open(os.path.join(d, "manifest.webmanifest"), "w").write(_j.dumps(m, ensure_ascii=False))
     print("pagine online aggiornate in", SITE)
