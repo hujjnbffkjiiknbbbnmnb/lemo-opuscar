@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Eolo</title>
+<meta name="theme-color" content="#06122B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eolo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gestionale calmo e preciso, come un'app Apple: ogni schermata dice cosa fare adesso
+   IDEA: il banco della reception, con un vice direttore (l'agente) sempre accanto
+   PICTURE: lo strumento stesso — anello di stato, giornata a orari, planning camere
+   COLOUR and TYPE: blu petrolio, bianco, oro sabbia; Inter
+   LAYOUT: barra laterale su PC, barra in basso su telefono; carte bianche in vetro */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F5F4,#0A171B);--bg2:light-dark(#F7F2E9,#0C1C20);
+--ink:light-dark(#0F2328,#E8F0F1);--muted:light-dark(#62767B,#93A9AD);--faint:light-dark(#9AABAF,#5E7579);
+--p:light-dark(#0F4C5C,#5BB3C7);--pS:#0F4C5C;--p2:#16697D;
+--gold:light-dark(#B08638,#E0BE7E);--goldS:#C29B55;
+--card:light-dark(rgba(255,255,255,.78),rgba(17,36,41,.78));--card2:light-dark(#fff,#13292F);
+--line:light-dark(rgba(15,35,40,.08),rgba(255,255,255,.08));--soft:light-dark(rgba(15,76,92,.06),rgba(91,179,199,.09));
+--green:#2E9E6A;--yellow:#D9A520;--blue:#2F7DD3;--orange:#E8803A;--red:#D64545;--grey:#94A3A6;
+--sh:light-dark(0 1px 2px rgba(15,35,40,.04),0 8px 24px rgba(15,35,40,.06));--r:22px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(1000px 600px at 15% -10%,rgba(22,105,125,.16),transparent 60%),radial-gradient(900px 600px at 105% 10%,rgba(194,155,85,.16),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2))}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--p)}
+.card{background:var(--card);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+/* shell */
+.side{position:fixed;inset:0 auto 0 0;width:248px;padding:calc(22px + env(safe-area-inset-top)) 14px 18px max(14px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);background:var(--card);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:30}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.02em;padding:0 8px 18px}
+.brand b{color:var(--gold)}
+.brand small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.logo{width:38px;height:38px;flex:none;border-radius:12px;background:linear-gradient(145deg,var(--p2),var(--pS));display:grid;place-items:center;box-shadow:0 6px 14px rgba(15,76,92,.3),inset 0 1px 0 rgba(255,255,255,.3)}
+.nv{border:0;background:none;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;font-weight:600;font-size:14.5px;color:var(--muted);cursor:pointer;min-height:44px;text-align:left;width:100%;position:relative}
+.nv svg{width:20px;height:20px;flex:none}
+.nv:hover{background:var(--soft);color:var(--ink)}
+.nv.on{background:var(--pS);color:#fff;box-shadow:0 6px 16px rgba(15,76,92,.28)}
+.nv .cnt{margin-left:auto;font-size:11.5px;font-weight:700;background:var(--red);color:#fff;border-radius:99px;padding:1px 7px}
+.nv.ai:not(.on){color:var(--gold)}
+.side .foot{margin-top:auto;font-size:12px;color:var(--muted);padding:10px 8px;display:flex;gap:8px;align-items:center}
+.dotc{width:8px;height:8px;border-radius:50%;background:var(--grey);flex:none}
+.dotc.ok{background:var(--green)}
+.grp{font-size:11.5px;font-weight:700;color:var(--faint);padding:16px 12px 4px}
+.link{border:0;background:none;color:var(--p);font-weight:600;cursor:pointer;padding:8px 0;font-size:14px}
+.focus{background:linear-gradient(140deg,#0F4C5C,#16697D);color:#fff;border:0;padding:24px 26px}
+.focus .mut{color:rgba(255,255,255,.75)}
+.focus h2.big{font-size:clamp(21px,2.6vw,26px);line-height:1.2;margin:4px 0 8px;display:block;letter-spacing:-.02em}
+.focus p{margin:0 0 16px;opacity:.9;max-width:62ch}
+.focus .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)}
+.focus .btn.gold{background:linear-gradient(145deg,#D2AE6A,#B08638);border:0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.nums .card{padding:14px 18px}.nums b{display:block;font-size:28px;letter-spacing:-.03em;line-height:1.1}.nums span{font-size:13px;color:var(--muted)}
+.al .lv{width:4px;align-self:stretch;border-radius:4px;background:var(--c);flex:none}
+.al .pill{margin-left:auto;align-self:flex-start;flex:none;white-space:nowrap}.al>div{min-width:0;flex:1}
+.rules{display:grid;gap:12px}.rule{display:flex;gap:12px;align-items:flex-start}
+.rule .pt{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--c);font-size:15px}
+.rule span{display:block;color:var(--muted);font-size:13.5px}
+.steps p{margin:0 0 14px;color:var(--muted)}.steps h2{margin-bottom:4px}
+.vid{border-left:4px solid var(--gold);padding:12px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--gold)}
+.vid+.vid{margin-top:10px}.vid b{display:block;font-size:15px}.vid small{color:var(--muted);font-size:13px;display:block;margin-top:4px}
+.issue .dotc{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}
+.badge.gold{background:linear-gradient(145deg,#D2AE6A,#B08638)}
+.fam{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8A6A2A}
+.famh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:linear-gradient(140deg,rgba(210,174,106,.18),rgba(210,174,106,.06));border:1px solid rgba(176,134,56,.3);margin-bottom:10px}
+.famh b{font-size:17px;display:block}.famh small{color:var(--muted);font-size:13px}
+.docs{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.docs .dh{display:flex;gap:6px;align-items:center;width:100%;font-size:13px}
+.dfile{display:flex;align-items:center;gap:2px}
+.dchip{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;cursor:pointer;color:var(--p)}
+.docimg{width:100%;max-height:70vh;object-fit:contain;border-radius:12px;margin-top:12px;background:#000}
+.lock{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#0B3A47,#0F4C5C 60%,#16697D)}
+.lock.show{display:flex}
+.lockc{width:min(380px,100%);background:rgba(255,255,255,.96);color:#10272D;border-radius:24px;padding:28px 24px;display:grid;gap:12px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lockc .lb{display:flex;justify-content:center}.lockc h2{margin:0;font-size:22px;display:block}.lockc p{margin:0;color:#5B7077;font-size:14px}
+.lockc .err{color:#C0392B;font-size:13.5px;min-height:18px}
+.lockc .link{color:#0F4C5C}
+.dchip+.dchip{margin-left:0}
+details.card>summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;align-items:center;gap:8px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary:after{content:"›";margin-left:auto;transition:transform .2s}details[open].card>summary:after{transform:rotate(90deg)}
+details.more{grid-column:1/-1}details.more>summary{cursor:pointer;color:var(--p);font-weight:600;padding:6px 0}
+.alr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card2);margin-bottom:8px}
+.alr input[type=checkbox]{width:22px;height:22px;accent-color:#0F4C5C}
+.alr select,.alr input[type=number],.alr input[type=time]{border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;background:var(--card2);color:var(--ink);min-height:40px}
+.alr input[type=number]{width:64px}
+.top{display:none}
+.bnav{display:none}
+main{margin-left:248px;padding:28px clamp(18px,3vw,40px) 60px;max-width:1340px}
+h1{font-size:clamp(26px,3.4vw,34px);line-height:1.08;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h2{font-size:17px;margin:0 0 14px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+h2 svg{width:19px;height:19px;color:var(--p)}
+.sub{color:var(--muted);margin:4px 0 20px}
+.hd{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.hd .sub{margin-bottom:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.g{display:grid;gap:16px}
+.mut{color:var(--muted);font-size:13px}
+.btn{border:1px solid var(--line);border-radius:12px;padding:9px 15px;font-weight:600;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--card2);text-decoration:none;color:var(--ink);font-size:14px;white-space:nowrap}
+.btn:hover{border-color:color-mix(in srgb,var(--p) 30%,transparent)}
+.btn.pri{background:linear-gradient(145deg,var(--p2),var(--pS));color:#fff;border:0;box-shadow:0 6px 14px rgba(15,76,92,.25)}
+.btn.gold{background:linear-gradient(145deg,#D2AE6A,#B08638);color:#fff;border:0}
+.btn.wa{background:#1FA855;color:#fff;border:0}
+.btn.dan{color:var(--red)}
+.btn.sm{min-height:34px;padding:5px 11px;font-size:13px;border-radius:10px}
+.btn svg{width:17px;height:17px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:color-mix(in srgb,var(--c) 13%,transparent);color:color-mix(in srgb,var(--c) 78%,var(--ink))}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;background:var(--red);color:#fff;white-space:nowrap}
+.badge.o{background:var(--orange)}.badge.g{background:var(--green)}.badge.b{background:var(--blue)}.badge.y{background:var(--yellow)}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:14px}
+.demo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:16px;margin-bottom:20px;background:light-dark(rgba(194,155,85,.13),rgba(194,155,85,.12));border:1px solid rgba(194,155,85,.4);font-size:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;background:linear-gradient(140deg,#0F4C5C,#16697D 60%,#1C7A8C);color:#fff;border:0;padding:24px 26px}
+.hero .mut{color:rgba(255,255,255,.75)}
+.ring{width:132px;height:132px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .v b{font-size:34px;letter-spacing:-.03em;line-height:1;display:block}
+.ring .v small{font-size:11px;opacity:.8}
+.hero h3{margin:0 0 6px;font-size:21px;letter-spacing:-.02em}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.hstats div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}
+.hstats b{display:block;font-size:22px;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.hstats span{font-size:12px;opacity:.8}
+.hero .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)}
+.hero .btn.gold{background:linear-gradient(145deg,#D2AE6A,#B08638);border:0}
+.cols{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.al{display:flex;gap:12px;padding:12px;border-radius:14px;background:var(--card2);border:1px solid var(--line);cursor:pointer;align-items:flex-start;text-align:left;width:100%}
+.al+.al{margin-top:8px}
+.al .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.al .ic svg{width:18px;height:18px}
+.al b{display:block;font-size:14.5px;line-height:1.3}
+.al span{font-size:13px;color:var(--muted)}
+.al .pts{margin-left:auto;font-size:11px;font-weight:700;color:var(--faint);white-space:nowrap}
+.al.l3{border-color:rgba(214,69,69,.35)}
+.al.l3 .ic{background:var(--red)}.al.l2 .ic{background:var(--orange)}.al.l1 .ic{background:var(--blue)}
+/* day timeline */
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
+.ev{position:relative;padding:4px 0 14px;cursor:pointer}
+.ev:before{content:"";position:absolute;left:-21px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--card2)}
+.ev .t{font-size:12px;font-weight:700;color:var(--p)}
+.ev b{display:block;font-size:14.5px}
+.ev small{color:var(--muted);font-size:12.5px}
+.ev.now:before{animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 25%,transparent)}}
+/* planning */
+.plan{display:grid;gap:3px;overflow-x:auto;padding-bottom:4px}
+.plan .h{font-size:11px;color:var(--muted);text-align:center;font-weight:600;padding:3px 0;white-space:nowrap}
+.plan .h.td{color:var(--p)}.plan .h.we{color:var(--gold)}
+.plan .rn{font-size:13px;font-weight:600;padding-right:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}
+.plan .c{background:var(--soft);border-radius:7px;min-height:34px;cursor:pointer;border:0}
+.plan .c.td{outline:1.5px solid var(--p);outline-offset:-1.5px}
+.plan .bar{z-index:2;border-radius:9px;margin:2px 1px;padding:0 8px;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;white-space:nowrap;overflow:hidden;border:0;cursor:pointer;background:var(--c);text-align:left}
+/* calendar */
+.bar2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.seg{display:inline-flex;padding:3px;border-radius:12px;background:var(--soft);gap:2px}
+.seg button{border:0;background:none;padding:6px 13px;border-radius:9px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--muted);min-height:34px}
+.seg button.on{background:var(--card2);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.mt{font-size:19px;font-weight:800;letter-spacing:-.02em;min-width:160px;text-align:center;text-transform:capitalize}
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.month .dw{font-size:12px;color:var(--muted);font-weight:600;text-align:center}
+.day{min-height:100px;border-radius:14px;padding:6px;background:var(--card2);border:1px solid var(--line);display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.day.out{opacity:.3;cursor:default}
+.day.td{border:2px solid var(--p)}
+.day .num{font-size:13px;font-weight:700}
+.chip{border:0;border-radius:7px;padding:2px 6px;font-size:11.5px;font-weight:600;background:var(--c);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:left;width:100%}
+.chip.co{background:transparent;color:var(--muted);border:1px dashed var(--grey);font-weight:500}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.lst{display:grid;gap:8px}
+.bk{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr) auto;gap:12px;align-items:center;padding:13px 16px;border-radius:16px;background:var(--card2);border:1px solid var(--line);cursor:pointer;text-align:left;width:100%;border-left:4px solid var(--c)}
+.bk b{display:block}.bk small{color:var(--muted);font-size:12.5px;display:block}
+.bk .amt{text-align:right;font-weight:700;white-space:nowrap}
+/* guests */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.tg{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.tg.on{background:var(--pS);color:#fff;border-color:var(--pS)}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px}
+.gc{display:flex;flex-direction:column;gap:12px;padding:18px;cursor:default}
+.gch{display:flex;gap:11px;align-items:flex-start}
+.av{width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(145deg,#D2AE6A,#B08638)}
+.nm{font-weight:700;font-size:16px;line-height:1.25}
+.meta{font-size:12.5px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.kv div{font-size:11.5px;color:var(--muted)}
+.kv b{display:block;font-size:14px;color:var(--ink);white-space:nowrap}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.chk{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card2);border-radius:11px;padding:8px 10px;font-size:12.5px;font-weight:600;cursor:pointer;text-align:left;min-height:40px}
+.chk i{width:18px;height:18px;border-radius:6px;border:2px solid var(--faint);flex:none;display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff}
+.chk.on{border-color:rgba(46,158,106,.35);background:light-dark(rgba(46,158,106,.07),rgba(46,158,106,.13))}
+.chk.on i{background:var(--green);border-color:var(--green)}
+.chk.on i:after{content:"✓"}
+.msgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}
+.msgs .btn{flex-direction:column;gap:3px;font-size:11.5px;padding:7px 4px;min-height:56px;white-space:normal;line-height:1.2}
+.lang{display:inline-flex;border-radius:9px;background:var(--soft);padding:2px}
+.lang button{border:0;background:none;padding:4px 10px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;color:var(--muted)}
+.lang button.on{background:var(--card2);color:var(--ink)}
+.due{font-size:13px;border-radius:12px;padding:9px 12px;background:light-dark(rgba(232,128,58,.09),rgba(232,128,58,.15))}
+/* tasks */
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.prog{height:7px;border-radius:9px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--goldS),var(--green));border-radius:9px;transition:width .35s}
+.ck{display:flex;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.ck:last-child{border:0}
+.ck input,.issue input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);flex:none}
+.ck.done span{text-decoration:line-through;color:var(--muted)}
+.issue{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.issue:last-child{border:0}
+.issue.done .tx{text-decoration:line-through;color:var(--muted)}
+.issue .tx{flex:1}.issue small{display:block;color:var(--muted);font-size:12px}
+.x{border:0;background:none;color:var(--muted);cursor:pointer;padding:6px;border-radius:9px;min-width:34px;min-height:34px}
+.x:hover{background:var(--soft);color:var(--red)}
+/* year */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{padding:16px}
+.kpi .l{font-size:12.5px;color:var(--muted);font-weight:500}
+.kpi .v{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
+.kpi .s{font-size:12px;color:var(--muted)}
+.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:200px;padding-top:20px}
+.chart .col{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.chart .b{width:100%;max-width:38px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--p2),var(--pS));position:relative;min-height:2px;transition:height .4s}
+.chart .b.cur{background:linear-gradient(180deg,#D2AE6A,#B08638)}
+.chart .b span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;padding-bottom:3px}
+.chart .m{font-size:11px;color:var(--muted);font-weight:600}
+.hb{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px;padding:6px 0}
+.hb .t{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+.hb .t i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.social{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.social label{font-size:11.5px;color:var(--muted);font-weight:600}
+.social input{width:100%;border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:7px 8px;font-size:15px}
+/* agent */
+.agent{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.chat{display:flex;flex-direction:column;min-height:62vh;padding:0;overflow:hidden}
+.msgl{flex:1;padding:20px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;max-height:62vh}
+.bub{max-width:85%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.me{align-self:flex-end;background:var(--pS);color:#fff;border-bottom-right-radius:6px}
+.bub.ai{align-self:flex-start;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bub.step{align-self:flex-start;background:none;border:1px dashed var(--line);color:var(--muted);font-size:12.5px;padding:6px 12px}
+.orb{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E2C58F,#B08638 45%,#0F4C5C 100%);box-shadow:0 8px 24px rgba(176,134,56,.35);margin:0 auto 10px;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.06)}}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--card2)}
+.compose textarea{flex:1;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px;resize:none;min-height:46px;max-height:140px;background:var(--bg)}
+.sugg{display:flex;flex-direction:column;gap:8px}
+.sugg button{text-align:left;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;font-size:13.5px;cursor:pointer;font-weight:500}
+.sugg button:hover{border-color:var(--gold)}
+/* forms */
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
+.f input,.f select,.f textarea,.in{width:100%;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:9px 12px;font-size:16px;min-height:44px;color:var(--ink);font-weight:500}
+.f textarea,textarea.in{min-height:76px;resize:vertical}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.w{grid-column:1/-1}
+.warn{border-radius:12px;padding:10px 13px;font-size:13.5px;background:light-dark(rgba(214,69,69,.08),rgba(214,69,69,.16));color:light-dark(#9B2C2C,#FFB4B4);border:1px solid rgba(214,69,69,.3)}
+.ok{border-radius:12px;padding:10px 13px;font-size:13.5px;background:light-dark(rgba(46,158,106,.08),rgba(46,158,106,.15));border:1px solid rgba(46,158,106,.3)}
+.person{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--card2)}
+.person+.person{margin-top:10px}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+details summary{cursor:pointer}
+/* modal */
+.mod{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,24,29,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.mod.show{display:flex}
+.sheet{width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:26px;padding:24px;background:var(--card2);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.3);animation:up .28s ease}
+@keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}
+.sec{font-size:12px;font-weight:700;color:var(--muted);text-transform:none;margin:18px 0 8px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;z-index:80;padding:12px 18px;border-radius:14px;background:#0F4C5C;color:#fff;font-weight:600;font-size:14px;transition:.3s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:1200px){.agent{grid-template-columns:minmax(0,1fr)}.agent .side2{order:-1}.sugg{flex-direction:row;flex-wrap:wrap}.sugg button{flex:1 1 220px}}
+@media(max-width:1100px){.cols,.set{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:999px){
+ .side{display:none}
+ main{margin-left:0;padding:16px max(16px,env(safe-area-inset-right)) calc(108px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+ .top{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));background:var(--card);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--line)}
+ .top .brand{padding:0;font-size:18px}
+ .top .logo{width:34px;height:34px}
+ .ib{border:1px solid var(--line);background:var(--card2);border-radius:12px;width:42px;height:42px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+ .ib svg{width:20px;height:20px}
+ .ib.on{background:var(--pS);color:#fff;border-color:var(--pS)}
+ .bnav{display:flex;position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;justify-content:space-around;border-radius:24px;padding:6px;background:var(--card);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+ .bnav .nv{flex-direction:column;gap:2px;font-size:10.5px;padding:6px 2px;min-height:52px;justify-content:center;align-items:center;flex:1}
+ .bnav .nv svg{width:22px;height:22px}
+ .bnav .nv .cnt{position:absolute;top:2px;right:calc(50% - 22px);margin:0;font-size:10px;padding:0 5px}
+}
+@media(max-width:700px){
+ .hero{grid-template-columns:minmax(0,1fr);justify-items:start;padding:20px}
+ .ring{width:108px;height:108px}
+ .hstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .day{min-height:56px;padding:4px;border-radius:10px}
+ .chip{font-size:0;height:6px;padding:0;border-radius:4px}.chip.co{display:none}
+ .month{gap:3px}
+ .bk{grid-template-columns:minmax(0,1fr) auto}.bk .hm{display:none}
+ .fg,.fg3{grid-template-columns:minmax(0,1fr)}
+ .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .msgs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .social{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .chart .b span{display:none}
+ .mod{align-items:flex-end;padding:0}
+ .sheet{border-radius:26px 26px 0 0;max-height:92vh;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
+ .mt{min-width:0;font-size:17px}
+ .hide-m{display:none!important}
+ .chat{min-height:0}.msgl{max-height:none;min-height:46vh}
+}
+</style>
+<style>
+/* ================= EOLO · liquid glass ================= */
+:root,:root[data-theme]{color-scheme:dark;
+--bg:#06122B;--bg2:#0A1B3D;
+--ink:#F5F9FF;--muted:#AEBFDB;--faint:#8095B7;
+--p:#8FD0FF;--pS:#2D7FE3;--p2:#55AEFA;
+--gold:#FFD27A;--goldS:#F5B301;
+--card:rgba(255,255,255,.075);--card2:rgba(255,255,255,.11);
+--line:rgba(255,255,255,.17);--soft:rgba(255,255,255,.09);
+--green:#43D19E;--yellow:#FFC83D;--blue:#5AAEFF;--orange:#FF8A3D;--red:#FF6B6B;--grey:#9CB0CE;
+--sh:0 14px 44px rgba(0,8,30,.5),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(255,255,255,.04);--r:26px}
+html{background:#050E24}
+body{background:transparent}
+body:before{background:
+ radial-gradient(720px 540px at 6% -8%,rgba(56,189,248,.50),transparent 62%),
+ radial-gradient(660px 540px at 104% 4%,rgba(255,138,61,.36),transparent 62%),
+ radial-gradient(820px 620px at 82% 108%,rgba(34,211,238,.24),transparent 62%),
+ radial-gradient(720px 620px at -12% 100%,rgba(99,102,241,.32),transparent 62%),
+ linear-gradient(180deg,#081938,#050E24)}
+.card{background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.055));backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);border:1px solid rgba(255,255,255,.2);box-shadow:var(--sh)}
+.side{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));backdrop-filter:blur(36px) saturate(190%);-webkit-backdrop-filter:blur(36px) saturate(190%);border-right:1px solid rgba(255,255,255,.16)}
+.brand{font-size:22px;letter-spacing:-.03em}
+.brand b{color:var(--gold)}
+.brand img.lg{width:44px;height:44px;border-radius:13px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.nv{border-radius:16px;color:var(--muted);transition:background .2s,color .2s}
+.nv:hover{background:rgba(255,255,255,.1);color:#fff}
+.nv.on{background:linear-gradient(135deg,rgba(143,208,255,.34),rgba(45,127,227,.34));color:#fff;border:1px solid rgba(255,255,255,.34);box-shadow:0 8px 24px rgba(45,127,227,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.nv.ai:not(.on){color:var(--gold)}
+.nv .cnt{background:linear-gradient(135deg,#FF8A3D,#FF5A5F);box-shadow:0 2px 8px rgba(255,90,95,.5)}
+.btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:15px;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:hover{background:rgba(255,255,255,.2)}
+.btn.pri{background:linear-gradient(135deg,#66C0FF,#2A6FE0);border:1px solid rgba(255,255,255,.35);color:#fff;box-shadow:0 10px 26px rgba(42,111,224,.5),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn.gold{background:linear-gradient(135deg,#FFE29A,#F5A400);border:1px solid rgba(255,255,255,.45);color:#3A2600;box-shadow:0 10px 26px rgba(245,164,0,.38),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.dan{background:rgba(255,107,107,.18);border-color:rgba(255,107,107,.5);color:#FFD1D1}
+.f input,.f select,.f textarea,.in,.compose textarea{background:rgba(5,14,36,.45);border:1px solid rgba(255,255,255,.2);color:var(--ink);backdrop-filter:blur(10px);box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
+.f input::placeholder,.in::placeholder,.compose textarea::placeholder,textarea::placeholder{color:rgba(174,191,219,.6)}
+select option{background:#0B1D40;color:#fff}
+.focus{background:linear-gradient(135deg,rgba(255,138,61,.62),rgba(226,59,46,.40) 42%,rgba(45,127,227,.50));border:1px solid rgba(255,255,255,.3);box-shadow:0 22px 60px rgba(255,100,40,.25),inset 0 1px 0 rgba(255,255,255,.5)}
+.focus .btn.gold{background:#fff;color:#7A2E00}
+.hero{background:linear-gradient(135deg,rgba(45,127,227,.55),rgba(14,58,120,.5))}
+.nums .card b{background:linear-gradient(135deg,#fff,#9CD4FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{background:linear-gradient(135deg,#fff 30%,#A9D8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sheet{background:linear-gradient(150deg,rgba(24,44,92,.92),rgba(10,24,58,.94));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%);box-shadow:0 40px 100px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.mod{background:rgba(3,8,24,.6)}
+.toast{background:rgba(20,40,90,.9);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(20px)}
+.bub.me{background:linear-gradient(135deg,#66C0FF,#2A6FE0);color:#fff;box-shadow:0 6px 18px rgba(42,111,224,.4)}
+.bub.ai{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px)}
+.orb{background:radial-gradient(circle at 35% 30%,#FFF3C4,#FFB020 38%,#E8452F 70%,#2A6FE0 100%);box-shadow:0 0 50px rgba(255,160,40,.55)}
+.compose{background:rgba(255,255,255,.06)}
+.seg{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
+.seg button.on{background:linear-gradient(135deg,rgba(143,208,255,.45),rgba(45,127,227,.45));color:#fff}
+.tg{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.tg.on{background:linear-gradient(135deg,#66C0FF,#2A6FE0);color:#fff;border-color:transparent}
+.logo{background:none;box-shadow:none}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:10px;border:2px solid transparent;background-clip:content-box}
+.lock{background:rgba(3,8,24,.82);backdrop-filter:blur(30px)}
+.lockc{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.25)}
+@media(max-width:999px){
+ .top{background:linear-gradient(180deg,rgba(8,25,56,.78),rgba(8,25,56,.5));backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);border-bottom:1px solid rgba(255,255,255,.14)}
+ .ib{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
+ .bnav{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.08));backdrop-filter:blur(34px) saturate(210%);-webkit-backdrop-filter:blur(34px) saturate(210%);border:1px solid rgba(255,255,255,.3);box-shadow:0 18px 50px rgba(0,8,30,.6),inset 0 1px 0 rgba(255,255,255,.45);border-radius:30px}
+ .bnav .nv{border-radius:22px}
+}
+/* --- nuove schermate --- */
+.aibar{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:20px;margin-bottom:16px;background:linear-gradient(135deg,rgba(255,210,122,.20),rgba(143,208,255,.14));border:1px solid rgba(255,255,255,.22)}
+.aibar .dotc{width:10px;height:10px}
+.aibar.off{background:rgba(255,107,107,.12);border-color:rgba(255,107,107,.35)}
+.kp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kp3 .card{padding:16px}.kp3 b{display:block;font-size:26px;letter-spacing:-.02em}.kp3 span{font-size:12.5px;color:var(--muted)}
+.mc{display:grid;gap:10px}
+.mc .m{padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);display:grid;gap:8px}
+.mc .m .h2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mc .m p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font-size:14.5px}
+.mc .m.hi{border-color:rgba(255,138,61,.6);box-shadow:0 0 0 1px rgba(255,138,61,.25),0 10px 30px rgba(255,138,61,.16)}
+.cat{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--c) 22%,transparent);color:#fff;border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.src{font-size:12px;color:var(--muted)}
+.prng{position:relative;height:14px;border-radius:99px;background:rgba(255,255,255,.1);margin:10px 0 4px}
+.prng i{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#43D19E,#FFD27A,#FF8A3D)}
+.prng u{position:absolute;top:-5px;bottom:-5px;width:3px;background:#fff;border-radius:3px;text-decoration:none}
+.prng s{position:absolute;top:-7px;width:14px;height:28px;margin-left:-7px;border-radius:8px;background:linear-gradient(#66C0FF,#2A6FE0);border:2px solid #fff;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.pl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.idea{display:grid;gap:8px}
+.idea .num{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#FFE29A,#F5A400);color:#3A2600;flex:none}
+.idea .hk{padding:10px 12px;border-radius:14px;background:rgba(5,14,36,.4);border:1px dashed rgba(255,255,255,.28);font-weight:600}
+.slot{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.slot select,.slot input{min-height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(5,14,36,.5);color:#fff;padding:4px 8px;font-size:14px}
+.slot input{width:84px}
+.slot.live{border-color:rgba(67,209,158,.55)}
+.slot.shot{border-color:rgba(255,200,61,.5)}
+.wk{display:grid;gap:8px}
+.dim{opacity:.62}
+.chk2{display:flex;gap:10px;align-items:center;padding:8px 4px}
+.chk2 input{width:20px;height:20px;accent-color:#2D7FE3}
+.warnb{padding:12px 14px;border-radius:16px;background:rgba(255,200,61,.14);border:1px solid rgba(255,200,61,.4);font-size:14px}
+.mnu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mnu button{display:flex;gap:10px;align-items:center;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-weight:600;cursor:pointer;font-size:15px;min-height:56px}
+.mnu svg{width:22px;height:22px}
+@media(max-width:700px){.kp3{grid-template-columns:repeat(3,minmax(0,1fr))}.kp3 b{font-size:20px}}
+
+</style>
+</head>
+<body>
+<aside class="side" id="side"></aside>
+<header class="top" id="top"></header>
+<main id="app"></main>
+<nav class="bnav" id="bnav"></nav>
+<div class="mod" id="mod"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="lock" id="lock"><form class="lockc" id="lockf"><div class="lb"></div><h2>Eolo è bloccata</h2><p>Inserisci la password per vedere ospiti e documenti.</p><input class="in" type="password" id="lockpw" autocomplete="current-password" placeholder="Password" aria-label="Password"><div class="err" id="lockerr" role="alert"></div><button class="btn pri" style="width:100%">Sblocca</button><button type="button" class="link" data-a="forgot">Password dimenticata?</button><div id="lockreset" hidden><p style="margin-bottom:10px">Senza password i documenti caricati non si possono più aprire. Posso eliminarli e togliere la password: prenotazioni e ospiti restano.</p><button type="button" class="btn dan" style="width:100%" data-a="resetlock">Elimina documenti e password</button></div></form></div>
+<script>
+{
+/* ================= base ================= */
+const KEY='menapp_v2',OLD='menapp_v1';
+const $=s=>document.querySelector(s);
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const P=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return iso(d)};
+const nb=(a,b)=>Math.round((P(b)-P(a))/864e5);
+const TD=()=>iso(new Date());
+const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const GG=['dom','lun','mar','mer','gio','ven','sab'],GGL=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fd=s=>{const d=P(s);return `${GG[d.getDay()]} ${d.getDate()} ${MESI[d.getMonth()].slice(0,3)}`};
+const fdl=(s,l)=>{const d=P(s);return l==='en'?`${DAYS[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`:`${GGL[d.getDay()]} ${d.getDate()} ${MESI[d.getMonth()]}`};
+const eur=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:(+n%1?2:0)}).format(+n||0);
+const uid=()=>Math.random().toString(36).slice(2,10);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const I={
+home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+broom:'<path d="M14 3l7 7M4 20c2-1 3-4 5-6l-4-4c-2 2-5 3-6 5"/><path d="M9 9l3-3 6 6-3 3"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/>',
+alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+doc:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+euro:'<path d="M17 6a7 7 0 1 0 0 12M4 10h9M4 14h9"/>',
+wrench:'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 1-2-2z"/>',
+pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+video:'<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3z"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'};
+const ic=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${w?` width="${w}" height="${w}"`:''} aria-hidden="true">${I[k]}</svg>`;
+const LOGO=`<img class="lg" src="icon-192.png" alt="Eolo" width="44" height="44">`;
+const CHECK=['Cambio lenzuola e federe','Cambio asciugamani','Sanificazione bagno','Pulizia angolo cottura e frigo','Controllo aria condizionata (filtri e telecomando)','Rifornimento kit benvenuto','Svuotare rifiuti e differenziata','Pavimenti e polvere','Controllo veranda e area esterna','Controllo danni e inventario'];
+const TIPI={'16':'Ospite singolo','17':'Capofamiglia','18':'Capogruppo','19':'Familiare','20':'Membro gruppo'};
+const DOCS={IDENT:"Carta d'identità",IDELE:"Carta d'identità elettronica",PASOR:'Passaporto ordinario',PATEN:'Patente di guida'};
+
+/* ================= stato ================= */
+function defSettings(){return{name:'Le Stanze di Eolo',owner:'Riccardo',rooms:[1,2,3,4,5].map(i=>({id:'r'+i,name:'Camera '+i})),inTime:'15:00',outTime:'10:00',taxRate:1.5,taxMax:7,phone:'+39 352 277 1353',
+maps:'https://maps.google.com/?q=Le+Stanze+di+Eolo+Marsala',wifi:'Rete: EoloGuest · Password: da inserire',
+keys:'Le chiavi vi aspettano nella cassetta di sicurezza accanto all’ingresso: il codice ve lo inviamo il giorno dell’arrivo.',
+keysEn:'Your keys are in the lockbox next to the entrance: we will send you the code on your arrival day.',
+extra:'🚗 Parcheggio privato interno, incluso nel prezzo.\n🏖 Il Lido Signorino è a circa 500 metri.',
+extraEn:'🚗 Private on-site parking, included in the price.\n🏖 Lido Signorino beach is about 500 metres away.',
+checklist:CHECK.slice(),fee:{Booking:15,Airbnb:15,Diretto:0},alerts:[{id:'a7',on:true,ref:'in',days:7,time:'09:00'},{id:'a1',on:true,ref:'in',days:1,time:'09:00'},{id:'o0',on:true,ref:'out',days:0,time:'08:00'}]}}
+const P0=o=>Object.assign({tipo:'16',cognome:'',nome:'',sesso:'',nascita:'',natoIt:true,comune:'',prov:'',stato:'100000100',citt:'100000100',doc:'IDENT',num:'',ril:''},o);
+function normB(b){return Object.assign({guests:2,phone:'',lang:'it',channel:'Diretto',kind:'famiglia',total:0,deposit:0,paid:false,docs:'da_inviare',taxPaid:false,taxRemitted:false,notes:'',people:[],rem:{}},b)}
+function emptyData(){const d=demoData();d.bookings=[];d.tasks={};d.issues=[];d.archive={};d.social={};d.demo=false;return d}
+function demoData(){const t=TD(),y=new Date().getFullYear(),s=defSettings();
+ const past=(m,d)=>iso(new Date(y,m,d));
+ const b=[
+ {guest:'Marco Rinaldi',guests:2,phone:'+39 000 000 0001',lang:'it',channel:'Booking',room:'r1',checkin:add(t,-3),checkout:t,total:285,deposit:285,paid:true,docs:'registrati',taxPaid:true,notes:'Viaggio di nozze. Hanno chiesto consigli per visitare Mozia.',
+  people:[P0({tipo:'17',cognome:'Rinaldi',nome:'Marco',sesso:'1',nascita:'1993-04-12'}),P0({tipo:'19',cognome:'Rinaldi',nome:'Giulia',sesso:'2',nascita:'1995-09-03'})]},
+ {guest:'Sophie Müller',guests:2,phone:'+49 000 0000002',lang:'en',channel:'Airbnb',room:'r1',checkin:t,checkout:add(t,4),total:420,deposit:120,notes:'Arrivo verso le 16:30 in auto da Palermo.',
+  people:[P0({tipo:'17',cognome:'Müller',nome:'Sophie',sesso:'2',natoIt:false,stato:'',citt:'',doc:'PASOR'})]},
+ {guest:'James Carter',guests:3,phone:'+44 0000 000003',lang:'en',channel:'Diretto',room:'r3',checkin:add(t,1),checkout:add(t,6),total:560,deposit:0,notes:'Famiglia con un bambino: serve un letto aggiuntivo.'},
+ {guest:'Famiglia Lombardo',guests:4,phone:'+39 000 000 0004',lang:'it',channel:'Diretto',room:'r4',checkin:add(t,-2),checkout:add(t,3),total:450,deposit:150,docs:'registrati',notes:'Clienti abituali. Hanno chiesto la culla.'},
+ {guest:'Chiara Esposito',guests:2,channel:'Booking',room:'r2',checkin:past(6,14),checkout:past(6,21),total:630,deposit:630,paid:true,docs:'registrati',taxPaid:true,taxRemitted:true,storico:1},
+ {guest:'Hans Becker',guests:4,channel:'Airbnb',room:'r5',checkin:past(7,3),checkout:past(7,13),total:1150,deposit:1150,paid:true,docs:'registrati',taxPaid:true,taxRemitted:false,lang:'en',storico:1},
+ {guest:'Elena Rossi',guests:3,channel:'Diretto',room:'r3',checkin:past(8,1),checkout:past(8,6),total:410,deposit:410,paid:true,docs:'registrati',taxPaid:true,taxRemitted:true,storico:1}
+ ].filter(x=>x.checkout<t||!x.storico).map(x=>normB(Object.assign({id:uid()},x)));
+ const tasks={};b.filter(x=>x.storico).forEach(x=>tasks[x.id]={items:s.checklist.map(t=>({t,done:true}))});
+ const issues=[{id:uid(),text:'Il rubinetto della doccia in Camera 2 gocciola',type:'guasto',pri:'alta',done:false,date:t},{id:uid(),text:'Capsule caffè e bustine di tè per i kit benvenuto',type:'acquisto',pri:'media',done:false,date:t},{id:uid(),text:'Lampadina esterna vicino al parcheggio',type:'guasto',pri:'media',done:false,date:add(t,-1)}];
+ const social={};social[y]={6:4200,7:6100,8:2800,10:1500};
+ return{v:2,settings:s,bookings:b,tasks,issues,archive:{},social,demo:true,updatedAt:0}}
+function hydrate(d){d.settings=Object.assign(defSettings(),d.settings||{});d.bookings=(d.bookings||[]).map(normB);d.lock=d.lock||null;if(d.demo){d.bookings=[];d.tasks={};d.issues=[];d.archive={};d.social={};d.demo=false}d.tasks=d.tasks||{};d.issues=d.issues||[];d.archive=d.archive||{};d.social=d.social||{};d.inbox=d.inbox||[];d.ads=d.ads||{};d.v=2;d.updatedAt=d.updatedAt||0;return d}
+let st=null,canSave=true;
+try{st=JSON.parse(localStorage.getItem(KEY)||'null')||JSON.parse(localStorage.getItem(OLD)||'null')}catch(e){canSave=false}
+st=st&&st.settings?hydrate(st):emptyData();
+const S=()=>st.settings;
+
+/* ================= sync cloud (db privato per utente) ================= */
+const cloud={ref:null,db:null,plan:null,status:'local',busy:null,again:false,timer:null};
+let agTimer=null,lastAg='';
+function queueAgenda(){if(!cloud.db)return;clearTimeout(agTimer);agTimer=setTimeout(pushAgenda,1500)}
+async function pushAgenda(){if(!cloud.db)return;const items=st.demo?[]:st.bookings.filter(b=>b.checkout>=TD()).map(b=>({id:b.id,name:b.guest,room:room(b.room).name,guests:b.guests,checkin:b.checkin,checkout:b.checkout,d7:!!(b.rem||{}).d7,d1:!!(b.rem||{}).d1}));
+ const key=JSON.stringify([!!st.demo,items]);if(key===lastAg)return;lastAg=key;
+ try{await cloud.db.doc('agenda/arrivals').set({demo:!!st.demo,items,updatedAt:Date.now()})}catch(e){lastAg=''}}
+function persist(){st.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){if(canSave){canSave=false;toast('Salvataggio locale non disponibile in questo browser')}}queueCloud();queueAgenda()}
+function queueCloud(){if(!cloud.ref)return;clearTimeout(cloud.timer);cloud.timer=setTimeout(pushCloud,700)}
+async function pushCloud(){if(cloud.busy){cloud.again=true;return}
+ cloud.busy=cloud.ref.set({json:JSON.stringify(st),updatedAt:st.updatedAt}).then(()=>setCloud('ok')).catch(e=>{setCloud(e&&e.code==='quota_exceeded'?'full':'err')}).finally(()=>{cloud.busy=null;if(cloud.again){cloud.again=false;pushCloud()}})}
+function setCloud(s){cloud.status=s;const el=document.querySelectorAll('[data-cloud]');el.forEach(x=>{x.querySelector('.dotc').className='dotc'+(s==='ok'?' ok':'');x.querySelector('span').textContent=s==='ok'?'Sincronizzato su tutti i tuoi dispositivi':s==='err'?'Sync non riuscita: dati salvati qui':s==='full'?'Spazio cloud pieno':'Salvato su questo dispositivo'})}
+async function initCloud(){try{if(!window.claude)return;const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return;const id=await user.id();if(!id)return;
+ cloud.ref=db.doc('data/users/'+id+'/state');cloud.db=db;
+ db.doc('agenda/social').onSnapshot(sn=>{cloud.plan=sn.exists?sn.data():null;if(ui.tab==='social')render()},()=>{});pushAgenda();
+ const tm=setTimeout(()=>setCloud('err'),10000);
+ cloud.ref.onSnapshot(snap=>{clearTimeout(tm);if(snap.metadata.hasPendingWrites)return;
+  if(!snap.exists){pushCloud();return}
+  const d=snap.data();if(d&&d.updatedAt>st.updatedAt){try{st=hydrate(JSON.parse(d.json));localStorage.setItem(KEY,d.json)}catch(e){}if(!$('#mod').classList.contains('show'))render()}
+  else if(d&&d.updatedAt<st.updatedAt)pushCloud();
+  if(!snap.metadata.fromCache)setCloud('ok')},()=>setCloud('err'))}catch(e){}}
+
+/* ================= logica ================= */
+const room=id=>S().rooms.find(r=>r.id===id)||{name:'—',id};
+const ridx=id=>S().rooms.findIndex(r=>r.id===id);
+const nights=b=>Math.max(1,nb(b.checkin,b.checkout));
+const tax=b=>(+b.guests||0)*Math.min(nights(b),+S().taxMax||99)*(+S().taxRate||0);
+const bal=b=>b.paid?0:Math.max(0,(+b.total||0)-(+b.deposit||0));
+const first=n=>{const p=String(n).trim().split(/\s+/);return /^(famiglia|family)$/i.test(p[0])?n:p[0]};
+const sur=n=>{const p=String(n).trim().split(/\s+/);return p[p.length-1]};
+function ensureTasks(){for(const b of st.bookings){if(!st.tasks[b.id])st.tasks[b.id]={items:S().checklist.map(t=>({t,done:false}))}}for(const k in st.tasks){if(!st.bookings.some(b=>b.id===k))delete st.tasks[k]}}
+const cleanDone=b=>{const t=st.tasks[b.id];return !!t&&t.items.every(i=>i.done)};
+const inHouse=b=>{const t=TD();return b.checkin<=t&&t<b.checkout};
+const STA={confermata:['Confermata','var(--green)'],attesa:['In attesa di acconto','var(--yellow)'],checkin:['Check-in oggi','var(--blue)'],pulizie:['Pulizie da fare','var(--orange)'],concluso:['Conclusa','var(--grey)']};
+function status(b){const t=TD();if(b.checkout<=t)return(!cleanDone(b)&&b.checkout>=add(t,-14))?'pulizie':'concluso';if(b.checkin===t)return'checkin';if(!(+b.deposit>0)&&!b.paid)return'attesa';return'confermata'}
+const col=b=>STA[status(b)][1];
+const pill=b=>{const s=STA[status(b)];return `<span class="pill" style="--c:${s[1]}">${s[0]}</span>`};
+function conflict(r,ci,co,ex){return st.bookings.find(b=>b.id!==ex&&b.room===r&&ci<b.checkout&&b.checkin<co)}
+function freeRooms(ci,co,ex){return S().rooms.filter(r=>!conflict(r.id,ci,co,ex))}
+const missing=b=>{const m=[];if(b.docs!=='registrati')m.push('schedina');if(!b.taxPaid)m.push('tassa da incassare');if(!b.taxRemitted&&b.checkout<=TD())m.push('tassa da versare al Comune');return m};
+const sistemare=()=>st.bookings.filter(b=>b.checkin<=TD()&&missing(b).length);
+
+/* ===== Algoritmo di priorità: ogni regola ha un punteggio, si ordina dal più alto ===== */
+const PTS={
+ schedinaRitardo:{p:100,n:'Schedina in ritardo',d:'L’ospite è arrivato da più di un giorno e la schedina Alloggiati non risulta inviata. Il termine di legge è 24 ore.'},
+ cambioOggi:{p:95,n:'Cambio camera oggi',d:'Oggi esce un ospite ed entra un altro nella stessa camera, e le pulizie non sono finite. Conta le ore tra check-out e check-in.'},
+ schedina:{p:90,n:'Schedina da inviare',d:'L’ospite è arrivato oggi o ieri e la schedina non risulta inviata.'},
+ incassoArrivo:{p:65,n:'Da incassare all’arrivo',d:'Arriva oggi e c’è un saldo da incassare (la tassa di soggiorno viene sommata).'},
+ saldoPartenza:{p:62,n:'Saldo prima della partenza',d:'Parte oggi o domani e c’è ancora un saldo da incassare.'},
+ d1:{p:60,n:'Promemoria del giorno prima',d:'Arriva domani e non hai ancora mandato le istruzioni di arrivo. L’avviso ti dice anche cosa manca (documenti, saldo).'},
+ cambioDomani:{p:60,n:'Cambio camera domani',d:'Come “cambio camera oggi”, ma domani: puoi organizzare le pulizie con calma.'},
+ accontoVicino:{p:58,n:'Acconto non ricevuto',d:'Arriva entro 2 giorni e non c’è alcun acconto né saldo.'},
+ pulizieOggi:{p:55,n:'Pulizie da fare',d:'Oggi c’è un check-out e la camera non è ancora pulita.'},
+ pulizieArretrate:{p:50,n:'Pulizie arretrate',d:'Un check-out degli ultimi 14 giorni ha la checklist incompleta.'},
+ d7:{p:40,n:'Promemoria a 7 giorni',d:'Arriva tra 2 e 7 giorni e non hai mandato il messaggio di conferma. Resta in lista finché non lo invii.'},
+ accontoLontano:{p:30,n:'Acconto non ricevuto (arrivo lontano)',d:'Arriva tra 3 e 14 giorni e non c’è alcun acconto.'},
+ guasto:{p:25,n:'Guasti urgenti',d:'Ci sono guasti con priorità alta ancora aperti.'},
+ tassa:{p:20,n:'Tassa da versare al Comune',d:'Soggiorno finito negli ultimi 60 giorni, tassa incassata ma non ancora versata.'}};
+const LV=p=>p>=80?3:p>=40?2:1;
+function alerts(){const t=TD(),tm=add(t,1),A=[],s=S(),B=st.bookings;
+ const hrs=(a,b)=>{const[x,y]=a.split(':').map(Number),[u,v]=b.split(':').map(Number);return Math.round(((u*60+v)-(x*60+y))/6)/10};
+ const push=(k,o)=>{const p=PTS[k].p;A.push(Object.assign({k,pts:p,lv:LV(p)},o))};
+ for(const r of s.rooms)for(const[d,lab,k]of[[t,'oggi','cambioOggi'],[tm,'domani','cambioDomani']]){const o=B.find(b=>b.room===r.id&&b.checkout===d),n=B.find(b=>b.room===r.id&&b.checkin===d);
+  if(o&&n&&!cleanDone(o))push(k,{ic:'broom',go:'clean',t:`Cambio camera ${lab} · ${r.name}`,d:`Esce ${o.guest} alle ${s.outTime}, entra ${n.guest} alle ${s.inTime}: hai ${hrs(s.outTime,s.inTime)} ore per pulire.`});
+  else if(o&&d===t&&!cleanDone(o))push('pulizieOggi',{ic:'broom',go:'clean',t:`Pulizie da fare · ${r.name}`,d:`Check-out di ${o.guest} oggi entro le ${s.outTime}.`})}
+ for(const b of B){const r=room(b.room).name,dd=nb(t,b.checkin),rem=b.rem||{};
+  if(b.checkout<t&&b.checkout>=add(t,-14)&&!cleanDone(b))push('pulizieArretrate',{ic:'broom',go:'clean',t:`Pulizie arretrate · ${r}`,d:`La checklist dopo ${b.guest} (${fd(b.checkout)}) non è completa.`});
+  if(inHouse(b)&&b.docs!=='registrati'){const late=b.checkin<add(t,-1);push(late?'schedinaRitardo':'schedina',{ic:'doc',go:'guests',id:b.id,t:`${late?'Schedina in ritardo':'Schedina da inviare'} · ${b.guest}`,d:late?`Arrivato ${fd(b.checkin)}: il termine di 24 ore è superato. Invia subito.`:`${b.checkin===t?'Arriva oggi':'Arrivato ieri'}: invio alla Questura entro 24 ore dall’arrivo.`})}
+  if(b.checkin===t&&bal(b)>0)push('incassoArrivo',{ic:'euro',go:'guests',id:b.id,t:`Da incassare all’arrivo · ${b.guest}`,d:`Saldo ${eur(bal(b))} + tassa di soggiorno ${eur(tax(b))}.`});
+  if(inHouse(b)&&b.checkin<t&&bal(b)>0&&b.checkout<=tm)push('saldoPartenza',{ic:'euro',go:'guests',id:b.id,t:`Saldo prima della partenza · ${b.guest}`,d:`Parte ${b.checkout===t?'oggi':'domani'}: restano ${eur(bal(b))} + tassa ${eur(tax(b))}.`});
+  if(!(+b.deposit>0)&&!b.paid&&dd>0&&dd<=14)push(dd<=2?'accontoVicino':'accontoLontano',{ic:'euro',go:'guests',id:b.id,t:`Acconto non ricevuto · ${b.guest}`,d:`Arrivo ${fd(b.checkin)} (${r}): chiedi l’acconto o conferma la prenotazione.`});
+  if(dd===1&&!rem.d1){const m=[];if(b.docs!=='registrati'&&!(b.people||[]).length)m.push('i documenti');if(bal(b)>0)m.push(`saldo ${eur(bal(b))} + tassa ${eur(tax(b))}`);push('d1',{ic:'bell',go:'guests',id:b.id,t:`Domani arriva ${b.guest} · ${r}`,d:`Manda le istruzioni di arrivo.${m.length?' Ancora da avere: '+m.join(' e ')+'.':''}`})}
+  if(dd>=2&&dd<=7&&!rem.d7)push('d7',{ic:'bell',go:'guests',id:b.id,t:`${dd===7?'Tra una settimana':'Tra '+dd+' giorni'} arriva ${b.guest}`,d:`Manda il messaggio di conferma e chiedi orario e documenti (${fd(b.checkin)}, ${r}).`});
+  if(b.checkout<=t&&b.checkout>=add(t,-60)&&b.taxPaid&&!b.taxRemitted)push('tassa',{ic:'euro',go:'year',t:`Tassa da versare al Comune · ${b.guest}`,d:`${eur(tax(b))} incassati e non ancora versati.`})}
+ const hi=st.issues.filter(i=>!i.done&&i.pri==='alta');if(hi.length)push('guasto',{ic:'wrench',go:'clean',t:`${hi.length} guast${hi.length>1?'i':'o'} urgent${hi.length>1?'i':'e'}`,d:hi.map(i=>i.text).join(' · ')});
+ return A.sort((a,b)=>b.pts-a.pts)}
+
+function monthStats(y,m,list=st.bookings){const dn=new Date(y,m+1,0).getDate(),f=iso(new Date(y,m,1)),l=iso(new Date(y,m+1,1));let n=0,rev=0;
+ for(const b of list){const a=b.checkin>f?b.checkin:f,e=b.checkout<l?b.checkout:l,k=nb(a,e);if(k>0){n+=k;rev+=(+b.total||0)*k/nights(b)}}
+ return{occ:n/((S().rooms.length||1)*dn),rev,n}}
+
+/* ================= UI shell ================= */
+const ui={tab:'cal',cal:{y:new Date().getFullYear(),m:new Date().getMonth(),mode:'month',q:''},gf:'soon',lang:{},year:new Date().getFullYear(),chat:[],busy:false,ctl:null,undo:null};
+const NAV=[['cal','Calendario','cal'],['guests','Ospiti','key'],['clean','Pulizie','broom'],['year','Conti','chart'],['data','Impostazioni','gear']];
+const MORE=[];
+const cloudTag=`<div class="foot" data-cloud><i class="dotc"></i><span>Salvato su questo dispositivo</span></div>`;
+function shell(){const A=alerts(),urg=A.filter(a=>a.lv===3).length,ds=sistemare().length;
+ const badge=k=>k==='cal'&&urg?`<span class="cnt">${urg}</span>`:k==='guests'&&ds?`<span class="cnt" style="background:var(--orange)">${ds}</span>`:eoloBadge(k);
+ const nv=([k,l,i])=>`<button class="nv ${ui.tab===k?'on':''} ${k==='agent'?'ai':''}" data-a="tab" data-v="${k}">${ic(i)}<span>${l}</span>${badge(k)}</button>`;
+ $('#side').innerHTML=`<div class="brand">${LOGO}<div>Eo<b>lo</b><small>${h(S().name)}</small></div></div>${NAV.map(nv).join('')}${st.lock?`<button class="nv" data-a="lock">${ic('lock')}<span>Blocca</span></button>`:''}<div style="margin-top:16px"><button class="btn pri" style="width:100%" data-a="new">${ic('plus')} Nuova prenotazione</button></div>${cloudTag}`;
+ $('#top').innerHTML=`<div class="brand">${LOGO}<div>Eo<b>lo</b></div></div><span class="sp"></span>${MORE.map(([k,l,i])=>`<button class="ib ${ui.tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${l}">${ic(i)}</button>`).join('')}${st.lock?`<button class="ib" data-a="lock" aria-label="Blocca">${ic('lock')}</button>`:''}<button class="ib" style="background:var(--pS);color:#fff;border:0" data-a="new" aria-label="Nuova prenotazione">${ic('plus')}</button>`;
+ $('#bnav').innerHTML=BNAV.map(nv).join('')+`<button class="nv" data-e="more">${ic('grid')}<span>Altro</span></button>`;
+ setCloud(cloud.status)}
+const demoBar=()=>st.demo?`<div class="demo">${ic('doc',20)}<div class="sp">Stai guardando <b>dati di esempio</b>. Quando sei pronto, svuotali e inizia con i tuoi.</div><button class="btn sm gold" data-a="clear">Svuota dati demo</button></div>`:'';
+
+/* ================= OGGI ================= */
+const LBL={3:['Urgente','var(--red)'],2:['Presto','var(--orange)'],1:['Più avanti','var(--blue)']};
+const alRow=a=>`<button class="al" data-a="${a.id?'open':'tab'}" data-v="${a.go}" ${a.id?`data-id="${a.id}"`:''}><span class="lv" style="--c:${LBL[a.lv][1]}"></span><div><b>${h(a.t)}</b><span>${h(a.d)}</span></div><span class="pill" style="--c:${LBL[a.lv][1]}">${LBL[a.lv][0]}</span></button>`;
+function vHome(){const t=TD(),tm=add(t,1),B=st.bookings,now=new Date(),A=alerts(),s=S(),hr=now.getHours(),hi=hr<13?'Buongiorno':hr<18?'Buon pomeriggio':'Buonasera',ih=B.filter(inHouse),top=A[0];
+ const ev=[];
+ B.filter(b=>b.checkout===t).forEach(b=>ev.push([s.outTime,'Check-out',b,'var(--orange)']));
+ B.filter(b=>b.checkin===t).forEach(b=>ev.push([s.inTime,'Check-in',b,'var(--blue)']));
+ ev.sort((a,b)=>a[0]<b[0]?-1:1);
+ const tom=[...B.filter(b=>b.checkout===tm).map(b=>[s.outTime,'Check-out',b,'var(--orange)']),...B.filter(b=>b.checkin===tm).map(b=>[s.inTime,'Check-in',b,'var(--blue)'])].sort((a,b)=>a[0]<b[0]?-1:1);
+ const evh=e=>`<div class="ev" style="--c:${e[3]}" data-a="open" data-id="${e[2].id}"><div class="t">${e[0]}</div><b>${h(e[1])} · ${h(e[2].guest)}</b><small>${h(room(e[2].room).name)} · ${e[2].guests} ospiti</small></div>`;
+ return `${demoBar()}<div class="hd"><div><h1>${hi}${S().owner?', '+h(S().owner):''}.</h1><p class="sub">${cap(fdl(t,'it'))}</p></div></div>
+ <section class="card focus">${top?`<div class="mut">La cosa più importante adesso</div><h2 class="big">${h(top.t)}</h2><p>${h(top.d)}</p><div class="row"><button class="btn gold" data-a="${top.id?'open':'tab'}" data-v="${top.go}" ${top.id?`data-id="${top.id}"`:''}>Aprila</button><button class="btn" data-a="ask" data-v="Cosa devo fare oggi, in ordine di priorità?">${ic('spark')} Chiedi all’agente</button></div>`:`<div class="mut">Oggi</div><h2 class="big">Tutto a posto</h2><p>Nessuna urgenza per oggi e domani.</p>`}</section>
+ <div class="nums"><div class="card"><b>${B.filter(b=>b.checkin===t).length}</b><span>arrivi oggi</span></div><div class="card"><b>${B.filter(b=>b.checkout===t).length}</b><span>partenze oggi</span></div><div class="card"><b>${ih.reduce((a,b)=>a+(+b.guests||0),0)}</b><span>ospiti in casa</span></div></div>
+ <div class="g cols">
+  <section class="card"><h2>${ic('alert')} Da fare <span class="sp"></span><span class="mut">${A.length}</span></h2>${A.length>1?A.slice(1,7).map(alRow).join(''):'<div class="empty">Niente altro da fare.</div>'}${A.length>7?`<p class="mut">+ altri ${A.length-7}</p>`:''}</section>
+  <section class="card"><h2>${ic('cal')} Oggi e domani</h2>${ev.length?`<div class="tl">${ev.map(evh).join('')}</div>`:'<div class="empty">Nessun movimento oggi.</div>'}${tom.length?`<div class="sec">Domani</div><div class="tl">${tom.map(evh).join('')}</div>`:''}</section></div>
+ <button class="link" data-a="tab" data-v="algo">${ic('info',16)} Come decide l’algoritmo ›</button>`}
+function vAlgo(){const rows=Object.values(PTS).sort((a,b)=>b.p-a.p);
+ return `<div class="hd"><div><h1>Come decide l’algoritmo</h1><p class="sub">Regole fisse e leggibili. Non usa l’intelligenza artificiale: a parità di dati dà sempre lo stesso risultato.</p></div><span class="sp"></span><button class="btn" data-a="tab" data-v="home">‹ Indietro</button></div>
+ <section class="card steps"><h2>1. Legge i tuoi dati</h2><p>A ogni apertura e a ogni modifica, Eolo rilegge prenotazioni, camere, checklist delle pulizie e guasti, e li confronta con la data e l’ora di oggi.</p>
+ <h2>2. Applica le regole</h2><p>Ogni situazione che trova prende un punteggio da 0 a 100: più è alto, meno tempo hai. Una stessa prenotazione può far scattare più regole.</p>
+ <h2>3. Mette in ordine</h2><p style="margin:0">Ordina dal punteggio più alto: da 80 in su è <b>Urgente</b>, da 40 a 79 è <b>Presto</b>, sotto 40 è <b>Più avanti</b>. La prima va in cima alla pagina Oggi. Un avviso sparisce da solo quando risolvi la cosa: invii la schedina, spunti la pulizia, mandi il messaggio.</p></section>
+ <section class="card" style="margin-top:16px"><h2>Le regole e i punteggi</h2><div class="rules">${rows.map(r=>`<div class="rule"><b class="pt" style="--c:${LBL[LV(r.p)][1]}">${r.p}</b><div><b>${h(r.n)}</b><span>${h(r.d)}</span></div></div>`).join('')}</div></section>
+ <section class="card steps" style="margin-top:16px"><h2>I promemoria agli ospiti</h2><p style="margin:0">Sono due: <b>7 giorni prima</b> (conferma, orario di arrivo, documenti) e <b>il giorno prima</b> (posizione, chiavi, Wi-Fi). Restano in lista finché non premi “Apri WhatsApp” sul messaggio. In più, un controllo automatico ogni mattina ti manda la notifica sul telefono.</p></section>
+ <section class="card steps" style="margin-top:16px"><h2>Cosa non fa</h2><p style="margin:0">Non vede le prenotazioni di Booking o Airbnb se non le inserisci. Non invia niente da solo: scrive i messaggi e prepara il file della schedina, l’invio resta tuo. I punteggi sono scelte mie: se vuoi cambiare l’ordine, dimmelo e li ritocchiamo.</p></section>`}
+function vSocial(){const p=cloud.plan,A=x=>Array.isArray(x)?x:[];
+ const head=`<div class="hd"><div><h1>Social</h1><p class="sub">Ogni lunedì mattina l’agente guarda i numeri di TikTok e ti dice cosa pubblicare.</p></div></div>`;
+ if(!p)return head+`<section class="card"><div class="empty">Qui comparirà il piano della settimana. Il primo arriva lunedì mattina.</div></section>`;
+ const d=p.dados||p.dati||{},wk=String(p.weekOf||'').slice(0,10);
+ return head+`<p class="mut" style="margin:-8px 0 14px">Settimana dal ${/^\d{4}-\d\d-\d\d$/.test(wk)?fd(wk):h(wk)} · ${h(p.fonte||'')}</p>
+ ${A(p.problemi).length?`<section class="card"><h2>${ic('alert')} Cosa non va</h2>${A(p.problemi).map(x=>`<div class="issue"><div class="tx"><b>${h(x.t)}</b><small>${h(x.dato)}</small></div></div>`).join('')}</section>`:''}
+ <section class="card" style="margin-top:16px"><h2>${ic('video')} Video della settimana</h2>${A(p.video).map(v=>`<div class="vid"><div class="row"><b class="sp">${h(v.giorno)} · ${h(v.titolo)}</b><span class="pill" style="--c:${v.tipo==='dato'?'var(--green)':'var(--yellow)'}">${v.tipo==='dato'?'Dato':'Ipotesi'}</span></div><small>${h(v.account)} — ${h(v.perche)}</small></div>`).join('')||'<div class="empty">Nessun video proposto.</div>'}
+ <p class="mut" style="margin:12px 0 0">Non pubblico e non programmo niente senza il tuo sì.</p></section>
+ ${A(p.decisioni).length?`<section class="card" style="margin-top:16px"><h2>Decisioni per la settimana</h2>${A(p.decisioni).map((x,i)=>`<div class="issue"><b style="color:var(--gold)">${i+1}</b><div class="tx">${h(x)}</div></div>`).join('')}</section>`:''}
+ ${d.video?`<section class="card" style="margin-top:16px"><h2>${ic('chart')} I numeri</h2><div class="kv" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div>Video<b>${h(d.video)}</b></div><div>Visualizzazioni<b>${h(d.visualizzazioni)}</b></div><div>Media a video<b>${h(d.media)}</b></div><div>Like<b>${h(d.like)}</b></div><div>Commenti<b>${h(d.commenti)}</b></div><div>Condivisioni<b>${h(d.condivisioni)}</b></div></div>
+  ${d.migliore?`<p class="mut" style="margin:10px 0 0">Migliore: ${h(d.migliore.titolo)} (${h(d.migliore.viste)}) · Peggiore: ${h(d.peggiore&&d.peggiore.titolo)} (${h(d.peggiore&&d.peggiore.viste)})</p>`:''}
+  ${A(p.ipotesi).length?`<div class="sec">Ipotesi (da verificare)</div>${A(p.ipotesi).map(x=>`<p class="mut" style="margin:0 0 6px">• ${h(x)}</p>`).join('')}`:''}</section>`:''}
+ <section class="card" style="margin-top:16px"><h2>Collegamenti</h2>${A(p.collegamenti).map(c=>`<div class="issue"><span class="dotc ${c.ok?'ok':''}"></span><div class="tx">${h(c.n)}<small>${h(c.d)}</small></div></div>`).join('')}
+ ${A(p.limiti).length?`<div class="sec">Limiti</div>${A(p.limiti).map(x=>`<p class="mut" style="margin:0 0 6px">• ${h(x)}</p>`).join('')}`:''}</section>`}
+function planGrid(days){const t=TD(),f=days[0],l=add(days[days.length-1],1),n=days.length;
+ let g=`<div class="plan" style="grid-template-columns:minmax(76px,120px) repeat(${n},minmax(30px,1fr))"><div></div>`;
+ days.forEach((d,i)=>{const w=P(d).getDay();g+=`<div class="h ${d===t?'td':''} ${w===0||w===6?'we':''}" style="grid-row:1;grid-column:${i+2}">${GG[w]}<br>${P(d).getDate()}</div>`});
+ S().rooms.forEach((r,ri)=>{g+=`<div class="rn" style="grid-row:${ri+2};grid-column:1">${h(r.name)}</div>`;
+  days.forEach((d,i)=>g+=`<button class="c ${d===t?'td':''}" aria-label="Nuova prenotazione ${h(r.name)} ${d}" data-a="new" data-d="${d}" data-r="${r.id}" style="grid-row:${ri+2};grid-column:${i+2}"></button>`);
+  st.bookings.filter(b=>b.room===r.id&&b.checkin<l&&b.checkout>f).forEach(b=>{const s=b.checkin<f?f:b.checkin,e=b.checkout>l?l:b.checkout;
+   g+=`<button class="bar" data-a="open" data-id="${b.id}" style="--c:${col(b)};grid-row:${ri+2};grid-column:${nb(f,s)+2}/${nb(f,e)+2}" title="${h(b.guest)}">${h(sur(b.guest))}</button>`})});
+ return g+'</div>'}
+
+/* ================= CALENDARIO ================= */
+function vCal(){const c=ui.cal,{y,m}=c;
+ const head=`${todayStrip()}${calBanner()}${emptyHint()}<div class="bar2"><h1 class="sp">Calendario</h1><div class="seg">${[['month','Mese'],['plan','Planning'],['list','Lista']].map(([k,l])=>`<button class="${c.mode===k?'on':''}" data-a="cmode" data-v="${k}">${l}</button>`).join('')}</div></div>
+ ${c.mode!=='list'?`<div class="bar2"><button class="btn sm" data-a="mv" data-v="-1" aria-label="Mese precedente">‹</button><div class="mt">${MESI[m]} ${y}</div><button class="btn sm" data-a="mv" data-v="1" aria-label="Mese successivo">›</button><button class="btn sm" data-a="mv" data-v="0">Oggi</button><span class="sp"></span><span class="mut hide-m">Occupazione ${Math.round(monthStats(y,m).occ*100)}% · ${eur(monthStats(y,m).rev)}</span></div>`:''}`;
+ const leg=`<div class="legend">${['confermata','attesa','checkin','pulizie'].map(k=>`<span class="pill" style="--c:${STA[k][1]}">${STA[k][0]}</span>`).join('')}</div>`;
+ if(c.mode==='plan'){const dn=new Date(y,m+1,0).getDate();return head+`<section class="card">${planGrid([...Array(dn)].map((_,i)=>iso(new Date(y,m,i+1))))}${leg}</section>`}
+ if(c.mode==='list'){const q=c.q.toLowerCase(),t=TD();
+  const L=st.bookings.filter(b=>!q||(b.guest+b.channel+room(b.room).name+b.notes).toLowerCase().includes(q)).sort((a,b)=>a.checkin<b.checkin?-1:1);
+  const fut=L.filter(b=>b.checkout>=t),past=L.filter(b=>b.checkout<t).reverse();
+  return head+`<input class="in" style="margin-bottom:14px" placeholder="Cerca ospite, camera, canale…" value="${h(c.q)}" id="q" aria-label="Cerca">
+  <h2>In corso e prossime (${fut.length})</h2><div class="lst">${fut.map(bkRow).join('')||'<div class="empty card">Nessuna prenotazione.</div>'}</div>
+  ${past.length?`<h2 style="margin-top:22px">Passate (${past.length})</h2><div class="lst">${past.map(bkRow).join('')}</div>`:''}`}
+ const f=new Date(y,m,1),off=(f.getDay()+6)%7,dn=new Date(y,m+1,0).getDate(),t=TD();let g='';
+ ['lun','mar','mer','gio','ven','sab','dom'].forEach(d=>g+=`<div class="dw">${d}</div>`);
+ for(let i=0;i<off;i++)g+='<div class="day out"></div>';
+ for(let d=1;d<=dn;d++){const ds=iso(new Date(y,m,d));
+  const occ=st.bookings.filter(b=>b.checkin<=ds&&ds<b.checkout).sort((a,b)=>ridx(a.room)-ridx(b.room)),co=st.bookings.filter(b=>b.checkout===ds);
+  g+=`<div class="day ${ds===t?'td':''}" data-a="new" data-d="${ds}" role="button" tabindex="0" aria-label="${d} ${MESI[m]}"><div class="num">${d}</div>${occ.map(b=>`<button class="chip" style="--c:${col(b)}" data-a="open" data-id="${b.id}">${b.checkin===ds?'→ ':''}${ridx(b.room)+1} · ${h(sur(b.guest))}</button>`).join('')}${co.map(b=>`<button class="chip co" data-a="open" data-id="${b.id}">← ${ridx(b.room)+1} · out ${h(S().outTime)}</button>`).join('')}</div>`}
+ return head+`<section class="card"><div class="month">${g}</div>${leg}<p class="mut" style="margin:10px 0 0">Tocca un giorno libero per aggiungere una prenotazione, o una barra per aprire la scheda. Il numero è la camera.</p></section>
+ ${(()=>{const nx=st.bookings.filter(b=>b.checkout>=t).sort((a,b)=>a.checkin<b.checkin?-1:1).slice(0,6);return nx.length?`<h2 style="margin-top:18px">Prossime prenotazioni</h2><div class="lst">${nx.map(bkRow).join('')}</div>`:''})()}`}
+function todayStrip(){const t=TD(),B=st.bookings,s=S();
+ const ev=[...B.filter(b=>b.checkin===t).map(b=>['Arriva oggi',b,'dalle '+s.inTime]),...B.filter(b=>b.checkout===t).map(b=>['Parte oggi',b,'entro le '+s.outTime])];
+ const A=alerts().slice(0,4);if(!ev.length&&!A.length)return'';
+ return `<section class="card" style="margin-bottom:14px"><h2>${ic('bell')} Oggi</h2>${ev.map(([l,b,w])=>`<button class="al" data-a="open" data-id="${b.id}"><span class="lv" style="--c:var(--blue)"></span><div><b>${l}: ${h(b.guest)}</b><span>${h(room(b.room).name)} · ${b.guests} ospiti · ${w}</span></div></button>`).join('')}${A.length?`<div class="sec">Da fare</div>${A.map(alRow).join('')}`:''}</section>`}
+const calKey=b=>[b.guest,b.room,b.checkin,b.checkout,b.guests,b.phone].join('|')+'|'+(S().alerts||[]).filter(a=>a.on).map(a=>a.ref+a.days+a.time).join(',');
+function calBanner(){const n=st.bookings.filter(b=>b.checkout>=TD()&&b.calKey!==calKey(b)).length;if(!n||!(S().alerts||[]).some(a=>a.on))return'';
+ return `<div class="demo">${ic('bell',20)}<div class="sp"><b>${n} ${n===1?'prenotazione non è':'prenotazioni non sono'}</b> ancora nel calendario del telefono: senza, non ti arrivano le notifiche.</div><button class="btn sm gold" data-a="ics">Metti nel calendario</button></div>`}
+const emptyHint=()=>st.bookings.length?'':`<section class="card" style="margin-bottom:14px"><h2>Inizia da qui</h2><p class="mut" style="margin:0 0 12px">Non hai ancora prenotazioni. Tocca un giorno sul calendario, oppure il tasto qui sotto, e scrivi il nome dell’ospite e le date: bastano 10 secondi.</p><button class="btn pri" data-a="new">${ic('plus')} Nuova prenotazione</button></section>`;
+const bkRow=b=>`<button class="bk" style="--c:${col(b)}" data-a="open" data-id="${b.id}"><div><b>${h(b.guest)}</b><small>${fd(b.checkin)} → ${fd(b.checkout)} · ${nights(b)} notti</small></div><div class="hm"><b>${h(room(b.room).name)}</b><small>${b.guests} ospiti · ${h(b.channel)}</small></div><div class="hm">${pill(b)}</div><div class="amt">${eur(b.total)}<small>${bal(b)>0?'da incassare '+eur(bal(b)):'saldato'}</small></div></button>`;
+
+/* ================= OSPITI ================= */
+function vGuests(){const t=TD(),f=ui.gf;let L=st.bookings.slice();
+ if(f==='soon')L=L.filter(b=>b.checkin===t||b.checkin===add(t,1)||inHouse(b)||b.checkout===t);
+ else if(f==='in')L=L.filter(inHouse);else if(f==='next')L=L.filter(b=>b.checkin>t);
+ else if(f==='fix')L=sistemare();
+ L.sort((a,b)=>a.checkin<b.checkin?-1:1);
+ const ds=sistemare().length,sched=st.bookings.filter(b=>(b.checkin===t||b.checkin===add(t,-1))&&b.docs!=='registrati');
+ const F=[['soon','Oggi e domani'],['in','In casa'],['next','Prossimi'],['fix',`Da sistemare${ds?' · '+ds:''}`],['all','Tutti']];
+ return `${demoBar()}<div class="hd"><div><h1>Ospiti</h1><p class="sub">Schedina, pagamenti e messaggi, una scheda per ospite.</p></div><span class="sp"></span>
+ <button class="btn pri" data-a="sched" ${sched.length?'':'disabled'}>${ic('doc')} Schedina di oggi${sched.length?' ('+sched.length+')':''}</button></div>
+ <div class="filters">${F.map(([k,l])=>`<button class="tg ${f===k?'on':''}" data-a="gf" data-v="${k}">${l}</button>`).join('')}<span class="sp"></span><a class="btn sm" href="https://alloggiatiweb.poliziadistato.it" target="_blank" rel="noopener">Alloggiati Web ↗</a></div>
+ ${f==='fix'?'<p class="mut" style="margin-top:-6px">Ospiti già arrivati a cui manca la schedina, la tassa incassata o la tassa versata al Comune.</p>':''}
+ <div class="gcards">${L.map(gCard).join('')||'<div class="empty card">Nessun ospite in questa vista.</div>'}</div>`}
+function nextMsg(b){const dd=nb(TD(),b.checkin),rem=b.rem||{};
+ if(dd>=2&&dd<=7&&!rem.d7)return['remind','Manda la conferma'];
+ if(dd>=0&&dd<=1&&!rem.d1)return['arrive','Manda le istruzioni di arrivo'];
+ if(inHouse(b)&&b.checkout<=add(TD(),1))return['out','Manda il promemoria di check-out'];return null}
+function gCard(b){const tx=tax(b),nm=nextMsg(b);
+ const ch=(k,lab,on)=>`<button class="chk ${on?'on':''}" data-a="flag" data-id="${b.id}" data-v="${k}"><i></i>${lab}</button>`;
+ const np=(b.people||[]).length,nd=(b.people||[]).filter(p=>(p.files||[]).length).length;
+ return `<article class="card gc" style="border-top:4px solid ${col(b)}">
+ <div class="fam">${ic('key',14)}<span>${h(famLabel(b))} · ${Math.max(np,b.guests)} ${Math.max(np,b.guests)===1?'persona':'persone'}${np?` · documenti ${nd}/${np}`:''}</span></div>
+ <div class="gch"><div class="av">${h(b.guest.trim()[0]||'?')}</div><div class="sp"><div class="nm">${h(b.guest)}</div><div class="meta">${h(room(b.room).name)} · ${b.guests} ospiti · ${h(b.channel)}</div></div>${pill(b)}</div>
+ <div class="mut">${fd(b.checkin)} → ${fd(b.checkout)} · ${nights(b)} notti · ${eur(b.total)}</div>
+ <div class="checks">${ch('docs','Schedina inviata',b.docs==='registrati')}${ch('paid','Saldo pagato',b.paid)}${ch('taxPaid','Tassa incassata',b.taxPaid)}${ch('taxRemitted','Tassa versata',b.taxRemitted)}</div>
+ ${!b.paid||!b.taxPaid?`<div class="due">Da incassare: ${!b.paid?`<b>${eur(bal(b))}</b> di saldo`:''}${!b.paid&&!b.taxPaid?' + ':''}${!b.taxPaid?`<b>${eur(tx)}</b> di tassa`:''}</div>`:''}
+ ${b.notes?`<div class="mut">📝 ${h(b.notes)}</div>`:''}
+ ${nm?`<button class="btn pri" data-a="msg" data-id="${b.id}" data-v="${nm[0]}">${ic('bell')} ${nm[1]}</button>`:''}
+ <div class="row"><button class="btn sm" data-a="open" data-id="${b.id}">Scheda e documenti</button><button class="btn sm" data-a="msgs" data-id="${b.id}">Messaggi</button></div></article>`}
+function openMsgMenu(id){const b=st.bookings.find(x=>x.id===id),l=ui.lang[id]||b.lang||'it';
+ modal(`<div class="row"><div class="sp"><h3>Messaggi per ${h(b.guest)}</h3><p class="mut">${h(b.phone||'Nessun numero')} · puoi modificare il testo prima di inviarlo</p></div><div class="lang">${['it','en'].map(x=>`<button class="${l===x?'on':''}" data-a="lang2" data-id="${id}" data-v="${x}">${x.toUpperCase()}</button>`).join('')}</div></div>
+ <div class="lst" style="margin-top:14px">${[['remind','bell','Conferma e documenti','7 giorni prima'],['arrive','pin','Istruzioni di arrivo','il giorno prima: posizione, chiavi, Wi-Fi'],['welcome','pin','Benvenuto e posizione',''],['self','key','Self check-in',''],['out','out','Promemoria check-out','la mattina della partenza']].map(([v,i,t,d])=>`<button class="bk" style="--c:var(--p);grid-template-columns:auto minmax(0,1fr)" data-a="msg" data-id="${id}" data-v="${v}">${ic(i,20)}<div><b>${t}</b><small>${d}</small></div></button>`).join('')}</div>
+ <div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn" data-a="close">Chiudi</button></div>`)}
+
+/* ===== messaggi ===== */
+function msgText(type,b,l){const s=S(),n=first(b.guest),r=room(b.room).name,t=TD(),tx=tax(b),en=l==='en';
+ const pay=bal(b)>0||!b.taxPaid?(en?`\n💶 To pay on arrival: ${bal(b)>0?eur(bal(b))+' balance':''}${bal(b)>0&&!b.taxPaid?' + ':''}${!b.taxPaid?eur(tx)+' tourist tax':''}.`:`\n💶 Da versare all’arrivo: ${bal(b)>0?eur(bal(b))+' di saldo':''}${bal(b)>0&&!b.taxPaid?' + ':''}${!b.taxPaid?eur(tx)+' di tassa di soggiorno':''}.`):'';
+ const when=d=>d===t?(en?'today':'oggi'):d===add(t,1)?(en?'tomorrow':'domani'):fdl(d,l);
+ if(type==='remind')return en?`Hello ${n}! 😊\nThis is ${s.name}: we are looking forward to welcoming you ${when(b.checkin)}.\n\n📅 ${fdl(b.checkin,l)} – ${fdl(b.checkout,l)} · ${nights(b)} nights\n🛏 ${r} · ${b.guests} guests\n🕒 Check-in from ${s.inTime}\n\nCould you let us know your approximate arrival time? To speed up check-in, please also send a photo of each guest’s ID or passport.${pay}\n\nSee you soon!`
+  :`Ciao ${n}! 😊\nTi scriviamo da ${s.name}: vi aspettiamo ${when(b.checkin)}.\n\n📅 ${fdl(b.checkin,l)} – ${fdl(b.checkout,l)} · ${nights(b)} notti\n🛏 ${r} · ${b.guests} ospiti\n🕒 Check-in dalle ${s.inTime}\n\nCi dici più o meno a che ora arrivate? Per velocizzare il check-in, mandaci anche una foto del documento di ciascun ospite.${pay}\n\nA presto!`;
+ if(type==='arrive')return en?`Hello ${n}! 👋\n${cap(when(b.checkin))} we welcome you to ${s.name}.\n\n🕒 Check-in from ${s.inTime} · ${r}\n📍 How to find us:\n${s.maps}\n\n🔑 ${s.keysEn}\n📶 Wi-Fi: ${s.wifi}\n\n${s.extraEn}${pay}\n\nSafe travels!`
+  :`Ciao ${n}! 👋\n${cap(when(b.checkin))} vi aspettiamo a ${s.name}.\n\n🕒 Check-in dalle ${s.inTime} · ${r}\n📍 Come raggiungerci:\n${s.maps}\n\n🔑 ${s.keys}\n📶 Wi-Fi: ${s.wifi}\n\n${s.extra}${pay}\n\nBuon viaggio!`;
+ if(type==='welcome')return en?`Hello ${n}! 👋\nWe are delighted to welcome you to ${s.name}.\n\n📅 Check-in: ${fdl(b.checkin,l)} from ${s.inTime}\n📅 Check-out: ${fdl(b.checkout,l)} by ${s.outTime}\n🛏 ${r} · ${b.guests} guests\n\n📍 Our location:\n${s.maps}\n\n${s.extraEn}\n\nFor anything at all, just write to us here.\n${s.name}`
+  :`Ciao ${n}! 👋\nSiamo felici di accogliervi a ${s.name}.\n\n📅 Arrivo: ${fdl(b.checkin,l)} dalle ${s.inTime}\n📅 Partenza: ${fdl(b.checkout,l)} entro le ${s.outTime}\n🛏 ${r} · ${b.guests} ospiti\n\n📍 La nostra posizione:\n${s.maps}\n\n${s.extra}\n\nPer qualsiasi necessità scriveteci qui.\n${s.name}`;
+ if(type==='self')return en?`Hi ${n}, here are your self check-in instructions 🔑\n\n${s.keysEn}\n\n🛏 Your room: ${r}\n📶 Wi-Fi: ${s.wifi}\n🕒 Check-in from ${s.inTime}\n\n📄 Italian law requires us to register every guest: please send a photo of each guest’s ID before arrival.${pay}\n\nSafe travels!`
+  :`Ciao ${n}, ecco le istruzioni per il self check-in 🔑\n\n${s.keys}\n\n🛏 La vostra camera: ${r}\n📶 Wi-Fi: ${s.wifi}\n🕒 Check-in dalle ${s.inTime}\n\n📄 Per legge dobbiamo registrare tutti gli ospiti: inviateci una foto del documento di ciascuno prima dell’arrivo.${pay}\n\nBuon viaggio!`;
+ return en?`Good morning ${n}! ☀️\nA quick reminder: check-out is ${when(b.checkout)} by ${s.outTime}.\n\nBefore leaving, please:\n• leave the keys where you found them\n• switch off the air conditioning and lights\n• close doors and windows${pay}\n\nThank you for choosing ${s.name}! If you enjoyed your stay, a review would mean a lot to us ⭐`
+  :`Buongiorno ${n}! ☀️\nVi ricordiamo che il check-out è ${when(b.checkout)} entro le ${s.outTime}.\n\nPrima di partire:\n• lasciate le chiavi dove le avete trovate\n• spegnete aria condizionata e luci\n• chiudete porte e finestre${pay}\n\nGrazie per aver scelto ${s.name}! Se vi siete trovati bene, una recensione ci aiuta tantissimo ⭐`}
+function waNum(p){let d=String(p||'').replace(/[^\d+]/g,'');if(d.startsWith('+'))d=d.slice(1);else if(d.startsWith('00'))d=d.slice(2);else if(/^3\d{8,9}$/.test(d))d='39'+d;return d}
+function openMsg(id,type){const b=st.bookings.find(x=>x.id===id),l=ui.lang[id]||b.lang||'it',T={remind:'Conferma e documenti',arrive:'Istruzioni di arrivo',welcome:'Benvenuto e posizione',self:'Istruzioni self check-in',out:'Promemoria check-out'};
+ const txt=msgText(type,b,l),num=waNum(b.phone);
+ modal(`<h3>${T[type]} · ${l.toUpperCase()}</h3><p class="mut">Per ${h(b.guest)} · ${h(b.phone||'nessun numero')} · puoi modificare il testo prima di inviarlo</p><textarea class="in" id="mtx" style="min-height:300px;margin-top:10px">${h(txt)}</textarea>
+ <div class="row" style="margin-top:12px"><button class="btn" data-a="close">Chiudi</button><span class="sp"></span><button class="btn" data-a="copy">${ic('copy')} Copia</button>${num?`<a class="btn wa" id="wal" target="_blank" rel="noopener" data-a="sent" data-id="${id}" data-v="${type}" href="https://wa.me/${num}?text=${encodeURIComponent(txt)}">Apri WhatsApp</a>`:'<span class="mut">Aggiungi un numero per WhatsApp</span>'}</div>`);
+ $('#mtx').addEventListener('input',e=>{const a=$('#wal');if(a)a.href=`https://wa.me/${num}?text=${encodeURIComponent(e.target.value)}`})}
+
+/* ===== scheda ospite completa ===== */
+function openGuest(id){const b=st.bookings.find(x=>x.id===id);if(!b)return;const k=b.people||[];
+ const pf=(i,key,lab,type='text',x='')=>`<label class="f">${lab}<input type="${type}" ${x} data-a="pf" data-i="${i}" data-k="${key}" value="${h(k[i][key])}"></label>`;
+ const sel=(i,key,lab,opts)=>`<label class="f">${lab}<select data-a="pf" data-i="${i}" data-k="${key}">${Object.entries(opts).map(([v,t])=>`<option value="${v}" ${String(k[i][key])===v?'selected':''}>${t}</option>`).join('')}</select></label>`;
+ const errs=k.map(p=>schedErr(p));
+ modal(`<div class="row"><div class="sp"><h3>${h(b.guest)}</h3><p class="mut">${h(room(b.room).name)} · ${fd(b.checkin)} → ${fd(b.checkout)} · ${nights(b)} notti · ${b.guests} ospiti · ${h(b.channel)}</p></div>${pill(b)}</div>
+ <div class="kv" style="margin-top:12px"><div>Totale<b>${eur(b.total)}</b></div><div>Acconto<b>${eur(b.deposit)}</b></div><div>Saldo<b>${eur(bal(b))}</b></div><div>Tassa<b>${eur(tax(b))}</b></div></div>
+ <div class="sec">Stato della pratica</div><div class="checks">${[['docs','Schedina inviata',b.docs==='registrati'],['paid','Saldo pagato',b.paid],['taxPaid','Tassa incassata',b.taxPaid],['taxRemitted','Tassa versata al Comune',b.taxRemitted]].map(([kk,l,on])=>`<button class="chk ${on?'on':''}" data-a="flag" data-id="${b.id}" data-v="${kk}" data-m="1"><i></i>${l}</button>`).join('')}</div>
+ <div class="sec">Promemoria inviati</div><div class="checks">${[['d7','Promemoria a 7 giorni'],['d1','Promemoria il giorno prima']].map(([kk,l])=>`<button class="chk ${(b.rem||{})[kk]?'on':''}" data-a="rem" data-id="${b.id}" data-v="${kk}"><i></i>${l}</button>`).join('')}</div>
+ <div class="sec">Famiglia e documenti</div>
+ <div class="famh"><div class="sp"><b>${h(famLabel(b))}</b><small>${k.length} ${k.length===1?'persona inserita':'persone inserite'} su ${b.guests}${k.length>1?` · ${b.kind==='gruppo'?'capogruppo':'capofamiglia'}: ${h(k[0].nome||k[0].cognome||'—')}`:''}</small></div>${k.length>1?`<div class="row"><button class="tg ${b.kind!=='gruppo'?'on':''}" data-a="kind" data-id="${b.id}" data-v="famiglia">Famiglia</button><button class="tg ${b.kind==='gruppo'?'on':''}" data-a="kind" data-id="${b.id}" data-v="gruppo">Gruppo</button></div>`:''}</div>
+ ${k.map((p,i)=>`<div class="person"><div class="row" style="margin-bottom:8px"><b>${h(p.nome||'Ospite')} ${h(p.cognome)}</b><span class="badge ${i===0&&k.length>1?'gold':'b'}">${TIPI[p.tipo]}</span>${errs[i].length?`<span class="badge o">${errs[i].length} da completare</span>`:'<span class="badge g">Pronto</span>'}<span class="sp"></span>${i>0?`<button class="btn sm" data-a="head" data-id="${b.id}" data-i="${i}">Rendi ${b.kind==='gruppo'?'capogruppo':'capofamiglia'}</button>`:''}<button class="x" data-a="pdel" data-id="${b.id}" data-i="${i}" aria-label="Rimuovi ospite">✕</button></div>
+  <div class="fg3">${pf(i,'cognome','Cognome')}${pf(i,'nome','Nome')}${sel(i,'sesso','Sesso',{'':'—','1':'Maschio','2':'Femmina'})}${pf(i,'nascita','Data di nascita','date')}${sel(i,'natoIt','Nato in Italia',{'true':'Sì','false':'No'})}
+  ${p.natoIt?`${pf(i,'comune','Codice comune di nascita','text','inputmode="numeric" maxlength="9" placeholder="9 cifre"')}${pf(i,'prov','Provincia (sigla)','text','maxlength="2" placeholder="TP"')}`:''}
+  ${pf(i,'stato','Codice stato di nascita','text','inputmode="numeric" maxlength="9"')}${pf(i,'citt','Codice cittadinanza','text','inputmode="numeric" maxlength="9"')}
+  ${['16','17','18'].includes(p.tipo)?`${sel(i,'doc','Documento',DOCS)}${pf(i,'num','Numero documento','text','maxlength="20"')}${pf(i,'ril','Codice luogo di rilascio','text','inputmode="numeric" maxlength="9"')}`:''}</div>
+  ${errs[i].length?`<p class="mut" style="margin:8px 0 0">Manca: ${errs[i].join(', ')}</p>`:''}
+  <div class="docs"><div class="dh">${ic('lock',16)}<b>Foto del documento</b>${(p.files||[]).length?'':'<span class="mut">nessuna caricata</span>'}</div>${(p.files||[]).map((f,j)=>`<div class="dfile"><button class="dchip" data-a="dview" data-id="${b.id}" data-i="${i}" data-j="${j}">${h(f.name)}</button><button class="x" data-a="ddel" data-id="${b.id}" data-i="${i}" data-j="${j}" aria-label="Elimina documento">✕</button></div>`).join('')}${st.lock?`<label class="btn sm"><input type="file" accept="image/*" hidden data-a="dup" data-id="${b.id}" data-i="${i}">${ic('plus')} Carica foto</label>`:`<button class="btn sm" data-a="tab" data-v="data">${ic('lock',16)} Imposta la password per caricare</button>`}</div></div>`).join('')}
+ <div class="row" style="margin-top:10px"><button class="btn sm" data-a="padd" data-id="${b.id}">${ic('plus')} Aggiungi persona</button>${filesOf(b).length?`<button class="btn sm dan" data-a="ddelall" data-id="${b.id}">Elimina tutti i documenti</button>`:''}<span class="sp"></span><button class="btn sm pri" data-a="sched1" data-id="${b.id}" ${k.length?'':'disabled'}>${ic('doc')} Prepara schedina</button></div>
+ <p class="mut" style="margin-top:8px">I codici di comuni e stati sono quelli delle tabelle ufficiali Alloggiati Web (Italia: 100000100). Il file si carica dal portale con “Invio file”: Eolo lo prepara, l’invio resta tuo. Le foto dei documenti sono cifrate: senza la tua password nessuno le apre. Dopo l’invio della schedina conviene cancellarle (verifica con il tuo consulente per quanto tenerle).</p>
+ <div class="sec">Messaggi</div><div class="msgs">${[['remind','bell','Conferma'],['arrive','pin','Arrivo'],['welcome','pin','Benvenuto'],['self','key','Self check-in'],['out','out','Check-out']].map(([v,i,l])=>`<button class="btn" data-a="msg" data-id="${b.id}" data-v="${v}">${ic(i)}${l}</button>`).join('')}</div>
+ <div class="row" style="margin-top:18px"><button class="btn" data-a="close">Chiudi</button><span class="sp"></span><button class="btn" data-a="edit" data-id="${b.id}">Modifica prenotazione</button></div>`)}
+
+/* ===== file Alloggiati Web: 168 caratteri per ospite ===== */
+const asc=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9 '\-\/]/g,' ').toUpperCase();
+const fx=(s,n)=>asc(s).slice(0,n).padEnd(n,' ');
+const it=s=>{if(!s)return'';const[y,m,d]=s.split('-');return `${d}/${m}/${y}`};
+function schedErr(p){const e=[];if(!p.cognome)e.push('cognome');if(!p.nome)e.push('nome');if(!p.sesso)e.push('sesso');if(!p.nascita)e.push('data di nascita');
+ if(p.natoIt){if(!/^\d{9}$/.test(p.comune))e.push('codice comune');if(!/^[A-Za-z]{2}$/.test(p.prov))e.push('provincia')}
+ if(!/^\d{9}$/.test(p.stato))e.push('codice stato nascita');if(!/^\d{9}$/.test(p.citt))e.push('codice cittadinanza');
+ if(['16','17','18'].includes(p.tipo)){if(!p.num)e.push('numero documento');if(!/^\d{9}$/.test(p.ril))e.push('codice luogo rilascio')}return e}
+function schedLine(b,p){const lead=['16','17','18'].includes(p.tipo);
+ return fx(p.tipo,2)+it(b.checkin)+pad(Math.min(30,nights(b)))+fx(p.cognome,50)+fx(p.nome,30)+fx(p.sesso,1)+it(p.nascita)+(p.natoIt?fx(p.comune,9)+fx(p.prov,2):' '.repeat(11))+fx(p.stato,9)+fx(p.citt,9)+(lead?fx(p.doc,5)+fx(p.num,20)+fx(p.ril,9):' '.repeat(34))}
+function buildSched(list){const lines=[],err=[];
+ for(const b of list){const ps=(b.people||[]).slice().sort((a,c)=>(['16','17','18'].includes(c.tipo)?1:0)-(['16','17','18'].includes(a.tipo)?1:0));
+  if(!ps.length){err.push(`${b.guest}: nessun ospite inserito`);continue}
+  ps.forEach(p=>{const e=schedErr(p);if(e.length)err.push(`${b.guest} · ${p.nome||'ospite'}: manca ${e.join(', ')}`);else lines.push(schedLine(b,p))})}
+ return{txt:lines.join('\r\n'),n:lines.length,err}}
+function openSched(list){const r=buildSched(list),t=TD();const old=list.filter(b=>b.checkin<add(t,-1));
+ modal(`<h3>Schedina Alloggiati Web</h3><p class="mut">${list.map(b=>h(b.guest)).join(', ')} · ${r.n} righe da 168 caratteri</p>
+ ${r.err.length?`<div class="warn" style="margin-top:12px"><b>Da completare prima dell’invio:</b><br>${r.err.map(h).join('<br>')}</div>`:`<div class="ok" style="margin-top:12px">✓ File pronto: ${r.n} ospit${r.n===1?'e':'i'}, formato del tracciato ufficiale.</div>`}
+ ${old.length?`<div class="warn" style="margin-top:8px">Il portale accetta con “Invio file” solo arrivi di oggi o di ieri: per ${old.map(b=>h(b.guest)).join(', ')} usa l’inserimento manuale.</div>`:''}
+ <textarea class="in" readonly style="margin-top:12px;min-height:150px;font:12px/1.4 ui-monospace,Menlo,monospace;white-space:pre;overflow:auto">${h(r.txt)}</textarea>
+ <div class="row" style="margin-top:12px"><button class="btn" data-a="close">Chiudi</button><span class="sp"></span><button class="btn" data-a="copytxt" ${r.n?'':'disabled'}>${ic('copy')} Copia</button><button class="btn pri" data-a="dl" ${r.n?'':'disabled'}>Scarica .txt</button></div>
+ <div class="row" style="margin-top:8px"><span class="sp"></span><button class="btn sm" data-a="markSent" data-ids="${list.map(b=>b.id).join(',')}">Segna come inviata</button></div>`);
+ ui.schedTxt=r.txt}
+
+/* ================= PULIZIE ================= */
+function vClean(){const t=TD();ensureTasks();
+ const L=st.bookings.filter(b=>b.checkout>=add(t,-14)).sort((a,b)=>a.checkout<b.checkout?-1:1);
+ const open=L.filter(b=>!cleanDone(b)&&b.checkout<=add(t,2)),later=L.filter(b=>!cleanDone(b)&&b.checkout>add(t,2)),done=L.filter(b=>cleanDone(b)&&b.checkout<=t).reverse();
+ const card=b=>{const T=st.tasks[b.id],k=T.items.filter(i=>i.done).length,nx=st.bookings.find(x=>x.room===b.room&&x.checkin===b.checkout);
+  let bd=b.checkout<t?'<span class="badge">In ritardo</span>':b.checkout===t?(nx?'<span class="badge">Urgente · arrivo oggi</span>':'<span class="badge o">Oggi</span>'):b.checkout===add(t,1)?'<span class="badge b">Domani</span>':`<span class="badge y">${fd(b.checkout)}</span>`;
+  if(cleanDone(b))bd='<span class="badge g">Completata</span>';
+  return `<article class="card"><div class="row" style="margin-bottom:4px"><b style="font-size:16px">${h(room(b.room).name)}</b><span class="sp"></span>${bd}</div>
+  <div class="mut" style="margin-bottom:10px">Dopo ${h(b.guest)} · ${fd(b.checkout)} ore ${h(S().outTime)}${nx?`<br><b style="color:var(--ink)">Prossimo arrivo: ${h(nx.guest)} alle ${h(S().inTime)}</b>`:''}</div>
+  <div class="row" style="margin-bottom:6px"><div class="prog sp"><i style="width:${k/T.items.length*100}%"></i></div><b style="font-size:13px">${k}/${T.items.length}</b></div>
+  ${T.items.map((x,i)=>`<label class="ck ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} data-a="ck" data-id="${b.id}" data-i="${i}"><span>${h(x.t)}</span></label>`).join('')}
+  <div class="row" style="margin-top:8px"><button class="btn sm" data-a="ckall" data-id="${b.id}">${k===T.items.length?'Riapri':'Segna tutto fatto'}</button></div></article>`};
+ const op=st.issues.filter(i=>!i.done),cl=st.issues.filter(i=>i.done);
+ const it2=i=>`<div class="issue ${i.done?'done':''}"><input type="checkbox" ${i.done?'checked':''} data-a="iss" data-id="${i.id}" aria-label="Fatto"><div class="tx">${h(i.text)}<small>${i.type==='guasto'?'Guasto':'Da comprare'} · priorità ${h(i.pri)} · ${fd(i.date)}</small></div><button class="x" data-a="idel" data-id="${i.id}" aria-label="Elimina">✕</button></div>`;
+ return `${demoBar()}<div class="hd"><div><h1>Pulizie e manutenzione</h1><p class="sub">Ogni check-out crea da solo la sua checklist.</p></div></div>
+ <h2>${ic('broom')} Da fare oggi e nei prossimi 2 giorni (${open.length})</h2><div class="tasks">${open.map(card).join('')||'<div class="empty card">Nessuna pulizia nei prossimi 2 giorni.</div>'}</div>
+ ${later.length?`<details style="margin-top:14px"><summary class="mut" style="font-weight:600">Programmate più avanti (${later.length})</summary><div class="tasks" style="margin-top:10px">${later.map(card).join('')}</div></details>`:''}
+ <section class="card" style="margin-top:18px"><h2>${ic('wrench')} Guasti e cose da comprare</h2>
+  <form class="row" id="issf" style="margin-bottom:8px"><input class="in sp" style="min-width:200px" name="text" placeholder="Es. telecomando aria condizionata Camera 3" required aria-label="Descrizione"><select class="in" name="type" style="width:auto" aria-label="Tipo"><option value="guasto">Guasto</option><option value="acquisto">Da comprare</option></select><select class="in" name="pri" style="width:auto" aria-label="Priorità"><option value="media">Media</option><option value="alta">Alta</option><option value="bassa">Bassa</option></select><button class="btn pri">Aggiungi</button></form>
+  ${op.map(it2).join('')||'<div class="empty">Niente in lista.</div>'}${cl.length?`<details style="margin-top:8px"><summary class="mut">Completati (${cl.length})</summary>${cl.map(it2).join('')}</details>`:''}</section>
+ ${done.length?`<details style="margin-top:18px"><summary class="mut" style="font-weight:600">Pulizie completate di recente (${done.length})</summary><div class="tasks" style="margin-top:10px">${done.map(card).join('')}</div></details>`:''}`}
+
+/* ================= ANNO ================= */
+function yearList(y){return st.archive[y]?st.archive[y].bookings:st.bookings.filter(b=>P(b.checkin).getFullYear()===y)}
+function vYear(){const y=ui.year,L=yearList(y),arch=!!st.archive[y],cy=new Date().getFullYear(),cm=new Date().getMonth();
+ const M=[...Array(12)].map((_,m)=>monthStats(y,m,L));const max=Math.max(1,...M.map(x=>x.rev));
+ const rev=M.reduce((a,x)=>a+x.rev,0),nn=M.reduce((a,x)=>a+x.n,0),ospiti=L.reduce((a,b)=>a+(+b.guests||0),0),adr=nn?rev/nn:0;
+ const ch={};L.forEach(b=>ch[b.channel]=(ch[b.channel]||0)+(+b.total||0));const tot=Object.values(ch).reduce((a,b)=>a+b,0)||1;
+ const fees=Object.entries(ch).reduce((a,[k,v])=>a+v*((S().fee||{})[k]||0)/100,0);
+ const tIn=L.filter(b=>b.taxPaid).reduce((a,b)=>a+tax(b),0),tOut=L.filter(b=>b.taxRemitted).reduce((a,b)=>a+tax(b),0);
+ const years=[...new Set([cy,cy-1,...st.bookings.map(b=>P(b.checkin).getFullYear()),...Object.keys(st.archive).map(Number)])].sort((a,b)=>b-a);
+ const soc=(st.social[y]||{}),sMax=Math.max(1,...Object.values(soc).map(Number));
+ return `${demoBar()}<div class="hd"><div><h1>Anno ${y}</h1><p class="sub">${arch?'Anno archiviato: dati in sola lettura.':'Fatturato, notti, ospiti, canali e tassa di soggiorno.'}</p></div><span class="sp"></span>
+ <select class="in" style="width:auto" data-a="year" aria-label="Anno">${years.map(x=>`<option ${x===y?'selected':''}>${x}</option>`).join('')}</select>
+ ${!arch&&y<cy?`<button class="btn" data-a="archive">Archivia l’anno</button>`:''}</div>
+ <div class="kpis"><div class="card kpi"><div class="l">Fatturato</div><div class="v">${eur(rev)}</div><div class="s">commissioni stimate ${eur(fees)}</div></div><div class="card kpi"><div class="l">Notti vendute</div><div class="v">${nn}</div><div class="s">${Math.round(M.reduce((a,x)=>a+x.occ,0)/12*100)}% occupazione media</div></div><div class="card kpi"><div class="l">Ospiti</div><div class="v">${ospiti}</div><div class="s">${L.length} prenotazioni</div></div><div class="card kpi"><div class="l">Prezzo medio a notte</div><div class="v">${eur(Math.round(adr))}</div><div class="s">per camera</div></div></div>
+ <section class="card" style="margin-top:16px"><h2>${ic('chart')} Fatturato per mese</h2><div class="chart">${M.map((x,m)=>`<div class="col"><div class="b ${y===cy&&m===cm?'cur':''}" style="height:${x.rev/max*100}%"><span>${x.rev?eur(Math.round(x.rev)):''}</span></div><div class="m">${MESI[m].slice(0,3)}</div></div>`).join('')}</div></section>
+ <div class="g cols" style="margin-top:16px">
+ <section class="card"><h2>${ic('euro')} Canali</h2>${Object.entries(ch).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hb" style="--c:${k==='Booking'?'#2F7DD3':k==='Airbnb'?'#E8603A':'#2E9E6A'}"><span>${h(k)}</span><div class="t"><i style="width:${v/tot*100}%"></i></div><b>${Math.round(v/tot*100)}% · ${eur(v)}</b></div>`).join('')||'<div class="empty">Nessun dato.</div>'}
+  <p class="mut">Le commissioni usano le percentuali nelle Impostazioni: sono stime, non i dati dei portali.</p></section>
+ <section class="card"><h2>${ic('doc')} Tassa di soggiorno</h2><div class="hb" style="--c:var(--gold)"><span>Incassata</span><div class="t"><i style="width:100%"></i></div><b>${eur(tIn)}</b></div><div class="hb" style="--c:var(--green)"><span>Versata</span><div class="t"><i style="width:${tIn?tOut/tIn*100:0}%"></i></div><b>${eur(tOut)}</b></div>
+  <div class="${tIn-tOut>0?'warn':'ok'}" style="margin-top:8px">${tIn-tOut>0?`Restano da versare al Comune <b>${eur(tIn-tOut)}</b>.`:'Tutto versato.'}</div>
+  ${L.filter(b=>b.checkin<=TD()&&missing(b).length).length?`<div class="sec">Da sistemare</div>${L.filter(b=>b.checkin<=TD()&&missing(b).length).map(b=>`<div class="issue" style="cursor:pointer" data-a="open" data-id="${b.id}"><div class="tx">${h(b.guest)}<small>${fd(b.checkin)} · manca: ${missing(b).join(', ')}</small></div></div>`).join('')}`:''}</section></div>
+ <section class="card" style="margin-top:16px"><h2>${ic('spark')} Visualizzazioni social per mese</h2><p class="mut" style="margin-top:-8px">Inseriscile a mano dai tuoi profili: servono per confrontarle con le prenotazioni.</p>
+  <div class="social">${MESI.map((m,i)=>`<label>${m.slice(0,3)}<input type="number" min="0" inputmode="numeric" data-a="soc" data-m="${i}" value="${h(soc[i]??'')}" ${arch?'disabled':''}><div class="prog" style="margin-top:4px"><i style="width:${(+soc[i]||0)/sMax*100}%"></i></div></label>`).join('')}</div></section>`}
+
+/* ================= AGENTE AI ================= */
+const SUGG=['Fammi il briefing di oggi','Chi arriva questa settimana e cosa manca per ognuno?','Aggiungi una prenotazione: Luca Bianchi, 2 persone, dal 12 al 15 marzo, 240 €, diretto','Quali camere sono libere il prossimo weekend?','Scrivi il messaggio di benvenuto in inglese per chi arriva domani','Quanto ho incassato quest’anno e quanta tassa devo ancora versare?','Segna completate le pulizie di oggi','Aggiungi da comprare: carta igienica e detersivo piatti'];
+function vAgent(){return `<div class="hd"><div><h1>Agente AI</h1><p class="sub">Il tuo vice direttore: legge i dati di Eolo, ti dice cosa fare e può agire per te.</p></div></div>
+ <div class="agent"><section class="card chat"><div class="msgl" id="msgl">${ui.chat.length?ui.chat.map(bub).join(''):`<div class="empty" style="margin:auto"><div class="orb"></div><b style="color:var(--ink)">Ciao${S().owner?' '+h(S().owner):''}, sono l’agente di Eolo.</b><br>Chiedimi qualsiasi cosa sulla struttura, oppure dammi un ordine.</div>`}</div>
+ ${ui.undo?`<div class="row" style="padding:0 20px 10px"><span class="mut">L’agente ha modificato i dati.</span><button class="btn sm" data-a="undo">Annulla le sue modifiche</button></div>`:''}
+ <form class="compose" id="cf"><textarea id="cin" rows="1" placeholder="Scrivi all’agente…" aria-label="Messaggio all’agente"></textarea>${ui.busy?`<button type="button" class="btn" data-a="stop">Stop</button>`:`<button class="btn pri" aria-label="Invia">${ic('send')}</button>`}</form></section>
+ <aside class="side2 g" style="align-content:start"><section class="card"><h2>${ic('spark')} Prova a chiedere</h2><div class="sugg">${SUGG.map(s=>`<button data-a="ask" data-v="${h(s)}">${h(s)}</button>`).join('')}</div></section>
+ <section class="card"><h2>Cosa può fare</h2><p class="mut" style="margin:0">Leggere prenotazioni e avvisi, cercare camere libere, creare e modificare prenotazioni (con controllo sovrapposizioni), spuntare pulizie, aggiungere guasti e scrivere messaggi. Non può eliminare prenotazioni né inviare messaggi da solo. Ogni sua modifica si può annullare.</p></section></aside></div>`}
+const md=s=>h(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#{1,3} (.+)$/gm,'<b>$1</b>');
+const bub=m=>`<div class="bub ${m.r}">${m.r==='ai'?md(m.c):h(m.c)}</div>`;
+const compact=b=>({id:b.id,ospite:b.guest,ospiti:b.guests,camera:room(b.room).name,checkin:b.checkin,checkout:b.checkout,notti:nights(b),canale:b.channel,totale:b.total,acconto:b.deposit,saldo_da_incassare:bal(b),tassa:tax(b),saldo_pagato:b.paid,schedina_inviata:b.docs==='registrati',tassa_incassata:b.taxPaid,tassa_versata:b.taxRemitted,stato:STA[status(b)][0],telefono:b.phone||'',note:b.notes||''});
+const roomBy=x=>{x=String(x||'').toLowerCase().trim();return S().rooms.find(r=>r.id===x||r.name.toLowerCase()===x||r.name.toLowerCase().endsWith(' '+x))};
+function agentTools(log){const step=t=>{log(t)};return[
+ {name:'panoramica',description:'Stato di oggi: data, avvisi dell’algoritmo di priorità con punteggio, movimenti di oggi e domani, ospiti in struttura, occupazione e incassi del mese, pulizie aperte, guasti aperti. Usala per briefing e domande generali.',
+  execute(){step('Leggo la panoramica di oggi');const t=TD(),now=new Date(),ms=monthStats(now.getFullYear(),now.getMonth()),A=alerts();return{oggi:t,giorno:fdl(t,'it'),camere:S().rooms.map(r=>r.name),orari:{checkin:S().inTime,checkout:S().outTime},avvisi:A.slice(0,12).map(a=>({punteggio:a.pts,titolo:a.t,dettaglio:a.d})),arrivi_oggi:st.bookings.filter(b=>b.checkin===t).map(compact),partenze_oggi:st.bookings.filter(b=>b.checkout===t).map(compact),arrivi_domani:st.bookings.filter(b=>b.checkin===add(t,1)).map(compact),in_struttura:st.bookings.filter(inHouse).map(b=>b.guest+' ('+room(b.room).name+')'),mese:{occupazione_pct:Math.round(ms.occ*100),incassi:Math.round(ms.rev)},guasti_aperti:st.issues.filter(i=>!i.done).map(i=>i.text+' ['+i.pri+']')}}},
+ {name:'cerca_prenotazioni',description:'Elenco prenotazioni filtrato. Restituisce id e tutti i dati utili. Parametri opzionali: testo (nome ospite o canale), dal e al (YYYY-MM-DD, sovrapposizione con il soggiorno).',
+  inputSchema:{type:'object',properties:{testo:{type:'string'},dal:{type:'string'},al:{type:'string'}}},
+  execute(i){step('Cerco tra le prenotazioni');const q=String(i.testo||'').toLowerCase();return st.bookings.filter(b=>(!q||(b.guest+' '+b.channel).toLowerCase().includes(q))&&(!i.dal||b.checkout>String(i.dal))&&(!i.al||b.checkin<=String(i.al))).slice(0,40).map(compact)}},
+ {name:'camere_libere',description:'Camere libere tra checkin e checkout (YYYY-MM-DD, checkout escluso).',inputSchema:{type:'object',properties:{checkin:{type:'string'},checkout:{type:'string'}},required:['checkin','checkout']},
+  execute(i){step('Controllo le camere libere');const a=String(i.checkin),b=String(i.checkout);if(!(b>a))throw new Error('checkout deve essere dopo checkin');return freeRooms(a,b).map(r=>r.name)}},
+ {name:'crea_prenotazione',description:'Crea una prenotazione. Blocca se la camera è occupata e restituisce le camere libere. Campi: ospite, ospiti, checkin, checkout (YYYY-MM-DD), camera (nome o numero), canale (Booking|Airbnb|Diretto), totale, acconto, telefono, lingua (it|en), note.',
+  inputSchema:{type:'object',properties:{ospite:{type:'string'},ospiti:{type:'number'},checkin:{type:'string'},checkout:{type:'string'},camera:{type:'string'},canale:{type:'string'},totale:{type:'number'},acconto:{type:'number'},telefono:{type:'string'},lingua:{type:'string'},note:{type:'string'}},required:['ospite','checkin','checkout','camera']},
+  execute(i){const r=roomBy(i.camera);if(!r)throw new Error('Camera non trovata. Camere: '+S().rooms.map(x=>x.name).join(', '));const ci=String(i.checkin),co=String(i.checkout);if(!/^\d{4}-\d\d-\d\d$/.test(ci)||!/^\d{4}-\d\d-\d\d$/.test(co)||co<=ci)throw new Error('Date non valide');
+   const c=conflict(r.id,ci,co);if(c)return{creata:false,motivo:`${r.name} occupata da ${c.guest} dal ${c.checkin} al ${c.checkout}`,camere_libere:freeRooms(ci,co).map(x=>x.name)};
+   const ch=['Booking','Airbnb','Diretto'].find(x=>x.toLowerCase()===String(i.canale||'diretto').toLowerCase())||'Diretto';
+   const b=normB({id:uid(),guest:String(i.ospite).trim(),guests:Math.max(1,+i.ospiti||2),checkin:ci,checkout:co,room:r.id,channel:ch,total:+i.totale||0,deposit:+i.acconto||0,phone:String(i.telefono||''),lang:i.lingua==='en'?'en':'it',notes:String(i.note||'')});
+   st.bookings.push(b);ensureTasks();persist();step(`Creo la prenotazione di ${b.guest} in ${r.name}`);render(true);return{creata:true,prenotazione:compact(b)}}},
+ {name:'modifica_prenotazione',description:'Modifica una prenotazione esistente per id. Campi possibili: ospiti, checkin, checkout, camera, totale, acconto, telefono, note, saldo_pagato, schedina_inviata, tassa_incassata, tassa_versata (booleani). Controlla le sovrapposizioni.',
+  inputSchema:{type:'object',properties:{id:{type:'string'},ospiti:{type:'number'},checkin:{type:'string'},checkout:{type:'string'},camera:{type:'string'},totale:{type:'number'},acconto:{type:'number'},telefono:{type:'string'},note:{type:'string'},saldo_pagato:{type:'boolean'},schedina_inviata:{type:'boolean'},tassa_incassata:{type:'boolean'},tassa_versata:{type:'boolean'}},required:['id']},
+  execute(i){const b=st.bookings.find(x=>x.id===String(i.id));if(!b)throw new Error('Prenotazione non trovata');const n={...b};
+   if(i.camera!=null){const r=roomBy(i.camera);if(!r)throw new Error('Camera non trovata');n.room=r.id}
+   if(i.checkin)n.checkin=String(i.checkin);if(i.checkout)n.checkout=String(i.checkout);if(n.checkout<=n.checkin)throw new Error('Date non valide');
+   const c=conflict(n.room,n.checkin,n.checkout,b.id);if(c)return{modificata:false,motivo:`Occupata da ${c.guest}`,camere_libere:freeRooms(n.checkin,n.checkout,b.id).map(x=>x.name)};
+   if(i.ospiti!=null)n.guests=+i.ospiti;if(i.totale!=null)n.total=+i.totale;if(i.acconto!=null)n.deposit=+i.acconto;if(i.telefono!=null)n.phone=String(i.telefono);if(i.note!=null)n.notes=String(i.note);
+   if(i.saldo_pagato!=null)n.paid=!!i.saldo_pagato;if(i.schedina_inviata!=null)n.docs=i.schedina_inviata?'registrati':'da_inviare';if(i.tassa_incassata!=null)n.taxPaid=!!i.tassa_incassata;if(i.tassa_versata!=null)n.taxRemitted=!!i.tassa_versata;
+   Object.assign(b,n);persist();step(`Aggiorno la prenotazione di ${b.guest}`);render(true);return{modificata:true,prenotazione:compact(b)}}},
+ {name:'pulizie',description:'Checklist pulizie aperte (id prenotazione, camera, data, voci fatte/totali). Con completa_id segna tutta la checklist di quella prenotazione come completata.',inputSchema:{type:'object',properties:{completa_id:{type:'string'}}},
+  execute(i){ensureTasks();if(i.completa_id){const T=st.tasks[String(i.completa_id)];if(!T)throw new Error('Non trovata');T.items.forEach(x=>x.done=true);persist();step('Segno completata una pulizia');render(true);return{ok:true}}
+   step('Leggo le pulizie aperte');return st.bookings.filter(b=>!cleanDone(b)&&b.checkout>=add(TD(),-14)&&b.checkout<=add(TD(),7)).map(b=>({id:b.id,camera:room(b.room).name,data:b.checkout,ospite_uscente:b.guest,fatte:st.tasks[b.id].items.filter(x=>x.done).length,totali:st.tasks[b.id].items.length}))}},
+ {name:'aggiungi_manutenzione',description:'Aggiunge un guasto o una cosa da comprare. tipo: guasto|acquisto; priorita: alta|media|bassa.',inputSchema:{type:'object',properties:{testo:{type:'string'},tipo:{type:'string'},priorita:{type:'string'}},required:['testo']},
+  execute(i){st.issues.unshift({id:uid(),text:String(i.testo),type:i.tipo==='guasto'?'guasto':'acquisto',pri:['alta','media','bassa'].includes(i.priorita)?i.priorita:'media',done:false,date:TD()});persist();step('Aggiungo al registro manutenzione');render(true);return{ok:true}}},
+ {name:'scrivi_messaggio',description:'Restituisce il testo pronto di un messaggio WhatsApp per una prenotazione. tipo: remind (conferma a 7 giorni dall’arrivo), arrive (istruzioni di arrivo, il giorno prima), welcome (benvenuto + posizione), self (istruzioni self check-in), out (promemoria check-out). lingua: it|en.',inputSchema:{type:'object',properties:{id:{type:'string'},tipo:{type:'string'},lingua:{type:'string'}},required:['id','tipo']},
+  execute(i){const b=st.bookings.find(x=>x.id===String(i.id));if(!b)throw new Error('Prenotazione non trovata');step('Preparo il messaggio');return msgText(['remind','arrive','welcome','self','out'].includes(i.tipo)?i.tipo:'welcome',b,i.lingua==='en'?'en':(i.lingua==='it'?'it':b.lang))}},
+ {name:'piano_social',description:'Ultimo piano social settimanale salvato: problemi, numeri TikTok, video da pubblicare. Può mancare.',execute(){step('Leggo il piano social');return cloud.plan||{vuoto:true}}},
+ {name:'statistiche_anno',description:'Numeri di un anno: fatturato, notti, ospiti, fatturato per mese, per canale, tassa incassata e versata.',inputSchema:{type:'object',properties:{anno:{type:'number'}}},
+  execute(i){const y=+i.anno||new Date().getFullYear(),L=yearList(y);step('Calcolo le statistiche dell’anno');const M=[...Array(12)].map((_,m)=>Math.round(monthStats(y,m,L).rev));const ch={};L.forEach(b=>ch[b.channel]=(ch[b.channel]||0)+(+b.total||0));
+   return{anno:y,prenotazioni:L.length,fatturato:M.reduce((a,b)=>a+b,0),notti:[...Array(12)].reduce((a,_,m)=>a+monthStats(y,m,L).n,0),ospiti:L.reduce((a,b)=>a+(+b.guests||0),0),per_mese:M,per_canale:ch,tassa_incassata:L.filter(b=>b.taxPaid).reduce((a,b)=>a+tax(b),0),tassa_versata:L.filter(b=>b.taxRemitted).reduce((a,b)=>a+tax(b),0)}}}]}
+function rules(){const s=S();return `Sei l'agente AI di Eolo, il gestionale della casa vacanze "${s.name}" (${s.rooms.length} camere: ${s.rooms.map(r=>r.name).join(', ')}). Lavori per ${s.owner||'il titolare'} come vice direttore.
+Oggi è ${fdl(TD(),'it')} (${TD()}). Check-in dalle ${s.inTime}, check-out entro le ${s.outTime}. Tassa di soggiorno impostata: ${s.taxRate} € a persona a notte, massimo ${s.taxMax} notti.
+Regole:
+- Usa sempre gli strumenti per leggere i dati: non inventare mai prenotazioni, ospiti, cifre o date.
+- Per creare una prenotazione servono almeno nome, date e camera; se manca la camera cerca le libere e scegli la prima, dicendolo. Se mancano nome o date chiedili.
+- Date relative ("sabato", "12 marzo") vanno convertite in YYYY-MM-DD partendo da oggi; un mese già passato quest'anno indica l'anno prossimo.
+- Non puoi eliminare prenotazioni né inviare messaggi: puoi prepararli.
+- La schedina Alloggiati Web va inviata entro 24 ore dall'arrivo: segnalalo quando manca.
+- I promemoria agli ospiti sono due: 7 giorni prima (remind) e il giorno prima (arrive).
+- Rispondi in italiano, breve e concreto, con priorità chiare. Elenchi con "•", grassetto con **testo**, niente tabelle. Distingui ciò che risulta dai dati da ciò che è un tuo consiglio.`}
+async function askAgentOld(text){if(ui.busy||!text.trim())return;ui.tab='agent';ui.chat.push({r:'me',c:text.trim()});ui.chat.push({r:'ai',c:'Sto pensando…',live:1});ui.busy=true;render();
+ const sample=window.claude?await window.claude.use('sample'):null;const live=ui.chat[ui.chat.length-1];
+ const fin=t=>{live.c=t;delete live.live;ui.busy=false;ui.ctl=null;render();scrollChat()};
+ if(!sample){fin('L’agente non è disponibile in questa vista. Apri Eolo dall’app Claude o da claude.ai con il tuo account.');return}
+ const before=JSON.stringify(st);const steps=[];
+ const log=t=>{steps.push(t);live.c='• '+steps.join('\n• ')+'\n\nSto pensando…';paintLive()};
+ const hist=ui.chat.filter(m=>!m.live&&m.r!=='step').slice(-12).map(m=>({role:m.r==='me'?'user':'assistant',content:m.c}));
+ while(hist.length&&hist[0].role!=='user')hist.shift();
+ const input=[{role:'user',content:rules()+'\n\n(Fine delle istruzioni. Segue la conversazione.)'},...hist];
+ ui.ctl=new AbortController();
+ const lim=await sample.limits().catch(()=>null);const useTools=!!(lim&&lim.tools);
+ try{const r=await sample(input,Object.assign({signal:ui.ctl.signal,onText:({text})=>{live.c=(steps.length?'• '+steps.join('\n• ')+'\n\n':'')+text;paintLive()}},useTools?{tools:agentTools(log)}:{cache:false}));
+  if(JSON.stringify(st)!==before)ui.undo=before;fin(r.text+(r.truncated?'\n\n(Risposta interrotta: chiedimi di continuare.)':''))}
+ catch(e){if(JSON.stringify(st)!==before)ui.undo=before;const map={not_granted:'Per usare l’agente devi autorizzarlo quando Claude te lo chiede.',rate_limited:'Troppe richieste in poco tempo: riprova tra qualche minuto.',cancelled:'Interrotto.',sampling_disabled:'Claude non è disponibile per questo account.',session_expired:'Accedi di nuovo a Claude e riprova.'};fin((e&&e.text?e.text+'\n\n':'')+(map[e&&e.code]||'Qualcosa non ha funzionato. Riprova.'))}}
+function paintLive(){const el=document.querySelectorAll('#msgl .bub');const last=el[el.length-1];if(last&&ui.tab==='agent'){last.innerHTML=md(ui.chat[ui.chat.length-1].c);scrollChat()}}
+function scrollChat(){const m=$('#msgl');if(m)m.scrollTop=m.scrollHeight}
+
+/* ================= IMPOSTAZIONI ================= */
+function vData(){const s=S();
+ const fld=(k,l,t='text',x='')=>`<label class="f">${l}<input type="${t}" ${x} data-a="set" data-k="${k}" value="${h(s[k])}"></label>`;
+ const ta=(k,l)=>`<label class="f">${l}<textarea data-a="set" data-k="${k}">${h(s[k])}</textarea></label>`;
+ return `${demoBar()}<div class="hd"><div><h1>Impostazioni</h1><p class="sub">Si salva tutto da solo.</p></div></div>
+ <div class="set">
+ ${notifCard()}
+ <section class="card"><h2>La struttura</h2><div class="fg">
+  ${fld('name','Nome struttura')}${fld('owner','Il tuo nome')}${fld('inTime','Orario check-in','time')}${fld('outTime','Orario check-out','time')}
+  ${fld('taxRate','Tassa di soggiorno € a persona/notte','number','step="0.1" min="0"')}${fld('taxMax','Notti massime tassabili','number','min="1"')}
+  <div class="w">${fld('phone','Telefono prenotazioni')}</div><div class="w">${fld('maps','Link posizione GPS','url')}</div><div class="w">${fld('wifi','Wi-Fi')}</div>
+  ${['Booking','Airbnb','Diretto'].map(k=>`<label class="f">Commissione ${k} %<input type="number" min="0" max="40" data-a="fee" data-k="${k}" value="${h((s.fee||{})[k]??0)}"></label>`).join('')}</div>
+  <p class="mut">Tariffa ed esenzioni della tassa vanno verificate col regolamento del Comune; le commissioni con i contratti dei portali.</p></section>
+ <section class="card"><h2>Camere (fino a 10)</h2>${s.rooms.map((r,i)=>`<div class="row" style="margin-bottom:8px"><input class="in sp" data-a="rname" data-i="${i}" value="${h(r.name)}" aria-label="Nome camera ${i+1}"><button class="x" data-a="rdel" data-i="${i}" aria-label="Elimina camera">✕</button></div>`).join('')}
+  ${s.rooms.length<10?'<button class="btn sm" data-a="radd">＋ Aggiungi camera</button>':''}
+  <h2 style="margin-top:20px">Checklist pulizie</h2><label class="f">Una voce per riga (vale per i nuovi check-out)<textarea data-a="setck" style="min-height:200px">${h(s.checklist.join('\n'))}</textarea></label></section>
+ <details class="card"><summary>Testi dei messaggi WhatsApp</summary><div style="margin-top:12px"><div class="g">${ta('keys','Istruzioni chiavi (IT)')}${ta('keysEn','Istruzioni chiavi (EN)')}${ta('extra','Info extra benvenuto (IT)')}${ta('extraEn','Info extra benvenuto (EN)')}</div></div></details>
+ <section class="card"><h2>${ic('lock')} Password e documenti</h2>${st.lock?`<p class="mut" style="margin:0 0 10px">Password attiva. Le foto dei documenti vengono cifrate nel tuo telefono o computer prima del caricamento: senza la password nessuno può aprirle. L’app si blocca da sola dopo 5 minuti senza uso. <b>Se la dimentichi i documenti non si recuperano</b> (i dati delle prenotazioni sì).</p><label class="f">Nuova password (almeno 8 caratteri)<input type="password" id="pw1" autocomplete="new-password"></label><div class="row" style="margin-top:10px"><button class="btn" data-a="pwchange">Cambia password</button><button class="btn" data-a="lock">Blocca ora</button><button class="btn dan" data-a="pwoff">Disattiva</button></div>`:`<p class="mut" style="margin:0 0 10px">Con la password l’app si apre solo a chi la conosce e puoi caricare le foto dei documenti degli ospiti, cifrate. Scegli una password lunga e che non usi altrove: se la dimentichi i documenti non si recuperano.</p><div class="fg"><label class="f">Password (almeno 8 caratteri)<input type="password" id="pw1" autocomplete="new-password"></label><label class="f">Ripeti la password<input type="password" id="pw2" autocomplete="new-password"></label></div><div class="row" style="margin-top:10px"><button class="btn pri" data-a="pwon">Attiva password</button></div>`}</section>
+ <section class="card" hidden><h2>Notifiche sul telefono</h2><p class="mut" style="margin:0 0 8px">Un controllo automatico ogni mattina guarda gli arrivi e ti manda una notifica <b>7 giorni prima</b> e <b>il giorno prima</b> dell’arrivo di ogni ospite. Usa i dati che l’app salva nel tuo spazio, quindi con i dati demo non parte. Gli stessi avvisi li trovi in “Oggi”.</p></section>
+ <section class="card"><h2>Dati e backup</h2><div class="row" data-cloud style="margin-bottom:12px"><i class="dotc"></i><span class="mut">Salvato su questo dispositivo</span></div>
+  <p class="mut">${st.bookings.length} prenotazioni attive · ${Object.keys(st.archive).length} anni archiviati · ${st.issues.length} voci di manutenzione${st.demo?' · <b>modalità demo</b>':''}</p>
+  <div class="row" style="margin-bottom:10px"><button class="btn" data-a="bcopy">${ic('copy')} Copia backup</button><button class="btn" data-a="bdl">Scarica backup</button><label class="btn">Importa file<input type="file" accept=".json,.txt" id="bfile" hidden></label></div>
+  <textarea class="in" id="bimp" placeholder="Oppure incolla qui un backup…" aria-label="Backup da incollare"></textarea><button class="btn sm" style="margin-top:8px" data-a="bimp">Ripristina dal testo</button>
+  <p class="mut">I dati restano su questo telefono: scarica ogni tanto un backup (non include le foto dei documenti, che restano solo qui).</p><p class="mut">Eolo v4 · 1 dicembre 2026</p></section></div>`}
+
+/* ================= prenotazione: modulo ================= */
+function bookForm(id,pre={}){const b=id?st.bookings.find(x=>x.id===id):null,t=TD();
+ const v=b||{guest:'',guests:2,phone:'',lang:'it',channel:'Diretto',room:pre.r||S().rooms[0]?.id,checkin:pre.d||t,checkout:add(pre.d||t,2),total:'',deposit:0,notes:''};
+ if(!b&&!pre.r){const fr=freeRooms(v.checkin,v.checkout);if(fr[0])v.room=fr[0].id}
+ const opt=(a,s)=>a.map(([k,l])=>`<option value="${k}" ${k===s?'selected':''}>${l}</option>`).join('');
+ modal(`<h3>${b?'Modifica prenotazione':'Nuova prenotazione'}</h3><form id="bf" class="fg" novalidate>
+ <label class="f w">Nome ospite<input name="guest" required value="${h(v.guest)}" placeholder="Es. Giulia Bianchi" autocomplete="off" ${b?'':'autofocus'}></label>
+ <label class="f">Arrivo<input name="checkin" type="date" value="${v.checkin}" required></label>
+ <label class="f">Partenza<input name="checkout" type="date" value="${v.checkout}" required></label>
+ <label class="f">Camera<select name="room">${opt(S().rooms.map(r=>[r.id,r.name]),v.room)}</select></label>
+ <label class="f">Ospiti<input name="guests" type="number" min="1" max="20" value="${h(v.guests)}"></label>
+ <div class="w" id="cbox"></div>
+ <label class="f w">Telefono WhatsApp<input name="phone" type="tel" value="${h(v.phone)}" placeholder="+39 …"></label>
+ <label class="f">Prezzo totale €<input name="total" type="number" min="0" step="1" value="${h(v.total)}"></label>
+ <label class="f">Acconto versato €<input name="deposit" type="number" min="0" step="1" value="${h(v.deposit)}"></label>
+ <details class="more"><summary>Altro (canale, lingua, note)</summary><div class="fg" style="margin-top:8px">
+ <label class="f">Canale<select name="channel">${opt([['Booking','Booking'],['Airbnb','Airbnb'],['Diretto','Diretto']],v.channel)}</select></label>
+ <label class="f">Lingua messaggi<select name="lang">${opt([['it','Italiano'],['en','English']],v.lang)}</select></label>
+ <label class="f w">Note<textarea name="notes" placeholder="Orario di arrivo, letti, culla…">${h(v.notes)}</textarea></label></div></details>
+ <div class="w row" style="margin-top:6px">${b?`<button type="button" class="btn dan" data-a="bdel" data-id="${b.id}">Elimina</button>`:''}<span class="sp"></span><button type="button" class="btn" data-a="close">Annulla</button><button class="btn pri" id="bsave">${b?'Salva':'Aggiungi prenotazione'}</button></div></form>`);
+ const F=$('#bf');
+ const chk=()=>{const ci=F.checkin.value,co=F.checkout.value,r=F.room.value,box=$('#cbox'),sv=$('#bsave');let bad=false,html='';
+  if(!ci||!co||co<=ci){bad=true;html=`<div class="warn">La data di check-out deve essere dopo il check-in.</div>`}
+  else{const c=conflict(r,ci,co,id),n=nb(ci,co);
+   if(c){bad=true;const fr=freeRooms(ci,co,id);html=`<div class="warn"><b>Date già occupate.</b> ${h(room(r).name)} è prenotata da ${h(c.guest)} dal ${fd(c.checkin)} al ${fd(c.checkout)}.${fr.length?`<div class="row" style="margin-top:8px">Libere: ${fr.map(x=>`<button type="button" class="btn sm" data-a="pickroom" data-v="${x.id}">${h(x.name)}</button>`).join('')}</div>`:' Nessuna camera libera in queste date.'}</div>`}
+   else html=`<div class="ok">✓ ${h(room(r).name)} libera · ${n} nott${n===1?'e':'i'}${F.total.value?` · ${eur(Math.round(F.total.value/n))} a notte · tassa ${eur((+F.guests.value||0)*Math.min(n,+S().taxMax||99)*S().taxRate)}`:''}</div>`}
+  box.innerHTML=html;sv.disabled=bad};
+ F.addEventListener('input',chk);F.addEventListener('change',chk);chk();
+ F.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(F));
+  if(!d.guest.trim()){toast('Inserisci il nome dell’ospite');F.guest.focus();return}
+  if(!d.checkin||!d.checkout||d.checkout<=d.checkin){toast('Controlla le date');return}
+  if(conflict(d.room,d.checkin,d.checkout,id)){toast('Date già occupate: inserimento bloccato');chk();return}
+  const o={guest:d.guest.trim(),guests:Math.max(1,+d.guests||1),phone:d.phone.trim(),lang:d.lang,channel:d.channel,room:d.room,checkin:d.checkin,checkout:d.checkout,total:+d.total||0,deposit:+d.deposit||0,notes:d.notes.trim()};
+  if(b)Object.assign(b,o);else st.bookings.push(normB(Object.assign({id:uid()},o)));
+  ensureTasks();persist();closeModal();render();toast(b?'Prenotazione aggiornata':'Prenotazione aggiunta')})}
+
+/* ================= helpers UI ================= */
+let modalCtx=null;
+function modal(html){$('#sheet').innerHTML=html;$('#mod').classList.add('show')}
+function closeModal(){$('#mod').classList.remove('show');modalCtx=null}
+function ask(text,yes,fn){modal(`<h3>${h(text)}</h3><div class="row" style="margin-top:16px"><span class="sp"></span><button class="btn" data-a="close">Annulla</button><button class="btn pri" id="yes">${h(yes)}</button></div>`);$('#yes').onclick=()=>{closeModal();fn()}}
+/* ===== notifiche: promemoria nel calendario del telefono (.ics) ===== */
+const icsEsc=t=>String(t||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+const icsFold=l=>{let o='';while(l.length>60){o+=l.slice(0,60)+'\r\n ';l=l.slice(60)}return o+l};
+const icsD=d=>d.replace(/-/g,'');
+const lt=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}00`;
+const stampNow=()=>new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+function icsWrap(events){return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Eolo//IT','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Eolo',...events.flat(),'END:VCALENDAR'].map(icsFold).join('\r\n')+'\r\n'}
+function icsEvent(uid,lines,alarmText){const e=['BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+stampNow(),...lines];if(alarmText)e.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(alarmText),'TRIGGER:PT0M','END:VALARM');e.push('END:VEVENT');return e}
+function icsBuild(){const now=new Date(),t=TD(),ev=[];
+ for(const b of st.bookings.filter(x=>x.checkout>=t)){const r=room(b.room).name,debt=bal(b)>0?`\nDa incassare: ${eur(bal(b))} + tassa ${eur(tax(b))}`:'';
+  const info=`${b.guests} ospiti · ${r}${b.phone?'\nTel: '+b.phone:''}${debt}${b.notes?'\n'+b.notes:''}`;
+  ev.push(icsEvent(`menapp-${b.id}-stay@menapp`,[`DTSTART;VALUE=DATE:${icsD(b.checkin)}`,`DTEND;VALUE=DATE:${icsD(b.checkout)}`,'SUMMARY:'+icsEsc(`🛏 ${b.guest} · ${r}`),'DESCRIPTION:'+icsEsc(info).replace(/\\\\n/g,'\\n'),'TRANSP:TRANSPARENT']));
+  for(const a of (S().alerts||[]).filter(x=>x.on)){const base=a.ref==='in'?b.checkin:b.checkout,d=add(base,-(+a.days||0)),start=new Date(`${d}T${a.time||'09:00'}:00`);if(start<now)continue;
+   const end=new Date(start.getTime()+15*60000),when=a.days==0?'Oggi':a.days==1?'Domani':`Tra ${a.days} giorni`;
+   const sum=a.ref==='in'?`${when} arriva ${b.guest} · ${r} · ${b.guests} ospiti`:`${when} parte ${b.guest} · pulizie ${r}`;
+   ev.push(icsEvent(`menapp-${b.id}-${a.id}@menapp`,[`DTSTART:${lt(start)}`,`DTEND:${lt(end)}`,'SUMMARY:'+icsEsc('🔔 '+sum),'DESCRIPTION:'+icsEsc(a.ref==='in'?`Arrivo ${fd(b.checkin)} dalle ${S().inTime}`:`Check-out ${fd(b.checkout)} entro le ${S().outTime}`)+'\\n'+icsEsc(info).replace(/\\\\n/g,'\\n')],'🔔 '+sum))}}
+ return icsWrap(ev)}
+async function shareIcs(txt,name){const file=new File([txt],name,{type:'text/calendar'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Eolo'});return true}}catch(e){if(e&&e.name==='AbortError')return false}
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return true}
+async function exportIcs(){const todo=st.bookings.filter(b=>b.checkout>=TD());if(!todo.length){toast('Nessuna prenotazione da mettere nel calendario');return}
+ if(!(S().alerts||[]).some(a=>a.on)){toast('Attiva almeno una notifica in Impostazioni');return}
+ if(await shareIcs(icsBuild(),'menapp-promemoria.ics')){todo.forEach(b=>b.calKey=calKey(b));persist();render();toast('Apri il file e scegli “Aggiungi tutto” nel Calendario')}}
+async function testIcs(){const s0=new Date(Date.now()+3*60000),e0=new Date(s0.getTime()+15*60000),t='🔔 Prova Eolo: questa notifica è arrivata';
+ await shareIcs(icsWrap([icsEvent('menapp-prova-'+Date.now()+'@menapp',[`DTSTART:${lt(s0)}`,`DTEND:${lt(e0)}`,'SUMMARY:'+icsEsc(t)],t)]),'menapp-prova.ics')&&toast('Aggiungila al Calendario: tra 3 minuti dovrebbe suonare')}
+const alLabel=a=>a.days==0?'Lo stesso giorno':a.days==1?'giorno prima':'giorni prima';
+function notifCard(){const L=S().alerts||[];
+ return `<section class="card"><h2>${ic('bell')} Notifiche</h2><p class="mut" style="margin:0 0 12px">Scegli quando vuoi essere avvisato. Poi tocca “Metti nel calendario”: il Calendario del telefono ti avvisa all’ora scelta, anche con l’app chiusa. Su iPhone, iPad e Mac con lo stesso iCloud arriva su tutti. Su Android l’avviso lo dà Google Calendar.</p>
+ ${L.map((a,i)=>`<div class="alr"><input type="checkbox" data-a="alset" data-i="${i}" data-k="on" ${a.on?'checked':''} aria-label="Attiva"><select data-a="alset" data-i="${i}" data-k="ref" aria-label="Rispetto a"><option value="in" ${a.ref==='in'?'selected':''}>Arrivo</option><option value="out" ${a.ref==='out'?'selected':''}>Partenza</option></select><input type="number" min="0" max="60" data-a="alset" data-i="${i}" data-k="days" value="${h(a.days)}" aria-label="Giorni"><span>${alLabel(a)}, alle</span><input type="time" data-a="alset" data-i="${i}" data-k="time" value="${h(a.time)}" aria-label="Ora"><span class="sp"></span><button class="x" data-a="aldel" data-i="${i}" aria-label="Elimina notifica">✕</button></div>`).join('')}
+ <div class="row" style="margin-top:6px"><button class="btn sm" data-a="aladd">${ic('plus')} Aggiungi notifica</button><span class="sp"></span></div>
+ <div class="row" style="margin-top:12px"><button class="btn pri" data-a="ics">${ic('bell')} Metti nel calendario</button><button class="btn" data-a="icstest">Prova (tra 3 minuti)</button></div>
+ <p class="mut" style="margin:10px 0 0">Dopo ogni nuova prenotazione o modifica ripeti “Metti nel calendario”: gli avvisi già inseriti si aggiornano. Se cancelli una prenotazione, tolgila anche dal Calendario del telefono.</p></section>`}
+/* ===== password e documenti cifrati (AES-GCM nel browser) ===== */
+const TE=new TextEncoder();
+const b64=u=>{let t='';for(let i=0;i<u.length;i+=0x8000)t+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(t)};
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+let DK=null,DKraw=null,idleT=null;
+const cryptoOk=()=>!!(window.crypto&&crypto.subtle);
+async function kek(pw,salt){const base=await crypto.subtle.importKey('raw',TE.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(key,bytes){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64(iv),ct:b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes)))}}
+async function unseal(key,o){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},key,unb64(o.ct)))}
+const importDK=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+async function setPassword(pw){const raw=crypto.getRandomValues(new Uint8Array(32)),salt=crypto.getRandomValues(new Uint8Array(16));st.lock={salt:b64(salt),wrapped:await seal(await kek(pw,salt),raw)};DKraw=raw;DK=await importDK(raw);persist();startIdle()}
+async function changePassword(pw){if(!DKraw)return;const salt=crypto.getRandomValues(new Uint8Array(16));st.lock={salt:b64(salt),wrapped:await seal(await kek(pw,salt),DKraw)};persist()}
+async function unlock(pw){const o=st.lock;try{const raw=await unseal(await kek(pw,unb64(o.salt)),o.wrapped);DKraw=raw;DK=await importDK(raw);startIdle();return true}catch(e){return false}}
+function lockNow(){DK=null;DKraw=null;clearTimeout(idleT);ui.chat=[];$('#sheet').innerHTML='';closeModal();render()}
+function startIdle(){clearTimeout(idleT);if(DK)idleT=setTimeout(lockNow,5*60*1000)}
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(DK)startIdle()},true));
+function lockScreen(){const L=$('#lock'),on=!!(st.lock&&!DK);L.classList.toggle('show',on);if(on){L.querySelector('.lb').innerHTML=LOGO;if(!$('#lockpw').value)setTimeout(()=>$('#lockpw').focus(),50)}return on}
+$('#lockf').addEventListener('submit',async e=>{e.preventDefault();const i=$('#lockpw'),er=$('#lockerr');er.textContent='';if(!cryptoOk()){er.textContent='Questo browser non supporta la cifratura.';return}const ok=await unlock(i.value);i.value='';if(ok)render();else er.textContent='Password errata.'});
+const filesOf=b=>(b.people||[]).flatMap(p=>(p.files||[]).map(f=>f.id));
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('menapp_docs',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function idbOp(mode,fn){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})}
+async function dropAssets(ids){let n=0;for(const id of ids){try{await idbOp('readwrite',o=>o.delete(id));n++}catch(e){}}return n}
+async function shrink(file){const bm=await createImageBitmap(file),k=Math.min(1,1800/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));return new Uint8Array(await blob.arrayBuffer())}
+async function addDoc(bid,pi,file){
+ if(!DK){toast('Imposta prima la password in Impostazioni');return}
+ if(!/^image\//.test(file.type)){toast('Carica una foto del documento (JPG o PNG)');return}
+ toast('Cifro e salvo il documento…');
+ try{const bytes=await shrink(file),o=await seal(DK,bytes),id='d'+uid()+Date.now().toString(36);
+  await idbOp('readwrite',st_=>st_.put(JSON.stringify({v:1,mime:'image/jpeg',iv:o.iv,ct:o.ct}),id));
+  const b=st.bookings.find(x=>x.id===bid),p=b.people[pi];p.files=p.files||[];p.files.push({id,name:'Documento '+(p.files.length+1),size:bytes.length,date:TD()});persist();openGuest(bid);toast('Documento salvato e cifrato ✓')}catch(e){toast('Salvataggio non riuscito')}}
+async function viewDoc(bid,pi,fi){const f=st.bookings.find(x=>x.id===bid).people[pi].files[fi];if(!DK||!f)return;toast('Apro il documento…');
+ try{const txt=await idbOp('readonly',o=>o.get(f.id));if(!txt)throw 0;const o=JSON.parse(txt),bytes=await unseal(DK,o);
+  const url=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(new Blob([bytes],{type:o.mime||'image/jpeg'}))});
+  modalCtx=null;modal(`<div class="row"><h3 class="sp">${h(st.bookings.find(x=>x.id===bid).people[pi].nome||'Ospite')} · ${h(f.name)}</h3><button class="btn" data-a="back" data-id="${bid}">Chiudi</button></div><img class="docimg" alt="Documento" src="${url}">`)}catch(e){toast('Non riesco ad aprire il documento')}}
+function fixTipi(b){const k=b.people||[],g=b.kind==='gruppo';k.forEach((p,i)=>{p.tipo=k.length<2?'16':i===0?(g?'18':'17'):(g?'20':'19')})}
+const famLabel=b=>{const k=b.people||[],c=(k[0]&&k[0].cognome)||sur(b.guest);return(b.guests>1||k.length>1)?`${b.kind==='gruppo'?'Gruppo':'Famiglia'} ${c}`:`Ospite singolo ${c}`};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copiato negli appunti')}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();toast(ok?'Copiato negli appunti':'Seleziona il testo e copialo a mano')}}
+async function download(filename,data){try{const d=window.claude?await claude.use('downloads'):null;if(!d)throw 0;await d.save({filename,data});toast('File pronto')}catch(e){copy(data);toast('Download non disponibile qui: testo copiato')}}
+
+function render(soft){if(lockScreen()){['#app','#side','#top','#bnav'].forEach(x=>$(x).innerHTML='');return}ensureTasks();shell();
+ if(soft&&ui.tab==='agent'){return}
+ const V={home:()=>vHome().replace('<div class="g cols">',homeExtra()+'<div class="g cols">'),cal:vCal,guests:vGuests,clean:vClean,year:vYear,agent:()=>aiBar()+vAgent(),data:()=>vData()+eoloSettings(),algo:vAlgo,social:vSocial,inbox:vInbox,prices:vPrices,ads:vAds}[ui.tab]||vHome;$('#app').innerHTML=V();
+ if(modalCtx&&$('#mod').classList.contains('show'))modalCtx();
+ const isf=$('#issf');if(isf)isf.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(isf));if(!d.text.trim())return;st.issues.unshift({id:uid(),text:d.text.trim(),type:d.type,pri:d.pri,done:false,date:TD()});persist();render();toast('Aggiunto al registro')});
+ const bf=$('#bfile');if(bf)bf.addEventListener('change',async()=>{const f=bf.files[0];if(f)restore(await f.text())});
+ const q=$('#q');if(q)q.addEventListener('input',()=>{ui.cal.q=q.value;const p=q.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)});
+ const cf=$('#cf');if(cf){const ci=$('#cin');cf.addEventListener('submit',e=>{e.preventDefault();const v=ci.value;ci.value='';askAgent(v)});ci.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();cf.requestSubmit()}});scrollChat()}}
+function restore(txt){try{const d=JSON.parse(txt);if(!d||!Array.isArray(d.bookings)||!d.settings)throw 0;st=hydrate(d);persist();render();toast('Backup ripristinato')}catch(e){toast('Backup non valido')}}
+const openG=id=>{modalCtx=()=>openGuest(id);openGuest(id)};
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el||el.tagName==='INPUT'||el.tagName==='SELECT')return;const a=el.dataset.a,id=el.dataset.id,v=el.dataset.v;const B=()=>st.bookings.find(x=>x.id===id);
+ switch(a){
+ case'tab':ui.tab=v;closeModal();render();window.scrollTo({top:0,behavior:'smooth'});break;
+ case'new':if(el.classList.contains('out'))return;modalCtx=null;bookForm(null,{d:el.dataset.d,r:el.dataset.r});break;
+ case'open':e.stopPropagation();openG(id);break;
+ case'edit':modalCtx=null;bookForm(id);break;
+ case'close':closeModal();break;
+ case'cmode':ui.cal.mode=v;render();break;
+ case'mv':{const c=ui.cal;if(v==='0'){const n=new Date();c.y=n.getFullYear();c.m=n.getMonth()}else{const d=new Date(c.y,c.m+(+v),1);c.y=d.getFullYear();c.m=d.getMonth()}render();break}
+ case'gf':ui.gf=v;render();break;
+ case'flag':{const b=B(),k=v;if(k==='docs')b.docs=b.docs==='registrati'?'da_inviare':'registrati';else b[k]=!b[k];persist();render();break}
+ case'rem':{const b=B();b.rem=b.rem||{};b.rem[v]=!b.rem[v];persist();render();break}
+ case'sent':{const b=B(),dd=nb(TD(),b.checkin);b.rem=b.rem||{};if(v==='remind')b.rem.d7=true;else if(['arrive','welcome','self'].includes(v)&&dd<=1)b.rem.d1=true;persist();setTimeout(()=>{closeModal();render()},300);break}
+ case'lang':ui.lang[id]=v;render();break;
+ case'msg':modalCtx=null;openMsg(id,v);break;
+ case'msgs':modalCtx=null;openMsgMenu(id);break;
+ case'lang2':ui.lang[id]=v;openMsgMenu(id);break;
+ case'copy':copy($('#mtx').value);break;
+ case'padd':{const b=B();b.people=b.people||[];b.people.push(P0({cognome:b.people.length?b.people[0].cognome:sur(b.guest)}));fixTipi(b);persist();openGuest(id);break}
+ case'pdel':{const b=B(),p=b.people[+el.dataset.i],ids=(p.files||[]).map(f=>f.id);b.people.splice(+el.dataset.i,1);fixTipi(b);persist();openGuest(id);dropAssets(ids);break}
+ case'kind':{const b=B();b.kind=v;fixTipi(b);persist();openGuest(id);break}
+ case'head':{const b=B(),i=+el.dataset.i,p=b.people.splice(i,1)[0];b.people.unshift(p);fixTipi(b);persist();openGuest(id);break}
+ case'dview':viewDoc(id,+el.dataset.i,+el.dataset.j);break;
+ case'back':openG(id);break;
+ case'ddel':{const i=+el.dataset.i,j=+el.dataset.j;ask('Eliminare questa foto del documento?','Elimina',()=>{const b=B(),f=b.people[i].files.splice(j,1)[0];persist();dropAssets([f.id]);openG(id);toast('Documento eliminato')});break}
+ case'ddelall':ask('Eliminare tutte le foto dei documenti di questa prenotazione? Non si può annullare.','Elimina',()=>{const b=B(),ids=filesOf(b);b.people.forEach(p=>p.files=[]);persist();dropAssets(ids);openG(id);toast('Documenti eliminati')});break;
+ case'lock':lockNow();break;
+ case'forgot':$('#lockreset').hidden=!$('#lockreset').hidden;break;
+ case'resetlock':(async()=>{const ids=st.bookings.flatMap(filesOf);st.bookings.forEach(b=>(b.people||[]).forEach(p=>p.files=[]));st.lock=null;DK=null;DKraw=null;persist();await dropAssets(ids);$('#lockreset').hidden=true;render();toast('Password e documenti eliminati')})();break;
+ case'pwon':(async()=>{const a=$('#pw1').value,c=$('#pw2').value;if(!cryptoOk()){toast('Questo browser non supporta la cifratura');return}if(a.length<8){toast('Almeno 8 caratteri');return}if(a!==c){toast('Le due password non coincidono');return}await setPassword(a);render();toast('Password attivata')})();break;
+ case'pwchange':(async()=>{const a=$('#pw1').value;if(a.length<8){toast('Almeno 8 caratteri');return}await changePassword(a);$('#pw1').value='';toast('Password cambiata')})();break;
+ case'pwoff':if(st.bookings.some(b=>filesOf(b).length)){toast('Elimina prima i documenti caricati');break}ask('Disattivare la password? L’app non sarà più protetta.','Disattiva',()=>{st.lock=null;DK=null;DKraw=null;persist();render();toast('Password disattivata')});break;
+ case'sched1':modalCtx=null;openSched([B()]);break;
+ case'sched':openSched(st.bookings.filter(b=>(b.checkin===TD()||b.checkin===add(TD(),-1))&&b.docs!=='registrati'));break;
+ case'copytxt':copy(ui.schedTxt||'');break;
+ case'dl':download(`alloggiati_${TD()}.txt`,ui.schedTxt||'');break;
+ case'markSent':el.dataset.ids.split(',').forEach(x=>{const b=st.bookings.find(y=>y.id===x);if(b)b.docs='registrati'});persist();closeModal();render();toast('Schedina segnata come inviata ✓');break;
+ case'ckall':{const T=st.tasks[id],all=T.items.every(i=>i.done);T.items.forEach(i=>i.done=!all);persist();render();if(!all)toast('Camera pronta ✓');break}
+ case'idel':st.issues=st.issues.filter(i=>i.id!==id);persist();render();break;
+ case'bdel':ask('Eliminare questa prenotazione? Anche le foto dei documenti caricate verranno cancellate.','Elimina',()=>{const ids=filesOf(B());st.bookings=st.bookings.filter(x=>x.id!==id);persist();render();toast('Prenotazione eliminata');dropAssets(ids)});break;
+ case'pickroom':$('#bf').room.value=v;$('#bf').room.dispatchEvent(new Event('change',{bubbles:true}));break;
+ case'clear':ask('Svuotare i dati demo e iniziare da zero? Le impostazioni restano.','Svuota',()=>{st.bookings=[];st.tasks={};st.issues=[];st.archive={};st.social={};st.demo=false;persist();render();toast('Dati demo eliminati. Buon lavoro!')});break;
+ case'redemo':ask('Sostituire i dati attuali con quelli demo?','Carica demo',()=>{const s=st.settings;st=demoData();st.settings=s;persist();render();toast('Dati demo caricati')});break;
+ case'radd':if(S().rooms.length<10){S().rooms.push({id:'r'+uid(),name:'Camera '+(S().rooms.length+1)});persist();render()}break;
+ case'rdel':{const r=S().rooms[+el.dataset.i];if(st.bookings.some(b=>b.room===r.id)){toast('Questa camera ha prenotazioni: spostale prima');break}if(S().rooms.length<2){toast('Serve almeno una camera');break}S().rooms.splice(+el.dataset.i,1);persist();render();break}
+ case'bcopy':copy(JSON.stringify(st));break;
+ case'bdl':download(`menapp_backup_${TD()}.json`,JSON.stringify(st));break;
+ case'bimp':restore($('#bimp').value);break;
+ case'archive':{const y=ui.year;ask(`Archiviare il ${y}? Le prenotazioni del ${y} escono da calendario e liste e restano consultabili qui.`,'Archivia',()=>{const L=st.bookings.filter(b=>P(b.checkin).getFullYear()===y&&b.checkout<=TD());st.archive[y]={closedAt:TD(),bookings:L};st.bookings=st.bookings.filter(b=>!L.includes(b));persist();render();toast(`Anno ${y} archiviato`)});break}
+ case'ask':askAgent(v);break;
+ case'ics':exportIcs();break;
+ case'icstest':testIcs();break;
+ case'aladd':S().alerts.push({id:'a'+uid(),on:true,ref:'in',days:3,time:'09:00'});persist();render();break;
+ case'aldel':S().alerts.splice(+el.dataset.i,1);persist();render();break;
+ case'stop':ui.ctl&&ui.ctl.abort();break;
+ case'undo':try{st=hydrate(JSON.parse(ui.undo));ui.undo=null;persist();render();toast('Modifiche dell’agente annullate')}catch(_){}break}});
+document.addEventListener('change',e=>{const el=e.target,a=el.dataset.a;if(!a)return;
+ if(a==='ck'){st.tasks[el.dataset.id].items[+el.dataset.i].done=el.checked;persist();render();const b=st.bookings.find(x=>x.id===el.dataset.id);if(b&&cleanDone(b))toast('Camera pronta ✓')}
+ else if(a==='iss'){const i=st.issues.find(x=>x.id===el.dataset.id);i.done=el.checked;persist();render()}
+ else if(a==='set'){S()[el.dataset.k]=el.type==='number'?+el.value:el.value;persist();shell();toast('Salvato')}
+ else if(a==='fee'){S().fee=S().fee||{};S().fee[el.dataset.k]=+el.value||0;persist();toast('Salvato')}
+ else if(a==='rname'){S().rooms[+el.dataset.i].name=el.value.trim()||'Camera';persist();toast('Salvato')}
+ else if(a==='setck'){const L=el.value.split('\n').map(x=>x.trim()).filter(Boolean);if(L.length){S().checklist=L;persist();toast('Checklist aggiornata')}}
+ else if(a==='year'){ui.year=+el.value;render()}
+ else if(a==='soc'){const y=ui.year;st.social[y]=st.social[y]||{};if(el.value==='')delete st.social[y][el.dataset.m];else st.social[y][el.dataset.m]=+el.value;persist();render()}
+ else if(a==='alset'){const r=S().alerts[+el.dataset.i],k=el.dataset.k;if(!r)return;r[k]=k==='on'?el.checked:k==='days'?Math.max(0,Math.min(60,Math.round(+el.value)||0)):el.value;persist();render()}
+ else if(a==='dup'){const f=el.files&&el.files[0];el.value='';if(f)addDoc(el.dataset.id,+el.dataset.i,f)}
+ else if(a==='pf'){const sheetB=$('#sheet [data-a="padd"]');if(!sheetB)return;const b=st.bookings.find(x=>x.id===sheetB.dataset.id),p=b.people[+el.dataset.i],k=el.dataset.k;
+  p[k]=k==='natoIt'?el.value==='true':(k==='prov'?el.value.toUpperCase():el.value);if(k==='natoIt'&&p.natoIt){p.stato=p.stato||'100000100'}
+  persist();const y=$('#sheet').scrollTop;openGuest(b.id);$('#sheet').scrollTop=y}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('day')&&!e.target.classList.contains('out')){e.preventDefault();bookForm(null,{d:e.target.dataset.d})}});
+$('#mod').addEventListener('click',e=>{if(e.target.id==='mod')closeModal()});
+
+/* ================= EOLO · nuove funzioni ================= */
+Object.assign(I,{
+ inbox:'<path d="M3 13l3-8h12l3 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 13h5l1 3h6l1-3h5"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'});
+ui.tab='home';
+ui.ib='req';ui.prices=null;ui.pl=false;
+const AIK='eolo_ai',AI_URL='https://tvcqtfargaazugnekxty.supabase.co/functions/v1/eolo-ai';
+const aiCfg=()=>{try{return JSON.parse(localStorage.getItem(AIK)||'{}')}catch(e){return{}}};
+const aiSave=c=>{try{localStorage.setItem(AIK,JSON.stringify(c))}catch(e){}};
+const aiMode=()=>window.claude?'claude':(aiCfg().key?'api':'off');
+const OPEN_FROM=()=>S().openFrom||'2027-03-01';
+
+/* ---------- strato AI: Haiku, dentro Claude oppure tramite la tua funzione server ---------- */
+async function callApi(system,messages,tools,signal){
+ const c=aiCfg(),body={system,messages,max_tokens:1400};
+ if(tools&&tools.length)body.tools=tools.map(t=>({name:t.name,description:t.description,input_schema:t.inputSchema||{type:'object',properties:{}}}));
+ let r;try{r=await fetch(c.url||AI_URL,{method:'POST',headers:{'content-type':'application/json','x-eolo-key':c.key||''},body:JSON.stringify(body),signal})}catch(e){if(e&&e.name==='AbortError')throw{code:'cancelled'};throw{code:'offline'}}
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw{code:r.status===401?'bad_key':r.status===429?'rate_limited':r.status===503?'not_ready':'api',text:(j&&j.error&&(j.error.message||(typeof j.error==='string'?j.error:'')))||''};
+ return j}
+async function runAI({system,messages,tools,onText,signal}){
+ if(window.claude){const sample=await window.claude.use('sample');if(!sample)throw{code:'sampling_disabled'};
+  const input=[{role:'user',content:system+'\n\n(Fine delle istruzioni. Segue la conversazione.)'},...messages];
+  const lim=await sample.limits().catch(()=>null);
+  const r=await sample(input,Object.assign({signal,model:'claude-haiku-5-5',onText:o=>onText&&onText(o.text)},lim&&lim.tools&&tools?{tools}:{cache:false}));
+  return r.text}
+ if(!aiCfg().key)throw{code:'no_ai'};
+ const msgs=messages.map(m=>({role:m.role,content:m.content}));
+ for(let i=0;i<8;i++){
+  const j=await callApi(system,msgs,tools,signal),bl=j.content||[];
+  const text=bl.filter(b=>b.type==='text').map(b=>b.text).join('');
+  const uses=bl.filter(b=>b.type==='tool_use');
+  if(j.stop_reason==='tool_use'&&uses.length&&tools){
+   msgs.push({role:'assistant',content:bl});const res=[];
+   for(const u of uses){const t=tools.find(x=>x.name===u.name);let out;try{out=t?await t.execute(u.input||{}):{errore:'strumento sconosciuto'}}catch(e){out={errore:String(e&&e.message||e)}}
+    res.push({type:'tool_result',tool_use_id:u.id,content:JSON.stringify(out).slice(0,12000)})}
+   msgs.push({role:'user',content:res});if(text&&onText)onText(text);continue}
+  return text}
+ return 'Ho fatto troppi passaggi senza arrivare a una risposta: riformula la richiesta.'}
+const AIERR={not_granted:'Per usare l’assistente devi autorizzarlo quando Claude te lo chiede.',rate_limited:'Troppe richieste in poco tempo: riprova tra qualche minuto.',cancelled:'Interrotto.',sampling_disabled:'Claude non è disponibile per questo account.',session_expired:'Accedi di nuovo a Claude e riprova.',no_ai:'L’assistente non è ancora collegato: vai in Impostazioni → Assistente.',bad_key:'La chiave inserita non è giusta: controllala in Impostazioni → Assistente.',not_ready:'Il server dell’assistente non è ancora pronto: manca la chiave di Anthropic (vedi Impostazioni → Assistente).',offline:'Non riesco a raggiungere il server: controlla la connessione.',api:'Il server ha dato un errore. Riprova tra poco.'};
+const aiErr=e=>(e&&e.text&&e.code!=='api'&&e.code!=='not_ready'?e.text+'\n\n':'')+(AIERR[e&&e.code]||'Qualcosa non ha funzionato. Riprova.')+(e&&e.code==='api'&&e.text?'\n('+e.text+')':'');
+const aiBar=()=>{const m=aiMode();return m==='off'?`<div class="aibar off">${ic('alert',20)}<div class="sp"><b>L’assistente non è collegato.</b> <span class="mut">Posta e prezzi funzionano lo stesso; per le risposte intelligenti servono 3 minuti in Impostazioni.</span></div><button class="btn sm" data-a="tab" data-v="data">Collega</button></div>`:`<div class="aibar"><i class="dotc ok"></i><div class="sp"><b>Assistente Haiku attivo</b> <span class="mut">${m==='claude'?'dentro il tuo account Claude':'tramite il tuo server'}</span></div></div>`};
+
+/* ---------- Posta smistata ---------- */
+const CATS={req:['Richiesta','var(--orange)'],msg:['Messaggio','var(--blue)'],news:['Notizia','var(--grey)']};
+const SRC=['Booking','Instagram','Facebook','TikTok','Email','WhatsApp','Altro'];
+const MESIN={gennaio:1,febbraio:2,marzo:3,aprile:4,maggio:5,giugno:6,luglio:7,agosto:8,settembre:9,ottobre:10,novembre:11,dicembre:12};
+function mkDate(d,m){const t=TD(),y=+t.slice(0,4);let s=`${y}-${pad(m)}-${pad(d)}`;if(s<t)s=`${y+1}-${pad(m)}-${pad(d)}`;return s}
+function parseReq(t){const x=t.toLowerCase();let ci=null,co=null,n=null,m;
+ m=x.match(/(?:dal|da)?\s*(\d{1,2})\s*(?:al|a|-|–|fino al|fino a)\s*(\d{1,2})\s*(?:di\s*)?(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)/);
+ if(m){const mo=MESIN[m[3]];ci=mkDate(+m[1],mo);co=mkDate(+m[2],mo);if(co<=ci)co=add(ci,1)}
+ else{m=x.match(/(\d{1,2})\s*(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)/);if(m){ci=mkDate(+m[1],MESIN[m[2]]);const nn=x.match(/(\d+)\s*nott/);co=add(ci,nn?+nn[1]:2)}}
+ m=x.match(/(\d+)\s*(persone|adulti|ospiti|pax)/)||x.match(/(?:siamo|saremo|in|per)\s+(\d{1,2})\b(?!\s*(?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|nott))/);if(m)n=+m[1];
+ return ci?{ci,co,n}:(n?{ci:null,co:null,n}:null)}
+function classify(t){const x=t.toLowerCase();
+ const rq=(x.match(/disponibil|prenot|preventivo|quanto cost|quanto verr|prezzo|tariff|camere? libera|libere|vorrei (prenotare|sapere)|siete aperti|per il (weekend|ponte)|pasqua|\d+\s*notti|dal \d+ al \d+|\d+\s*(adulti|persone)/g)||[]).length;
+ const nw=(x.match(/newsletter|promozion|offerta speciale|booking\.com ti|nuova recensione|ha lasciato una recensione|fattura|pagamento ricevuto|aggiornament|unsubscribe|annulla l.iscrizione|no-?reply|statistiche|performance|consigli per/g)||[]).length;
+ const ms=(x.match(/arriv|orario|check-?in|check-?out|parcheggio|grazie|wifi|indirizzo|come si arriva|ci siamo|siamo in ritardo|chiavi|codice|posizione/g)||[]).length;
+ let cat=rq>=1&&rq>=nw?'req':nw>ms&&nw>0?'news':ms>0?'msg':'msg';
+ if(rq>=1&&nw>=2)cat='news';
+ return cat}
+function addInbox(src,text,cat,extra){const t=String(text||'').trim();if(!t)return null;
+ const m=Object.assign({id:uid(),src:src||'Altro',text:t,at:Date.now(),cat:cat||classify(t),done:false,req:parseReq(t)},extra||{});
+ st.inbox.unshift(m);persist();return m}
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const inbN=()=>st.inbox.filter(m=>!m.done).length;
+function draftReply(m){const s=S(),nm=s.owner||'Riccardo',r=m.req;let a;
+ if(r&&r.ci){const fr=freeRooms(r.ci,r.co||add(r.ci,2));
+  if(r.ci<OPEN_FROM())a=`Per le date che mi indica la struttura è ancora chiusa: riapriamo a marzo e le prenotazioni sono aperte da ora per i soggiorni da marzo in poi.`;
+  else a=`Per il periodo dal ${fdl(r.ci,'it')} al ${fdl(r.co||add(r.ci,2),'it')} ${fr.length?`risultano ${fr.length} camere libere su ${s.rooms.length}`:'al momento non risultano camere libere'}.`}
+ else a='Mi dica le date e quante persone siete, così le confermo subito la disponibilità.';
+ return `Buongiorno,\ngrazie per averci scritto. ${a}\n\nLe Stanze di Eolo ha ${s.rooms.length} camere con aria condizionata e angolo cottura, parcheggio privato all’interno della struttura incluso nel prezzo, giardino con area giochi, e il mare (Lido Signorino) è a circa 500 metri, sempre dritto.\n\nPer prenotare può scrivermi qui oppure chiamare il ${s.phone}.\n\nUn saluto,\n${nm}`}
+function vInbox(){const T=ui.ib,L=st.inbox,cnt=c=>L.filter(m=>m.cat===c&&!m.done).length;
+ const tabs=[['req','Richieste'],['msg','Messaggi'],['news','Notizie'],['done','Fatte']];
+ const list=L.filter(m=>T==='done'?m.done:(!m.done&&m.cat===T));
+ const card=m=>{const c=CATS[m.cat],r=m.req;return `<div class="m ${m.cat==='req'&&!m.done?'hi':''}"><div class="h2"><span class="cat" style="--c:${c[1]}">${c[0]}</span><span class="src">${h(m.src)} · ${new Date(m.at).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>${m.cat==='req'&&!m.done?'<span class="pill" style="--c:var(--orange)">Rispondi entro un’ora</span>':''}</div>
+  ${m.sum?`<b>${h(m.sum)}</b>`:''}<p>${h(m.text.length>500?m.text.slice(0,500)+'…':m.text)}</p>
+  ${r?`<div class="mut">${r.ci?`Date lette: ${fdl(r.ci,'it')} → ${fdl(r.co,'it')}`:''}${r.n?` · ${r.n} persone`:''}</div>`:''}
+  <div class="row">${m.done?`<button class="btn sm" data-e="ibundo" data-id="${m.id}">Riapri</button>`:`<button class="btn sm pri" data-e="ibreply" data-id="${m.id}">${ic('send')} Rispondi</button>${r&&r.ci?`<button class="btn sm" data-e="ibbook" data-id="${m.id}">${ic('plus')} Crea prenotazione</button>`:''}<button class="btn sm" data-e="ibdone" data-id="${m.id}">Fatto</button>`}<span class="sp"></span><button class="x" data-e="ibdel" data-id="${m.id}" aria-label="Elimina">✕</button></div></div>`};
+ return `<div class="hd"><div><h1>Posta</h1><p class="sub">Tutto quello che arriva da Booking, Instagram, Facebook e TikTok, già diviso in richieste, messaggi e notizie.</p></div></div>${aiBar()}
+ <section class="card" style="margin-bottom:14px"><h2>${ic('plus')} Aggiungi un messaggio</h2>
+  <p class="mut" style="margin:0 0 10px">Copia il testo dall’app (Booking, Instagram, Facebook, TikTok…) e incollalo qui. Su Android puoi anche usare <b>Condividi → Eolo</b> direttamente dall’altra app. Booking non permette il collegamento diretto: per ora la strada è questa, o la posta elettronica.</p>
+  <div class="fg"><label class="f">Da dove arriva<select id="ibsrc">${SRC.map(s=>`<option>${s}</option>`).join('')}</select></label><label class="f w">Testo del messaggio<textarea id="ibtxt" rows="3" placeholder="Incolla qui il messaggio…"></textarea></label></div>
+  <div class="row" style="margin-top:10px"><button class="btn pri" data-e="ibadd">Smista</button><button class="btn" data-e="ibadd" data-ai="1" ${aiMode()==='off'?'disabled':''}>${ic('spark')} Smista con l’assistente</button></div></section>
+ <div class="seg" style="margin-bottom:12px">${tabs.map(([k,l])=>`<button class="${T===k?'on':''}" data-e="ibtab" data-v="${k}">${l}${k!=='done'&&cnt(k)?` (${cnt(k)})`:''}</button>`).join('')}</div>
+ <div class="mc">${list.length?list.map(card).join(''):'<div class="empty">Niente qui. Quando arriva un messaggio, incollalo sopra.</div>'}</div>`}
+
+/* ---------- Prezzi ---------- */
+async function loadPrices(){try{const r=await fetch('prezzi.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;ui.prices=await r.json()}catch(e){ui.prices={err:true}}if(ui.tab==='prices'||ui.tab==='home')render()}
+const eu=n=>Math.round(n)+' €';
+function vPrices(){const P=ui.prices,my=+S().myPrice||0;
+ const head=`<div class="hd"><div><h1>Prezzi dei dintorni</h1><p class="sub">Quanto chiedono le strutture di Marsala su Booking, settimana per settimana: i più bassi, i più alti e un punto di partenza per il tuo prezzo.</p></div></div>`;
+ const mine=`<section class="card" style="margin-bottom:14px"><h2>${ic('euro')} Il tuo prezzo</h2><div class="fg"><label class="f">Il tuo prezzo a notte per una camera doppia (€)<input type="number" min="0" step="1" data-e="myprice" value="${my||''}" placeholder="Es. 70"></label></div><p class="mut" style="margin:8px 0 0">Non lo conosco: scrivilo tu e vedo dove ti trovi rispetto agli altri.</p></section>`;
+ if(!P)return head+'<div class="empty">Carico i prezzi…</div>';
+ if(P.err||!P.settimane||!P.settimane.length)return head+mine+`<section class="card"><h2>Ancora nessun dato</h2><p class="mut">La ricerca dei prezzi non è ancora stata fatta. Appena c’è, compare qui.</p><button class="btn" data-e="prreload">Ricarica</button></section>`;
+ const W=P.settimane,w0=W[0];
+ const pos=my?(my<w0.q1?'sotto la fascia bassa':my<w0.med?'sotto la mediana':my<=w0.q3?'sopra la mediana':'sopra la fascia alta'):'';
+ const kp=`<p class="mut" style="margin:0 0 8px">Settimana di riferimento: ${fdl(w0.dal,'it')} → ${fdl(w0.al,'it')} (${w0.n} strutture)</p><div class="kp3"><div class="card"><b>${eu(w0.q1)}</b><span>fascia bassa</span></div><div class="card"><b>${eu(w0.med)}</b><span>mediana · punto di partenza</span></div><div class="card"><b>${eu(w0.q3)}</b><span>fascia alta</span></div></div>`;
+ const band=(w)=>{const lo=Math.min(w.min,my||w.min),hi=Math.max(w.max,my||w.max),sc=x=>((x-lo)/(hi-lo||1)*100).toFixed(1);
+  return `<div class="prng"><i style="left:${sc(w.q1)}%;width:${(sc(w.q3)-sc(w.q1)).toFixed(1)}%"></i><u style="left:${sc(w.med)}%"></u>${my?`<s style="left:${sc(my)}%"></s>`:''}</div><div class="pl"><span>${eu(w.min)}</span><span>${eu(w.max)}</span></div>`};
+ const wc=w=>`<section class="card"><h2>${fdl(w.dal,'it')} → ${fdl(w.al,'it')} <span class="sp"></span><span class="mut">${w.n} strutture</span></h2>
+  <div class="row"><span class="pill" style="--c:var(--green)">basso ${eu(w.q1)}</span><span class="pill" style="--c:var(--blue)">mediana ${eu(w.med)}</span><span class="pill" style="--c:var(--orange)">alto ${eu(w.q3)}</span></div>${band(w)}
+  <details class="more"><summary>Vedi le strutture</summary>${w.strutture.slice().sort((a,b)=>a.notte-b.notte).map(s=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><div class="sp"><b>${h(s.nome)}</b><br><span class="mut">${h(s.tipo)} · voto ${s.voto??'—'} (${s.rec??0} recensioni)</span></div><b>${eu(s.notte)}</b></div>`).join('')}</details></section>`;
+ return head+aiBar()+mine+kp+`<div class="warnb" style="margin-bottom:14px"><b>Come leggere.</b> I prezzi sono a notte, per 2 adulti e 1 camera, ricavati dal totale che Booking mostra per ${P.notti} notti (calcolati il ${fdl(P.aggiornato,'it')}). Non so se il totale comprende tasse e pulizie: da verificare. La <b>mediana</b> è un punto di partenza, non un prezzo giusto: non conosco il tuo tasso di occupazione.${my?`<br>Il tuo prezzo è <b>${pos}</b> per la prima settimana.`:''}</div>
+ <div class="g cols">${W.map(wc).join('')}</div>
+ <div class="row" style="margin-top:14px"><button class="btn" data-e="prreload">${ic('spark')} Ricarica</button><button class="btn" data-a="ask" data-v="Analizza i prezzi dei dintorni e dimmi cosa ti sembra più strano e che prezzo proponi per la settimana di Pasqua, distinguendo i dati dalle tue ipotesi">Chiedi all’assistente</button></div>`}
+function priceSummary(){const P=ui.prices;if(!P||!P.settimane)return{vuoto:true,nota:'Nessun dato sui prezzi.'};return{aggiornato:P.aggiornato,nota:'Prezzi a notte per 2 adulti, 1 camera, ricavati dai totali Booking; non so se includono tasse. La mediana è solo un punto di partenza.',il_tuo_prezzo:+S().myPrice||null,settimane:P.settimane.map(w=>({dal:w.dal,al:w.al,strutture:w.n,min:w.min,q1:w.q1,mediana:w.med,q3:w.q3,max:w.max}))}}
+
+/* ---------- Pubblicità: il piano gennaio–aprile ---------- */
+const IDEAS=[
+ {n:1,t:'Le 5 camere in 30 secondi',hk:'5 camere · parcheggio privato · a 500 m dal mare · Marsala',d:'30 s',f:'Ingresso, le 5 camere (3 sul retro, 2 sul giardino), bagno, giardino: 12–14 inquadrature da 2 secondi',b:'Dato: numeri nel gancio in 14 video su 58. Ipotesi: vale anche per Marsala'},
+ {n:2,t:'Domande degli ospiti (serie di 5)',hk:'Una domanda a schermo, per esempio «Il parcheggio è compreso nel prezzo?»',d:'20–30 s',f:'La risposta mostrata sul posto: parcheggio interno privato, distanza dal mare, camere sul retro, cucina e aria condizionata, area giochi',b:'Dato: 4 video su 58 rispondono al pubblico (da 273.800 a 2,3 milioni). Servono domande vere: chiedile a chi ti chiama'},
+ {n:3,t:'Dalla camera al mare, passo dopo passo',hk:'Dalla camera al mare: [N] minuti a piedi',d:'40–60 s',f:'Una ripresa continua dall’ingresso al Lido Signorino, sempre dritto, con un timer a schermo',b:'Dato: 15 video su 58 sono in prima persona. Il rendimento è un’ipotesi. Il tempo va misurato davvero'},
+ {n:4,t:'Apri la porta (5 episodi, una camera ciascuno)',hk:'La porta si apre sul nome della camera',d:'15–25 s',f:'Una ripresa per camera, dalla soglia, con il nome a schermo',b:'Dato: 3 video su 58 aprono su porta o cancello (uno da 2,6 milioni in 5 s)'},
+ {n:5,t:'Il giardino con orto e area giochi',hk:'Un orto e un’area giochi a 500 metri dal mare',d:'post di foto o video da 20 s',f:'Le 6 foto vere che hai già; a primavera qualche clip',b:'Nessun dato nel campione: ipotesi. Costa 10 minuti'},
+ {n:6,t:'Marsala oggi (serie ricorrente)',hk:'Marsala, [data]: [gradi] °C',d:'10–25 s',f:'Una ripresa fissa di mare o cielo con il suono ambiente; gradi dall’app meteo, veri ogni volta',b:'Dato: mondopalermo, 359.700 con lo stesso schema (non è un soggiorno)'},
+ {n:7,t:'Dove dormire per Mozia e le saline',hk:'A [N] minuti da Mozia: una camera a Marsala',d:'30–45 s',f:'Saline e Stagnone al tramonto, poi l’arrivo alle camere; un fatto storico verificato',b:'Dato: gancio di distanza in 2 video su 58. Il fatto storico va verificato prima del copione'},
+ {n:8,t:'Si prepara la stagione',hk:'Mancano [N] giorni all’apertura',d:'20–40 s',f:'Lavori veri: persiane azzurre, biancheria, giardino; prima e dopo',b:'Nessun dato: ipotesi. È l’unico formato possibile finché non ci sono ospiti'},
+ {n:9,t:'Offerta di apertura e di Pasqua',hk:'Prenotazioni aperte: marzo 2027, e l’offerta',d:'8–20 s',f:'Le clip più belle con testo; contatto 352 277 1353 in didascalia',b:'Dato: casaviva_1, prezzo nel gancio, 1,5 milioni in 8 s. L’offerta la decidi tu: non invento prezzi'},
+ {n:10,t:'Dopo il check-out',hk:'Come hanno lasciato la camera dopo [N] notti',d:'30–60 s',f:'Solo la camera, nessun oggetto personale riconoscibile, tono rispettoso',b:'Dato: 5 video su 58, 3 sopra 1 milione. Da fine marzo, con gli ospiti'}];
+const WEEKS=[
+ ['4–10 gen',[1,'Le 5 camere'],[5,'Giardino, foto'],[6,'Marsala oggi']],
+ ['11–17 gen',[2,'Domanda: parcheggio'],[4,'Apri la porta, camera 1'],[6,'Marsala oggi']],
+ ['18–24 gen',[3,'Dalla camera al mare'],[4,'Camera 2'],[8,'Si prepara la stagione']],
+ ['25–31 gen',[2,'Domanda: distanza dal mare'],[4,'Camera 3'],[6,'Marsala oggi']],
+ ['1–7 feb',[7,'Mozia e saline'],[4,'Camera 4'],[8,'Si prepara la stagione']],
+ ['8–14 feb',[9,'Offerta di Pasqua'],[2,'Domanda: camere tranquille'],[6,'Marsala oggi']],
+ ['15–21 feb',[4,'Camera 5'],[7,'Secondo luogo vicino'],[1,'Le 5 camere, versione 2']],
+ ['22–28 feb',[3,'Stesso percorso, altra luce'],[2,'Domanda: cucina e aria condizionata'],[8,'Si prepara la stagione']],
+ ['1–7 mar',[9,'Prenotazioni aperte, camere libere vere'],[8,'Mancano pochi giorni'],[6,'Marsala oggi']],
+ ['8–14 mar',[7,'Terzo luogo vicino'],[5,'L’orto in primavera'],[2,'Domanda: area giochi']],
+ ['15–21 mar',[1,'Le 5 camere, versione primavera'],[6,'Marsala oggi'],[9,'Pasqua, ultime camere']],
+ ['22–28 mar',[6,'Marsala oggi'],[9,'Pasqua, ultimo richiamo'],[6,'Marsala oggi']],
+ ['29 mar–4 apr',[10,'Dopo il check-out'],[7,'Luogo vicino per Pasquetta'],[6,'Marsala oggi']],
+ ['5–11 apr',[10,'Dopo il check-out'],[2,'Domanda di un ospite vero'],[3,'Dalla camera al mare, versione primavera']],
+ ['12–18 apr',[9,'Estate: prenotazioni'],[10,'Dopo il check-out'],[7,'Luogo vicino']],
+ ['19–25 apr',[6,'Marsala oggi'],[5,'Giardino'],[0,'Extra: recensioni vere, con permesso']],
+ ['26 apr–2 mag',[1,'Le 5 camere, versione estate'],[9,'Offerta estate'],[6,'Marsala oggi']]];
+const START='2027-01-04',DOW=['Mar','Gio','Sab'],OFF=[1,3,5];
+const slots=()=>WEEKS.flatMap((w,i)=>[1,2,3].map(j=>({id:`w${i+1}-${j}`,wk:i+1,lab:w[0],date:add(START,i*7+OFF[j-1]),dow:DOW[j-1],idea:w[j][0],t:w[j][1]})));
+const adS=id=>st.ads[id]||{s:'todo',v:null,c:null};
+const median=a=>{a=a.filter(x=>x!=null&&!isNaN(x)).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const SHOOT=['Le 5 camere dalla soglia: una ripresa fissa da 10 secondi ciascuna, con la porta che si apre','Giro completo di ogni camera: 12–14 inquadrature da 2 secondi','Bagno, ingresso, angolo cottura, aria condizionata (dettagli ravvicinati)','Giardino, orto e area giochi, di giorno','Parcheggio interno','Dall’ingresso al Lido Signorino in una ripresa continua, cronometrando il tempo a piedi','Saline e Stagnone al tramonto, annotando i minuti reali di strada dalle camere','5 clip da 15 secondi di mare e cielo, con la data e i gradi del giorno scritti a parte','Le persiane azzurre e gli altri lavori, prima e dopo'];
+const CAPTION=()=>`5 camere · parcheggio privato · a 500 m dal mare · Marsala\n${S().name}, Marsala. Parcheggio interno incluso nel prezzo.\nPrenotazioni aperte, ospiti da marzo. Info: ${S().phone}\nCIN IT081011C2RSEIN515 · CIR 19081011C214040\n#marsala #sicilia #casevacanza #vacanzeinsicilia #siciliaoccidentale`;
+function adsNext(){const t=TD(),A=slots();return A.find(s=>s.date>=t&&adS(s.id).s!=='live')||A.find(s=>adS(s.id).s!=='live')}
+function adsSummary(){const A=slots(),done=A.filter(s=>adS(s.id).s==='live'),views=done.map(s=>adS(s.id).v);return{inizio:START,pubblicati:done.length,totali:A.length,mediana_visualizzazioni:median(views),prossimi:A.filter(s=>adS(s.id).s!=='live').slice(0,6).map(s=>({data:s.date,giorno:s.dow,idea:s.idea||null,titolo:s.t,stato:adS(s.id).s})),idee:IDEAS.map(i=>({n:i.n,titolo:i.t,gancio:i.hk,durata:i.d,cosa_riprendere:i.f,base:i.b})),nota:'Giorni e frequenza (3 a settimana) sono ipotesi di lavoro. Nulla va pubblicato senza il sì di Riccardo.'}}
+function vAds(){const t=TD(),nx=adsNext(),A=slots(),pub=A.filter(s=>adS(s.id).s==='live'),med=median(pub.map(s=>adS(s.id).v)),days=Math.max(0,nb(t,START));
+ const ideaC=i=>`<details class="card idea"><summary style="list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center"><span class="num">${i.n}</span><b class="sp">${h(i.t)}</b><span class="mut">${h(i.d)}</span></summary><div style="display:grid;gap:10px;margin-top:12px"><div><div class="mut">Testo a schermo nei primi 3 secondi</div><div class="hk">${h(i.hk)}</div></div><div><div class="mut">Cosa riprendere</div>${h(i.f)}</div><div class="mut">${h(i.b)}</div><div class="row"><button class="btn sm pri" data-e="adscript" data-n="${i.n}" ${aiMode()==='off'?'disabled':''}>${ic('spark')} Scrivi il copione</button></div></div></details>`;
+ const wk=WEEKS.map((w,i)=>{const S3=A.filter(s=>s.wk===i+1);return `<details class="card" ${nx&&nx.wk===i+1?'open':''}><summary style="cursor:pointer;font-weight:700">Settimana ${i+1} · ${w[0]}</summary><div class="wk" style="margin-top:10px">${S3.map(s=>{const a=adS(s.id);return `<div class="slot ${a.s}"><div class="sp"><b>${s.dow} ${fdl(s.date,'it').split(' ').slice(1).join(' ')}</b> · ${s.idea?`<span class="mut">idea ${s.idea}</span> `:''}${h(s.t)}</div><select data-e="adst" data-id="${s.id}"><option value="todo" ${a.s==='todo'?'selected':''}>Da girare</option><option value="shot" ${a.s==='shot'?'selected':''}>Girato</option><option value="live" ${a.s==='live'?'selected':''}>Pubblicato</option></select>${a.s==='live'?`<input type="number" min="0" placeholder="Viste" value="${a.v??''}" data-e="adv" data-id="${s.id}" aria-label="Visualizzazioni">`:''}</div>`}).join('')}</div></details>`}).join('');
+ return `<div class="hd"><div><h1>Pubblicità</h1><p class="sub">Che video fare, quando, con che grafica. Piano 4 gennaio – 2 maggio 2027.</p></div></div>${aiBar()}
+ <section class="card focus" style="margin-bottom:14px"><div class="mut">${days>0?`Mancano ${days} giorni al 4 gennaio`:'La prossima cosa da pubblicare'}</div>${nx?`<h2 class="big">${nx.idea?`Idea ${nx.idea}: `:''}${h(nx.t)}</h2><p>${cap(fdl(nx.date,'it'))} · settimana ${nx.wk}. ${nx.idea?h(IDEAS[nx.idea-1].hk):''}</p>`:'<h2 class="big">Piano completato</h2>'}<p style="margin:0;font-size:13px;opacity:.85">Nulla viene pubblicato da qui: ogni video passa dal tuo sì.</p></section>
+ <div class="kp3"><div class="card"><b>${pub.length}/${A.length}</b><span>pubblicati</span></div><div class="card"><b>${pub.length<3||med==null?'—':Math.round(med).toLocaleString('it-IT')}</b><span>mediana viste (la tua)</span></div><div class="card"><b>${A.filter(s=>adS(s.id).s==='shot').length}</b><span>girati, da pubblicare</span></div></div>
+ ${pub.length<3?`<div class="warnb" style="margin-bottom:14px">Servono almeno 3 video pubblicati per avere la <b>tua</b> mediana: finché non c’è, non so dirti quali formati funzionano per te. I numeri degli altri profili sono solo un punto di partenza.</div>`:''}
+ <h2 style="margin:18px 0 10px">${ic('video')} Le 10 idee</h2><div class="g cols">${IDEAS.map(ideaC).join('')}</div>
+ <h2 style="margin:22px 0 10px">${ic('cal')} Calendario, 3 a settimana</h2><p class="mut" style="margin-top:0">Martedì, giovedì e sabato sono un’ipotesi di lavoro: dopo 3 settimane li rivediamo con i dati veri.</p><div class="g" style="gap:10px">${wk}</div>
+ <h2 style="margin:22px 0 10px">${ic('spark')} Grafica e regole</h2><section class="card"><ul style="margin:0;padding-left:18px;display:grid;gap:6px"><li>Formato 16:9, massimo 1:30, nessuna persona in scena (né tu, né ospiti riconoscibili).</li><li>Testo a schermo grande, al massimo due righe, nei primi 3 secondi. Dato: numeri nel gancio in 14 video su 58.</li><li>Colori dello stemma: arancio tramonto, giallo, azzurro mare, blu notte; carattere semplice, bianco con ombra. È una proposta, non un dato.</li><li>Musica: non la base estiva con la chitarra. Suono ambiente o un brano diverso scelto da te.</li><li>Nessuna battuta sul vento. Solo cose vere: niente gradi, minuti o prezzi inventati.</li><li>CIN e CIR in ogni didascalia promozionale.</li></ul></section>
+ <h2 style="margin:22px 0 10px">${ic('doc')} Didascalia modello</h2><section class="card"><pre style="margin:0;white-space:pre-wrap;font:inherit">${h(CAPTION())}</pre><div class="row" style="margin-top:10px"><button class="btn sm" data-e="adcap">${ic('copy')} Copia</button></div></section>
+ <h2 style="margin:22px 0 10px">Riprese per le vacanze di Natale</h2><section class="card"><p class="mut" style="margin-top:0">Tutto in 16:9, se possibile in 4K, con il telefono su un appoggio fermo.</p>${SHOOT.map((x,i)=>`<label class="chk2"><input type="checkbox" data-e="shootck" data-i="${i}" ${(st.ads.shoot||{})[i]?'checked':''}><span>${h(x)}</span></label>`).join('')}</section>`}
+function scriptPrompt(n){const i=IDEAS[n-1],s=S();return `Scrivi il copione del video "${i.t}" per la casa vacanze ${s.name} a Marsala.
+Dati veri che puoi usare: ${s.rooms.length} camere (3 sul retro, più tranquille; 2 sul giardino), aria condizionata, angolo cottura, area giochi, giardino con orto, parcheggio interno privato incluso nel prezzo, Lido Signorino a circa 500 metri sempre dritto, struttura chiusa fino a marzo (prenotazioni aperte, ospiti da marzo), contatto ${s.phone}.
+Gancio a schermo: ${i.hk}. Durata indicativa: ${i.d}. Riprese: ${i.f}.
+Regole: formato 16:9, massimo 1 minuto e 30 secondi; nessuna persona in scena; nessuna battuta sul vento; italiano semplice senza termini tecnici; tono colto e narrativo, niente linguaggio da "bro"; non inventare mai prezzi, gradi, minuti o nomi: dove manca un dato misurato scrivi [da misurare].
+Consegna: 1) il testo da leggere: solo le frasi, una per riga, senza numeri, tempi, titoli o consigli; 2) sotto, separata da una riga con ---, una scaletta breve delle inquadrature; 3) una riga finale su cosa è dato verificato e cosa è ipotesi.`}
+
+/* ---------- Home: nuove carte ---------- */
+function homeExtra(){const nx=adsNext(),P=ui.prices&&ui.prices.settimane&&ui.prices.settimane[0],rq=st.inbox.filter(m=>!m.done&&m.cat==='req').length;
+ return `<div class="g cols" style="margin-bottom:14px">
+ <section class="card"><h2>${ic('inbox')} Posta <span class="sp"></span><span class="mut">${inbN()} da fare</span></h2>${inbN()?`<p style="margin:0 0 10px">${pl(rq,'richiesta','richieste')}, ${pl(st.inbox.filter(m=>!m.done&&m.cat==='msg').length,'messaggio','messaggi')}, ${pl(st.inbox.filter(m=>!m.done&&m.cat==='news').length,'notizia','notizie')}.</p>`:'<p class="mut" style="margin:0 0 10px">Niente da smistare.</p>'}<button class="btn sm pri" data-a="tab" data-v="inbox">Apri la posta</button></section>
+ <section class="card"><h2>${ic('video')} Pubblicità</h2>${nx?`<p style="margin:0 0 10px"><b>${cap(fdl(nx.date,'it'))}</b>: ${nx.idea?`idea ${nx.idea}, `:''}${h(nx.t)}</p>`:''}<button class="btn sm pri" data-a="tab" data-v="ads">Apri il piano</button></section>
+ <section class="card"><h2>${ic('euro')} Prezzi dei dintorni</h2>${P?`<p style="margin:0 0 10px">Mediana <b>${eu(P.med)}</b> a notte (${fdl(P.dal,'it')}), fascia ${eu(P.q1)}–${eu(P.q3)}.</p>`:'<p class="mut" style="margin:0 0 10px">Dati non ancora caricati.</p>'}<button class="btn sm pri" data-a="tab" data-v="prices">Vedi i prezzi</button></section></div>`}
+
+/* ---------- Impostazioni: assistente ---------- */
+function eoloSettings(){const c=aiCfg(),m=aiMode();
+ return `<section class="card" style="margin-top:14px"><h2>${ic('spark')} Assistente (Claude Haiku)</h2>
+ <p class="mut" style="margin-top:0">${m==='claude'?'Sei dentro Claude: l’assistente usa il tuo account, senza costi a parte.':'Fuori da Claude l’assistente passa da un server tuo e costa a consumo: Haiku 5.5 è il modello più economico, circa 0,10 $ per milione di token in ingresso e 0,50 $ in uscita (listino di ottobre 2026). Non è gratis, ma una giornata di uso normale è pochi centesimi.'}</p>
+ ${m==='claude'?'':`<div class="fg"><label class="f w">Indirizzo del server<input class="in" data-e="aiurl" value="${h(c.url||AI_URL)}"></label><label class="f w">Chiave dell’app<input class="in" type="password" data-e="aikey" value="${h(c.key||'')}" placeholder="Incolla qui la chiave che ti ho dato" autocomplete="off"></label></div><div class="row" style="margin-top:10px"><button class="btn pri" data-e="aitest">Prova il collegamento</button><span class="mut" id="aires"></span></div>`}
+ <div class="sec" style="margin-top:16px">Struttura</div><div class="fg"><label class="f">Riapre il<input class="in" type="date" data-e="openfrom" value="${OPEN_FROM()}"></label></div></section>`}
+
+/* ---------- agente: nuove regole e strumenti ---------- */
+function eoloTools(log){return[
+ {name:'posta',description:'Messaggi in Posta (richieste, messaggi, notizie) con stato fatto/da fare.',execute(){log('Leggo la posta');return st.inbox.slice(0,30).map(m=>({id:m.id,fonte:m.src,categoria:CATS[m.cat][0],stato:m.done?'fatto':'da fare',testo:m.text.slice(0,400),date:m.req&&m.req.ci?{arrivo:m.req.ci,partenza:m.req.co,persone:m.req.n}:null}))}},
+ {name:'aggiungi_posta',description:'Salva in Posta un messaggio ricevuto e lo smista. categoria: richiesta|messaggio|notizia.',inputSchema:{type:'object',properties:{fonte:{type:'string'},testo:{type:'string'},categoria:{type:'string'}},required:['testo']},execute(i){const c={richiesta:'req',messaggio:'msg',notizia:'news'}[String(i.categoria||'').toLowerCase()];const m=addInbox(String(i.fonte||'Altro'),i.testo,c);log('Salvo in Posta');render(true);return m?{ok:true,id:m.id,categoria:CATS[m.cat][0]}:{ok:false}}},
+ {name:'prezzi_mercato',description:'Prezzi a notte delle strutture di Marsala su Booking, settimana per settimana (minimo, fascia bassa, mediana, fascia alta, massimo) e il prezzo di Riccardo.',execute(){log('Leggo i prezzi dei dintorni');return priceSummary()}},
+ {name:'piano_pubblicita',description:'Piano video gennaio–aprile 2027: idee, calendario, cosa è pubblicato, mediana delle viste.',execute(){log('Leggo il piano pubblicità');return adsSummary()}}]}
+function rules2(){return rules().replace(/MenApp/g,'Eolo')+`
+Funzioni in più di Eolo: Posta (messaggi smistati in richieste, messaggi, notizie), Prezzi dei dintorni (strumento prezzi_mercato) e Pubblicità (strumento piano_pubblicita).
+Per i prezzi: la mediana è solo un punto di partenza; non conosci l'occupazione; non inventare mai prezzi o disponibilità.
+Per i video: formato 16:9, massimo 1 minuto e 30; nessuna persona in scena; nessuna battuta sul vento; niente base musicale estiva con chitarra; italiano semplice senza termini tecnici; tono colto e narrativo. Distingui sempre ciò che è dato da ciò che è ipotesi. Nulla viene pubblicato senza il sì di ${S().owner||'Riccardo'}.`}
+async function askAgent(text){if(ui.busy||!text.trim())return;ui.tab='agent';ui.chat.push({r:'me',c:text.trim()});ui.chat.push({r:'ai',c:'Sto pensando…',live:1});ui.busy=true;render();
+ const live=ui.chat[ui.chat.length-1];const fin=t=>{live.c=t;delete live.live;ui.busy=false;ui.ctl=null;render();scrollChat()};
+ if(aiMode()==='off'){fin(AIERR.no_ai);return}
+ const before=JSON.stringify(st),steps=[];const log=t=>{steps.push(t);live.c='• '+steps.join('\n• ')+'\n\nSto pensando…';paintLive()};
+ const hist=ui.chat.filter(m=>!m.live&&m.r!=='step').slice(-12).map(m=>({role:m.r==='me'?'user':'assistant',content:m.c}));while(hist.length&&hist[0].role!=='user')hist.shift();
+ ui.ctl=new AbortController();
+ try{const out=await runAI({system:rules2(),messages:hist,tools:[...agentTools(log),...eoloTools(log)],signal:ui.ctl.signal,onText:t=>{live.c=(steps.length?'• '+steps.join('\n• ')+'\n\n':'')+t;paintLive()}});
+  if(JSON.stringify(st)!==before)ui.undo=before;fin(out||'Fatto.')}
+ catch(e){if(JSON.stringify(st)!==before)ui.undo=before;fin(aiErr(e))}}
+async function aiOnce(prompt){ui.ctl=new AbortController();return runAI({system:rules2(),messages:[{role:'user',content:prompt}],tools:null,signal:ui.ctl.signal})}
+SUGG.splice(0,SUGG.length,'Fammi il briefing di oggi','Che video devo fare questa settimana e perché?','Analizza i prezzi dei dintorni per Pasqua','Ci sono richieste in Posta a cui rispondere?','Chi arriva questa settimana e cosa manca per ognuno?','Quali camere sono libere il prossimo weekend?','Quanto ho incassato quest’anno e quanta tassa devo ancora versare?','Aggiungi una prenotazione: Luca Bianchi, 2 persone, dal 12 al 15 marzo, 240 €, diretto');
+
+/* ---------- navigazione ---------- */
+NAV.splice(0,NAV.length,['home','Oggi','home'],['cal','Calendario','cal'],['inbox','Posta','inbox'],['guests','Ospiti','key'],['prices','Prezzi','trend'],['ads','Pubblicità','video'],['agent','Assistente','spark'],['clean','Pulizie','broom'],['year','Conti','chart'],['data','Impostazioni','gear']);
+const BNAV=[['home','Oggi','home'],['cal','Calendario','cal'],['inbox','Posta','inbox'],['agent','Assistente','spark']];
+function moreMenu(){modal(`<h3>Tutto Eolo</h3><div class="mnu">${NAV.map(([k,l,i])=>`<button data-a="tab" data-v="${k}">${ic(i)}<span>${l}</span></button>`).join('')}${st.lock?`<button data-a="lock">${ic('lock')}<span>Blocca</span></button>`:''}</div>`)}
+function eoloBadge(k){return k==='inbox'&&inbN()?`<span class="cnt">${inbN()}</span>`:''}
+
+/* ---------- eventi ---------- */
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-e]');if(!el||el.tagName==='INPUT'||el.tagName==='SELECT')return;const a=el.dataset.e,id=el.dataset.id,v=el.dataset.v,M=()=>st.inbox.find(x=>x.id===id);
+ switch(a){
+ case'more':moreMenu();break;
+ case'ibtab':ui.ib=v;render();break;
+ case'ibadd':{const tx=$('#ibtxt').value.trim(),src=$('#ibsrc').value;if(!tx){toast('Incolla prima il messaggio');return}
+  const m=addInbox(src,tx);ui.ib=m.cat;
+  if(el.dataset.ai){if(el.disabled)return;toast('L’assistente sta leggendo…');
+   try{const r=await aiOnce(`Smista questo messaggio ricevuto da "${src}" per la casa vacanze. Rispondi SOLO con un JSON: {"categoria":"richiesta"|"messaggio"|"notizia","riassunto":"una riga","risposta":"bozza di risposta in italiano, cordiale, senza inventare prezzi o disponibilità"}. Messaggio:\n"""${tx}"""`);
+    const j=JSON.parse((r.match(/\{[\s\S]*\}/)||['{}'])[0]);const c={richiesta:'req',messaggio:'msg',notizia:'news'}[String(j.categoria||'').toLowerCase()];if(c)m.cat=c;if(j.riassunto)m.sum=String(j.riassunto).slice(0,160);if(j.risposta)m.reply=String(j.risposta);ui.ib=m.cat;persist()}
+   catch(err){toast('Smistato con le regole semplici: l’assistente non ha risposto')}}
+  render();toast('Messaggio smistato: '+CATS[m.cat][0]);break}
+ case'ibreply':{const m=M();if(!m)return;const d=m.reply||draftReply(m);
+  modal(`<h3>Risposta a ${h(m.src)}</h3><p class="mut" style="margin-top:0">Bozza pronta: controllala, la copi e la mandi tu dall’app. ${m.reply?'Scritta dall’assistente.':'Scritta con i dati veri della struttura e delle date lette.'}</p><textarea class="in" id="rtx" rows="10">${h(d)}</textarea><div class="row" style="margin-top:12px"><button class="btn" data-a="close">Chiudi</button><span class="sp"></span>${aiMode()==='off'?'':`<button class="btn" data-e="ibai" data-id="${m.id}">${ic('spark')} Riscrivi con l’assistente</button>`}<button class="btn pri" data-e="ibcopy">${ic('copy')} Copia</button></div>`);break}
+ case'ibcopy':copy($('#rtx').value);break;
+ case'ibai':{const m=M();if(!m)return;el.disabled=true;el.textContent='Scrivo…';try{const r=await aiOnce(`Scrivi la risposta a questo messaggio ricevuto su ${m.src} per ${S().name}. Cordiale, breve, italiano semplice, mai prezzi o disponibilità inventati${m.req&&m.req.ci?` (date lette: ${m.req.ci} → ${m.req.co}; camere libere secondo l'app: ${freeRooms(m.req.ci,m.req.co||add(m.req.ci,2)).length}; la struttura riapre il ${OPEN_FROM()})`:''}. Solo il testo della risposta.\nMessaggio:\n"""${m.text}"""`);m.reply=r.trim();persist();$('#rtx').value=m.reply}catch(err){toast('L’assistente non ha risposto')}el.disabled=false;el.innerHTML=ic('spark')+' Riscrivi con l’assistente';break}
+ case'ibbook':{const m=M();if(!m||!m.req||!m.req.ci)return;modalCtx=null;bookForm(null,{d:m.req.ci});const f=$('#bf');if(f){try{f.checkout.value=m.req.co||add(m.req.ci,2);if(m.req.n&&f.guests)f.guests.value=m.req.n;f.guest.value=''}catch(_){}}break}
+ case'ibdone':{const m=M();if(m){m.done=true;persist();render()}break}
+ case'ibundo':{const m=M();if(m){m.done=false;persist();render()}break}
+ case'ibdel':ask('Eliminare questo messaggio?','Elimina',()=>{st.inbox=st.inbox.filter(x=>x.id!==id);persist();render()});break;
+ case'prreload':ui.prices=null;render();loadPrices();break;
+ case'adcap':copy(CAPTION());break;
+ case'adscript':{const n=+el.dataset.n;if(el.disabled)return;modal(`<h3>Copione · idea ${n}</h3><p class="mut" style="margin-top:0">Lo scrive l’assistente. Controlla ogni fatto prima di girare: i dati tra [parentesi] vanno misurati.</p><textarea class="in" id="stx" rows="14" placeholder="Sto scrivendo…"></textarea><div class="row" style="margin-top:12px"><button class="btn" data-a="close">Chiudi</button><span class="sp"></span><button class="btn pri" data-e="adscopy">${ic('copy')} Copia</button></div>`);
+  try{const r=await aiOnce(scriptPrompt(n));const t=$('#stx');if(t)t.value=r.trim()}catch(err){const t=$('#stx');if(t)t.value=aiErr(err)}break}
+ case'adscopy':copy($('#stx').value);break;
+ case'aitest':{const r=$('#aires');r.textContent='Provo…';try{const o=await aiOnce('Rispondi solo con la parola: pronto');r.textContent='✓ Funziona: '+o.trim().slice(0,40)}catch(err){r.textContent=aiErr(err).split('\n')[0]}break}
+ }});
+document.addEventListener('change',e=>{const el=e.target,a=el.dataset.e;if(!a)return;
+ if(a==='myprice'){S().myPrice=+el.value||0;persist();render()}
+ else if(a==='adst'){const o=st.ads[el.dataset.id]=Object.assign({s:'todo',v:null,c:null},st.ads[el.dataset.id]);o.s=el.value;persist();render()}
+ else if(a==='adv'){const o=st.ads[el.dataset.id]=Object.assign({s:'live',v:null,c:null},st.ads[el.dataset.id]);o.v=el.value===''?null:+el.value;persist();render()}
+ else if(a==='shootck'){st.ads.shoot=st.ads.shoot||{};st.ads.shoot[el.dataset.i]=el.checked;persist()}
+ else if(a==='aiurl'){const c=aiCfg();c.url=el.value.trim();aiSave(c);toast('Salvato')}
+ else if(a==='aikey'){const c=aiCfg();c.key=el.value.trim();aiSave(c);render();toast('Salvato')}
+ else if(a==='openfrom'){S().openFrom=el.value;persist();toast('Salvato')}});
+/* condivisione da altre app (Android): Condividi → Eolo */
+try{const sp=new URLSearchParams(location.search);if(sp.has('text')||sp.has('title')||sp.has('url')){const tx=[sp.get('title'),sp.get('text'),sp.get('url')].filter(Boolean).join('\n');const m=addInbox('Condiviso',tx);if(m){ui.tab='inbox';ui.ib=m.cat}history.replaceState(null,'',location.pathname)}}catch(_){}
+loadPrices();
+
+ensureTasks();persist();render();initCloud();
+try{if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>

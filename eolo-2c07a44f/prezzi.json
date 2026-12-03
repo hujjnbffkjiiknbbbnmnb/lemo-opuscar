@@ -1,0 +1,352 @@
+{
+ "aggiornato": "2026-12-03",
+ "fonte": "Booking.com (ricerca automatica)",
+ "ospiti": 2,
+ "notti": 3,
+ "settimane": [
+  {
+   "dal": "2027-03-12",
+   "al": "2027-03-15",
+   "n": 20,
+   "min": 42.5,
+   "q1": 60.1,
+   "med": 78.1,
+   "q3": 90.1,
+   "max": 178.3,
+   "strutture": [
+    {
+     "nome": "Due Passi Dal Centro",
+     "tipo": "Bed & breakfast",
+     "voto": 9.2,
+     "rec": 556,
+     "notte": 64.0,
+     "totale": 192
+    },
+    {
+     "nome": "Dimora del Centro",
+     "tipo": "Casa vacanze",
+     "voto": 9.1,
+     "rec": 13,
+     "notte": 82.3,
+     "totale": 247
+    },
+    {
+     "nome": "Il fico d'india",
+     "tipo": "Appartamento",
+     "voto": 8.9,
+     "rec": 85,
+     "notte": 60.7,
+     "totale": 182
+    },
+    {
+     "nome": "Dimora Whitaker",
+     "tipo": "Appartamento",
+     "voto": 8.1,
+     "rec": 17,
+     "notte": 44.0,
+     "totale": 131.91
+    },
+    {
+     "nome": "La Locanda",
+     "tipo": "Appartamento",
+     "voto": 7.5,
+     "rec": 129,
+     "notte": 44.0,
+     "totale": 131.97
+    },
+    {
+     "nome": "Le Vecchie Mura House civico 17",
+     "tipo": "Casa vacanze",
+     "voto": 9.2,
+     "rec": 5,
+     "notte": 96.3,
+     "totale": 288.81
+    },
+    {
+     "nome": "City Loft",
+     "tipo": "Appartamento",
+     "voto": 8.4,
+     "rec": 25,
+     "notte": 42.5,
+     "totale": 127.5
+    },
+    {
+     "nome": "Le Suite del Centro Marsala",
+     "tipo": "Appartamento",
+     "voto": 9.1,
+     "rec": 141,
+     "notte": 79.0,
+     "totale": 237
+    },
+    {
+     "nome": "Controvento B&B",
+     "tipo": "Bed & breakfast",
+     "voto": 9.2,
+     "rec": 222,
+     "notte": 58.3,
+     "totale": 175
+    },
+    {
+     "nome": "Dimora d'Autore",
+     "tipo": "Casa vacanze",
+     "voto": 9.8,
+     "rec": 50,
+     "notte": 95.0,
+     "totale": 285
+    },
+    {
+     "nome": "Marsala Home Alloggio",
+     "tipo": "Appartamento",
+     "voto": 9.7,
+     "rec": 45,
+     "notte": 57.0,
+     "totale": 171
+    },
+    {
+     "nome": "Storie di mare",
+     "tipo": "Affittacamere",
+     "voto": 8.6,
+     "rec": 230,
+     "notte": 74.0,
+     "totale": 222
+    },
+    {
+     "nome": "A casa di Alba",
+     "tipo": "Appartamento",
+     "voto": 9.0,
+     "rec": 68,
+     "notte": 74.0,
+     "totale": 222
+    },
+    {
+     "nome": "Casa Angelina",
+     "tipo": "Appartamento",
+     "voto": 9.6,
+     "rec": 138,
+     "notte": 94.0,
+     "totale": 282
+    },
+    {
+     "nome": "B&B Sbarco dei 1000",
+     "tipo": "Bed & breakfast",
+     "voto": 9.5,
+     "rec": 353,
+     "notte": 89.5,
+     "totale": 268.5
+    },
+    {
+     "nome": "L'oasi delle saline",
+     "tipo": "Bed & breakfast",
+     "voto": null,
+     "rec": null,
+     "notte": 77.2,
+     "totale": 231.75
+    },
+    {
+     "nome": "La Corte del Fante",
+     "tipo": "Affittacamere",
+     "voto": 8.6,
+     "rec": 271,
+     "notte": 88.0,
+     "totale": 264
+    },
+    {
+     "nome": "Versi Lilibetani",
+     "tipo": "Appartamento",
+     "voto": 9.4,
+     "rec": 34,
+     "notte": 89.5,
+     "totale": 268.5
+    },
+    {
+     "nome": "Dimora Mothia",
+     "tipo": "Appartamento",
+     "voto": 8.7,
+     "rec": 90,
+     "notte": 92.0,
+     "totale": 275.9
+    },
+    {
+     "nome": "Ancient Arches - Charming House in Marsala",
+     "tipo": "Appartamento",
+     "voto": 9.4,
+     "rec": 14,
+     "notte": 178.3,
+     "totale": 535
+    }
+   ]
+  },
+  {
+   "dal": "2027-03-26",
+   "al": "2027-03-29",
+   "n": 20,
+   "min": 42.5,
+   "q1": 76.4,
+   "med": 88.5,
+   "q3": 98.6,
+   "max": 204.0,
+   "strutture": [
+    {
+     "nome": "Rooftop Egadi View",
+     "tipo": "Appartamento",
+     "voto": 9.7,
+     "rec": 32,
+     "notte": 101.4,
+     "totale": 304.08
+    },
+    {
+     "nome": "Le Vecchie Mura House civico 17",
+     "tipo": "Casa vacanze",
+     "voto": 9.2,
+     "rec": 5,
+     "notte": 116.7,
+     "totale": 350.19
+    },
+    {
+     "nome": "Il fico d'india",
+     "tipo": "Appartamento",
+     "voto": 8.9,
+     "rec": 85,
+     "notte": 60.7,
+     "totale": 182
+    },
+    {
+     "nome": "Due Passi Dal Centro",
+     "tipo": "Bed & breakfast",
+     "voto": 9.2,
+     "rec": 556,
+     "notte": 79.0,
+     "totale": 237
+    },
+    {
+     "nome": "Dimora d'Autore",
+     "tipo": "Casa vacanze",
+     "voto": 9.8,
+     "rec": 50,
+     "notte": 95.0,
+     "totale": 285
+    },
+    {
+     "nome": "Dimora Whitaker",
+     "tipo": "Appartamento",
+     "voto": 8.1,
+     "rec": 17,
+     "notte": 44.0,
+     "totale": 131.91
+    },
+    {
+     "nome": "Le Suite del Centro Marsala",
+     "tipo": "Appartamento",
+     "voto": 9.1,
+     "rec": 141,
+     "notte": 89.0,
+     "totale": 267
+    },
+    {
+     "nome": "City Loft",
+     "tipo": "Appartamento",
+     "voto": 8.4,
+     "rec": 25,
+     "notte": 42.5,
+     "totale": 127.5
+    },
+    {
+     "nome": "Storie di mare",
+     "tipo": "Affittacamere",
+     "voto": 8.6,
+     "rec": 230,
+     "notte": 74.0,
+     "totale": 222
+    },
+    {
+     "nome": "Ancient Arches - Charming House in Marsala",
+     "tipo": "Appartamento",
+     "voto": 9.4,
+     "rec": 14,
+     "notte": 204.0,
+     "totale": 612
+    },
+    {
+     "nome": "Casa Angelina",
+     "tipo": "Appartamento",
+     "voto": 9.6,
+     "rec": 138,
+     "notte": 105.2,
+     "totale": 315.75
+    },
+    {
+     "nome": "L'oasi delle saline",
+     "tipo": "Bed & breakfast",
+     "voto": null,
+     "rec": null,
+     "notte": 77.2,
+     "totale": 231.75
+    },
+    {
+     "nome": "Versi Lilibetani",
+     "tipo": "Appartamento",
+     "voto": 9.4,
+     "rec": 34,
+     "notte": 89.5,
+     "totale": 268.5
+    },
+    {
+     "nome": "Marsala Home Alloggio",
+     "tipo": "Appartamento",
+     "voto": 9.7,
+     "rec": 45,
+     "notte": 57.0,
+     "totale": 171
+    },
+    {
+     "nome": "Dimora del Centro",
+     "tipo": "Casa vacanze",
+     "voto": 9.1,
+     "rec": 13,
+     "notte": 99.0,
+     "totale": 297
+    },
+    {
+     "nome": "La Corte del Fante",
+     "tipo": "Affittacamere",
+     "voto": 8.6,
+     "rec": 271,
+     "notte": 88.0,
+     "totale": 264
+    },
+    {
+     "nome": "B&B Sbarco dei 1000",
+     "tipo": "Bed & breakfast",
+     "voto": 9.5,
+     "rec": 353,
+     "notte": 98.5,
+     "totale": 295.5
+    },
+    {
+     "nome": "Isgrò Rooms",
+     "tipo": "Bed & breakfast",
+     "voto": 8.2,
+     "rec": 281,
+     "notte": 80.7,
+     "totale": 242
+    },
+    {
+     "nome": "Terra d'Occidente",
+     "tipo": "Casa vacanze",
+     "voto": 10,
+     "rec": 16,
+     "notte": 78.7,
+     "totale": 236
+    },
+    {
+     "nome": "La Loggia Suite",
+     "tipo": "Affittacamere",
+     "voto": 8.7,
+     "rec": 32,
+     "notte": 92.0,
+     "totale": 276
+    }
+   ]
+  }
+ ]
+}
