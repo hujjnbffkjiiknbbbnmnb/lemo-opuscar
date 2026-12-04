@@ -86,7 +86,7 @@ for m, f in OUT.items():
 def online(s, mgmt):
     sb = SB_URL.rstrip('/'); wss = re.sub(r'^http', 'ws', sb)
     csp = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
-           f"img-src 'self' data: blob: {sb}; frame-src https://www.google.com; font-src 'self' data:; connect-src 'self' {sb} {wss}; "
+           f"img-src 'self' data: blob: {sb}; frame-src https://www.google.com; font-src 'self' data:; connect-src 'self' {sb} {wss} https://api.open-meteo.com; "
            "worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
     extra = '<meta name="robots" content="noindex,nofollow">\n<meta name="referrer" content="no-referrer">\n<script>if(top!==self)top.location=self.location</script>\n' if mgmt else ''
     s = s.replace('<meta charset="utf-8">', f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n{extra}<meta charset="utf-8">', 1)

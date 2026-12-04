@@ -47,6 +47,28 @@ st.textContent=`
 @keyframes bbp{0%{transform:scale(.3) rotate(-14deg);opacity:0}18%{transform:scale(1.18) rotate(6deg);opacity:1}32%{transform:scale(.96) rotate(-3deg)}70%{transform:scale(1) translateY(0);opacity:1}100%{transform:scale(1.05) translateY(-46px);opacity:0}}
 .rcar{position:fixed;top:64px;left:-90px;z-index:9997;pointer-events:none;animation:rcr 2.6s cubic-bezier(.45,.05,.55,.95) forwards}
 @keyframes rcr{0%{transform:translate(0,0)}25%{transform:translate(28vw,-4px)}50%{transform:translate(58vw,2px)}100%{transform:translate(calc(100vw + 120px),-2px)}}
+
+.jr-c{margin-top:12px;padding-top:11px;border-top:1px solid rgba(127,127,127,.2)}
+.jr-c small{display:block;font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--muted)}
+.jr-c span{display:block;font-size:14px;line-height:1.35;margin-top:3px;font-weight:600}
+.trk-wx{display:none;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;line-height:1.3;color:var(--ink)}
+.trk-wx.on{display:flex}.trk-wx svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#E39B00}
+.trk-wx.r svg{color:#4DB2E6}
+.trk-n{margin-top:10px;font-size:13px;line-height:1.35;color:var(--muted);font-weight:600}
+.logc{margin-top:12px;padding:14px 16px;cursor:pointer}
+.logs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.logs div{background:rgba(127,127,127,.12);border-radius:12px;padding:9px 6px;text-align:center}
+.logs b{display:block;font-size:20px;letter-spacing:-.5px}.logs small{font-size:11.5px;color:var(--muted);font-weight:700}
+.logp{margin:12px 0 2px;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.logr{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid rgba(127,127,127,.16);font-size:13.5px}
+.logr span{flex:none;width:80px;white-space:nowrap;color:var(--muted);font-weight:700}.logr b{flex:1;font-weight:700}.logr i{font-style:normal;color:var(--muted)}
+.logt{font-size:13px;line-height:1.35;color:var(--muted);margin:0 0 8px 90px}
+.docc{margin-top:12px;padding:14px 16px}
+.docc p{margin:4px 0 10px;font-size:13px;color:var(--muted);line-height:1.35}
+.docr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);background:transparent;border:0;padding:9px 0;cursor:pointer;border-top:1px solid rgba(127,127,127,.16)}
+.docr i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid rgba(127,127,127,.4);display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.docr i svg{width:14px;height:14px;stroke:#12294F;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.docr.on i{background:#FFC800;border-color:#FFC800}.docr.on i svg{opacity:1}.docr.on{color:var(--muted);text-decoration:line-through}
 .bub{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 `;
 document.head.appendChild(st);
@@ -138,6 +160,7 @@ function trackHtml(l){
   const lab=["Prenotata","Confermata","Tra poco","In corso"],say=["","Confermata","Tra poco, preparati","In corso adesso"][k];
   return `<div class="trk glass card" data-d13="trk"><div class="trk-h"><b>${l.type==="teoria"?"Stato della lezione":"Stato della guida"}</b><span>${say}</span></div>
   <div class="trk-l"><u style="width:${k/3*75}%"></u>${lab.map((t,i)=>`<div class="trk-s ${i<k?"d":i===k?"n":""}"><i></i>${t}</div>`).join("")}</div>
+  <div class="trk-wx" data-wx="${l.id}"></div>${k>=2?`<div class="trk-n">Oggi: arriva qualche minuto prima e porta un documento.</div>`:""}
   <div class="trk-b"><button data-d13-ics="${l.id}">Aggiungi al calendario</button><a href="${MAPS}" target="_blank" rel="noopener">Come arrivare</a></div></div>`;
 }
 document.addEventListener("click",e=>{
@@ -225,18 +248,111 @@ document.addEventListener("click",e=>{
   if(i===q[2]){confetti(28);buzz(18)}else buzz([10,30,10]);
 });
 
+
+/* ---------- "cosa fare adesso" nel percorso ---------- */
+const COACH=["Porta in segreteria i documenti per la pratica e fissa la visita medica.","Fai la visita medica: la segreteria ti dice dove e quando.","Segui le lezioni di teoria e fai i quiz ogni giorno: è il modo più sicuro per passare.","Teoria superata. Ora serve il foglio rosa: chiedi alla segreteria come procedere.","Con il foglio rosa puoi iniziare le guide: prenota le prime lezioni.","Completa le ore obbligatorie e chiedi all'istruttore quando sei pronto per l'esame.","All'esame presentati con il foglio rosa e un documento d'identità non scaduto.","Hai la patente. Guida con prudenza: per i primi anni valgono regole più severe."];
+const coachHtml=u=>`<div class="jr-c" data-d13="coach"><small>COSA FARE ADESSO</small><span>${COACH[Math.max(0,Math.min(7,+u.step||0))]}</span></div>`;
+
+/* ---------- libretto di guida ---------- */
+const MODL={veicolo:"Conoscenza del veicolo",urbana:"Urbana",extra:"Extraurbana",notte:"Notturna",autostrada:"Autostrada"};
+const nfmt=x=>(Math.round(x*10)/10).toString().replace(".",",");
+function logData(u){
+  const all=db.lessons.filter(l=>l.student===u.id&&l.type==="guida"&&l.status==="fatta").sort((a,b)=>startOf(b)-startOf(a));
+  const hrs=all.reduce((a,l)=>a+(+l.dur||0),0)/60,now=Date.now(),D=864e5;
+  const pace=all.filter(l=>now-startOf(l)<=28*D).length/4;let proj="";
+  if(u.lic==="B"&&typeof obblHours==="function"){
+    const sc=mySchool(u),tot=+((sc&&sc.regime)||"8"),d=Object.values(obblHours(u)).reduce((a,b)=>a+b,0);
+    if(d>=tot)proj="Le ore obbligatorie sono complete.";
+    else if(pace>0&&all.length){const avg=hrs/all.length||1,need=Math.ceil((tot-d)/avg),t=new Date(now+need/pace*7*D);
+      proj="Stima: a questo ritmo ("+nfmt(pace)+" a settimana) finisci le ore obbligatorie verso il "+t.toLocaleDateString("it-IT",{day:"numeric",month:"long"})+"."}
+  }
+  return{all,hrs,pace,proj};
+}
+const logRow=l=>{const ins=l.instructor&&user(l.instructor);return `<div class="logr"><span>${esc(shortDate(l.date))}</span><b>${MODL[l.mod]||"Guida"}</b><i>${ins?esc(ins.first):""}</i></div>${l.tip?`<div class="logt">“${esc(l.tip)}”</div>`:""}`};
+function logCard(u){
+  const g=logData(u);if(!g.all.length)return "";
+  return `<div class="glass card logc" data-d13="log" data-d13-log="1"><div class="bdgc-h"><b>Il tuo libretto di guida</b><span>${g.all.length} ${g.all.length===1?"guida":"guide"}</span></div>
+  <div class="logs"><div><b>${g.all.length}</b><small>guide fatte</small></div><div><b>${nfmt(g.hrs)}</b><small>ore</small></div><div><b>${nfmt(g.pace)}</b><small>a settimana</small></div></div>
+  ${g.proj?`<p class="logp">${g.proj}</p>`:""}${g.all.slice(0,3).map(logRow).join("")}</div>`;
+}
+document.addEventListener("click",e=>{
+  if(!(e.target.closest&&e.target.closest("[data-d13-log]")))return;
+  const u=me();if(!u)return;const g=logData(u);
+  sheet("Il tuo libretto di guida",(g.proj?`<p class="logp" style="margin-top:0">${g.proj}</p>`:"")+g.all.map(logRow).join(""));
+});
+
+/* ---------- cosa portare ---------- */
+const DOCA=["Documento d'identità valido","Codice fiscale (tessera sanitaria)","2 foto tessera","Certificato medico, dopo la visita"];
+const DOCB=["Foglio rosa","Documento d'identità non scaduto"];
+function docsCard(u){
+  const step=+u.step||0,k=step<=2?"a":step>=4&&step<=6?"b":"";if(!k)return "";
+  const L=k==="a"?DOCA:DOCB,S=LS(NS+"docs_"+u.id)||{},n=L.filter((_,i)=>S[k+i]).length;
+  return `<div class="glass card docc" data-d13="doc"><div class="bdgc-h"><b>${k==="a"?"Cosa portare in segreteria":"Per l'esame pratico"}</b><span>${n} su ${L.length}</span></div>
+  <p>In genere servono questi documenti. Conferma sempre con la segreteria.</p>
+  ${L.map((t,i)=>`<button class="docr ${S[k+i]?"on":""}" data-d13-doc="${k}${i}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>${t}</button>`).join("")}</div>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-d13-doc]");if(!b)return;
+  const u=me();if(!u)return;const S=LS(NS+"docs_"+u.id)||{},k=b.dataset.d13Doc;S[k]=!S[k];LW(NS+"docs_"+u.id,S);buzz(8);
+  const card=b.closest(".docc");card.outerHTML=docsCard(u);
+  const L=(+u.step||0)<=2?DOCA:DOCB,p=(+u.step||0)<=2?"a":"b";
+  if(L.every((_,i)=>S[p+i]))confetti(24);
+});
+
+/* ---------- meteo della prossima guida ---------- */
+const WX_URL="https://api.open-meteo.com/v1/forecast?latitude=37.7505&longitude=12.481&hourly=temperature_2m,weathercode&timezone=Europe%2FRome&forecast_days=10";
+const WXS={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',cloud:'<path d="M7 18a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 8.5 4.8 4.8 0 0 1 17 18z"/>',rain:'<path d="M7 14a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 4.5 4.8 4.8 0 0 1 17 14zM8 17l-1 3M12 17l-1 3M16 17l-1 3"/>'};
+function wxDesc(c){
+  if(c===0)return["sun","Sereno",""];if(c<=2)return["sun","Poco nuvoloso",""];if(c===3)return["cloud","Nuvoloso",""];
+  if(c===45||c===48)return["cloud","Nebbia","fari accesi e velocità ridotta"];
+  if(c>=51&&c<=67||c>=80&&c<=82)return["rain","Pioggia","asfalto bagnato: più spazio per frenare"];
+  if(c>=71&&c<=77)return["cloud","Neve","guida con molta cautela"];
+  if(c>=95)return["rain","Temporale","guida con molta cautela"];
+  return["cloud","Variabile",""];
+}
+function wxGet(){
+  const c=LS(NS+"wx");if(c&&Date.now()-c.t<36e5)return Promise.resolve(c.d);
+  const ac=typeof AbortController!=="undefined"?new AbortController():null,tm=setTimeout(()=>ac&&ac.abort(),5000);
+  return fetch(WX_URL,ac?{signal:ac.signal}:{}).then(r=>r.json()).then(d=>{clearTimeout(tm);if(d&&d.hourly){LW(NS+"wx",{t:Date.now(),d:d.hourly});return d.hourly}return null}).catch(()=>c?c.d:null);
+}
+function wxShow(l){
+  const el=document.querySelector('[data-wx="'+l.id+'"]');if(!el||el.dataset.done)return;
+  const s=startOf(l),key=s.getFullYear()+"-"+pad(s.getMonth()+1)+"-"+pad(s.getDate())+"T"+pad(s.getHours())+":00";
+  wxGet().then(h=>{
+    if(!h||!h.time)return;const i=h.time.indexOf(key);if(i<0)return;
+    const [ic,t,tip]=wxDesc(h.weathercode[i]),el2=document.querySelector('[data-wx="'+l.id+'"]');if(!el2)return;
+    el2.dataset.done="1";el2.classList.add("on");if(ic==="rain")el2.classList.add("r");
+    el2.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+WXS[ic]+'</svg><span><b>'+Math.round(h.temperature_2m[i])+'°</b> · '+t+(tip?" — "+tip:"")+'</span>';
+  });
+}
+
+/* ---------- invita un amico ---------- */
+const SHARE_TXT="Ti consiglio l'"+SINGLE.name+" di "+SINGLE.city+": prenoti le guide e scrivi alla segreteria dall'app.";
+const shareCard=()=>`<button class="glass card hubask" data-d13="shr" data-d13-shr="1"><span class="hubic" style="background:#FFC800;color:#12294F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6M18 8v6M15 11h6"/></svg></span><div class="grow" style="text-align:left"><b>Invita un amico</b><div class="note">Mandagli l'app dell'autoscuola.</div></div></button>`;
+document.addEventListener("click",e=>{
+  if(!(e.target.closest&&e.target.closest("[data-d13-shr]")))return;
+  const url=location.origin+location.pathname;
+  if(navigator.share){navigator.share({title:SINGLE.name,text:SHARE_TXT,url}).catch(()=>{});return}
+  try{navigator.clipboard.writeText(SHARE_TXT+" "+url);if(typeof toast==="function")toast("Link copiato: incollalo dove vuoi")}catch(x){}
+});
+
 /* ---------- inserisce i pezzi quando la home dell'allievo è sullo schermo ---------- */
 function enh(){
-  const nx=document.querySelector(".next#nl, .next");if(!nx)return;
+  const nx=document.querySelector(".next#nl, .next");
+  const hub=document.querySelector(".hub");
+  if(hub&&!hub.querySelector('[data-d13="shr"]')){const q=hub.querySelector("#hfq");if(q)q.insertAdjacentHTML("afterend",shareCard())}
+  if(!nx)return;
   const wrap=nx.closest(".wrap");if(!wrap)return;
   const u=me();if(!u||u.role!=="allievo")return;
   const l=nextOf(u),old=wrap.querySelector('[data-d13="trk"]');
-  if(l&&!old&&nx.id==="nl")nx.insertAdjacentHTML("afterend",trackHtml(l));
-  else if(old&&(!l||!old.querySelector('[data-d13-ics="'+l.id+'"]'))){old.remove();if(l&&nx.id==="nl")nx.insertAdjacentHTML("afterend",trackHtml(l))}
-  if(!wrap.querySelector('[data-d13="bdg"]')){
-    const sec=wrap.querySelector(".feedhead")||[...wrap.querySelectorAll(".sec")].find(x=>/Dalla tua autoscuola/.test(x.textContent));
-    if(sec){sec.insertAdjacentHTML("beforebegin",badgeCard(u)+quizCard(u));celebrate(u)}
-  }
+  if(l&&!old&&nx.id==="nl"){nx.insertAdjacentHTML("afterend",trackHtml(l));wxShow(l)}
+  else if(old&&(!l||!old.querySelector('[data-d13-ics="'+l.id+'"]'))){old.remove();if(l&&nx.id==="nl"){nx.insertAdjacentHTML("afterend",trackHtml(l));wxShow(l)}}
+  const jr=wrap.querySelector(".jr");if(jr&&!jr.querySelector('[data-d13="coach"]'))jr.insertAdjacentHTML("beforeend",coachHtml(u));
+  const sec=wrap.querySelector(".feedhead")||[...wrap.querySelectorAll(".sec")].find(x=>/Dalla tua autoscuola/.test(x.textContent));
+  if(!sec)return;
+  if(!wrap.querySelector('[data-d13="log"]')){const h=logCard(u);if(h)sec.insertAdjacentHTML("beforebegin",h)}
+  if(!wrap.querySelector('[data-d13="doc"]')){const h=docsCard(u);if(h)sec.insertAdjacentHTML("beforebegin",h)}
+  if(!wrap.querySelector('[data-d13="bdg"]')){sec.insertAdjacentHTML("beforebegin",badgeCard(u)+quizCard(u));celebrate(u)}
 }
 let tm=0;
 new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{try{enh()}catch(e){console.warn("d13",e)}},50)}).observe(document.body,{childList:true,subtree:true});
