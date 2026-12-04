@@ -149,7 +149,8 @@ function quickBook(preset,opt){
   const u=me(),s=mySchool(u);const studs=membersOf(s.id,"allievo").sort((a,b)=>fullname(a).localeCompare(fullname(b)));const teach=teachers(s.id);
   const B={step:mv||preset?2:1,st:preset||null,guest:mv?mv.guest:null,move:mv,gd:null,day:cal.day&&cal.day>=today()?cal.day:today(),time:null,dur:60,ins:u.role==="istruttore"?u.id:(teach[0]&&teach[0].id),q:""};
   if(mv){B.day=mv.date;B.time=mv.time;B.dur=+mv.dur||60;B.ins=mv.instructor||B.ins}
-  const days=[...Array(14)].map((_,i)=>addDays(today(),i));if(mv&&!days.includes(B.day))days.unshift(B.day);
+  const bkDays=()=>{const d=[...Array(14)].map((_,i)=>addDays(B.from||today(),i));if(mv&&!d.includes(B.day))d.unshift(B.day);return d};
+  const bkDay=d=>{const o=dl(d),y=parse(d).getFullYear(),cy=parse(today()).getFullYear();return `<button class="${B.day===d?"on":""}" data-d="${d}"><small>${o.w}</small><b>${o.n}</b><small>${o.m}${y!==cy?" "+String(y).slice(2):""}</small></button>`};
   const dl=d=>{const x=parse(d);return{w:d===today()?"Oggi":d===addDays(today(),1)?"Domani":x.toLocaleDateString("it-IT",{weekday:"short"}).replace(".",""),n:x.getDate(),m:x.toLocaleDateString("it-IT",{month:"short"}).replace(".","")}};
   const sameG=x=>B.guest&&x.guest&&!x.student&&x.guest.n.toLowerCase()===B.guest.n.toLowerCase();
   const busy=(d,t,dur)=>{const st=new Date(d+"T"+t);return db.lessons.find(x=>x!==B.move&&x.type==="guida"&&x.status==="prog"&&x.date===d&&(x.instructor===B.ins||(B.st&&x.student===B.st)||sameG(x))&&Math.abs(startOf(x)-st)<Math.max(+x.dur,dur)*60000)};
@@ -192,12 +193,21 @@ function quickBook(preset,opt){
     } else if(B.step===2){
       const x=who();
       sheet(mv?"Sposta la guida":"Fissa una guida",`${head(2)}<div class="bk-who">${av(x,34)}<b>${esc(fullname(x).trim())}</b>${B.guest?`<span class="note" style="margin-left:6px">senza app</span>`:""}${mv?"":`<button class="bk-chg" id="bch">Cambia</button>`}</div>
-        <div class="bk-q">Che giorno?</div><div class="bk-days">${days.map(d=>{const o=dl(d);return `<button class="${B.day===d?"on":""}" data-d="${d}"><small>${o.w}</small><b>${o.n}</b><small>${o.m}</small></button>`}).join("")}</div>
+        <div class="bk-q">Che giorno?</div><div class="bk-days">${bkDays().map(d=>bkDay(d)).join("")}</div>
+        <label class="bk-alt">Un'altra data <input type="date" id="bkd" min="${today()}" value="${B.day}"></label>
         <div class="bk-q">A che ora?</div><div class="bk-times">${times.map(t=>{const bz=busy(B.day,t,B.dur),ps=past(B.day,t);return `<button class="${B.time===t?"on":""} ${bz||ps?"off":""}" data-t="${t}" ${bz||ps?"disabled":""}>${t}${bz?"<small>occupato</small>":""}</button>`}).join("")}</div>
 `,()=>{
         const bc=$("#bch");if(bc)bc.onclick=()=>{B.step=1;draw()};
         $$("[data-d]").forEach(b=>b.onclick=()=>{B.day=b.dataset.d;if(B.time&&(busy(B.day,B.time,B.dur)||past(B.day,B.time)))B.time=null;draw()});
         $$(".bk-times [data-t]").forEach(b=>b.onclick=()=>{B.time=b.dataset.t;B.step=3;draw()});
+        const bd=$(".bk-days"),pick=d=>{B.day=d;if(B.time&&(busy(B.day,B.time,B.dur)||past(B.day,B.time)))B.time=null;draw()};
+        if(bd){
+          const last=()=>bd.lastElementChild&&bd.lastElementChild.dataset.d;
+          const more=()=>{if(bd.scrollLeft+bd.clientWidth<bd.scrollWidth-260)return;let d=last();const h=[];for(let i=0;i<14;i++){d=addDays(d,1);h.push(bkDay(d))}
+            bd.insertAdjacentHTML("beforeend",h.join(""));[...bd.querySelectorAll("button:not([data-b])")].forEach(x=>{x.dataset.b=1;x.onclick=()=>pick(x.dataset.d)})};
+          bd.addEventListener("scroll",more,{passive:true});more();
+          const inp=$("#bkd");if(inp)inp.onchange=()=>{if(inp.value&&inp.value>=today()){B.day=inp.value;if(B.time&&(busy(B.day,B.time,B.dur)||past(B.day,B.time)))B.time=null;B.from=B.day>addDays(today(),10)?addDays(B.day,-2):null;draw()}};
+        }
         const on=$(".bk-days .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
       });
     } else {

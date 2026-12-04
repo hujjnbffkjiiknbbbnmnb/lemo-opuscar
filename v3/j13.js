@@ -145,6 +145,9 @@ input,textarea,select,[contenteditable],.lk-key code,.lk-rec code{-webkit-user-s
 .wr-fin .g{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:16px}
 .wr-fin .g b{display:block;font-size:34px;letter-spacing:-1.4px;line-height:1}.wr-fin .g span{font-size:12.5px;opacity:.85;font-weight:700}
 .wr-btn{display:flex;gap:10px;margin-top:18px}.wr-btn button{flex:1;padding:15px 10px;border-radius:16px;font-weight:800;font-size:15px;background:#FFD60A;color:#12294F}.wr-btn button.g{background:rgba(255,255,255,.2);color:#fff}
+.bk-alt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 2px 0;font-size:13.5px;font-weight:700;color:var(--muted)}
+.bk-alt input{font:inherit;font-size:14px;padding:8px 10px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:transparent;color:var(--ink)}
+.ag-cal{position:relative;overflow:hidden}.ag-cal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
 .bub{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 `;
 document.head.appendChild(st);
@@ -545,8 +548,26 @@ function wrCardHtml(u){
   return `<button class="wrc ${pass?"go":""}" data-d13="wr" data-d13-wr="1"><i class="o1"></i><i class="o2"></i><div class="in"><small>${pass?"PRONTO PER TE":"ANTEPRIMA"}</small><b>Il tuo Drivedar Wrapped</b><p>${pass?"Il tuo viaggio verso la patente, in storie.":"Si completa quando prendi la patente. Intanto guarda com'è andata finora."}</p></div><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>`;
 }
 
+
+/* ---------- calendario senza fine ---------- */
+(()=>{let sx=0,sy=0,on=false;
+  document.addEventListener("touchstart",e=>{const w=e.target.closest&&e.target.closest(".week .days");on=!!w;if(w){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+  document.addEventListener("touchend",e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){const b=document.querySelector(dx<0?"#nw":"#pw");if(b){buzz(6);b.click()}}},{passive:true});
+})();
+function calEnh(){
+  const td=document.querySelector("#td");if(!td||typeof cal==="undefined")return;
+  if(!document.querySelector("#d13cal")){
+    td.insertAdjacentHTML("beforebegin",`<button class="ib g ag-cal" id="d13cal" title="Vai a una data" aria-label="Vai a una data"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" value="${cal.day||""}"></button>`);
+    const i=document.querySelector("#d13cal input");i.onchange=()=>{if(i.value){cal.day=i.value;render()}};
+  }
+  const h=document.querySelector(".bar h1");
+  if(h&&cal.day&&parse(cal.day).getFullYear()!==parse(today()).getFullYear()&&!/\d{4}$/.test(h.textContent.trim()))h.textContent=h.textContent.trim()+" "+parse(cal.day).getFullYear();
+}
+
 /* ---------- inserisce i pezzi quando la home dell'allievo è sullo schermo ---------- */
 function enh(){
+  try{calEnh()}catch(e){}
   const nx=document.querySelector(".next#nl, .next");
   const hub=document.querySelector(".hub");
   if(hub&&!hub.querySelector('[data-d13="shr"]')){const q=hub.querySelector("#hfq");if(q)q.insertAdjacentHTML("afterend",shareCard())}
