@@ -4443,6 +4443,48 @@ input,textarea,select,[contenteditable],.lk-key code,.lk-rec code{-webkit-user-s
 .bk-alt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 2px 0;font-size:13.5px;font-weight:700;color:var(--muted)}
 .bk-alt input{font:inherit;font-size:14px;padding:8px 10px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:transparent;color:var(--ink)}
 .ag-cal{position:relative;overflow:hidden}.ag-cal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
+/* ---- Scheda guida ---- */
+.sg{position:fixed;inset:0;z-index:9994;background:#E4E7EE;overflow:auto;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .2s;color:#12294F}
+.sg.on{opacity:1}
+.sg-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:rgba(228,231,238,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.sg-bar b{flex:1;font-size:17px;letter-spacing:-.3px}
+.sg-bar button{height:38px;padding:0 14px;border-radius:19px;background:#fff;color:#12294F;font-weight:800;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sg-bar button.y{background:#FFD60A}
+.sg-paper{max-width:680px;margin:6px auto calc(40px + env(safe-area-inset-bottom));background:#fff;border-radius:10px;box-shadow:0 6px 22px rgba(18,41,79,.16);padding:18px 16px 20px;font-size:12.5px;line-height:1.3}
+.sg-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:3px solid #12294F;padding-bottom:10px}
+.sg-h .sc{font-size:11px;font-weight:900;letter-spacing:1.4px}.sg-h .sc i{display:block;height:3px;width:42px;background:#FFC800;margin:6px 0 0}
+.sg-h h2{margin:2px 0 0;font-size:20px;letter-spacing:-.6px;line-height:1.05;text-align:right}
+.sg-h small{display:block;text-align:right;font-weight:800;color:#5B6577;font-size:11px;margin-top:3px}
+.sg-id{display:flex;gap:14px;margin-top:14px}
+.sg-ph{flex:none;width:88px;height:112px;border:1.5px solid #12294F;border-radius:4px;background:#EEF1F6;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:900;font-size:26px;color:#5B6577}
+.sg-ph img{width:100%;height:100%;object-fit:cover}
+.sg-f{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;align-content:start}
+.sg-f div{border-bottom:1px solid #C9D0DC;padding-bottom:3px;min-width:0}.sg-f div.w{grid-column:1/-1}
+.sg-f small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.6px;color:#5B6577;text-transform:uppercase}.sg-f b{display:block;font-size:14px;margin-top:1px;overflow-wrap:anywhere}
+.sg-o{margin-top:14px;border:1.5px solid #12294F;border-radius:8px;padding:10px 12px}
+.sg-o .t{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;font-size:13px}.sg-o .t span{font-size:20px;letter-spacing:-.6px}
+.sg-o .b{height:9px;border-radius:5px;background:#E4E7EE;margin:8px 0 8px;overflow:hidden}.sg-o .b i{display:block;height:100%;background:#16A34A;border-radius:5px}
+.sg-o .m{display:flex;gap:6px;flex-wrap:wrap}.sg-o .m em{font-style:normal;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:#EEF1F6;color:#5B6577}.sg-o .m em.ok{background:#DCFCE7;color:#15803D}
+.sg-t{width:100%;border-collapse:collapse;margin-top:14px;font-size:11px;table-layout:fixed}
+.sg-t th{background:#12294F;color:#fff;font-size:8.5px;letter-spacing:.5px;text-transform:uppercase;padding:6px 4px;text-align:left;font-weight:800}
+.sg-t td{border:1px solid #C9D0DC;padding:4px;height:44px;vertical-align:middle}
+.sg-t th:nth-child(1),.sg-t td.n{width:22px}.sg-t th:nth-child(2){width:14%}.sg-t th:nth-child(3){width:11%}.sg-t th:nth-child(4){width:21%}.sg-t th:nth-child(5){width:14%}.sg-t td{font-size:10.5px}.sg-t td.n{text-align:center;font-weight:800;color:#5B6577;padding:4px 0}.sg-t td{overflow:hidden;text-overflow:ellipsis}
+.sg-t td.s{padding:0;text-align:center}
+.sg-t td.s img{display:block;width:100%;height:42px;object-fit:contain}
+.sg-t td.s button{width:100%;height:42px;font-size:10.5px;font-weight:800;color:#B8860B;background:rgba(255,214,10,.14)}
+.sg-t td.s span{color:#B3BBCB}
+.sg-t tr.e td{height:34px}
+.sg-ft{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:56px}
+.sg-ft div{border-top:1px solid #12294F;padding-top:4px;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#5B6577;min-height:70px;position:relative}
+.sg-ft img{position:absolute;left:0;top:-48px;height:46px;max-width:100%;object-fit:contain}
+.sg-ft button{position:absolute;left:0;top:-44px;height:40px;padding:0 12px;border-radius:10px;background:rgba(255,214,10,.2);color:#B8860B;font-weight:800;font-size:12px;text-transform:none;letter-spacing:0}
+.sg-note{margin-top:12px;font-size:10px;color:#7A8498}
+.sgp{position:fixed;inset:0;z-index:9995;background:rgba(14,22,40,.5);display:flex;align-items:flex-end;justify-content:center}
+.sgp>div{width:100%;max-width:520px;background:#fff;color:#12294F;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sgp b{font-size:18px;display:block}.sgp p{margin:4px 0 12px;color:#5B6577;font-size:13px}
+.sgp canvas{display:block;width:100%;height:170px;border:1.5px dashed #9AA5B8;border-radius:14px;background:#FAFBFD;touch-action:none}
+.sgp .r{display:flex;gap:8px;margin-top:12px}.sgp .r button{flex:1;padding:14px 8px;border-radius:14px;font-weight:800;font-size:15px;background:#EEF1F6;color:#12294F}.sgp .r button.y{background:#FFD60A;flex:1.4}
+@media print{body>*:not(.sg){display:none!important}html,body{overflow:visible!important}.sg{position:static!important;overflow:visible!important;background:#fff!important;opacity:1!important}.sg-bar{display:none!important}.sg-paper{box-shadow:none;margin:0;max-width:none;border-radius:0}.sg-t td.s button,.sg-ft button{display:none}}
 .bub{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 `;
 document.head.appendChild(st);
@@ -4653,10 +4695,10 @@ function logCard(u){
   const g=logData(u);if(!g.all.length)return "";
   return `<div class="glass card logc" data-d13="log" data-d13-log="1"><div class="bdgc-h"><b>Il tuo libretto di guida</b><span>${g.all.length} ${g.all.length===1?"guida":"guide"}</span></div>
   <div class="logs"><div><b>${g.all.length}</b><small>guide fatte</small></div><div><b>${nfmt(g.hrs)}</b><small>ore</small></div><div><b>${nfmt(g.pace)}</b><small>a settimana</small></div></div>
-  ${g.proj?`<p class="logp">${g.proj}</p>`:""}${g.all.slice(0,3).map(logRow).join("")}</div>`;
+  ${g.proj?`<p class="logp">${g.proj}</p>`:""}${g.all.slice(0,3).map(logRow).join("")}<button class="btn g full" style="margin-top:12px" data-d13-sg="${u.id}">Apri la scheda guida</button></div>`;
 }
 document.addEventListener("click",e=>{
-  if(!(e.target.closest&&e.target.closest("[data-d13-log]")))return;
+  if(!(e.target.closest&&e.target.closest("[data-d13-log]"))||e.target.closest("[data-d13-sg]"))return;
   const u=me();if(!u)return;const g=logData(u);
   sheet("Il tuo libretto di guida",(g.proj?`<p class="logp" style="margin-top:0">${g.proj}</p>`:"")+g.all.map(logRow).join(""));
 });
@@ -4869,6 +4911,73 @@ function demoIn(){
 }
 try{if(demoIn()){R={};V={tab:"home"};setTimeout(()=>{try{render()}catch(e){}},0)}}catch(e){}
 if(typeof DD_DEMO!=="undefined"){const _lo=logout;logout=function(){if(typeof toast==="function")toast("Nella versione di prova non serve uscire");};window.__lo=_lo}
+
+
+/* ---------- SCHEDA GUIDA: il foglio di ogni allievo, con foto, firme e ore obbligatorie ---------- */
+const dmy=d=>{const x=parse(d);return pad(x.getDate())+"/"+pad(x.getMonth()+1)+"/"+String(x.getFullYear()).slice(2)};
+const hm=l=>{const a=startOf(l),b=new Date(+a+(+l.dur||60)*6e4);return pad(a.getHours())+":"+pad(a.getMinutes())+"–"+pad(b.getHours())+":"+pad(b.getMinutes())};
+const MODN={veicolo:"Veicolo",urbana:"Urbana",extra:"Extraurbana",autostrada:"Autostrada",notte:"Notturna"};
+function sgCan(kind,l){const m=me();if(!m)return false;if(kind==="S")return m.id===l.student||canManage(m)||m.id===l.instructor;return canManage(m)||m.id===l.instructor}
+function sgPad(title,sub,done){
+  const d=document.createElement("div");d.className="sgp";
+  d.innerHTML=`<div><b>${esc(title)}</b><p>${esc(sub)}</p><canvas></canvas><div class="r"><button data-a="no">Annulla</button><button data-a="cl">Cancella</button><button class="y" data-a="ok">Conferma</button></div></div>`;
+  document.body.appendChild(d);const c=d.querySelector("canvas"),r=c.getBoundingClientRect(),k=2;c.width=Math.round(r.width*k);c.height=Math.round(r.height*k);
+  const x=c.getContext("2d");x.scale(k,k);x.lineWidth=2.6;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#0B1B3A";let dr=false,has=false,lx=0,ly=0;
+  const pt=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  c.addEventListener("pointerdown",e=>{dr=true;has=true;[lx,ly]=pt(e);x.beginPath();x.arc(lx,ly,1.2,0,7);x.fill();try{c.setPointerCapture(e.pointerId)}catch(z){}});
+  c.addEventListener("pointermove",e=>{if(!dr)return;const[px,py]=pt(e);x.beginPath();x.moveTo(lx,ly);x.lineTo(px,py);x.stroke();lx=px;ly=py});
+  ["pointerup","pointercancel"].forEach(t=>c.addEventListener(t,()=>{dr=false}));
+  d.onclick=e=>{const a=e.target.closest("[data-a]");if(e.target===d||(a&&a.dataset.a==="no")){d.remove();return}
+    if(!a)return;if(a.dataset.a==="cl"){x.clearRect(0,0,c.width,c.height);has=false;return}
+    if(a.dataset.a==="ok"){if(!has){if(typeof toast==="function")toast("Prima firma nel riquadro");return}
+      const o=document.createElement("canvas");o.width=360;o.height=Math.round(360*c.height/c.width);o.getContext("2d").drawImage(c,0,0,o.width,o.height);
+      done(o.toDataURL("image/png"));d.remove()}};
+}
+function sgHtml(u){
+  const sc=mySchool(u)||{},rg=sc.regime||"6",tot=+rg,m=obblHours(u),done=Math.min(tot,Object.values(m).reduce((a,b)=>a+b,0));
+  const g=db.lessons.filter(l=>l.student===u.id&&l.type==="guida"&&l.status==="fatta").sort((a,b)=>startOf(a)-startOf(b));
+  const ic={};g.forEach(l=>{if(l.instructor)ic[l.instructor]=(ic[l.instructor]||0)+1});const top=Object.entries(ic).sort((a,b)=>b[1]-a[1])[0],ti=top&&user(top[0]);
+  const fr=u.frIss?dmy(u.frIss)+" · scade "+dmy(addMonths(u.frIss,12)):"—";
+  const rows=Math.max(g.length,12);let tr="";
+  for(let i=0;i<rows;i++){const l=g[i];
+    if(!l){tr+=`<tr class="e"><td class="n">${i+1}</td><td></td><td></td><td></td><td></td><td class="s"></td><td class="s"></td></tr>`;continue}
+    const ins=l.instructor&&user(l.instructor),cell=(k,img)=>img?`<img src="${img}" alt="Firma">`:sgCan(k,l)?`<button data-sgs="${k}:${l.id}">Firma</button>`:"<span>—</span>";
+    tr+=`<tr><td class="n">${i+1}</td><td>${dmy(l.date)}</td><td>${startOf(l).getHours()<10?"0":""}${startOf(l).getHours()}:${pad(startOf(l).getMinutes())}<br><small style="color:#7A8498">${+l.dur||60}'</small></td><td>${esc(MODN[l.mod]||"Guida")}</td><td>${ins?esc(ins.first):""}</td><td class="s">${cell("S",l.sigS)}</td><td class="s">${cell("I",l.sigI)}</td></tr>`}
+  const canG=me()&&(me().id===u.id||canManage(me()));
+  return `<div class="sg-paper" id="sgp"><div class="sg-h"><div class="sc">AUTOSCUOLA ${esc((SINGLE.name||"").replace(/^Autoscuola\s*/i,"").toUpperCase())}<i></i><div style="font-weight:700;letter-spacing:0;margin-top:5px;font-size:11px;color:#5B6577">${esc(SINGLE.city||"")}${sc.phone?" · "+esc(sc.phone):""}</div></div><div><h2>Scheda di guida</h2><small>PATENTE ${esc(u.lic||"B")} · ${esc(REG[rg]||"")}</small></div></div>
+  <div class="sg-id"><div class="sg-ph">${u.photo?`<img src="${u.photo}" alt="">`:ini(fullname(u))}</div><div class="sg-f">
+   <div class="w"><small>Cognome e nome</small><b>${esc(u.last||"")} ${esc(u.first||"")}</b></div>
+   <div><small>Telefono</small><b>${esc(u.phone||"—")}</b></div><div><small>Iscritto dal</small><b>${u.created?dmy(iso(new Date(u.created))):"—"}</b></div>
+   <div class="w"><small>Foglio rosa</small><b>${fr}</b></div><div class="w"><small>Istruttore principale</small><b>${ti?esc(fullname(ti)):"—"}</b></div></div></div>
+  <div class="sg-o"><div class="t">GUIDE OBBLIGATORIE<span>${nfmt(done)} / ${tot} ore</span></div><div class="b"><i style="width:${Math.round(done/tot*100)}%"></i></div>
+   <div class="m">${(MODS[rg]||[]).map(([k,t])=>`<em class="${m[k]?"ok":""}">${esc(t)}${m[k]?" · "+nfmt(m[k])+" h":""}</em>`).join("")}</div></div>
+  <table class="sg-t"><thead><tr><th>N°</th><th>Data</th><th>Ora</th><th>Tipo</th><th>Istr.</th><th>Firma allievo</th><th>Firma istr.</th></tr></thead><tbody>${tr}</tbody></table>
+  <div class="sg-ft"><div>${u.sigImg?`<img src="${u.sigImg}" alt="Firma">`:canG?`<button data-sgs="U:${u.id}">Firma qui</button>`:""}Firma dell'allievo</div><div>Timbro e firma dell'autoscuola</div></div>
+  <div class="sg-note">Le ore di guida obbligatorie sono certificate dall'autoscuola. Ogni guida va firmata dall'allievo e dall'istruttore.</div></div>`;
+}
+function schedaGuida(id){
+  const u=user(id);if(!u)return;const old=document.querySelector(".sg");if(old)old.remove();
+  const el=document.createElement("div");el.className="sg";
+  const draw=()=>{const sp=el.scrollTop;el.innerHTML=`<div class="sg-bar"><button id="sgx">Chiudi</button><b>Scheda guida</b><button class="y" id="sgpr">Stampa</button></div>`+sgHtml(u);el.scrollTop=sp};
+  draw();document.body.appendChild(el);document.documentElement.style.overflow="hidden";requestAnimationFrame(()=>el.classList.add("on"));
+  const close=()=>{el.classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>el.remove(),200)};
+  el.addEventListener("click",e=>{
+    if(e.target.closest("#sgx")){close();return}
+    if(e.target.closest("#sgpr")){try{window.print()}catch(x){}return}
+    const b=e.target.closest("[data-sgs]");if(!b)return;const[k,lid]=b.dataset.sgs.split(":");
+    if(k==="U"){sgPad("Firma dell'allievo",fullname(u),img=>{u.sigImg=img;save();draw()});return}
+    const l=db.lessons.find(x=>x.id===lid);if(!l)return;
+    sgPad(k==="S"?"Firma dell'allievo":"Firma dell'istruttore",dmy(l.date)+" · "+hm(l)+" · "+fullname(u),img=>{l[k==="S"?"sigS":"sigI"]=img;save();draw();try{buzz(10)}catch(z){}});
+  });
+}
+window.schedaGuida=schedaGuida;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-d13-sg]");if(b){e.stopPropagation();schedaGuida(b.dataset.d13Sg)}},true);
+const _sc13=studentCard;
+studentCard=function(){const x=user(V.id);const h=_sc13();if(!x||x.role!=="allievo")return h;
+  const b=`<button class="glass card hubask" style="margin-top:12px" data-d13-sg="${x.id}"><span class="hubic" style="background:#12294F;color:#FFD60A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></span><div class="grow" style="text-align:left"><b>Scheda guida</b><div class="note">Foto, firme e ore obbligatorie dell'allievo.</div></div></button>`;
+  return h.includes('<div class="sec">Semaforo')?h.replace('<div class="sec">Semaforo',b+'<div class="sec">Semaforo'):h+b};
+/* nel nostro caso le ore obbligatorie sono 6 (DM 20/04/2012) */
+if(SINGLE){const _fx13=fixDb;fixDb=function(){_fx13();db.schools.forEach(s=>{s.regime="6"})};try{db.schools.forEach(s=>{s.regime="6"})}catch(e){}}
 
 /* ---------- inserisce i pezzi quando la home dell'allievo è sullo schermo ---------- */
 function enh(){
