@@ -565,8 +565,19 @@ function calEnh(){
   if(h&&cal.day&&parse(cal.day).getFullYear()!==parse(today()).getFullYear()&&!/\d{4}$/.test(h.textContent.trim()))h.textContent=h.textContent.trim()+" "+parse(cal.day).getFullYear();
 }
 
+
+/* ---------- versione di prova: entra sempre da sola, senza schermate di accesso ---------- */
+function demoIn(){
+  if(typeof DD_DEMO==="undefined"||me())return false;
+  const g=typeof DD_GEST!=="undefined"&&DD_GEST,u=db.users.find(x=>g?x.role==="titolare":(x.role==="allievo"&&x.first==="Luca"))||db.users.find(x=>x.role===(g?"titolare":"allievo"));
+  if(!u)return false;db.session=u.id;if(!db.accounts.includes(u.id))db.accounts.push(u.id);save();return true;
+}
+try{if(demoIn()){R={};V={tab:"home"};setTimeout(()=>{try{render()}catch(e){}},0)}}catch(e){}
+if(typeof DD_DEMO!=="undefined"){const _lo=logout;logout=function(){if(typeof toast==="function")toast("Nella versione di prova non serve uscire");};window.__lo=_lo}
+
 /* ---------- inserisce i pezzi quando la home dell'allievo è sullo schermo ---------- */
 function enh(){
+  try{if(demoIn()){render();return}}catch(e){}
   try{calEnh()}catch(e){}
   const nx=document.querySelector(".next#nl, .next");
   const hub=document.querySelector(".hub");
