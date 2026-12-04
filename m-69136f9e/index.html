@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <script>if(top!==self)top.location=self.location</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Gestione Autoscuola Valenti</title>
 <meta name="theme-color" content="#FFC800">
 <style>
@@ -1290,6 +1290,8 @@ function stepSheet(target){
     <div class="steps">${STEPS.map((t,i)=>`<div class="st ${i<u.step?"done":i===u.step?"now":"later"}" data-s="${i}"><div class="k">${i<u.step?"✓":i+1}</div><b>${STEP_IC[i]} ${t}</b></div>`).join("")}</div>`,()=>{
     $$("[data-s]").forEach(b=>b.onclick=()=>{
       const n=+b.dataset.s;u.step=n;save();closeSheet();
+      if(typeof okMark==="function"){if(n===7)okMark("Patentato!",fullname(u),"Esame superato");else if(n===3)okMark("Teoria superata",fullname(u),"Teoria superata")}
+      try{localStorage.setItem(KEY+"_d13_step_"+u.id,JSON.stringify(n))}catch(e){}
       if(!self&&n===7){
         sheet("🎉 "+esc(fullname(u))+" è patentato!",`<p style="margin-bottom:16px">Vuoi festeggiarlo nella bacheca di ${esc(mySchool().name)}? Lo vedono tutti gli allievi.</p>${u.priv.showStep?"":`<p class="note" style="margin-bottom:12px">${esc(u.first)} ha scelto di non mostrare il suo stato: chiediglielo prima.</p>`}
           <button class="btn y full" id="cel" ${u.priv.showStep?"":"disabled"}>Pubblica in bacheca</button><button class="btn g full" style="margin-top:10px" id="nocel">No, grazie</button>`,()=>{
@@ -3013,12 +3015,13 @@ function quickBook(preset,opt){
         $$("[data-m]").forEach(b=>b.onclick=()=>{B.dur=+b.dataset.m;draw()});
         const fin=notify=>{
           if(busy(B.day,B.time,B.dur))return $("#er").textContent="Quell'ora è appena stata occupata: scegline un'altra.";
-          if(mv){mv.date=B.day;mv.time=B.time;mv.dur=B.dur;mv.instructor=B.ins;save();closeSheet();cal.day=B.day;render();toast("Guida spostata");return}
+          if(mv){mv.date=B.day;mv.time=B.time;mv.dur=B.dur;mv.instructor=B.ins;save();closeSheet();cal.day=B.day;render();typeof okMark==="function"?okMark("Guida spostata",shortDate(B.day)+" alle "+B.time,"Confermata"):toast("Guida spostata");return}
           const obj={id:uid(),school:s.id,status:"prog",created:Date.now(),by:u.id,type:"guida",date:B.day,time:B.time,dur:B.dur,place:"",instructor:B.ins,lic:x.lic,paid:false};
           if(B.guest)obj.guest={n:B.guest.n,p:B.guest.p||""};else obj.student=B.st;
           db.lessons.push(obj);if(!B.guest&&notify)sysMsg(u.id,obj.student,"lesson",obj.id,"Guida fissata");
           save();closeSheet();cal.day=B.day;render();
-          toast(B.guest?"Guida fissata per "+B.guest.n:notify?"Fatto: "+x.first+" è stato avvisato":"Guida fissata: "+x.first+" non è stato avvisato");
+          const _m=B.guest?"Guida fissata per "+B.guest.n:notify?x.first+" è stato avvisato":x.first+" non è stato avvisato";
+          if(typeof okMark==="function")okMark("Guida confermata",shortDate(B.day)+" alle "+B.time+" · "+_m,"Confermata");else toast(_m);
         };
         $("#bok").onclick=()=>fin(true);const sl=$("#bsl");if(sl)sl.onclick=()=>fin(false);
       });
@@ -3050,7 +3053,7 @@ function guestSheet(l){
     const set=(k,v)=>{l[k]=v;save();closeSheet();render()};
     const c=$("#gcl");if(c)c.onclick=()=>{location.href="tel:"+ph};
     const w=$("#gwa");if(w)w.onclick=()=>{window.open("https://wa.me/"+wa,"_blank","noopener")};
-    const d=$("#done");if(d)d.onclick=()=>set("status","fatta");
+    const d=$("#done");if(d)d.onclick=()=>{set("status","fatta");if(typeof okMark==="function")okMark("Guida fatta","Segnata nel libretto","Fatta")};
     const a=$("#abs");if(a)a.onclick=()=>set("status","assente");
     const r=$("#reopen");if(r)r.onclick=()=>set("status","prog");
     const p=$("#pay");if(p)p.onclick=()=>{set("paid",!l.paid);toast(l.paid?"Segnata come pagata":"Segnata da pagare")};
@@ -4351,6 +4354,36 @@ st.textContent=`
 .docr i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid rgba(127,127,127,.4);display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .docr i svg{width:14px;height:14px;stroke:#12294F;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .docr.on i{background:#FFC800;border-color:#FFC800}.docr.on i svg{opacity:1}.docr.on{color:var(--muted);text-decoration:line-through}
+
+/* ---- app ferma, come una vera app ---- */
+html,body{overscroll-behavior:none;overflow-x:clip;max-width:100vw;touch-action:manipulation}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable],.lk-key code,.lk-rec code{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.main.enter>*{animation:none!important}
+.trk-s.n i{animation:trkp 1.6s ease-out 2}
+@media (hover:none){.lesson:hover{transform:none}.btn:active,.sch:active{transform:none;opacity:.86}}
+/* ---- spunta di conferma ---- */
+.okm{position:fixed;inset:0;z-index:9997;display:flex;align-items:center;justify-content:center;background:rgba(14,22,40,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .18s}
+.okm.on{opacity:1}.okm.off{opacity:0}
+.okc{width:min(78vw,290px);padding:30px 22px 24px;border-radius:30px;text-align:center;background:#fff;color:#12294F;box-shadow:0 24px 60px rgba(0,0,0,.28);transform:scale(.92);transition:transform .28s cubic-bezier(.2,.9,.3,1.1)}
+.okm.on .okc{transform:scale(1)}
+.okc svg{width:92px;height:92px;display:block;margin:0 auto 14px;overflow:visible}
+.okc .ring{fill:none;stroke:#22C55E;stroke-width:5;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289;transform:rotate(-90deg);transform-origin:50% 50%}
+.okc .fill{fill:#22C55E;opacity:0;transform:scale(.6);transform-origin:50% 50%}
+.okc .tk{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+.okm.on .ring{animation:okr .55s .12s cubic-bezier(.3,.7,.2,1) forwards}
+.okm.on .fill{animation:okf .26s .62s cubic-bezier(.2,.9,.3,1.2) forwards}
+.okm.on .tk{animation:okt .32s .7s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes okr{to{stroke-dashoffset:0}}@keyframes okf{to{opacity:1;transform:scale(1)}}@keyframes okt{to{stroke-dashoffset:0}}
+.okc b{display:block;font-size:21px;letter-spacing:-.4px;line-height:1.2}
+.okc span{display:block;margin-top:6px;font-size:14px;color:#5B6577;line-height:1.35}
+.okc i{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 12px;border-radius:99px;background:rgba(34,197,94,.14);color:#15803D;font-style:normal;font-weight:800;font-size:12.5px}
+.okc i svg{width:14px;height:14px;margin:0;stroke:#15803D;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* ---- segno "valido" che resta ---- */
+.lesson.guida.prog .top2::after,.lesson.teoria.prog .top2::after,.lesson.guida.fatta .top2::after{content:"";flex:none;width:21px;height:21px;border-radius:50%;background:#22C55E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.2 4.2 8.8-9.4'/%3E%3C/svg%3E") center/13px no-repeat}
+.lesson.guida.fatta .top2::after{background-color:#16A34A}
+.trk-s.d i{position:relative;background:#22C55E;border-color:#22C55E}
+.trk-s.d i::after{content:"";position:absolute;left:3px;top:3.5px;width:9px;height:5px;border-left:2.6px solid #fff;border-bottom:2.6px solid #fff;transform:rotate(-45deg)}
 .bub{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 `;
 document.head.appendChild(st);
@@ -4488,7 +4521,13 @@ document.addEventListener("click",e=>{
   if(!(e.target.closest&&e.target.closest("[data-d13-bdg]")))return;
   const u=me();if(u)badgeSheet(u);
 });
-function celebrate(u){
+function stepNote(u){
+  const k=NS+"step_"+u.id,seen=LS(k),n=+u.step||0;LW(k,n);
+  if(seen==null||n<=seen)return;
+  if(n===7)setTimeout(()=>{okMark("Patentato!","Complimenti "+u.first+": hai la patente.","Esame superato");confetti(80)},450);
+  else if(n===3)setTimeout(()=>okMark("Teoria superata","Ora si va verso il foglio rosa.","Teoria superata"),450);
+}
+function celebrate(u){stepNote(u);
   const k=NS+"seen_"+u.id,seen=LS(k),on=badges(u).filter(x=>x.on).map(x=>x.k);
   if(!seen){LW(k,on);return}
   const nw=badges(u).filter(x=>x.on&&!seen.includes(x.k));
@@ -4617,6 +4656,23 @@ document.addEventListener("click",e=>{
   if(navigator.share){navigator.share({title:SINGLE.name,text:SHARE_TXT,url}).catch(()=>{});return}
   try{navigator.clipboard.writeText(SHARE_TXT+" "+url);if(typeof toast==="function")toast("Link copiato: incollalo dove vuoi")}catch(x){}
 });
+
+
+/* ---------- spunta di conferma (cerchio + segno che si disegnano) ---------- */
+let okT=0;
+function okMark(title,sub,tag){
+  const old=document.querySelector(".okm");if(old)old.remove();clearTimeout(okT);
+  const d=document.createElement("div");d.className="okm";
+  d.innerHTML=`<div class="okc"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="fill" cx="50" cy="50" r="46"/><circle class="ring" cx="50" cy="50" r="46"/><path class="tk" d="M30 52l14 14 27-30"/></svg><b>${esc(title)}</b>${sub?`<span>${esc(sub)}</span>`:""}${tag?`<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></svg>${esc(tag)}</i>`:""}</div>`;
+  const close=()=>{d.classList.remove("on");d.classList.add("off");setTimeout(()=>d.remove(),220)};
+  d.onclick=close;document.body.appendChild(d);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add("on")));
+  try{buzz([14,40,22])}catch(e){}
+  okT=setTimeout(close,2100);
+}
+// iOS: niente zoom con due dita
+window.okMark=okMark;
+["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 
 /* ---------- inserisce i pezzi quando la home dell'allievo è sullo schermo ---------- */
 function enh(){
