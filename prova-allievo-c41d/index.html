@@ -3036,7 +3036,8 @@ function quickBook(preset,opt){
   const u=me(),s=mySchool(u);const studs=membersOf(s.id,"allievo").sort((a,b)=>fullname(a).localeCompare(fullname(b)));const teach=teachers(s.id);
   const B={step:mv||preset?2:1,st:preset||null,guest:mv?mv.guest:null,move:mv,gd:null,day:cal.day&&cal.day>=today()?cal.day:today(),time:null,dur:60,ins:u.role==="istruttore"?u.id:(teach[0]&&teach[0].id),q:""};
   if(mv){B.day=mv.date;B.time=mv.time;B.dur=+mv.dur||60;B.ins=mv.instructor||B.ins}
-  const days=[...Array(14)].map((_,i)=>addDays(today(),i));if(mv&&!days.includes(B.day))days.unshift(B.day);
+  const bkDays=()=>{const d=[...Array(14)].map((_,i)=>addDays(B.from||today(),i));if(mv&&!d.includes(B.day))d.unshift(B.day);return d};
+  const bkDay=d=>{const o=dl(d),y=parse(d).getFullYear(),cy=parse(today()).getFullYear();return `<button class="${B.day===d?"on":""}" data-d="${d}"><small>${o.w}</small><b>${o.n}</b><small>${o.m}${y!==cy?" "+String(y).slice(2):""}</small></button>`};
   const dl=d=>{const x=parse(d);return{w:d===today()?"Oggi":d===addDays(today(),1)?"Domani":x.toLocaleDateString("it-IT",{weekday:"short"}).replace(".",""),n:x.getDate(),m:x.toLocaleDateString("it-IT",{month:"short"}).replace(".","")}};
   const sameG=x=>B.guest&&x.guest&&!x.student&&x.guest.n.toLowerCase()===B.guest.n.toLowerCase();
   const busy=(d,t,dur)=>{const st=new Date(d+"T"+t);return db.lessons.find(x=>x!==B.move&&x.type==="guida"&&x.status==="prog"&&x.date===d&&(x.instructor===B.ins||(B.st&&x.student===B.st)||sameG(x))&&Math.abs(startOf(x)-st)<Math.max(+x.dur,dur)*60000)};
@@ -3079,12 +3080,21 @@ function quickBook(preset,opt){
     } else if(B.step===2){
       const x=who();
       sheet(mv?"Sposta la guida":"Fissa una guida",`${head(2)}<div class="bk-who">${av(x,34)}<b>${esc(fullname(x).trim())}</b>${B.guest?`<span class="note" style="margin-left:6px">senza app</span>`:""}${mv?"":`<button class="bk-chg" id="bch">Cambia</button>`}</div>
-        <div class="bk-q">Che giorno?</div><div class="bk-days">${days.map(d=>{const o=dl(d);return `<button class="${B.day===d?"on":""}" data-d="${d}"><small>${o.w}</small><b>${o.n}</b><small>${o.m}</small></button>`}).join("")}</div>
+        <div class="bk-q">Che giorno?</div><div class="bk-days">${bkDays().map(d=>bkDay(d)).join("")}</div>
+        <label class="bk-alt">Un'altra data <input type="date" id="bkd" min="${today()}" value="${B.day}"></label>
         <div class="bk-q">A che ora?</div><div class="bk-times">${times.map(t=>{const bz=busy(B.day,t,B.dur),ps=past(B.day,t);return `<button class="${B.time===t?"on":""} ${bz||ps?"off":""}" data-t="${t}" ${bz||ps?"disabled":""}>${t}${bz?"<small>occupato</small>":""}</button>`}).join("")}</div>
 `,()=>{
         const bc=$("#bch");if(bc)bc.onclick=()=>{B.step=1;draw()};
         $$("[data-d]").forEach(b=>b.onclick=()=>{B.day=b.dataset.d;if(B.time&&(busy(B.day,B.time,B.dur)||past(B.day,B.time)))B.time=null;draw()});
         $$(".bk-times [data-t]").forEach(b=>b.onclick=()=>{B.time=b.dataset.t;B.step=3;draw()});
+        const bd=$(".bk-days"),pick=d=>{B.day=d;if(B.time&&(busy(B.day,B.time,B.dur)||past(B.day,B.time)))B.time=null;draw()};
+        if(bd){
+          const last=()=>bd.lastElementChild&&bd.lastElementChild.dataset.d;
+          const more=()=>{if(bd.scrollLeft+bd.clientWidth<bd.scrollWidth-260)return;let d=last();const h=[];for(let i=0;i<14;i++){d=addDays(d,1);h.push(bkDay(d))}
+            bd.insertAdjacentHTML("beforeend",h.join(""));[...bd.querySelectorAll("button:not([data-b])")].forEach(x=>{x.dataset.b=1;x.onclick=()=>pick(x.dataset.d)})};
+          bd.addEventListener("scroll",more,{passive:true});more();
+          const inp=$("#bkd");if(inp)inp.onchange=()=>{if(inp.value&&inp.value>=today()){B.day=inp.value;if(B.time&&(busy(B.day,B.time,B.dur)||past(B.day,B.time)))B.time=null;B.from=B.day>addDays(today(),10)?addDays(B.day,-2):null;draw()}};
+        }
         const on=$(".bk-days .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
       });
     } else {
@@ -4026,6 +4036,9 @@ input,textarea,select,[contenteditable],.lk-key code,.lk-rec code{-webkit-user-s
 .wr-fin .g{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:16px}
 .wr-fin .g b{display:block;font-size:34px;letter-spacing:-1.4px;line-height:1}.wr-fin .g span{font-size:12.5px;opacity:.85;font-weight:700}
 .wr-btn{display:flex;gap:10px;margin-top:18px}.wr-btn button{flex:1;padding:15px 10px;border-radius:16px;font-weight:800;font-size:15px;background:#FFD60A;color:#12294F}.wr-btn button.g{background:rgba(255,255,255,.2);color:#fff}
+.bk-alt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 2px 0;font-size:13.5px;font-weight:700;color:var(--muted)}
+.bk-alt input{font:inherit;font-size:14px;padding:8px 10px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:transparent;color:var(--ink)}
+.ag-cal{position:relative;overflow:hidden}.ag-cal input{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
 .bub{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 `;
 document.head.appendChild(st);
@@ -4426,8 +4439,26 @@ function wrCardHtml(u){
   return `<button class="wrc ${pass?"go":""}" data-d13="wr" data-d13-wr="1"><i class="o1"></i><i class="o2"></i><div class="in"><small>${pass?"PRONTO PER TE":"ANTEPRIMA"}</small><b>Il tuo Drivedar Wrapped</b><p>${pass?"Il tuo viaggio verso la patente, in storie.":"Si completa quando prendi la patente. Intanto guarda com'è andata finora."}</p></div><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>`;
 }
 
+
+/* ---------- calendario senza fine ---------- */
+(()=>{let sx=0,sy=0,on=false;
+  document.addEventListener("touchstart",e=>{const w=e.target.closest&&e.target.closest(".week .days");on=!!w;if(w){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+  document.addEventListener("touchend",e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){const b=document.querySelector(dx<0?"#nw":"#pw");if(b){buzz(6);b.click()}}},{passive:true});
+})();
+function calEnh(){
+  const td=document.querySelector("#td");if(!td||typeof cal==="undefined")return;
+  if(!document.querySelector("#d13cal")){
+    td.insertAdjacentHTML("beforebegin",`<button class="ib g ag-cal" id="d13cal" title="Vai a una data" aria-label="Vai a una data"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" value="${cal.day||""}"></button>`);
+    const i=document.querySelector("#d13cal input");i.onchange=()=>{if(i.value){cal.day=i.value;render()}};
+  }
+  const h=document.querySelector(".bar h1");
+  if(h&&cal.day&&parse(cal.day).getFullYear()!==parse(today()).getFullYear()&&!/\d{4}$/.test(h.textContent.trim()))h.textContent=h.textContent.trim()+" "+parse(cal.day).getFullYear();
+}
+
 /* ---------- inserisce i pezzi quando la home dell'allievo è sullo schermo ---------- */
 function enh(){
+  try{calEnh()}catch(e){}
   const nx=document.querySelector(".next#nl, .next");
   const hub=document.querySelector(".hub");
   if(hub&&!hub.querySelector('[data-d13="shr"]')){const q=hub.querySelector("#hfq");if(q)q.insertAdjacentHTML("afterend",shareCard())}
