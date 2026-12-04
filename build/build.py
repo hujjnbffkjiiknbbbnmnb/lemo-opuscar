@@ -25,7 +25,7 @@ EDITION = os.environ.get("EDITION", "")
 js_local = "\n".join(open('v3/j%d.js' % i).read() for i in range(1, 11))
 js_cloud = js_local + "\n" + open('v3/j11.js').read()
 if EDITION == "valenti":
-    j12 = "const DD_SINGLE=" + json.dumps(SINGLE) + ";\n" + open('v3/j12.js').read()
+    j12 = "const DD_SINGLE=" + json.dumps(SINGLE) + ";\n" + open('v3/j12.js').read() + "\n" + open('v3/j13.js').read()
     js_local += "\n" + j12; js_cloud += "\n" + j12
 
 qr = open('v3/qr.js').read()
