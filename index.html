@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Drivedar</title>
 <meta name="theme-color" content="#FFD60A">
 <style>
@@ -849,6 +849,8 @@ function stepSheet(target){
     <div class="steps">${STEPS.map((t,i)=>`<div class="st ${i<u.step?"done":i===u.step?"now":"later"}" data-s="${i}"><div class="k">${i<u.step?"✓":i+1}</div><b>${STEP_IC[i]} ${t}</b></div>`).join("")}</div>`,()=>{
     $$("[data-s]").forEach(b=>b.onclick=()=>{
       const n=+b.dataset.s;u.step=n;save();closeSheet();
+      if(typeof okMark==="function"){if(n===7)okMark("Patentato!",fullname(u),"Esame superato");else if(n===3)okMark("Teoria superata",fullname(u),"Teoria superata")}
+      try{localStorage.setItem(KEY+"_d13_step_"+u.id,JSON.stringify(n))}catch(e){}
       if(!self&&n===7){
         sheet("🎉 "+esc(fullname(u))+" è patentato!",`<p style="margin-bottom:16px">Vuoi festeggiarlo nella bacheca di ${esc(mySchool().name)}? Lo vedono tutti gli allievi.</p>${u.priv.showStep?"":`<p class="note" style="margin-bottom:12px">${esc(u.first)} ha scelto di non mostrare il suo stato: chiediglielo prima.</p>`}
           <button class="btn y full" id="cel" ${u.priv.showStep?"":"disabled"}>Pubblica in bacheca</button><button class="btn g full" style="margin-top:10px" id="nocel">No, grazie</button>`,()=>{

@@ -218,12 +218,13 @@ function quickBook(preset,opt){
         $$("[data-m]").forEach(b=>b.onclick=()=>{B.dur=+b.dataset.m;draw()});
         const fin=notify=>{
           if(busy(B.day,B.time,B.dur))return $("#er").textContent="Quell'ora è appena stata occupata: scegline un'altra.";
-          if(mv){mv.date=B.day;mv.time=B.time;mv.dur=B.dur;mv.instructor=B.ins;save();closeSheet();cal.day=B.day;render();toast("Guida spostata");return}
+          if(mv){mv.date=B.day;mv.time=B.time;mv.dur=B.dur;mv.instructor=B.ins;save();closeSheet();cal.day=B.day;render();typeof okMark==="function"?okMark("Guida spostata",shortDate(B.day)+" alle "+B.time,"Confermata"):toast("Guida spostata");return}
           const obj={id:uid(),school:s.id,status:"prog",created:Date.now(),by:u.id,type:"guida",date:B.day,time:B.time,dur:B.dur,place:"",instructor:B.ins,lic:x.lic,paid:false};
           if(B.guest)obj.guest={n:B.guest.n,p:B.guest.p||""};else obj.student=B.st;
           db.lessons.push(obj);if(!B.guest&&notify)sysMsg(u.id,obj.student,"lesson",obj.id,"Guida fissata");
           save();closeSheet();cal.day=B.day;render();
-          toast(B.guest?"Guida fissata per "+B.guest.n:notify?"Fatto: "+x.first+" è stato avvisato":"Guida fissata: "+x.first+" non è stato avvisato");
+          const _m=B.guest?"Guida fissata per "+B.guest.n:notify?x.first+" è stato avvisato":x.first+" non è stato avvisato";
+          if(typeof okMark==="function")okMark("Guida confermata",shortDate(B.day)+" alle "+B.time+" · "+_m,"Confermata");else toast(_m);
         };
         $("#bok").onclick=()=>fin(true);const sl=$("#bsl");if(sl)sl.onclick=()=>fin(false);
       });
@@ -255,7 +256,7 @@ function guestSheet(l){
     const set=(k,v)=>{l[k]=v;save();closeSheet();render()};
     const c=$("#gcl");if(c)c.onclick=()=>{location.href="tel:"+ph};
     const w=$("#gwa");if(w)w.onclick=()=>{window.open("https://wa.me/"+wa,"_blank","noopener")};
-    const d=$("#done");if(d)d.onclick=()=>set("status","fatta");
+    const d=$("#done");if(d)d.onclick=()=>{set("status","fatta");if(typeof okMark==="function")okMark("Guida fatta","Segnata nel libretto","Fatta")};
     const a=$("#abs");if(a)a.onclick=()=>set("status","assente");
     const r=$("#reopen");if(r)r.onclick=()=>set("status","prog");
     const p=$("#pay");if(p)p.onclick=()=>{set("paid",!l.paid);toast(l.paid?"Segnata come pagata":"Segnata da pagare")};
