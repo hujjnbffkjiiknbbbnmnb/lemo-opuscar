@@ -45,7 +45,7 @@ function demoEnsure(KEY,who){
   /* guide: solo lun–gio, 17:00–20:00 (gli orari veri della scuola) */
   const lessons=[];const busy=new Set();const slots=["17:00","18:00","19:00"];
   const dayOk=d=>{const w=d.getDay();return w>=1&&w<=4};
-  const MODS=["veicolo","urbana","extra","notte"];
+  const MODS=["extra","autostrada","notte","extra","autostrada","notte"];
   const freeSlot=(d,ins)=>{for(const t of shuffle(slots)){const key=iso(d)+t+ins.id;if(!busy.has(key)){busy.add(key);return t}}return null};
   const addL=(st,d,status,extra)=>{const ins=pick(ist);const t=freeSlot(d,ins);if(!t)return null;
     const l=Object.assign({id:id("l"),school:school.id,student:st.id,instructor:ins.id,type:"guida",lic:st.lic,date:iso(d),time:t,dur:60,status,paid:status==="fatta"?rnd()<.93:false,created:now-30*DAY,by:gia.id,place:""},extra||{});lessons.push(l);return l};
@@ -53,7 +53,7 @@ function demoEnsure(KEY,who){
     const done=u.id===hero.id?4:u.step===5?R(1,7):R(8,12);
     const days=[];for(let b=1;b<=70&&days.length<done*3;b++){const d=new Date(now-b*DAY);if(dayOk(d))days.push(d)}
     const take=shuffle(days).slice(0,done).sort((a,b)=>a-b);
-    take.forEach((d,i)=>{const l=addL(u,d,"fatta",{mod:u.lic==="B"&&i<4?MODS[i]:undefined});if(l&&l.mod===undefined)delete l.mod});
+    take.forEach((d,i)=>{const l=addL(u,d,"fatta",{mod:u.lic==="B"&&i<6?MODS[i]:undefined});if(l&&l.mod===undefined)delete l.mod});
     if(u.step>=5&&u.id!==hero.id&&rnd()<.55){let c=0;for(let f=0;f<=21&&c<R(1,2);f++){const d=new Date(now+f*DAY);if(dayOk(d)&&rnd()<.35){if(addL(u,d,"prog"))c++}}}
   });
   /* la guida di Luca, per la Home dell'allievo */
