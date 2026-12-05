@@ -4485,6 +4485,21 @@ input,textarea,select,[contenteditable],.lk-key code,.lk-rec code{-webkit-user-s
 .sgp canvas{display:block;width:100%;height:170px;border:1.5px dashed #9AA5B8;border-radius:14px;background:#FAFBFD;touch-action:none}
 .sgp .r{display:flex;gap:8px;margin-top:12px}.sgp .r button{flex:1;padding:14px 8px;border-radius:14px;font-weight:800;font-size:15px;background:#EEF1F6;color:#12294F}.sgp .r button.y{background:#FFD60A;flex:1.4}
 @media print{body>*:not(.sg){display:none!important}html,body{overflow:visible!important}.sg{position:static!important;overflow:visible!important;background:#fff!important;opacity:1!important}.sg-bar{display:none!important}.sg-paper{box-shadow:none;margin:0;max-width:none;border-radius:0}.sg-t td.s button,.sg-ft button{display:none}}
+
+/* ---- barra in basso: vetro liquido con pillola che scivola ---- */
+html nav.tabs{border:1px solid rgba(255,255,255,.65);box-shadow:0 12px 34px rgba(20,30,60,.18),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.3),inset 1px 0 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(26px) saturate(230%) brightness(1.08);backdrop-filter:blur(26px) saturate(230%) brightness(1.08);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+html nav.tabs.prs{transform:scale(1.018)}
+html nav.tabs button{position:relative;z-index:1;-webkit-tap-highlight-color:transparent}
+html nav.tabs button.on{background:none!important;box-shadow:none!important}
+html nav.tabs button svg{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+html nav.tabs button.on svg{transform:scale(1.08)}
+.d13p{position:absolute;left:0;top:5px;bottom:5px;z-index:0;border-radius:22px;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.55));-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%);
+ box-shadow:inset 0 1.5px 1px rgba(255,255,255,1),inset 0 -1px 1px rgba(255,255,255,.5),inset 0 0 0 .5px rgba(255,255,255,.7),0 5px 16px rgba(20,30,60,.16);
+ transition:transform .5s cubic-bezier(.3,1.35,.45,1),width .3s}
+nav.tabs.prs .d13p{box-shadow:inset 0 1.5px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.5),0 8px 22px rgba(20,30,60,.22)}
+html[data-theme=dark] nav.tabs{border-color:rgba(255,255,255,.16);box-shadow:0 14px 38px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06)}
+html[data-theme=dark] .d13p{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.1));box-shadow:inset 0 1.5px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(255,255,255,.08),0 5px 16px rgba(0,0,0,.35)}
 .bub{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 `;
 document.head.appendChild(st);
@@ -4979,8 +4994,34 @@ studentCard=function(){const x=user(V.id);const h=_sc13();if(!x||x.role!=="allie
 /* nel nostro caso le ore obbligatorie sono 6 (DM 20/04/2012) */
 if(SINGLE){const _fx13=fixDb;fixDb=function(){_fx13();db.schools.forEach(s=>{s.regime="6"})};try{db.schools.forEach(s=>{s.regime="6"})}catch(e){}}
 
+
+/* ---------- pillola di vetro che scivola sulla barra in basso ---------- */
+let pillI=-1;
+function pillPlace(n,p,bs,i,anim){
+  const b=bs[i];if(!b)return;const nr=n.getBoundingClientRect(),br=b.getBoundingClientRect();
+  if(!anim){p.style.transition="none"}
+  p.style.width=(br.width+4)+"px";p.style.transform="translateX("+(br.left-nr.left-3)+"px)";
+  if(!anim){p.offsetWidth;p.style.transition=""}
+}
+function pillEnh(){
+  const n=document.querySelector("nav.tabs");if(!n)return;
+  const bs=[...n.querySelectorAll("button")],i=bs.findIndex(b=>b.classList.contains("on"));if(i<0)return;
+  if(n.querySelector(".d13p"))return;
+  const p=document.createElement("i");p.className="d13p";n.prepend(p);
+  pillPlace(n,p,bs,pillI>=0?pillI:i,false);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>pillPlace(n,p,bs,i,true)));
+  pillI=i;
+  if(!n._d13){n._d13=1}
+}
+(()=>{const re=()=>{const n=document.querySelector("nav.tabs"),p=n&&n.querySelector(".d13p");if(!p)return;const bs=[...n.querySelectorAll("button")],i=bs.findIndex(b=>b.classList.contains("on"));pillPlace(n,p,bs,i,false)};
+  window.addEventListener("resize",re);document.addEventListener("transitionend",e=>{if(e.target&&e.target.matches&&e.target.matches("nav.tabs")&&e.propertyName==="max-width")re()},true);
+  const dn=e=>{const n=e.target.closest&&e.target.closest("nav.tabs");if(n)n.classList.add("prs")},up=()=>document.querySelectorAll("nav.tabs.prs").forEach(n=>n.classList.remove("prs"));
+  document.addEventListener("pointerdown",dn,{passive:true});["pointerup","pointercancel","pointerleave"].forEach(t=>document.addEventListener(t,up,{passive:true}));
+})();
+
 /* ---------- inserisce i pezzi quando la home dell'allievo è sullo schermo ---------- */
 function enh(){
+  try{pillEnh()}catch(e){}
   try{if(demoIn()){render();return}}catch(e){}
   try{calEnh()}catch(e){}
   const nx=document.querySelector(".next#nl, .next");
