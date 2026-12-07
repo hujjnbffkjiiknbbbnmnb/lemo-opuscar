@@ -4926,14 +4926,30 @@ html[data-theme=dark] #d14s{background:rgba(24,28,34,.94);color:#E8EEF8}
 document.head.appendChild(st);
 
 /* ---------- finestra a tutto schermo ---------- */
-let ov=null,tmr=0;
+let ov=null,tmr=0,SCR="",HP=false,SKIPPOP=false;
 const stop=()=>{clearInterval(tmr);tmr=0};
-function open(title,html,after){
-  rmStrip();if(!ov){ov=document.createElement("div");ov.id="d14";document.body.appendChild(ov)}
-  ov.innerHTML=`<div class="tp"><button class="x" aria-label="Chiudi">×</button><b>${title}</b></div><div class="bd">${html}</div>`;
-  ov.querySelector(".x").onclick=close;ov.scrollTop=0;if(after)after(ov.querySelector(".bd"));
+/* indietro di UN passo (non tutto il giro): vale per la × in alto e per il tasto/gesto indietro del telefono */
+function goBack(){
+  if(!ov)return;
+  if(SCR==="home")return close();
+  if(SCR==="run"){if(!confirm("Esci dalla scheda? Le risposte di questa scheda si perdono."))return false;stop();hush();return home()}
+  const b=ov.querySelector("#bk")||ov.querySelector("#hm");
+  if(b)return b.click();
+  close();   /* schermata di caricamento, senza altro dove tornare */
 }
-function close(){rmStrip();stop();hush();try{clearInterval(adT);adT=0;clearInterval(phT);phT=0}catch(e){}if(ov){ov.remove();ov=null}try{if(/[?&](sfida|quiz)=?/.test(location.search))history.replaceState(null,"",location.pathname)}catch(e){}}
+function open(title,html,after){
+  rmStrip();SCR="";if(!ov){ov=document.createElement("div");ov.id="d14";document.body.appendChild(ov);try{history.pushState({d14:1},"");HP=true}catch(e){}}
+  ov.innerHTML=`<div class="tp"><button class="x" aria-label="Indietro">×</button><b>${title}</b></div><div class="bd">${html}</div>`;
+  ov.querySelector(".x").onclick=()=>goBack();ov.scrollTop=0;if(after)after(ov.querySelector(".bd"));
+}
+window.addEventListener("popstate",()=>{
+  if(SKIPPOP){SKIPPOP=false;return}
+  if(!ov)return;HP=false;
+  if(SCR==="home"){close();return}
+  try{history.pushState({d14:1},"");HP=true}catch(e){}   /* resto dentro: la prossima volta torno ancora di un passo */
+  goBack();
+});
+function close(){rmStrip();if(HP){HP=false;SKIPPOP=true;setTimeout(()=>{SKIPPOP=false},600);try{history.back()}catch(e){SKIPPOP=false}}stop();hush();try{clearInterval(adT);adT=0;clearInterval(phT);phT=0}catch(e){}if(ov){ov.remove();ov=null}try{if(/[?&](sfida|quiz)=?/.test(location.search))history.replaceState(null,"",location.pathname)}catch(e){}}
 const need=fn=>{
   open("Quiz patente",`<div class="glass card c14"><b>Carico le domande…</b></div>`);
   if(!LICS[LIC])LIC="B";
@@ -4993,7 +5009,7 @@ const SPON={id:"eolo",name:"Le Stanze di Eolo",tag:"Casa vacanze a Marsala, a 50
   pts:["5 stanze con aria condizionata e angolo cottura","Giardino con area giochi per i bambini","Parcheggio privato dentro la struttura, compreso nel prezzo","A circa 500 metri dal mare"],
   photos:[["eolo-giardino-relax.webp","Il giardino, con zona relax"],["eolo-camera-1.webp","Camera matrimoniale"],["eolo-giardino-giochi.webp","Giardino con area giochi per i bambini"],["eolo-cucina.webp","Angolo cottura con ceramiche siciliane"],["eolo-camera-2.webp","Camera matrimoniale"],["eolo-camera-3.webp","Camera con due letti singoli"]],
   cin:"IT081011C2RSEIN515",cir:"19081011C214040"};
-const IC={
+const EIC={
   ac:'<svg viewBox="0 0 24 24" fill="none" stroke="#1F6FD1" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>',
   cook:'<svg viewBox="0 0 24 24" fill="none" stroke="#E8741A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 5c0-1.5 1.5-1.5 1.5-3M14 5c0-1.5 1.5-1.5 1.5-3"/></svg>',
   play:'<svg viewBox="0 0 24 24" fill="none" stroke="#2E9E5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M8 21h8"/></svg>',
@@ -5018,7 +5034,7 @@ function phStart(root,ms){
 }
 const POSTER=()=>`<div class="pst">${HERO()}<div class="bd"><h2>${SPON.name}</h2>
   <div class="note" style="margin:0">Casa vacanze · a 500 metri dal mare</div>
-  <div class="ft">${FEAT.map(f=>`<div>${IC[f[0]]}<span>${f[1]}</span></div>`).join("")}</div></div></div>`;
+  <div class="ft">${FEAT.map(f=>`<div>${EIC[f[0]]}<span>${f[1]}</span></div>`).join("")}</div></div></div>`;
 const SPON_ON=()=>{try{return /valenti/i.test(SINGLE.name)}catch(e){return false}};
 const adLog=k=>{if(online())T(sb().rpc("qad_log",{p_kind:k,p_ad:SPON.id}),4000).catch(()=>{})};
 const SPB=()=>SPON_ON()?`<button class="spn" data-a="spon"><img src="${SPON.logo}" alt="Logo di ${SPON.name}"><div><em>Sponsor principale</em><b>${SPON.name}</b><small>${SPON.tag}. Tocca per info.</small></div><img class="pt" src="${BASE+SPON.photos[Math.floor(Math.random()*SPON.photos.length)][0]}" alt="" loading="lazy"></button>`:"";
@@ -5029,7 +5045,7 @@ const rmStrip=()=>{const e=document.getElementById("d14s");if(e)e.remove();if(ov
 function strip(){
   if(!SPON_ON()||STRIPX||!ov)return;rmStrip();
   const d=document.createElement("div");d.id="d14s";
-  d.innerHTML=`<a href="${waLink()}" target="_blank" rel="noopener" aria-label="Le Stanze di Eolo: scrivi su WhatsApp"><img src="${SPON.logo}" alt=""><span><b>Casa vacanze Le Stanze di Eolo</b><small>A 500 metri dal mare · Marsala</small></span><em>${IC.wa}Info</em></a><button aria-label="Nascondi">×</button>`;
+  d.innerHTML=`<a href="${waLink()}" target="_blank" rel="noopener" aria-label="Le Stanze di Eolo: scrivi su WhatsApp"><img src="${SPON.logo}" alt=""><span><b>Casa vacanze Le Stanze di Eolo</b><small>A 500 metri dal mare · Marsala</small></span><em>${EIC.wa}Info</em></a><button aria-label="Nascondi">×</button>`;
   document.body.appendChild(d);ov.classList.add("hasbar");
   d.querySelector("a").addEventListener("click",()=>adLog("wa"));
   d.querySelector("button").onclick=()=>{STRIPX=true;rmStrip()};
@@ -5047,7 +5063,7 @@ function sponsor(back){
   open("Sponsor",`${POSTER()}
     <p class="note" style="text-align:center;margin:12px 0 0"><b>Prenotazioni aperte</b> · soggiorni da marzo</p>
     <div class="gal">${SPON.photos.map((f,i)=>`<button data-g="${i}" aria-label="${f[1]}"><img src="${BASE+f[0]}" alt="${f[1]}" loading="lazy"></button>`).join("")}</div>
-    <a class="wab" data-k="wa" target="_blank" rel="noopener" href="${wa}">${IC.wa}Prenota su WhatsApp</a>
+    <a class="wab" data-k="wa" target="_blank" rel="noopener" href="${wa}">${EIC.wa}Prenota su WhatsApp</a>
     <a class="bt" data-k="call" href="tel:+39${SPON.phone}">Chiama ${SPON.phoneTxt}</a>
     <a class="bt g" data-k="mail" href="mailto:${SPON.mail}">Scrivi una e-mail</a>
     ${SPON.social.map(s=>`<a class="bt g" data-k="site" target="_blank" rel="noopener" href="${s.u}">${esc(s.n)}</a>`).join("")}
@@ -5153,7 +5169,7 @@ function home(){
     ${DEMO?`<p class="note"><b>Versione di prova.</b> Classifica, sfide e segreteria usano ragazzi di esempio: i dati restano solo su questo telefono.</p>`:""}<p class="note">Banca dati ministeriale ${Q.v} (${Q.d.length.toLocaleString("it-IT")} domande vero/falso, fonte ${lic().src}). Potrebbe non coincidere con quella in vigore oggi: per l'esame fidati della tua autoscuola.</p>`,b=>{
     b.querySelectorAll("[data-l]").forEach(el=>el.onclick=()=>{const m=mem();m.lic=LIC=el.dataset.l;memW(m);need(home)});
     b.querySelectorAll("[data-a]").forEach(el=>{if(el.dataset.a!=="spon")el.onclick=()=>({exam:startExam,mine:startMine,topics,errs,chal:()=>sfide(),board:()=>board(),prof:()=>profilo(home),claim,codes,scuola,fb:()=>feedback(home),pat:()=>patente(home),auto:()=>{const m=mem();m.auto=!m.auto;memW(m);if(m.auto)say("Audio acceso");home()}})[el.dataset.a]()});
-    spBanner(b);strip();
+    spBanner(b);strip();SCR="home";
     /* punti aggiornati dal server (se arrivo da un altro telefono o dopo una sfida) */
     if(PF&&online()&&TK()&&!home._r){home._r=1;T(sb().rpc("qp_me",{p_tok:TK()}),5000).then(r=>{home._r=0;if(r&&r.data&&ov&&ov.querySelector('[data-a="prof"]')&&(r.data.xp!==PF.xp||r.data.week!==PF.week||r.data.streak!==PF.streak)){PF=r.data;home()}},()=>{home._r=0})}
   });
@@ -5286,7 +5302,7 @@ function run(cfg){
       ${cfg.bot?`<span class="bot">🤖 ${cfg.bot.name}: <b id="bs">0</b></span>`:""}
       ${FIG(r)}
       <div class="qr"><div class="qt">${r[1]}</div>${TTS?`<button class="sp" id="sp" aria-label="Ascolta la domanda">${SPK}</button>`:""}</div>
-      <div class="vf">${vb(1,"Vero")}${vb(0,"Falso")}</div><div id="fb">${locked?fbHtml(r,g):""}</div>${NV?navHtml():""}`,b=>{
+      <div class="vf">${vb(1,"Vero")}${vb(0,"Falso")}</div><div id="fb">${locked?fbHtml(r,g):""}</div>${NV?navHtml():""}`,b=>{SCR="run";
       b.querySelectorAll("[data-v]").forEach(el=>el.onclick=()=>answer(+el.dataset.v,b));
       const sp=b.querySelector("#sp");if(sp)sp.onclick=()=>say((r[3]?"Guarda l'immagine. ":"")+r[1]);
       const pv=b.querySelector("#pv");if(pv)pv.onclick=()=>{fromRev=false;i--;show()};
@@ -5304,7 +5320,7 @@ function run(cfg){
       <p class="note" style="margin-top:10px">Tocca un numero per tornare a quella domanda e cambiare la risposta. Le domande senza risposta contano come sbagliate.</p>
       <div class="rg">${ids.map((_,k)=>`<button data-k="${k}" class="${A[k]===undefined?"un":"an"}" aria-label="Domanda ${k+1}${A[k]===undefined?", senza risposta":""}">${k+1}</button>`).join("")}</div>
       <p class="note"><b>${ids.length-un}</b> con risposta · <b>${un}</b> senza risposta</p>
-      <button class="bt" id="sub">Consegna la scheda</button><button class="bt g" id="bk">Torna alle domande</button>`,b=>{
+      <button class="bt" id="sub">Consegna la scheda</button><button class="bt g" id="bk">Torna alle domande</button>`,b=>{SCR="rev";
       b.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>{i=+el.dataset.k;fromRev=true;show()});
       b.querySelector("#bk").onclick=()=>{fromRev=false;i=Math.max(0,A.findIndex(v=>v===undefined));if(i<0)i=ids.length-1;show()};
       b.querySelector("#sub").onclick=()=>{if(un&&!confirm("Hai "+un+(un===1?" domanda senza risposta":" domande senza risposta")+": contano come sbagliate. Consegno lo stesso?"))return;finish()};
