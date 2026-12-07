@@ -678,7 +678,7 @@ function sgHtml(u){
 function schedaGuida(id){
   const u=user(id);if(!u)return;const old=document.querySelector(".sg");if(old)old.remove();
   const el=document.createElement("div");el.className="sg";
-  const draw=()=>{const sp=el.scrollTop;el.innerHTML=`<div class="sg-bar"><button id="sgx">Chiudi</button><b>Scheda guida</b><button class="y" id="sgpr">Stampa</button></div>`+sgHtml(u);el.scrollTop=sp};
+  const draw=()=>{const sp=el.scrollTop;el.innerHTML=`<div class="sg-bar"><button id="sgx">Chiudi</button><b>Scheda guida</b><button class="y" id="sgpr">Stampa</button></div>`+(window.sgExtra?window.sgExtra(u):"")+sgHtml(u);el.scrollTop=sp};
   draw();document.body.appendChild(el);document.documentElement.style.overflow="hidden";requestAnimationFrame(()=>el.classList.add("on"));
   const close=()=>{el.classList.remove("on");document.documentElement.style.overflow="";setTimeout(()=>el.remove(),200)};
   el.addEventListener("click",e=>{
