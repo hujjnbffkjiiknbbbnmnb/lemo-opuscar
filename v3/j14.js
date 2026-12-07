@@ -7,9 +7,10 @@ const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){ret
 const LW=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const sb=()=>window.__d14sb||(typeof SB!=="undefined"?SB:null);
 const BASE="../q/";
-const PASS=3, EXAM_N=30, EXAM_S=1200, CH_N=10, CH_S=15;
-/* istituti di Marsala controllati sul web; aggiungine altri qui sotto */
-const SCUOLE=["Liceo Scientifico “P. Ruggieri”","Liceo “Pascasino”","ITE “G. Garibaldi”","Un'altra scuola di Marsala","Non vado a scuola / altro"];
+const PASS=3, EXAM_N=30, CH_N=10, CH_S=15;
+/* A e B hanno lo stesso archivio; AM ne ha uno suo (file q-am.json, da caricare) */
+const LICS={B:{n:"Patente A / B",f:"q.json",t:1200},AM:{n:"Patente AM",f:"q-am.json",t:1500}};
+let LIC="B";
 /* messaggio WhatsApp del radar: cambialo qui */
 const RMSG=(n,d)=>`Buongiorno ${n}, sono dell'${SINGLE.name}. La sua patente scade il ${d}. Se vuole, la aiutiamo noi con il rinnovo: ci scriva qui o ci chiami al ${SINGLE.phone}.`;
 const waOf=p=>{const ph=String(p).replace(/[^\d+]/g,"");return ph.startsWith("+")?ph.slice(1):ph.startsWith("00")?ph.slice(2):ph.startsWith("3")&&ph.length<=10?"39"+ph:ph};
@@ -20,8 +21,9 @@ const daysTo=s=>Math.round((new Date(s+"T12:00:00")-new Date(iso(new Date())+"T1
 const ICN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/><path d="m15.5 16.5 1.2 1.2 2.3-2.6"/></svg>';
 
 /* ---------- dati ---------- */
-let Q=null;
-const load=()=>Q?Promise.resolve(Q):fetch(BASE+"q.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>Q=j);
+let Q=null;const QS={};
+const load=()=>QS[LIC]?Promise.resolve(Q=QS[LIC]):fetch(BASE+LICS[LIC].f).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>Q=QS[LIC]=j);
+const userLic=()=>{try{const u=me();return u&&u.lic==="AM"?"AM":"B"}catch(e){return"B"}};
 const mul=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function pick(n,seed,pool){
   const r=seed==null?Math.random:mul(seed),a=pool||Q.d.map((_,i)=>i);
@@ -30,8 +32,18 @@ function pick(n,seed,pool){
 }
 /* ---------- memoria personale ---------- */
 const uid=()=>{try{const u=me();return u?u.id:"ospite"}catch(e){return"ospite"}};
-const mem=()=>Object.assign({err:{},ex:[],z:0,nick:"",school:"",bonus:[]},LS(NS+uid())||{});
+const mem=()=>{const m=Object.assign({ex:[],z:0,nick:"",bonus:[],auto:false,lic:""},LS(NS+uid())||{});if(!m.errs){m.errs={B:m.err||{},AM:{}};delete m.err}if(!m.errs.B)m.errs.B={};if(!m.errs.AM)m.errs.AM={};return m};
 const memW=m=>LW(NS+uid(),m);
+
+/* ---------- audio: legge le domande ad alta voce (voce del telefono, gratis) ---------- */
+const TTS=typeof window.speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined";
+const hush=()=>{try{TTS&&speechSynthesis.cancel()}catch(e){}};
+function say(t){
+  if(!TTS)return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";const v=speechSynthesis.getVoices().find(x=>/^it/i.test(x.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){}
+}
+const SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+const CHK=y=>`<svg width="17" height="17" viewBox="0 0 24 24" aria-label="${y?"Allievo dell'autoscuola":"Altra scuola o non iscritto"}" style="flex:none"><circle cx="12" cy="12" r="11" fill="${y?"#FFC800":"#9AA1AD"}"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="${y?"#12294F":"#fff"}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 /* ---------- aspetto ---------- */
 const st=document.createElement("style");
@@ -66,13 +78,18 @@ html[data-theme=dark] #d14{background:#0F1114}
 #d14 .note{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:12px}
 #d14 .rk{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(127,127,127,.18)}#d14 .rk:last-child{border:0}
 #d14 .rk .n{width:26px;height:26px;border-radius:50%;background:#FFC800;color:#12294F;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
-#d14 .rk b{flex:1}#d14 .rk span{font-weight:800}
+#d14 .rk b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#d14 .rk span{font-weight:800;white-space:nowrap}
 #d14 .chip{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:20px;background:rgba(127,127,127,.2)}
 #d14 .chip.r{background:#E5484D;color:#fff}#d14 .chip.y{background:#FFC800;color:#12294F}
 #d14 .rw{display:flex;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(127,127,127,.18)}#d14 .rw .m{flex:1;min-width:0}#d14 .rw b{display:block}
 #d14 .rw button,#d14 .rw a{flex:none;font:inherit;font-weight:800;font-size:13px;padding:8px 11px;border-radius:11px;border:0;background:rgba(127,127,127,.2);color:var(--ink);text-decoration:none;cursor:pointer}
 #d14 .rw a.wa{background:#25D366;color:#fff}
 #d14 .code{font-size:34px;letter-spacing:5px;font-weight:900;text-align:center;margin:12px 0;font-variant-numeric:tabular-nums}
+#d14 .qr{display:flex;gap:10px;align-items:flex-start}#d14 .qr .qt{flex:1}
+#d14 .sp{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#FFC800;color:#12294F;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:12px}
+#d14 .seg{display:flex;gap:6px;margin-top:12px}#d14 .seg button{flex:1;font:inherit;font-weight:800;font-size:14px;padding:11px 6px;border-radius:13px;border:0;background:rgba(127,127,127,.18);color:var(--ink);cursor:pointer}
+#d14 .seg button.on{background:#12294F;color:#fff}
+#d14 .rk i{font-style:normal;flex:none}
 #d14 textarea{font:inherit;font-size:14px;width:100%;box-sizing:border-box;min-height:84px;padding:10px;border-radius:12px;border:1.5px solid rgba(127,127,127,.3);background:transparent;color:var(--ink);margin-top:8px}
 `;
 document.head.appendChild(st);
@@ -86,28 +103,41 @@ function open(title,html,after){
   ov.querySelector(".x").onclick=close;ov.scrollTop=0;if(after)after(ov.querySelector(".bd"));
 }
 function close(){stop();if(ov){ov.remove();ov=null}try{if(/[?&]sfida=/.test(location.search))history.replaceState(null,"",location.pathname)}catch(e){}}
-const need=fn=>{open("Quiz patente",`<div class="glass card c14"><b>Carico le domande…</b></div>`);load().then(fn).catch(()=>open("Quiz patente",`<div class="glass card c14"><b>Non riesco a caricare le domande</b><small>Controlla la connessione e riprova.</small></div><button class="bt" id="rt">Riprova</button>`,b=>b.querySelector("#rt").onclick=()=>need(fn)))};
+const need=fn=>{
+  open("Quiz patente",`<div class="glass card c14"><b>Carico le domande…</b></div>`);
+  if(!LICS[LIC])LIC="B";
+  load().then(fn).catch(()=>{
+    if(LIC==="AM")return open("Patente AM",`<div class="glass card c14"><b>Le domande della patente AM non ci sono ancora</b><small>L'archivio ufficiale del Ministero per l'AM è diverso da quello della B e non è ancora caricato. Appena c'è, compare qui.</small></div><button class="bt" id="tb">Passa alla patente A / B</button>`,b=>b.querySelector("#tb").onclick=()=>{LIC="B";const m=mem();m.lic="B";memW(m);need(home)});
+    open("Quiz patente",`<div class="glass card c14"><b>Non riesco a caricare le domande</b><small>Controlla la connessione e riprova.</small></div><button class="bt" id="rt">Riprova</button>`,b=>b.querySelector("#rt").onclick=()=>need(fn));
+  });
+};
+const start=fn=>{const m=mem();LIC=m.lic||userLic();need(fn)};
 const online=()=>!!sb()&&typeof DD_DEMO==="undefined";
 const errMsg=e=>(e&&(e.message||e.details))||"Errore";
 
 /* ---------- home del quiz ---------- */
+const lic=()=>LICS[LIC];
+const examT=()=>lic().t;
 function home(){
-  const m=mem(),ne=Object.keys(m.err).length,ex=m.ex,pas=ex.filter(x=>x.e<=PASS).length;
+  const m=mem(),E=m.errs[LIC],ne=Object.keys(E).length,ex=m.ex,pas=ex.filter(x=>x.e<=PASS).length;
   const z=Math.min(m.z||0,5),u=(()=>{try{return me()}catch(e){return null}})(),stud=u&&u.role==="allievo";
-  open("Quiz patente B",`
-    <button class="glass card c14 big" data-a="exam"><b>Simulazione d'esame</b><small>${EXAM_N} domande · ${EXAM_S/60} minuti · si passa con al massimo ${PASS} errori${ex.length?` · promosso ${pas} volte su ${ex.length}`:""}</small></button>
+  open("Quiz patente",`
+    <div class="seg">${Object.keys(LICS).map(k=>`<button data-l="${k}" class="${k===LIC?"on":""}">${LICS[k].n}</button>`).join("")}</div>
+    <button class="glass card c14 big" data-a="exam" style="margin-top:12px"><b>Simulazione d'esame</b><small>${EXAM_N} domande · ${examT()/60} minuti · si passa con al massimo ${PASS} errori${ex.length?` · promosso ${pas} volte su ${ex.length}`:""}</small></button>
     <div class="g2"><button class="glass card c14" data-a="topics"><b>Per argomento</b><small>${Q.c.length} capitoli</small></button>
     <button class="glass card c14" data-a="errs"><b>I miei errori</b><small>${ne?ne+" da ripassare":"nessuno, per ora"}</small></button></div>
+    ${TTS?`<button class="glass card c14" data-a="auto"><b>Audio: ${m.auto?"leggo io le domande":"spento"}</b><small>${m.auto?"Ogni domanda viene letta ad alta voce. Tocca per spegnere.":"Con il pulsante dell'altoparlante ascolti ogni domanda. Tocca qui per farle leggere da sole."}</small></button>`:""}
+    <button class="glass card c14" data-a="board"><b>Classifica dei ragazzi</b><small>Tre modi di vincere: punti della settimana, serie senza errori, sfide vinte.</small></button>
     <button class="glass card c14" data-a="chal"><b>Sfida un amico</b><small>${CH_N} domande, ${CH_S} secondi l'una. Mandi il link su WhatsApp e vince chi sbaglia meno.</small></button>
-    <button class="glass card c14" data-a="rank"><b>Classifica degli istituti</b><small>Quale scuola di Marsala sa di più?</small></button>
     <div class="glass card c14"><b>Bonus “0 errori”</b><small>5 simulazioni di fila con 0 errori (almeno 4 minuti l'una) e ritiri un premio in segreteria.</small>
       <div class="bar"><i style="width:${z*20}%"></i></div><div class="qh"><span>${z} su 5</span><span>${stud?"":"serve l'account da allievo"}</span></div>
       ${z>=5&&stud?`<button class="bt" data-a="claim">Ritira il codice</button>`:""}${m.bonus.length?`<button class="bt g" data-a="codes">I miei codici (${m.bonus.length})</button>`:""}</div>
     <p class="note">Banca dati ministeriale ${Q.v} (${Q.d.length.toLocaleString("it-IT")} domande vero/falso, fonte QuizPatenteB, licenza MIT). Potrebbe non coincidere con quella in vigore oggi: per l'esame fidati della tua autoscuola.</p>`,b=>{
-    b.querySelectorAll("[data-a]").forEach(el=>el.onclick=()=>({exam:()=>run({mode:"exam",ids:pick(EXAM_N,null),time:EXAM_S}),topics,errs,chal:()=>sfida(),rank,claim,codes})[el.dataset.a]());
+    b.querySelectorAll("[data-l]").forEach(el=>el.onclick=()=>{const m=mem();m.lic=LIC=el.dataset.l;memW(m);need(home)});
+    b.querySelectorAll("[data-a]").forEach(el=>el.onclick=()=>({exam:()=>run({mode:"exam",ids:pick(EXAM_N,null),time:examT()}),topics,errs,chal:()=>sfida(),board:()=>board(),claim,codes,auto:()=>{const m=mem();m.auto=!m.auto;memW(m);if(m.auto)say("Audio acceso");home()}})[el.dataset.a]());
   });
 }
-const quiz=()=>need(home);
+const quiz=()=>start(home);
 window.dd14=quiz;
 
 /* ---------- per argomento / errori ---------- */
@@ -118,26 +148,28 @@ function topics(){
   });
 }
 function errs(){
-  const m=mem(),ids=Object.keys(m.err).map(Number).filter(i=>Q.d[i]);
+  const m=mem(),ids=Object.keys(m.errs[LIC]).map(Number).filter(i=>Q.d[i]);
   if(!ids.length)return open("I miei errori",`<div class="glass card c14"><b>Nessun errore da ripassare</b><small>Le domande sbagliate nelle simulazioni e negli argomenti compaiono qui, finché non le azzecchi.</small></div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=home);
   run({mode:"err",ids:pick(Math.min(20,ids.length),null,ids)});
 }
 
 /* ---------- il motore delle domande ---------- */
 function run(cfg){
-  stop();const ids=cfg.ids,ans=[],t0=Date.now();let i=0,qt=0,locked=false;
+  stop();hush();const ids=cfg.ids,ans=[],t0=Date.now(),auto=mem().auto&&!cfg.per;let i=0,qt=0,locked=false;
   const total=cfg.time||0,per=cfg.per||0,study=cfg.mode==="topic"||cfg.mode==="err";
-  const finish=()=>{stop();end(cfg,ans,Math.round((Date.now()-t0)/1000),Date.now()-t0)};
+  const finish=()=>{stop();hush();end(cfg,ans,Math.round((Date.now()-t0)/1000),Date.now()-t0)};
   const show=()=>{
     if(i>=ids.length)return finish();
     const r=Q.d[ids[i]];locked=false;qt=Date.now();
     open(cfg.title||({exam:"Simulazione d'esame",topic:"Argomento",err:"I miei errori",ch:"Sfida"})[cfg.mode],`
       <div class="qh"><span>Domanda ${i+1} di ${ids.length}</span><span id="tm"></span></div><div class="bar"><i style="width:${i/ids.length*100}%"></i></div>
       ${r[3]?`<img class="qi" src="${BASE}i/${r[3]}.png" alt="">`:""}
-      <div class="qt">${r[1]}</div>
+      <div class="qr"><div class="qt">${r[1]}</div>${TTS?`<button class="sp" id="sp" aria-label="Ascolta la domanda">${SPK}</button>`:""}</div>
       <div class="vf"><button data-v="1">Vero</button><button data-v="0">Falso</button></div><div id="fb"></div>`,b=>{
       b.querySelectorAll("[data-v]").forEach(el=>el.onclick=()=>answer(+el.dataset.v,b));
+      const sp=b.querySelector("#sp");if(sp)sp.onclick=()=>say((r[3]?"Guarda l'immagine. ":"")+r[1]);
     });
+    if(auto)say((r[3]?"Guarda l'immagine. ":"")+r[1]);
     tick();
   };
   const tick=()=>{
@@ -148,7 +180,7 @@ function run(cfg){
     f();tmr=setInterval(f,250);
   };
   const answer=(v,b)=>{
-    if(locked)return;locked=true;const r=Q.d[ids[i]],okk=v===r[2];ans.push(v);
+    if(locked)return;locked=true;hush();const r=Q.d[ids[i]],okk=v===r[2];ans.push(v);
     if(study||per){
       stop();const bb=ov.querySelector(".vf");if(bb){bb.querySelectorAll("button").forEach(x=>{x.disabled=true;if(+x.dataset.v===r[2])x.classList.add("ok");else if(v!==null&&+x.dataset.v===v)x.classList.add("no")})}
       if(per){setTimeout(()=>{i++;show()},650);return}
@@ -164,12 +196,12 @@ function run(cfg){
 function end(cfg,ans,secs,ms){
   const ids=cfg.ids,wrong=[];ans.forEach((v,k)=>{if(v!==Q.d[ids[k]][2])wrong.push(ids[k])});
   while(ans.length<ids.length){wrong.push(ids[ans.length]);ans.push(null)}
-  const m=mem(),e=wrong.length,right=ids.length-e;
-  if(cfg.mode!=="ch"){wrong.forEach(i=>m.err[i]=(m.err[i]||0)+1);ids.forEach(i=>{if(!wrong.includes(i)&&m.err[i]&&cfg.mode==="err")delete m.err[i]})}
+  const m=mem(),E=m.errs[LIC],e=wrong.length,right=ids.length-e;
+  if(cfg.mode!=="ch"){wrong.forEach(i=>E[i]=(E[i]||0)+1);ids.forEach(i=>{if(!wrong.includes(i)&&E[i]&&cfg.mode==="err")delete E[i]})}
   if(cfg.mode==="exam"){
-    m.ex.push({t:Date.now(),e,s:secs});m.ex=m.ex.slice(-60);m.z=(e===0&&secs>=240)?(m.z||0)+1:0;
+    m.ex.push({t:Date.now(),e,s:secs,l:LIC});m.ex=m.ex.slice(-60);m.z=(e===0&&secs>=240)?(m.z||0)+1:0;
     const s=sb(),u=(()=>{try{return me()}catch(x){return null}})();
-    if(s&&u&&u.role==="allievo")s.rpc("dd_exam_log",{p_errors:e,p_secs:Math.min(EXAM_S,secs)}).then(()=>{},()=>{});
+    if(s&&u&&(u.role==="allievo"||u.role==="ospite"))s.rpc("dd_exam_log",{p_errors:e,p_secs:Math.min(1500,secs),p_lic:LIC}).then(()=>{},()=>{});
   }
   memW(m);
   if(cfg.onEnd)return cfg.onEnd({right,e,ms,wrong});
@@ -180,7 +212,7 @@ function end(cfg,ans,secs,ms){
     ${wrong.length?`<div class="glass card c14"><b>Da rivedere (${wrong.length})</b>${wrong.map(i=>{const r=Q.d[i];return `<div class="rl">${r[3]?`<img src="${BASE}i/${r[3]}.png" alt="" style="display:block;max-height:90px;max-width:100%;background:#fff;border-radius:8px;padding:4px;margin-bottom:6px">`:""}${r[1]}<br><em>Era: ${r[2]?"Vero":"Falso"}</em></div>`}).join("")}</div>`:""}
     <button class="bt" id="ag">Ancora</button><button class="bt g" id="hm">Torna ai quiz</button>`,b=>{
     b.querySelector("#hm").onclick=home;
-    b.querySelector("#ag").onclick=()=>cfg.mode==="exam"?run({mode:"exam",ids:pick(EXAM_N,null),time:EXAM_S}):cfg.mode==="err"?errs():run({mode:cfg.mode,ids:pick(ids.length,null,Q.d.map((_,i)=>i).filter(i=>Q.d[i][0]===Q.d[ids[0]][0]))});
+    b.querySelector("#ag").onclick=()=>cfg.mode==="exam"?run({mode:"exam",ids:pick(EXAM_N,null),time:examT()}):cfg.mode==="err"?errs():run({mode:cfg.mode,ids:pick(ids.length,null,Q.d.map((_,i)=>i).filter(i=>Q.d[i][0]===Q.d[ids[0]][0]))});
   });
 }
 
@@ -198,27 +230,26 @@ function codes(last){
     <div class="glass card c14"><b>I tuoi codici</b>${m.bonus.slice().reverse().map(x=>`<div class="rl"><b>${x.c}</b> · ${new Date(x.t).toLocaleDateString("it-IT")}</div>`).join("")||"<small>Nessuno</small>"}</div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=home);
 }
 
-/* ---------- sfide 1vs1 ---------- */
-const rid=()=>{const a=new Uint8Array(10);crypto.getRandomValues(a);return[...a].map(x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("")};
+/* ---------- sfide 1vs1 (l'id dice la patente: m = AM, b = A/B) ---------- */
+const rid=()=>{const a=new Uint8Array(9);crypto.getRandomValues(a);return(LIC==="AM"?"m":"b")+[...a].map(x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("")};
 const urlOf=id=>location.origin+location.pathname+"?sfida="+id;
 const waShare=(id,txt)=>"https://wa.me/?text="+encodeURIComponent(txt+"\n"+urlOf(id));
-function profileForm(m,cb,btn){
+function profileForm(m,btn){
   return `<label>Il tuo soprannome (non scrivere il cognome)</label><input id="nk" maxlength="20" value="${esc(m.nick)}" placeholder="es. Pilota77" autocomplete="off">
-    <label>La tua scuola (per la classifica)</label><select id="sc"><option value="">Non dirlo</option>${SCUOLE.map(s=>`<option ${m.school===s?"selected":""}>${s}</option>`).join("")}</select>
-    <p class="note">Si vede solo il soprannome. Il nome della scuola entra nella classifica dopo almeno 5 partite.</p>
+    <p class="note">Gli altri vedono solo il soprannome.</p>
     <button class="bt" id="go">${btn}</button><button class="bt g" id="bk">Indietro</button>`;
 }
-function sfida(open_){
+function sfida(){
   if(!online())return open("Sfida",`<div class="glass card c14"><b>Le sfide sono nella versione online</b><small>Apri l'app dal link ufficiale per sfidare gli amici.</small></div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=home);
   const m=mem(),seed=Math.floor(Math.random()*2147483647),id=rid();
-  open("Sfida un amico",`<div class="glass card c14"><b>Come funziona</b><small>Rispondi a ${CH_N} domande, ${CH_S} secondi per ognuna. Poi mandi il link a un amico: avrà le stesse domande e si vede chi ha fatto meglio. Il tuo amico non ha bisogno di iscriversi.</small></div>${profileForm(m,0,"Inizia")}`,b=>{
+  open("Sfida un amico",`<div class="glass card c14"><b>Come funziona</b><small>Rispondi a ${CH_N} domande, ${CH_S} secondi per ognuna. Poi mandi il link a un amico: avrà le stesse domande e si vede chi ha fatto meglio. Il tuo amico non ha bisogno di iscriversi. Se hai un account, le sfide vinte contano nella classifica.</small></div>${profileForm(m,"Inizia")}`,b=>{
     b.querySelector("#bk").onclick=home;
     b.querySelector("#go").onclick=()=>{
       const nk=b.querySelector("#nk").value.trim();if(nk.length<2)return toast("Scegli un soprannome");
-      m.nick=nk;m.school=b.querySelector("#sc").value;memW(m);
+      m.nick=nk;memW(m);
       run({mode:"ch",per:CH_S,ids:pick(CH_N,seed),title:"Sfida",onEnd:r=>{
         const ms=Math.max(3000,Math.min(200000,r.ms));
-        sb().rpc("dd_ch_new",{p_id:id,p_seed:seed,p_nick:nk,p_school:m.school||null,p_score:r.right,p_ms:ms}).then(({error})=>{
+        sb().rpc("dd_ch_new",{p_id:id,p_seed:seed,p_nick:nk,p_school:null,p_score:r.right,p_ms:ms}).then(({error})=>{
           if(error)return open("Sfida",`<div class="glass card c14"><b>Non sono riuscito a creare la sfida</b><small>${esc(errMsg(error))}</small></div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=home);
           chShow(id,{right:r.right,ms},true);
         });
@@ -234,25 +265,26 @@ function chShow(id,mine,fresh){
       <div class="glass card c14"><b>Classifica di questa sfida</b>${pl.map((p,k)=>`<div class="rk"><span class="n">${k+1}</span><b>${esc(p.nick)}</b><span>${p.score}/${CH_N} · ${Math.round(p.ms/1000)} s</span></div>`).join("")}</div>
       <a class="bt" target="_blank" rel="noopener" href="${waShare(id,"Ti sfido al quiz patente! 10 domande, 15 secondi l'una. Vediamo chi sbaglia meno.")}">Manda su WhatsApp</a>
       <button class="bt g" id="rf">Aggiorna</button><button class="bt g" id="hm">Torna ai quiz</button>`,b=>{
-      b.querySelector("#rf").onclick=()=>chShow(id,mine,false);b.querySelector("#hm").onclick=()=>{if(Q)home();else need(home)};
+      b.querySelector("#rf").onclick=()=>chShow(id,mine,false);b.querySelector("#hm").onclick=()=>start(home);
     });
   });
 }
 /* chi apre il link di una sfida */
 function incoming(id){
+  LIC=id[0]==="m"?"AM":"B";
   need(()=>{
     if(!online())return home();
     sb().rpc("dd_ch_get",{p_id:id}).then(({data,error})=>{
       if(error||!data)return open("Sfida",`<div class="glass card c14"><b>Sfida non trovata</b><small>Il link potrebbe essere sbagliato o scaduto.</small></div><button class="bt g" id="bk">Vai ai quiz</button>`,b=>b.querySelector("#bk").onclick=home);
       const f=data.plays[0],m=mem();
-      open("Sei stato sfidato!",`<div class="glass card c14 big"><b>${esc(f.nick)} ha fatto ${f.score}/${CH_N}</b><small>Stesse domande, ${CH_S} secondi l'una. Riesci a fare meglio?</small></div>${profileForm(m,0,"Accetto la sfida")}`,b=>{
+      open("Sei stato sfidato!",`<div class="glass card c14 big"><b>${esc(f.nick)} ha fatto ${f.score}/${CH_N}</b><small>Stesse domande, ${CH_S} secondi l'una. Riesci a fare meglio?</small></div>${profileForm(m,"Accetto la sfida")}`,b=>{
         b.querySelector("#bk").onclick=home;
         b.querySelector("#go").onclick=()=>{
           const nk=b.querySelector("#nk").value.trim();if(nk.length<2)return toast("Scegli un soprannome");
-          m.nick=nk;m.school=b.querySelector("#sc").value;memW(m);
+          m.nick=nk;memW(m);
           run({mode:"ch",per:CH_S,ids:pick(CH_N,data.seed),title:"Sfida",onEnd:r=>{
             const ms=Math.max(3000,Math.min(200000,r.ms));
-            sb().rpc("dd_ch_play",{p_id:id,p_nick:nk,p_school:m.school||null,p_score:r.right,p_ms:ms}).then(({error})=>{
+            sb().rpc("dd_ch_play",{p_id:id,p_nick:nk,p_school:null,p_score:r.right,p_ms:ms}).then(({error})=>{
               if(error)toast(errMsg(error));chShow(id,{right:r.right,ms},false);
             });
           }});
@@ -261,12 +293,39 @@ function incoming(id){
     });
   });
 }
-function rank(){
-  if(!online())return open("Classifica",`<div class="glass card c14"><b>La classifica è nella versione online</b></div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=home);
-  sb().rpc("dd_ch_rank").then(({data,error})=>{
-    const L=data||[];
-    open("Classifica degli istituti",`<div class="glass card c14">${L.length?L.map((s,k)=>`<div class="rk"><span class="n">${k+1}</span><b>${esc(s.school)}</b><span>${s.avg}/${CH_N} <small style="font-weight:600;color:var(--muted)">· ${s.n} partite</small></span></div>`).join(""):`<b>Ancora nessuna classifica</b><small>${error?esc(errMsg(error)):"Compare quando una scuola arriva a 5 partite negli ultimi 60 giorni. Sfida i tuoi compagni!"}</small>`}</div>
-      <p class="note">Media dei punteggi nelle sfide 1vs1 degli ultimi 60 giorni. Il punteggio lo manda l'app di chi gioca: è un gioco, non una prova ufficiale.</p><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=home);
+
+/* ---------- classifica dei ragazzi: soprannome, spunta gialla/grigia, tre modi di vincere ---------- */
+const KINDS={punti:["Punti","Le risposte giuste nelle simulazioni e nelle sfide degli ultimi 7 giorni.","pt"],serie:["Serie","Simulazioni di fila con 0 errori (almeno 4 minuti l'una).","di fila"],sfide:["Sfide","Sfide 1vs1 vinte negli ultimi 7 giorni.","vinte"]};
+function board(kind){
+  kind=kind||"punti";
+  const back=`<button class="bt g" id="bk">Indietro</button>`;
+  if(!online())return open("Classifica dei ragazzi",`<div class="glass card c14"><b>La classifica è nella versione online</b></div>${back}`,b=>b.querySelector("#bk").onclick=home);
+  const u=(()=>{try{return me()}catch(e){return null}})();
+  if(!u)return open("Classifica dei ragazzi",`<div class="glass card c14"><b>Per entrare in classifica serve un account</b><small>Ci metti due minuti: scegli “Voglio fare i quiz” e poi un soprannome.</small></div><button class="bt" id="ca">Crea un account</button>${back}`,b=>{b.querySelector("#bk").onclick=home;b.querySelector("#ca").onclick=()=>{close();R={step:"role"};authView()}});
+  sb().rpc("dd_player_me").then(({data:nick})=>{
+    if(!nick)return nickForm(kind);
+    const m=mem();if(m.nick!==nick){m.nick=nick;memW(m)}
+    sb().rpc("dd_board",{p_kind:kind}).then(({data,error})=>{
+      const top=(data&&data.top)||[],me_=data&&data.me;
+      open("Classifica dei ragazzi",`
+        <div class="seg">${Object.keys(KINDS).map(k=>`<button data-k="${k}" class="${k===kind?"on":""}">${KINDS[k][0]}</button>`).join("")}</div>
+        <p class="note" style="margin-top:10px">${KINDS[kind][1]}</p>
+        <div class="glass card c14">${top.length?top.map(r=>`<div class="rk"><span class="n">${r.rk}</span><b style="${r.nick===nick?"color:#B8860B":""}">${esc(r.nick)}</b>${CHK(r.y)}<span>${r.v} <small style="font-weight:600;color:var(--muted)">${KINDS[kind][2]}</small></span></div>`).join(""):`<b>${error?"Errore":"Ancora nessuno"}</b><small>${error?esc(errMsg(error)):"Fai una simulazione d'esame e sei il primo."}</small>`}</div>
+        <p class="note">${me_?`Tu sei <b>n° ${me_.rk}</b> con ${me_.v} ${KINDS[kind][2]}.`:"Tu non sei ancora in questa classifica."}</p>
+        <p class="note" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${CHK(true)} allievo dell'Autoscuola Valenti &nbsp; ${CHK(false)} altri</p>
+        <p class="note">Si vedono solo i soprannomi. I punti li manda l'app di chi gioca: è un gioco, non una prova ufficiale.</p>${back}`,b=>{
+        b.querySelector("#bk").onclick=home;b.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>board(el.dataset.k));
+      });
+    });
+  });
+}
+function nickForm(kind){
+  open("Scegli il soprannome",`<div class="glass card c14"><b>Come ti chiami in classifica?</b><small>Gli altri vedono solo questo soprannome, mai il tuo nome vero. Non usare nome e cognome. Da 3 a 16 caratteri: lettere, numeri, punto, trattino.</small></div>
+    <input id="nk" maxlength="16" placeholder="es. Pilota77" autocomplete="off" autocapitalize="off"><button class="bt" id="go">Entra in classifica</button><button class="bt g" id="bk">Indietro</button>`,b=>{
+    b.querySelector("#bk").onclick=home;
+    b.querySelector("#go").onclick=()=>sb().rpc("dd_player_set",{p_nick:b.querySelector("#nk").value.trim()}).then(({data,error})=>{
+      if(error)return toast(errMsg(error));const m=mem();m.nick=data;memW(m);board(kind);
+    });
   });
 }
 
@@ -349,13 +408,30 @@ function enh(){
   }
   const hub=document.querySelector(".hub");
   if(hub&&!hub.querySelector('[data-d14="e"]')){const q=hub.querySelector("#hfq");if(q)q.insertAdjacentHTML("afterend",CARD)}
+  try{const u=me();if(u&&u.role==="ospite"&&typeof V!=="undefined"&&V.tab==="scopri"){const w=document.querySelector(".main .wrap")||document.querySelector(".main");if(w&&!w.querySelector('[data-d14="e"]'))w.insertAdjacentHTML("afterbegin",CARD)}}catch(e){}
   const nx=document.querySelector(".next#nl, .next"),wrap=nx&&nx.closest(".wrap");
   if(wrap&&!wrap.querySelector('[data-d14="e"]')){const q=wrap.querySelector(".qz");if(q)q.insertAdjacentHTML("afterend",CARD)}
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("[data-d14]");if(!b)return;e.stopPropagation();
-  if(b.dataset.d14==="e")need(home);else if(b.dataset.d14==="s")gestione();
+  if(b.dataset.d14==="e")start(home);else if(b.dataset.d14==="s")gestione();
 },true);
+/* ---------- all'ingresso: allievo / sto solo guardando / voglio fare i quiz ---------- */
+if(typeof DD_GEST==="undefined"){
+  const _av14=authView;
+  authView=function(){
+    _av14();
+    if(R.step!=="role"||R.grp==="work")return;
+    const g=document.querySelector('[data-r="ospite"]');if(!g||document.querySelector('[data-r="_quiz"]'))return;
+    g.insertAdjacentHTML("afterend",`<button class="role glass" data-r="_quiz"><div class="ic">${IC.book}</div><div><b>Voglio fare i quiz</b><span>Simulazioni d'esame, sfide e classifica</span></div></button>`);
+    document.querySelector('[data-r="_quiz"]').onclick=()=>{LW(NS+"goal","quiz");R.role="ospite";R.step="account";authView()};
+  };
+  const _r14=render;
+  render=function(){
+    _r14();
+    try{if(LS(NS+"goal")==="quiz"){const u=me();if(u&&u.role==="ospite"&&db.consent){LW(NS+"goal",null);u.quiz=1;try{save()}catch(e){}setTimeout(()=>start(home),500)}}}catch(e){}
+  };
+}
 let tm=0;
 new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{try{enh()}catch(e){console.warn("d14",e)}},90)}).observe(document.body,{childList:true,subtree:true});
 /* link di una sfida */
