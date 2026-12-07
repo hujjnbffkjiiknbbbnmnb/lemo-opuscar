@@ -8,7 +8,7 @@ SB_URL = os.environ.get("SB_URL", "https://zukyunsdujbohfitiocg.supabase.co")
 SB_KEY = os.environ.get("SB_KEY", "sb_publishable_kwRar7n6xyJJ3LGWL6Wz9A_VL39Tttr")
 SITE = sys.argv[1] if len(sys.argv) > 1 else None
 EDITION = os.environ.get("EDITION", "")   # "valenti" = versione solo Autoscuola Valenti
-SINGLE = {"name": "Autoscuola Valenti", "city": "Marsala", "phone": "3276943462", "lic": ["AM", "A", "B", "C", "D", "CQC"], "addr": "", "hours": "Lun–Gio · 17:00–20:00", "lat": 37.7505107, "lng": 12.4810053, "pid": "ChIJO3KanTPCGxMRZImvGpVnUD0"}
+SINGLE = {"name": "Autoscuola Valenti", "city": "Marsala", "phone": "3276943462", "lic": ["AM", "A", "B", "C", "D", "CQC"], "addr": "", "hours": "Lun–Gio · 17:00–20:00", "lat": 37.7505107, "lng": 12.4810053, "pid": "ChIJO3KanTPCGxMRZImvGpVnUD0", "site": "https://valenti-road-starts.preview.emergentagent.com/"}
 s0 = open('index.html').read()
 css = "".join(open('v3/s%s.css' % x).read() for x in ['', '2', '3', '4', '5', '6'])
 RECOLOR = [
