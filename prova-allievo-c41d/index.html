@@ -4653,8 +4653,15 @@ const LW=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const DEMO=typeof DD_DEMO!=="undefined";
 const sb=()=>window.__d14sb||(DEMO?demoSB:(typeof SB!=="undefined"?SB:null));
 const BASE="../q/";
-const PASS=3, EXAM_N=30, DAILY=10;
-const LICS={B:{n:"Patente A / B",f:"q.json",t:1200},AM:{n:"Patente AM",f:"q-am.json",t:1500}};
+const DAILY=10;
+/* patenti: code = lettera nell'id delle sfide; N domande, max errori e tempo (secondi) dell'esame vero.
+   Per aggiungerne una (es. la C) basta un file di domande e una riga qui. */
+const LICS={
+  B:{n:"Patente A / B",s:"A / B",f:"q.json",t:1200,N:30,pass:3,code:"b",src:"QuizPatenteB, licenza MIT"},
+  AM:{n:"Patente AM",s:"AM",f:"q-am.json",t:1500,N:30,pass:3,code:"m",src:"elenco del Ministero"},
+  CM:{n:"CQC Merci",s:"CQC Merci",f:"q-cqm.json",t:5400,N:70,pass:7,code:"q",src:"listato ministeriale CQC"},
+  CP:{n:"CQC Persone",s:"CQC Persone",f:"q-cqp.json",t:5400,N:70,pass:7,code:"p",src:"listato ministeriale CQC"}};
+const LK=Object.keys(LICS),byCode=c=>LK.find(k=>LICS[k].code===c)||"B";
 let LIC="B";
 /* formati di sfida: id = patente (m/b) + formato (c/l/t/s) + codice */
 const FM={
@@ -4677,7 +4684,7 @@ const T=(p,ms)=>Promise.race([Promise.resolve(p),new Promise((_,r)=>setTimeout((
 /* ---------- dati ---------- */
 let Q=null;const QS={};
 const load=()=>QS[LIC]?Promise.resolve(Q=QS[LIC]):fetch(BASE+LICS[LIC].f).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>Q=QS[LIC]=j);
-const userLic=()=>{try{const u=me();return u&&u.lic==="AM"?"AM":"B"}catch(e){return"B"}};
+const userLic=()=>{try{const u=me();return u&&LICS[u.lic]?u.lic:"B"}catch(e){return"B"}};
 const mul=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function pick(n,seed,pool){
   const r=seed==null?Math.random:mul(seed),a=pool||Q.d.map((_,i)=>i);
@@ -4690,10 +4697,9 @@ const MK=NS+"mem",uidOld=()=>{try{const u=me();return u?u.id:"ospite"}catch(e){r
 const mem=()=>{
   let m=LS(MK);if(!m)m=LS(NS+uidOld())||{};
   m=Object.assign({ex:[],z:0,nick:"",bonus:[],auto:false,lic:""},m);
-  if(!m.errs){m.errs={B:m.err||{},AM:{}};delete m.err}
-  if(!m.errs.B)m.errs.B={};if(!m.errs.AM)m.errs.AM={};
-  if(!m.seen)m.seen={B:[],AM:[]};if(!m.seen.B)m.seen.B=[];if(!m.seen.AM)m.seen.AM=[];
-  if(!m.cs)m.cs={B:{},AM:{}};if(!m.cs.B)m.cs.B={};if(!m.cs.AM)m.cs.AM={};
+  if(!m.errs){m.errs={B:m.err||{}};delete m.err}
+  if(!m.seen)m.seen={};if(!m.cs)m.cs={};
+  LK.forEach(k=>{if(!m.errs[k])m.errs[k]={};if(!m.seen[k])m.seen[k]=[];if(!m.cs[k])m.cs[k]={}});
   if(!m.day)m.day={d:"",n:0};
   return m;
 };
@@ -4710,7 +4716,7 @@ const demoSB=(()=>{
     staff:[{id:"d1",first:"Marco",last:"Esposito",nick:"Marco88",st:"pending",banned:false,strikes:0,reports:0},{id:"d2",first:"Sara",last:"Pellegrino",nick:"Sara_P",st:"ok",banned:false,strikes:0,reports:0},{id:"d3",first:"Luca",last:"Vitale",nick:"Luca.V",st:"ok",banned:false,strikes:0,reports:1},{id:"d4",first:"Davide",last:"Greco",nick:"MotoKing",st:"none",banned:false,strikes:2,reports:2}],
     rows:[{id:"r1",name:"Anna Bianchi",phone:"333 1112222",expires:day(9),done:false},{id:"r2",name:"Paolo Neri",phone:"",expires:day(-3),done:false},{id:"r3",name:"Lucia Verdi",phone:"3394445555",expires:day(75),done:false}]});
   const ld=()=>LS(K)||seed(),sv=d=>LW(K,d),ok=d=>Promise.resolve({data:d===undefined?null:d,error:null}),ko=m=>Promise.resolve({data:null,error:{message:m}});
-  const pts=()=>{const m=mem(),lim=Date.now()-7*864e5;return m.ex.filter(x=>x.t>lim&&x.s>=120).reduce((a,x)=>a+30-x.e,0)};
+  const pts=()=>{const m=mem(),lim=Date.now()-7*864e5;return m.ex.filter(x=>x.t>lim&&x.s>=120).reduce((a,x)=>a+30-Math.min(30,Math.round(x.e*30/(x.n||30))),0)};
   const chain=tbl=>{const q={op:"select",f:[],args:null};
     const b={select(c,o){if(q.op==="select")q.args=[c,o];return b},eq(c,v){q.f.push(r=>r[c]===v);return b},lte(c,v){q.f.push(r=>r[c]<=v);return b},order(){return b},
       insert(v){q.op="insert";q.v=v;return b},update(v){q.op="update";q.v=v;return b},delete(){q.op="delete";return b},
@@ -4733,7 +4739,7 @@ const demoSB=(()=>{
       if(d.pf&&mine>0)L.push({nick:d.pf.nick,v:mine,y:d.pf.st==="ok"});
       L.sort((x,y)=>y.v-x.v);L.forEach((x,i)=>x.rk=i+1);const me_=d.pf&&L.find(x=>x.nick===d.pf.nick);
       return ok({top:L.filter(x=>x.v>0),me:me_?{rk:me_.rk,v:me_.v}:null})}
-    if(n==="qch_find"){if(Math.random()<.35)return ok(null);const id=a.p_lic+"x";const cid=(a.p_lic==="AM"?"m":"b")+a.p_fmt+Math.random().toString(36).slice(2,10).padEnd(8,"x");
+    if(n==="qch_find"){if(Math.random()<.35)return ok(null);const id=a.p_lic+"x";const cid=(LICS[a.p_lic]?LICS[a.p_lic].code:"b")+a.p_fmt+Math.random().toString(36).slice(2,10).padEnd(8,"x");
       const F=FM[a.p_fmt],score=a.p_fmt==="t"?12:a.p_fmt==="s"?7:7;const ms=a.p_fmt==="t"?60000:55000;d.ch[cid]={seed:Math.floor(Math.random()*2147483647),plays:[{nick:"Luca.V",score,ms,y:true}]};sv(d);
       return ok({id:cid,seed:d.ch[cid].seed,nick:"Luca.V",score,ms,y:true})}
     if(n==="qch_new"){d.ch[a.p_id]={seed:a.p_seed,plays:[{nick:a.p_nick,score:a.p_score,ms:a.p_ms,y:!!(d.pf&&d.pf.st==="ok")}]};sv(d);return ok(null)}
@@ -4857,13 +4863,13 @@ const need=fn=>{
   open("Quiz patente",`<div class="glass card c14"><b>Carico le domande…</b></div>`);
   if(!LICS[LIC])LIC="B";
   load().then(fn).catch(()=>{
-    if(LIC==="AM")return open("Patente AM",`<div class="glass card c14"><b>Le domande della patente AM non ci sono ancora</b><small>Arrivano dall'elenco ufficiale del Ministero (Portale dell'Automobilista), diverso da quello della B. Appena le carichiamo, compaiono qui.</small></div><button class="bt" id="tb">Passa alla patente A / B</button>`,b=>b.querySelector("#tb").onclick=()=>{LIC="B";const m=mem();m.lic="B";memW(m);need(home)});
+    if(LIC!=="B")return open(LICS[LIC].n,`<div class="glass card c14"><b>Le domande di questa patente non ci sono ancora</b><small>Arrivano dall'elenco ufficiale del Ministero, diverso da quello della B. Appena le carichiamo, compaiono qui.</small></div><button class="bt" id="tb">Passa alla patente A / B</button>`,b=>b.querySelector("#tb").onclick=()=>{LIC="B";const m=mem();m.lic="B";memW(m);need(home)});
     open("Quiz patente",`<div class="glass card c14"><b>Non riesco a caricare le domande</b><small>Controlla la connessione e riprova.</small></div><button class="bt" id="rt">Riprova</button>`,b=>b.querySelector("#rt").onclick=()=>need(fn));
   });
 };
 const start=fn=>{const m=mem();LIC=m.lic||userLic();open("Quiz patente",`<div class="glass card c14"><b>Carico…</b></div>`);pfLoad(()=>need(fn))};
 const lic=()=>LICS[LIC];
-const examT=()=>lic().t;
+const examT=()=>lic().t,EN=()=>lic().N,PASSL=()=>lic().pass;
 
 /* ---------- schede nuove ogni volta: le domande già viste si ripetono solo a giro finito ---------- */
 function fresh(n,pool,skip){
@@ -4883,7 +4889,7 @@ function gate(){
   return false;
 }
 const go=fn=>{if(!gate())return;bump();fn()};
-const startExam=()=>go(()=>run({mode:"exam",ids:fresh(EXAM_N),time:examT()}));
+const startExam=()=>go(()=>run({mode:"exam",ids:fresh(EN()),time:examT()}));
 const startTopic=c=>go(()=>run({mode:"topic",c,ids:fresh(20,Q.d.map((_,i)=>i).filter(i=>Q.d[i][0]===c))}));
 function startMine(){
   go(()=>{
@@ -4894,7 +4900,7 @@ function startMine(){
     const wp=Q.d.map((_,i)=>i).filter(i=>weak.includes(Q.d[i][0])&&!ids.includes(i)&&!S.has(i));
     ids=ids.concat(pick(Math.min(12,wp.length),null,wp));
     ids.forEach(i=>S.add(i));m.seen[LIC]=[...S];memW(m);
-    ids=ids.concat(fresh(EXAM_N-ids.length,null,ids));
+    ids=ids.concat(fresh(EN()-ids.length,null,ids));
     run({mode:"mine",ids:pick(ids.length,null,ids.slice()),weak});
   });
 }
@@ -4902,14 +4908,14 @@ function startMine(){
 /* ---------- home del quiz ---------- */
 const stTxt=p=>p.banned?"Sospeso per qualche giorno: niente classifica e sfide":p.st==="ok"?"Allievo confermato dalla segreteria":p.st==="pending"?"In attesa: la segreteria deve confermare che sei allievo":p.st==="no"?"La segreteria non ti ha riconosciuto come allievo":"Profilo senza spunta gialla";
 function home(){
-  const m=mem(),E=m.errs[LIC],ne=Object.keys(E).length,ex=m.ex,pas=ex.filter(x=>x.e<=PASS).length;
+  const m=mem(),E=m.errs[LIC],ne=Object.keys(E).length,ex=m.ex.filter(x=>(x.l||"B")===LIC),pas=ex.filter(x=>x.e<=PASSL()).length;
   const z=Math.min(m.z||0,5),claimOk=PF&&PF.st==="ok"&&!PF.banned,left=DAILY-used();
   open("Quiz patente",`
     <button class="glass card c14" data-a="prof">${PF?`<b style="display:flex;gap:7px;align-items:center">${esc(PF.nick)} ${CHK(PF.st==="ok")}</b><small>${stTxt(PF)}</small>`:`<b>Crea il tuo profilo (senza e-mail)</b><small>Nome, cognome e un soprannome: ti servono per classifica e sfide con gli altri. I quiz li fai anche senza.</small>`}</button>
-    <div class="seg">${Object.keys(LICS).map(k=>`<button data-l="${k}" class="${k===LIC?"on":""}">${LICS[k].n}</button>`).join("")}</div>
-    <button class="glass card c14 big" data-a="exam" style="margin-top:12px"><b>Simulazione d'esame</b><small>${EXAM_N} domande nuove · ${examT()/60} minuti · si passa con al massimo ${PASS} errori${ex.length?` · promosso ${pas} volte su ${ex.length}`:""}</small></button>
+    <div class="seg">${Object.keys(LICS).map(k=>`<button data-l="${k}" class="${k===LIC?"on":""}">${LICS[k].s}</button>`).join("")}</div>
+    <button class="glass card c14 big" data-a="exam" style="margin-top:12px"><b>Simulazione d'esame</b><small>${EN()} domande nuove · ${examT()/60} minuti · si passa con al massimo ${PASSL()} errori${ex.length?` · promosso ${pas} volte su ${ex.length}`:""}</small></button>
     <p class="note" style="margin-top:8px"><b>Schede di oggi: ${used()} su ${DAILY}</b> · ${left>0?`te ne restano ${left}, sempre diverse`:"per oggi hai finito, torna domani"}.</p>
-    <button class="glass card c14" data-a="mine"><b>Scheda su misura</b><small>${EXAM_N} domande scelte sui tuoi punti deboli e sui tuoi errori. Solo per te: niente punti, niente classifica.</small></button>
+    <button class="glass card c14" data-a="mine"><b>Scheda su misura</b><small>${EN()} domande scelte sui tuoi punti deboli e sui tuoi errori. Solo per te: niente punti, niente classifica.</small></button>
     <div class="g2"><button class="glass card c14" data-a="topics"><b>Per argomento</b><small>${Q.c.length} capitoli</small></button>
     <button class="glass card c14" data-a="errs"><b>I miei errori</b><small>${ne?ne+" da ripassare":"nessuno, per ora"}</small></button></div>
     ${TTS?`<button class="glass card c14" data-a="auto"><b>Audio: ${m.auto?"leggo io le domande":"spento"}</b><small>${m.auto?"Ogni domanda viene letta ad alta voce. Tocca per spegnere.":"Con il pulsante dell'altoparlante ascolti ogni domanda. Tocca qui per farle leggere da sole."}</small></button>`:""}
@@ -4918,7 +4924,7 @@ function home(){
     <div class="glass card c14"><b>Bonus “0 errori”</b><small>5 simulazioni di fila con 0 errori (almeno 4 minuti l'una) e ritiri un premio in segreteria.</small>
       <div class="bar"><i style="width:${z*20}%"></i></div><div class="qh"><span>${z} su 5</span><span>${claimOk?"":"serve il profilo con la spunta gialla"}</span></div>
       ${z>=5&&claimOk?`<button class="bt" data-a="claim">Ritira il codice</button>`:""}${m.bonus.length?`<button class="bt g" data-a="codes">I miei codici (${m.bonus.length})</button>`:""}</div>
-    ${DEMO?`<p class="note"><b>Versione di prova.</b> Classifica, sfide e segreteria usano ragazzi di esempio: i dati restano solo su questo telefono.</p>`:""}<p class="note">Banca dati ministeriale ${Q.v} (${Q.d.length.toLocaleString("it-IT")} domande vero/falso, fonte QuizPatenteB, licenza MIT). Potrebbe non coincidere con quella in vigore oggi: per l'esame fidati della tua autoscuola.</p>`,b=>{
+    ${DEMO?`<p class="note"><b>Versione di prova.</b> Classifica, sfide e segreteria usano ragazzi di esempio: i dati restano solo su questo telefono.</p>`:""}<p class="note">Banca dati ministeriale ${Q.v} (${Q.d.length.toLocaleString("it-IT")} domande vero/falso, fonte ${lic().src}). Potrebbe non coincidere con quella in vigore oggi: per l'esame fidati della tua autoscuola.</p>`,b=>{
     b.querySelectorAll("[data-l]").forEach(el=>el.onclick=()=>{const m=mem();m.lic=LIC=el.dataset.l;memW(m);need(home)});
     b.querySelectorAll("[data-a]").forEach(el=>el.onclick=()=>({exam:startExam,mine:startMine,topics,errs,chal:()=>sfide(),board:()=>board(),prof:()=>profilo(home),claim,codes,auto:()=>{const m=mem();m.auto=!m.auto;memW(m);if(m.auto)say("Audio acceso");home()}})[el.dataset.a]());
   });
@@ -4994,11 +5000,11 @@ function end(cfg,ans,secs,ms){
   ids.forEach(i=>{if(!wrong.includes(i)&&E[i]&&(cfg.mode==="err"||cfg.mode==="mine"))delete E[i]});
   const cs=m.cs[LIC];ids.forEach((id,k)=>{const c=Q.d[id][0];cs[c]=cs[c]||[0,0];cs[c][0]++;if(ans[k]!==Q.d[id][2])cs[c][1]++});
   if(cfg.mode==="exam"){
-    m.ex.push({t:Date.now(),e,s:secs,l:LIC});m.ex=m.ex.slice(-60);m.z=(e===0&&secs>=240)?(m.z||0)+1:0;
-    if(online()&&TK()&&PF&&!PF.banned)T(sb().rpc("qp_exam_log",{p_tok:TK(),p_errors:e,p_secs:Math.min(1500,secs),p_lic:LIC}),6000).then(r=>{if(r&&r.error&&/basta|presto/.test(r.error.message))toast(r.error.message)},()=>{});
+    m.ex.push({t:Date.now(),e,s:secs,l:LIC,n:ids.length});m.ex=m.ex.slice(-60);m.z=(e===0&&secs>=240)?(m.z||0)+1:0;
+    if(online()&&TK()&&PF&&!PF.banned)T(sb().rpc("qp_exam_log",{p_tok:TK(),p_errors:Math.min(30,Math.round(e*30/ids.length)),p_secs:Math.min(1500,secs),p_lic:LIC}),6000).then(r=>{if(r&&r.error&&/basta|presto/.test(r.error.message))toast(r.error.message)},()=>{});
   }
   memW(m);
-  const passed=cfg.mode==="exam"?e<=PASS:null,left=DAILY-used();
+  const passed=cfg.mode==="exam"?e<=PASSL():null,left=DAILY-used();
   open("Risultato",`${passed!==null?`<div class="res" style="color:${passed?"#2FB45A":"#E5484D"}">${passed?"Promosso":"Bocciato"}</div><p style="text-align:center;margin:6px 0 0"><b>${e}</b> errori su ${ids.length} · ${Math.floor(secs/60)} min ${secs%60} s</p>`:`<div class="res">${right}/${ids.length}</div><p style="text-align:center;margin:6px 0 0">risposte giuste</p>`}
     ${cfg.mode==="exam"&&e===0&&secs<240?`<p class="note">0 errori, ma in meno di 4 minuti: per il bonus non vale, prenditi il tempo di leggere.</p>`:""}
     ${cfg.mode==="exam"&&e===0&&secs>=240?`<p class="note">0 errori: ${Math.min(m.z,5)} su 5 per il bonus.</p>`:""}
@@ -5086,7 +5092,7 @@ function profiloView(bk){
 const needPF=next=>{if(PF&&!PF.banned)return next();if(PF&&PF.banned)return open("Sospeso",`<div class="glass card c14"><b>Sei sospeso per qualche giorno</b><small>Hai usato parole offensive. Finita la sospensione torni in classifica e nelle sfide.</small></div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=home);profilo(()=>PF?next():home())};
 
 /* ---------- sfide: amico (link), avversario a caso, bot ---------- */
-const rid=f=>{const a=new Uint8Array(9);crypto.getRandomValues(a);return(LIC==="AM"?"m":"b")+f+[...a].map(x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("")};
+const rid=f=>{const a=new Uint8Array(9);crypto.getRandomValues(a);return lic().code+f+[...a].map(x=>"abcdefghijklmnopqrstuvwxyz0123456789"[x%36]).join("")};
 const urlOf=id=>location.origin+location.pathname+"?sfida="+id;
 const waShare=(id,txt)=>"https://wa.me/?text="+encodeURIComponent(txt+"\n"+urlOf(id));
 const wins=(a,am,b,bm)=>a>b||(a===b&&am<bm);
@@ -5181,7 +5187,7 @@ function chShow(id,mine,fresh_){
 }
 /* chi apre il link di una sfida */
 function incoming(id){
-  LIC=id[0]==="m"?"AM":"B";const f=id[1];
+  LIC=byCode(id[0]);const f=id[1];
   pfLoad(()=>need(()=>{
     if(!online())return home();
     T(sb().rpc("qch_get",{p_id:id})).then(({data,error})=>{
@@ -5347,7 +5353,7 @@ new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{try{enh()}catch(e)
 try{
   const P=new URLSearchParams(location.search),id=P.get("sfida");
   if(typeof DD_GEST==="undefined"){
-    if(id&&/^[mb][clts][a-z0-9]{6,10}$/.test(id))setTimeout(()=>incoming(id),700);
+    if(id&&/^[bmqpc][clts][a-z0-9]{6,10}$/.test(id))setTimeout(()=>incoming(id),700);
     else if(P.has("quiz"))setTimeout(()=>start(home),700);
   }
 }catch(e){}
