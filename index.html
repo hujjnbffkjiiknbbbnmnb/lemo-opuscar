@@ -935,8 +935,10 @@ function lessonForm(edit,presetStudent){
       $$("[data-t]").forEach(b=>b.onclick=()=>{type=b.dataset.t;draw()});
       let dur=+l.dur||60;$$("#fdur .chip").forEach(b=>b.onclick=()=>{dur=+b.dataset.m;$$("#fdur .chip").forEach(x=>x.classList.toggle("on",x===b))});
       let paid=!!l.paid;const p=$("#fpd");if(p)p.onclick=()=>{paid=!paid;p.classList.toggle("on",paid)};
+      let cw="";
       $("#fok").onclick=()=>{
         const date=$("#fd").value,time=$("#fh").value;if(!date||!time)return $("#er").textContent="Scegli giorno e ora.";
+        const cl=window.ddClosed&&window.ddClosed(date);if(cl&&cw!==date){cw=date;return $("#er").textContent="L'autoscuola è chiusa: "+cl+". Tocca di nuovo per fissare lo stesso."}
         const was=edit?{date:edit.date,time:edit.time}:null;
         const obj=edit||{id:uid(),school:s.id,status:"prog",created:Date.now(),by:u.id};
         const prev=Object.assign({},obj);

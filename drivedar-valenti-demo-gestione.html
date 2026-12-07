@@ -1459,8 +1459,10 @@ function lessonForm(edit,presetStudent){
       $$("[data-t]").forEach(b=>b.onclick=()=>{type=b.dataset.t;draw()});
       let dur=+l.dur||60;$$("#fdur .chip").forEach(b=>b.onclick=()=>{dur=+b.dataset.m;$$("#fdur .chip").forEach(x=>x.classList.toggle("on",x===b))});
       let paid=!!l.paid;const p=$("#fpd");if(p)p.onclick=()=>{paid=!paid;p.classList.toggle("on",paid)};
+      let cw="";
       $("#fok").onclick=()=>{
         const date=$("#fd").value,time=$("#fh").value;if(!date||!time)return $("#er").textContent="Scegli giorno e ora.";
+        const cl=window.ddClosed&&window.ddClosed(date);if(cl&&cw!==date){cw=date;return $("#er").textContent="L'autoscuola è chiusa: "+cl+". Tocca di nuovo per fissare lo stesso."}
         const was=edit?{date:edit.date,time:edit.time}:null;
         const obj=edit||{id:uid(),school:s.id,status:"prog",created:Date.now(),by:u.id};
         const prev=Object.assign({},obj);
@@ -3108,6 +3110,8 @@ function quickBook(preset,opt){
         $$("[data-i]").forEach(b=>b.onclick=()=>{B.ins=b.dataset.i;draw()});
         $$("[data-m]").forEach(b=>b.onclick=()=>{B.dur=+b.dataset.m;draw()});
         const fin=notify=>{
+          const cl=window.ddClosed&&window.ddClosed(B.day);
+          if(cl&&B.cw!==B.day){B.cw=B.day;return $("#er").textContent="L'autoscuola è chiusa: "+cl+". Tocca di nuovo per fissare lo stesso."}
           if(busy(B.day,B.time,B.dur))return $("#er").textContent="Quell'ora è appena stata occupata: scegline un'altra.";
           if(mv){mv.date=B.day;mv.time=B.time;mv.dur=B.dur;mv.instructor=B.ins;save();closeSheet();cal.day=B.day;render();typeof okMark==="function"?okMark("Guida spostata",shortDate(B.day)+" alle "+B.time,"Confermata"):toast("Guida spostata");return}
           const obj={id:uid(),school:s.id,status:"prog",created:Date.now(),by:u.id,type:"guida",date:B.day,time:B.time,dur:B.dur,place:"",instructor:B.ins,lic:x.lic,paid:false};
@@ -3738,10 +3742,13 @@ if(GEST){
 const HRS={1:[17,20],2:[17,20],3:[17,20],4:[17,20]};
 const DAYN=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
 function openState(){
-  const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,t=HRS[d];
+  const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,t=HRS[d],cl=window.ddClosed?window.ddClosed(n):"";
+  const nextOpen=()=>{for(let i=(cl||!t||h>=t[1]?1:0);i<=14;i++){const dt=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i),dd=dt.getDay();if(HRS[dd]&&!(window.ddClosed&&window.ddClosed(dt)))return{i,dd}}return null};
+  if(cl)return{open:false,txt:"Chiuso oggi · "+cl};
   if(t&&h>=t[0]&&h<t[1])return{open:true,txt:"Aperto ora · chiude alle "+t[1]+":00"};
   if(t&&h<t[0])return{open:false,txt:"Chiuso · apre oggi alle "+t[0]+":00"};
-  for(let i=1;i<=7;i++){const dd=(d+i)%7;if(HRS[dd])return{open:false,txt:"Chiuso · apre "+(i===1?"domani":DAYN[dd])+" alle "+HRS[dd][0]+":00"}}
+  const o=nextOpen();
+  if(o)return{open:false,txt:"Chiuso · apre "+(o.i===1?"domani":DAYN[o.dd])+" alle "+HRS[o.dd][0]+":00"};
   return{open:false,txt:"Chiuso"};
 }
 const openChip=()=>{const o=openState();return `<div class="opn ${o.open?"on":""}"><i></i>${o.txt}</div>`};
@@ -4348,11 +4355,23 @@ function itHol(y){
   const pq=new Date(y,mo-1,da),lu=new Date(y,mo-1,da+1),K=t=>pad(t.getMonth()+1)+"-"+pad(t.getDate());
   return {"01-01":"Capodanno","01-06":"Epifania",[K(pq)]:"Pasqua",[K(lu)]:"Lunedì dell'Angelo","04-25":"Festa della Liberazione","05-01":"Festa dei lavoratori","06-02":"Festa della Repubblica","08-15":"Ferragosto","11-01":"Ognissanti","12-08":"Immacolata","12-25":"Natale","12-26":"Santo Stefano"};
 }
+/* l'autoscuola è chiusa nei giorni festivi e nei ponti (il lunedì prima di un martedì festivo, il venerdì dopo un giovedì festivo) */
+function dayClosed(x){
+  const d=typeof x==="string"?new Date(+x.slice(0,4),+x.slice(5,7)-1,+x.slice(8,10)):new Date(x.getFullYear(),x.getMonth(),x.getDate());
+  if(isNaN(d))return"";
+  const K=t=>pad(t.getMonth()+1)+"-"+pad(t.getDate()),H=t=>itHol(t.getFullYear())[K(t)],sh=n=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+  const h=H(d);if(h)return"festivo ("+h+")";
+  const wd=d.getDay();
+  if(wd===1&&H(sh(1)))return"ponte ("+H(sh(1))+" è domani)";
+  if(wd===5&&H(sh(-1)))return"ponte ("+H(sh(-1))+" era ieri)";
+  return"";
+}
+window.ddClosed=dayClosed;
 function wxShow(l){
   const el=document.querySelector('[data-wx="'+l.id+'"]');if(!el||el.dataset.done)return;
   const s=startOf(l),day=s.getFullYear()+"-"+pad(s.getMonth()+1)+"-"+pad(s.getDate()),key=day+"T"+pad(s.getHours())+":00";
-  const hol=itHol(s.getFullYear())[day.slice(5)];
-  const holNote=()=>hol?'<span class="wxh"><b>Festivo</b> · '+esc(hol)+': conferma con la segreteria</span>':"";
+  const hol=dayClosed(s);
+  const holNote=()=>hol?'<span class="wxh"><b>Autoscuola chiusa</b> · '+esc(hol)+': sposta la guida</span>':"";
   wxGet().then(h=>{
     const el2=document.querySelector('[data-wx="'+l.id+'"]');if(!el2)return;
     const i=h&&h.time?h.time.indexOf(key):-1;

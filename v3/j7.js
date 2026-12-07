@@ -227,6 +227,8 @@ function quickBook(preset,opt){
         $$("[data-i]").forEach(b=>b.onclick=()=>{B.ins=b.dataset.i;draw()});
         $$("[data-m]").forEach(b=>b.onclick=()=>{B.dur=+b.dataset.m;draw()});
         const fin=notify=>{
+          const cl=window.ddClosed&&window.ddClosed(B.day);
+          if(cl&&B.cw!==B.day){B.cw=B.day;return $("#er").textContent="L'autoscuola è chiusa: "+cl+". Tocca di nuovo per fissare lo stesso."}
           if(busy(B.day,B.time,B.dur))return $("#er").textContent="Quell'ora è appena stata occupata: scegline un'altra.";
           if(mv){mv.date=B.day;mv.time=B.time;mv.dur=B.dur;mv.instructor=B.ins;save();closeSheet();cal.day=B.day;render();typeof okMark==="function"?okMark("Guida spostata",shortDate(B.day)+" alle "+B.time,"Confermata"):toast("Guida spostata");return}
           const obj={id:uid(),school:s.id,status:"prog",created:Date.now(),by:u.id,type:"guida",date:B.day,time:B.time,dur:B.dur,place:"",instructor:B.ins,lic:x.lic,paid:false};

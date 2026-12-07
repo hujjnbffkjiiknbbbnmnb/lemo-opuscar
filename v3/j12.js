@@ -262,10 +262,13 @@ if(GEST){
 const HRS={1:[17,20],2:[17,20],3:[17,20],4:[17,20]};
 const DAYN=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
 function openState(){
-  const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,t=HRS[d];
+  const n=new Date(),d=n.getDay(),h=n.getHours()+n.getMinutes()/60,t=HRS[d],cl=window.ddClosed?window.ddClosed(n):"";
+  const nextOpen=()=>{for(let i=(cl||!t||h>=t[1]?1:0);i<=14;i++){const dt=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i),dd=dt.getDay();if(HRS[dd]&&!(window.ddClosed&&window.ddClosed(dt)))return{i,dd}}return null};
+  if(cl)return{open:false,txt:"Chiuso oggi · "+cl};
   if(t&&h>=t[0]&&h<t[1])return{open:true,txt:"Aperto ora · chiude alle "+t[1]+":00"};
   if(t&&h<t[0])return{open:false,txt:"Chiuso · apre oggi alle "+t[0]+":00"};
-  for(let i=1;i<=7;i++){const dd=(d+i)%7;if(HRS[dd])return{open:false,txt:"Chiuso · apre "+(i===1?"domani":DAYN[dd])+" alle "+HRS[dd][0]+":00"}}
+  const o=nextOpen();
+  if(o)return{open:false,txt:"Chiuso · apre "+(o.i===1?"domani":DAYN[o.dd])+" alle "+HRS[o.dd][0]+":00"};
   return{open:false,txt:"Chiuso"};
 }
 const openChip=()=>{const o=openState();return `<div class="opn ${o.open?"on":""}"><i></i>${o.txt}</div>`};

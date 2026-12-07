@@ -463,11 +463,23 @@ function itHol(y){
   const pq=new Date(y,mo-1,da),lu=new Date(y,mo-1,da+1),K=t=>pad(t.getMonth()+1)+"-"+pad(t.getDate());
   return {"01-01":"Capodanno","01-06":"Epifania",[K(pq)]:"Pasqua",[K(lu)]:"Lunedì dell'Angelo","04-25":"Festa della Liberazione","05-01":"Festa dei lavoratori","06-02":"Festa della Repubblica","08-15":"Ferragosto","11-01":"Ognissanti","12-08":"Immacolata","12-25":"Natale","12-26":"Santo Stefano"};
 }
+/* l'autoscuola è chiusa nei giorni festivi e nei ponti (il lunedì prima di un martedì festivo, il venerdì dopo un giovedì festivo) */
+function dayClosed(x){
+  const d=typeof x==="string"?new Date(+x.slice(0,4),+x.slice(5,7)-1,+x.slice(8,10)):new Date(x.getFullYear(),x.getMonth(),x.getDate());
+  if(isNaN(d))return"";
+  const K=t=>pad(t.getMonth()+1)+"-"+pad(t.getDate()),H=t=>itHol(t.getFullYear())[K(t)],sh=n=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+  const h=H(d);if(h)return"festivo ("+h+")";
+  const wd=d.getDay();
+  if(wd===1&&H(sh(1)))return"ponte ("+H(sh(1))+" è domani)";
+  if(wd===5&&H(sh(-1)))return"ponte ("+H(sh(-1))+" era ieri)";
+  return"";
+}
+window.ddClosed=dayClosed;
 function wxShow(l){
   const el=document.querySelector('[data-wx="'+l.id+'"]');if(!el||el.dataset.done)return;
   const s=startOf(l),day=s.getFullYear()+"-"+pad(s.getMonth()+1)+"-"+pad(s.getDate()),key=day+"T"+pad(s.getHours())+":00";
-  const hol=itHol(s.getFullYear())[day.slice(5)];
-  const holNote=()=>hol?'<span class="wxh"><b>Festivo</b> · '+esc(hol)+': conferma con la segreteria</span>':"";
+  const hol=dayClosed(s);
+  const holNote=()=>hol?'<span class="wxh"><b>Autoscuola chiusa</b> · '+esc(hol)+': sposta la guida</span>':"";
   wxGet().then(h=>{
     const el2=document.querySelector('[data-wx="'+l.id+'"]');if(!el2)return;
     const i=h&&h.time?h.time.indexOf(key):-1;
