@@ -184,6 +184,12 @@ html[data-theme=dark] #d14{background:#0F1114}
 #d14 input,#d14 select{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:12px 13px;border-radius:12px;border:1.5px solid rgba(127,127,127,.3);background:transparent;color:var(--ink);margin-top:8px}
 #d14 label{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-top:12px}
 #d14 .note{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:12px}
+#d14 .rob{display:flex;gap:12px;align-items:flex-start}#d14 .rob svg{flex:none;width:64px;height:64px}
+#d14 .rob .rbb{flex:1;min-width:0;background:rgba(18,41,79,.08);border-radius:16px 16px 16px 4px;padding:11px 13px;font-size:14.5px;line-height:1.45}
+#d14 .rob .rbb b{display:block;margin-bottom:3px}#d14 .c14 .rt b{display:inline;font-size:inherit}
+#d14 .rt{margin:8px 0 0;padding:0;list-style:none}#d14 .rt li{padding:7px 0 7px 22px;position:relative;font-size:14px;line-height:1.45;border-top:1px solid rgba(127,127,127,.18)}
+#d14 .rt li:before{content:"›";position:absolute;left:6px;font-weight:900;color:#12294F}
+#d14 .rc{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}#d14 .rc button{font:inherit;font-weight:800;font-size:13px;padding:9px 12px;border-radius:12px;border:0;background:#12294F;color:#fff;cursor:pointer}
 #d14 .rk{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(127,127,127,.18)}#d14 .rk:last-child{border:0}
 #d14 .rk .n{width:26px;height:26px;border-radius:50%;background:#FFC800;color:#12294F;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
 #d14 .rk b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}#d14 .rk span{font-weight:800;white-space:nowrap}
@@ -345,13 +351,54 @@ function run(cfg){
   show();
 }
 
+
+/* ---------- Drivy: il robottino che commenta la scheda (regole sue, niente servizi esterni, niente chiavi) ---------- */
+const BOT=mood=>`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="30" y="3" width="4" height="9" rx="2" fill="#12294F"/><circle cx="32" cy="4" r="4" fill="#FFC800"/><rect x="10" y="12" width="44" height="34" rx="12" fill="#12294F"/><rect x="15" y="18" width="34" height="20" rx="8" fill="#fff"/><circle cx="25" cy="28" r="${mood==="up"?4.2:3.4}" fill="#12294F"/><circle cx="39" cy="28" r="${mood==="up"?4.2:3.4}" fill="#12294F"/>${mood==="up"?'<path d="M25 35q7 6 14 0" stroke="#12294F" stroke-width="2.4" fill="none" stroke-linecap="round"/>':mood==="down"?'<path d="M26 36q6-4 12 0" stroke="#12294F" stroke-width="2.4" fill="none" stroke-linecap="round"/>':'<path d="M26 35h12" stroke="#12294F" stroke-width="2.4" stroke-linecap="round"/>'}<rect x="6" y="24" width="5" height="10" rx="2.5" fill="#FFC800"/><rect x="53" y="24" width="5" height="10" rx="2.5" fill="#FFC800"/><rect x="20" y="48" width="24" height="12" rx="6" fill="#12294F"/><circle cx="32" cy="54" r="2.6" fill="#FFC800"/></svg>`;
+const ABS=/\b(sempre|mai|soltanto|solo|esclusivamente|tutti|tutte|nessun[oa]?|ogni|qualsiasi|unic[oa])\b/i;
+function coach(cfg,ids,ans,wrong,secs,prevEx){
+  if(cfg.mode==="ch")return"";
+  const n=ids.length,e=wrong.length,lim=PASSL(),ex=cfg.mode==="exam";
+  const byC={};wrong.forEach(i=>{const c=Q.d[i][0];byC[c]=(byC[c]||0)+1});
+  const tot={};ids.forEach(i=>{const c=Q.d[i][0];tot[c]=(tot[c]||0)+1});
+  const worst=Object.keys(byC).map(Number).sort((a,b)=>byC[b]-byC[a]||a-b).filter(c=>byC[c]>=(e>=6?2:1)).slice(0,3);
+  const cs=mem().cs[LIC]||{};
+  const hist=Object.keys(cs).map(Number).filter(c=>cs[c][0]>=8&&cs[c][1]/cs[c][0]>=.35&&!worst.includes(c)).sort((a,b)=>cs[b][1]/cs[b][0]-cs[a][1]/cs[a][0]).slice(0,2);
+  const tips=[];
+  /* 1. com'è andata */
+  let head,mood="ok";
+  if(e===0){head="Zero errori. Perfetta!";mood="up";tips.push("Per il bonus serve farlo cinque volte di fila, con calma: leggi bene ogni frase anche quando ti sembra facile.")}
+  else if(ex&&e<=lim){head=`Promosso, con ${e} ${e===1?"errore":"errori"}`;mood="up";tips.push(`Il margine è di ${lim-e}: all'esame vero un errore in più non ti boccia, ma due o tre sì. Sistema i punti qui sotto.`)}
+  else if(ex){head=`Ti mancavano ${e-lim} ${e-lim===1?"errore":"errori"} per passare`;mood="down"}
+  else if(e<=Math.ceil(n*.1)){head="Bel lavoro, quasi tutto giusto";mood="up"}
+  else{head=`${e} errori su ${n}`;mood=e>n*.3?"down":"ok"}
+  /* 2. dove */
+  if(worst.length)tips.push(`I punti deboli di questa scheda: <b>${worst.map(c=>`${Q.c[c]} (${byC[c]} su ${tot[c]})`).join(", ")}</b>.`);
+  if(hist.length)tips.push(`Anche nelle schede passate sbagli spesso: <b>${hist.map(c=>Q.c[c]).join(", ")}</b>.`);
+  /* 3. come sbagli */
+  const wA=wrong.filter(i=>ABS.test(Q.d[i][1])).length,wN=wrong.filter(i=>/\d/.test(Q.d[i][1])).length;
+  const wT=wrong.filter(i=>Q.d[i][2]===1).length,wF=e-wT;
+  if(e>=4&&wT/e>=.7)tips.push("Hai sbagliato soprattutto frasi <b>Vere</b>: rispondi Falso troppo in fretta. Se la frase è una regola normale, di solito è vera.");
+  else if(e>=4&&wF/e>=.7)tips.push("Hai sbagliato soprattutto frasi <b>False</b>: ti fidi troppo delle frasi che suonano bene. Cerca la parola che le rende false.");
+  if(wA>=2)tips.push(`In ${wA} errori c'erano parole come <i>sempre, mai, solo, tutti</i>. Spesso rendono la frase falsa, ma non sempre: chiediti se esiste un'eccezione.`);
+  if(wN>=2)tips.push(`In ${wN} errori c'erano numeri (distanze, limiti, tempi). Quelli si ripassano a memoria, uno per uno.`);
+  if(n>=10&&secs/n<4&&e>(ex?lim:Math.ceil(n*.1)))tips.push(`Sei andato a ${Math.round(secs/n*10)/10} secondi a domanda: troppo veloce. Rileggi la frase fino alla fine prima di rispondere.`);
+  /* 4. andamento */
+  if(prevEx&&ex){const d=prevEx.e-e;tips.push(d>0?`Rispetto all'ultima simulazione hai ${d} ${d===1?"errore":"errori"} in meno. Si vede il miglioramento.`:d<0?`Nell'ultima simulazione avevi ${prevEx.e} errori: stavolta è andata peggio, capita. Ripassa gli argomenti qui sotto.`:`Stesso risultato dell'ultima simulazione (${e}). Per salire serve lavorare sui punti deboli.`)}
+  if(!tips.length)tips.push("Continua così: una scheda nuova al giorno basta, l'importante è la costanza.");
+  const btn=worst.concat(hist).slice(0,3);
+  return `<div class="glass card c14"><div class="rob">${BOT(mood)}<div class="rbb"><b>Drivy · ${head}</b>L'ho guardata io. Ecco cosa farei.</div></div>
+    <ul class="rt">${tips.map(t=>`<li>${t}</li>`).join("")}</ul>
+    ${btn.length&&used()<DAILY?`<div class="rc">${btn.map(c=>`<button data-rc="${c}">Allenati: ${esc(Q.c[c])}</button>`).join("")}</div>`:""}
+    <p class="note">Drivy non è un'intelligenza artificiale vera: conta e confronta i tuoi errori con delle regole, direttamente sul tuo telefono. Non invia niente a nessuno.</p></div>`;
+}
+
 /* ---------- fine di una prova ---------- */
 function end(cfg,ans,secs,ms){
   const ids=cfg.ids,wrong=[];let right=0;
   ans.forEach((v,k)=>{if(v===Q.d[ids[k]][2])right++;else wrong.push(ids[k])});
   if(cfg.mode!=="ch")while(ans.length<ids.length){wrong.push(ids[ans.length]);ans.push(null)}
   if(cfg.mode==="ch"){if(cfg.onEnd)cfg.onEnd({right,ms,secs});return}
-  const m=mem(),E=m.errs[LIC],e=wrong.length;
+  const m=mem(),E=m.errs[LIC],e=wrong.length,prevEx=cfg.mode==="exam"?m.ex.filter(x=>(x.l||"B")===LIC).slice(-1)[0]:null;
   wrong.forEach(i=>E[i]=(E[i]||0)+1);
   ids.forEach(i=>{if(!wrong.includes(i)&&E[i]&&(cfg.mode==="err"||cfg.mode==="mine"))delete E[i]});
   const cs=m.cs[LIC];ids.forEach((id,k)=>{const c=Q.d[id][0];cs[c]=cs[c]||[0,0];cs[c][0]++;if(ans[k]!==Q.d[id][2])cs[c][1]++});
@@ -364,11 +411,13 @@ function end(cfg,ans,secs,ms){
   open("Risultato",`${passed!==null?`<div class="res" style="color:${passed?"#2FB45A":"#E5484D"}">${passed?"Promosso":"Bocciato"}</div><p style="text-align:center;margin:6px 0 0"><b>${e}</b> errori su ${ids.length} · ${Math.floor(secs/60)} min ${secs%60} s</p>`:`<div class="res">${right}/${ids.length}</div><p style="text-align:center;margin:6px 0 0">risposte giuste</p>`}
     ${cfg.mode==="exam"&&e===0&&secs<240?`<p class="note">0 errori, ma in meno di 4 minuti: per il bonus non vale, prenditi il tempo di leggere.</p>`:""}
     ${cfg.mode==="exam"&&e===0&&secs>=240?`<p class="note">0 errori: ${Math.min(m.z,5)} su 5 per il bonus.</p>`:""}
+    ${coach(cfg,ids,ans,wrong,secs,prevEx)}
     ${cfg.mode==="mine"&&cfg.weak&&cfg.weak.length?`<p class="note">Questa scheda puntava su: ${cfg.weak.map(c=>Q.c[c]).join(", ")}.</p>`:""}
     <p class="note">Schede di oggi: ${used()} su ${DAILY}${left>0?"":" · per oggi hai finito"}.</p>
     ${wrong.length?`<div class="glass card c14"><b>Da rivedere (${wrong.length})</b>${wrong.map(i=>{const r=Q.d[i];return `<div class="rl">${r[3]?`<img src="${BASE}i/${r[3]}.png" alt="" style="display:block;max-height:90px;max-width:100%;background:#fff;border-radius:8px;padding:4px;margin-bottom:6px">`:""}${r[1]}<br><em>Era: ${r[2]?"Vero":"Falso"}</em></div>`}).join("")}</div>`:""}
     ${cfg.mode!=="err"&&left>0?`<button class="bt" id="ag">${cfg.mode==="mine"?"Un'altra su misura":"Un'altra scheda nuova"}</button>`:""}<button class="bt g" id="hm">Torna ai quiz</button>`,b=>{
     b.querySelector("#hm").onclick=home;
+    b.querySelectorAll("[data-rc]").forEach(el=>el.onclick=()=>startTopic(+el.dataset.rc));
     const ag=b.querySelector("#ag");if(ag)ag.onclick=()=>cfg.mode==="exam"?startExam():cfg.mode==="mine"?startMine():startTopic(cfg.c);
   });
 }
