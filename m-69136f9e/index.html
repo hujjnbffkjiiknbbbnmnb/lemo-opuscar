@@ -5285,6 +5285,17 @@ html[data-theme=dark] #d14{background:#0F1114}
 #d14 .sec{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:20px 2px 0}
 #d14 .pst{border-radius:22px;overflow:hidden;background:var(--card,rgba(127,127,127,.08));border:1px solid rgba(127,127,127,.2)}
 #d14 .pst .hero{position:relative;height:196px;background:linear-gradient(180deg,#1F6FD1 0%,#52B6F2 42%,#FFD98A 72%,#FF9F57 100%);overflow:hidden}
+#d14 .pst .hero.ph{height:230px;background:#1b3a63;cursor:pointer}
+#d14 .pst .hero.ph img.s{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+#d14 .pst .hero.ph img.s.on{opacity:1}
+#d14 .pst .hero.ph:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,transparent,rgba(8,25,55,.62))}
+#d14 .pst .cap{position:absolute;left:14px;bottom:56px;right:110px;z-index:1;color:#fff;font-size:13px;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+#d14 .pst .dts{position:absolute;right:14px;bottom:62px;z-index:1;display:flex;gap:5px}#d14 .pst .dts i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5)}#d14 .pst .dts i.on{background:#fff}
+#d14 .gal{display:flex;gap:8px;overflow-x:auto;margin:12px -2px 0;padding:2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+#d14 .gal button{flex:none;width:112px;height:84px;border:0;padding:0;border-radius:12px;overflow:hidden;scroll-snap-align:start;cursor:pointer;background:#cfdcef}
+#d14 .gal img{width:100%;height:100%;object-fit:cover;display:block}
+#d14 .lbx{position:fixed;inset:0;z-index:99999;background:rgba(5,12,28,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+#d14 .lbx img,.lbx img{max-width:100%;max-height:82vh;border-radius:12px;object-fit:contain}.lbx p{color:#fff;font:700 14px system-ui,sans-serif;margin:12px 0 0;text-align:center}
 #d14 .pst .sun{position:absolute;left:50%;top:126px;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:radial-gradient(circle,#FFF6C9 0%,#FFD25A 55%,rgba(255,170,60,0) 72%)}
 #d14 .pst .wv{position:absolute;left:0;bottom:0;width:200%;height:78px}
 #d14 .pst .wv.a{animation:pw 9s linear infinite}#d14 .pst .wv.b{animation:pw 6s linear infinite reverse;opacity:.9}
@@ -5301,10 +5312,10 @@ html[data-theme=dark] #d14{background:#0F1114}
 #d14 .pst .fl{margin:6px 0 0;font-size:14px;font-weight:800;min-height:20px;color:#1F6FD1}
 #d14 .pst .sm{font-size:10.5px;line-height:1.4;color:var(--muted);margin:10px 0 0}
 #d14 .wab{display:flex;gap:10px;align-items:center;justify-content:center;background:#25D366;color:#fff!important;text-decoration:none;font-weight:800;border-radius:16px;padding:14px;margin-top:12px;font-size:16px}
-#d14 .wab svg{width:24px;height:24px}
+#d14 .wab svg{width:30px;height:30px;flex:none}
 @media (prefers-reduced-motion:reduce){#d14 .pst .wv{animation:none}}
 #d14 .spn{display:flex;gap:12px;align-items:center;margin-top:16px;padding:10px 12px;border-radius:16px;background:rgba(127,127,127,.1);border:1px solid rgba(127,127,127,.2);cursor:pointer;width:100%;font:inherit;color:var(--ink);text-align:left;box-sizing:border-box}
-#d14 .spn img{width:46px;height:46px;border-radius:50%;flex:none}#d14 .spn b{display:block;font-size:14.5px}#d14 .spn small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.3}
+#d14 .spn img{width:46px;height:46px;border-radius:50%;flex:none}#d14 .spn img.pt{width:64px;height:46px;border-radius:10px;object-fit:cover;margin-left:auto}#d14 .spn b{display:block;font-size:14.5px}#d14 .spn small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.3}
 #d14 .spn em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 #d14 .adb{text-align:center;padding-top:24px}#d14 .adb img{width:150px;height:150px;border-radius:50%;display:block;margin-left:auto;margin-right:auto}#d14 .adb h2{margin:16px 0 4px;font-size:24px}
 #d14 .tgl{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(127,127,127,.18);font-size:14px;line-height:1.35;margin-top:0;color:var(--ink)}#d14 .tgl input{width:auto;margin:3px 0 0;flex:none}
@@ -5322,7 +5333,7 @@ function open(title,html,after){
   ov.innerHTML=`<div class="tp"><button class="x" aria-label="Chiudi">×</button><b>${title}</b></div><div class="bd">${html}</div>`;
   ov.querySelector(".x").onclick=close;ov.scrollTop=0;if(after)after(ov.querySelector(".bd"));
 }
-function close(){stop();hush();try{clearInterval(adT);adT=0}catch(e){}if(ov){ov.remove();ov=null}try{if(/[?&](sfida|quiz)=?/.test(location.search))history.replaceState(null,"",location.pathname)}catch(e){}}
+function close(){stop();hush();try{clearInterval(adT);adT=0;clearInterval(phT);phT=0}catch(e){}if(ov){ov.remove();ov=null}try{if(/[?&](sfida|quiz)=?/.test(location.search))history.replaceState(null,"",location.pathname)}catch(e){}}
 const need=fn=>{
   open("Quiz patente",`<div class="glass card c14"><b>Carico le domande…</b></div>`);
   if(!LICS[LIC])LIC="B";
@@ -5380,6 +5391,7 @@ const lvOf=x=>{let n=0;LVT.forEach((t,k)=>{if(x>=t)n=k});const nx=n+1<LVT.length
 const SPON={id:"eolo",name:"Le Stanze di Eolo",tag:"Casa vacanze a Marsala, a 500 metri dal mare",logo:BASE+"eolo.webp",phone:"3522771353",phoneTxt:"352 277 1353",mail:"lestanzedieolo@gmail.com",
   social:[] /* quando ci sono: [{n:"Instagram",u:"https://..."}] */,
   pts:["5 stanze con aria condizionata e angolo cottura","Giardino con area giochi per i bambini","Parcheggio privato dentro la struttura, compreso nel prezzo","A circa 500 metri dal mare"],
+  photos:[["eolo-giardino-relax.webp","Il giardino, con zona relax"],["eolo-camera-1.webp","Camera matrimoniale"],["eolo-giardino-giochi.webp","Giardino con area giochi per i bambini"],["eolo-cucina.webp","Angolo cottura con ceramiche siciliane"],["eolo-camera-2.webp","Camera matrimoniale"],["eolo-camera-3.webp","Camera con due letti singoli"]],
   cin:"IT081011C2RSEIN515",cir:"19081011C214040"};
 const IC={
   ac:'<svg viewBox="0 0 24 24" fill="none" stroke="#1F6FD1" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>',
@@ -5388,18 +5400,26 @@ const IC={
   park:'<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1F6FD1"/><path d="M9 18V6h4.2a3.4 3.4 0 0 1 0 6.8H9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
   sea:'<svg viewBox="0 0 24 24" fill="none" stroke="#1F9BD1" stroke-width="2" stroke-linecap="round"><path d="M2 9c2.5-3 4.5-3 7 0s4.5 3 7 0 4-2.5 6-1M2 15c2.5-3 4.5-3 7 0s4.5 3 7 0 4-2.5 6-1"/></svg>',
   bed:'<svg viewBox="0 0 24 24" fill="none" stroke="#7A4BC9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>',
-  wa:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4z"/><path fill="#fff" d="M8.7 7.6c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6.3.5 1 1.5 2.2 2.1.4.2.6.2.8 0l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.4 1.6-1.4 2-.9.4-2 .3-3.4-.4a9.6 9.6 0 0 1-4-3.9c-.7-1.2-.9-2.4-.1-3.4z"/></svg>'};
+  wa:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#fff"/><path fill="#25D366" d="M16.03 5.3a10.6 10.6 0 0 0-9.1 16.04L5.4 26.7l5.5-1.45a10.6 10.6 0 1 0 5.13-19.95zm0 1.9a8.7 8.7 0 1 1-4.5 16.15l-.35-.2-3.2.85.86-3.12-.22-.36A8.7 8.7 0 0 1 16.03 7.2z"/><path fill="#25D366" d="M12.3 10.9c.2-.45.45-.46.7-.47h.55c.2 0 .45.03.65.55l.9 2.2c.1.25.05.45-.1.65l-.55.65c-.15.18-.28.33-.1.65.45.8 1.2 1.7 2.5 2.35.45.22.7.2.95-.05l.9-1.05c.2-.25.45-.2.7-.1l2 1c.3.15.45.25.45.5 0 .6-.45 1.85-1.65 2.3-1 .4-2.25.3-3.9-.5a11.3 11.3 0 0 1-4.65-4.5c-.8-1.4-1.05-2.8-.1-3.95z"/></svg>'};
 const FEAT=[["bed","5 stanze, 3 sul retro per la tranquillità"],["ac","Aria condizionata in ogni stanza"],["cook","Angolo cottura"],["play","Giardino con area giochi"],["park","Parcheggio privato, compreso nel prezzo"],["sea","A circa 500 metri dal mare"]];
-const SKY=()=>`<div class="hero"><span class="tag">Sponsor principale</span><div class="hl"><b>Il tuo mare<br>in Sicilia</b><small>Casa vacanze a Marsala</small></div><div class="sun"></div>
-  <svg class="wv a" viewBox="0 0 800 78" preserveAspectRatio="none"><path d="M0 34Q50 8 100 34T200 34T300 34T400 34T500 34T600 34T700 34T800 34V78H0z" fill="#3E9FE6"/></svg>
-  <svg class="wv b" viewBox="0 0 800 78" preserveAspectRatio="none"><path d="M0 48Q50 26 100 48T200 48T300 48T400 48T500 48T600 48T700 48T800 48V78H0z" fill="#1F6FD1"/></svg></div>
+const HERO=()=>`<div class="hero ph" data-ph><span class="tag" style="z-index:2">Sponsor principale</span>${SPON.photos.map((f,i)=>`<img class="s${i?"":" on"}" src="${BASE+f[0]}" alt="${f[1]}" ${i?'loading="lazy"':""}>`).join("")}
+  <div class="cap" id="phc">${SPON.photos[0][1]}</div><div class="dts">${SPON.photos.map((f,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div></div>
   <img class="lg" src="${SPON.logo}" alt="Logo di ${SPON.name}">`;
-const POSTER=()=>`<div class="pst">${SKY()}<div class="bd"><h2>${SPON.name}</h2>
+let phT=0;
+function phStart(root,ms){
+  const h=root.querySelector("[data-ph]");if(!h)return;clearInterval(phT);
+  const im=[...h.querySelectorAll("img.s")],dt=[...h.querySelectorAll(".dts i")],cp=h.querySelector(".cap");let k=0;
+  const go=n=>{im[k].classList.remove("on");dt[k].classList.remove("on");k=(n+im.length)%im.length;im[k].classList.add("on");dt[k].classList.add("on");if(cp)cp.textContent=SPON.photos[k][1]};
+  h.onclick=()=>{go(k+1);clearInterval(phT);phT=setInterval(tk,ms||3600)};
+  const tk=()=>{if(!document.body.contains(h)){clearInterval(phT);phT=0;return}go(k+1)};
+  phT=setInterval(tk,ms||3600);
+}
+const POSTER=()=>`<div class="pst">${HERO()}<div class="bd"><h2>${SPON.name}</h2>
   <div class="note" style="margin:0">Casa vacanze · a 500 metri dal mare</div>
   <div class="ft">${FEAT.map(f=>`<div>${IC[f[0]]}<span>${f[1]}</span></div>`).join("")}</div></div></div>`;
 const SPON_ON=()=>{try{return /valenti/i.test(SINGLE.name)}catch(e){return false}};
 const adLog=k=>{if(online())T(sb().rpc("qad_log",{p_kind:k,p_ad:SPON.id}),4000).catch(()=>{})};
-const SPB=()=>SPON_ON()?`<button class="spn" data-a="spon"><img src="${SPON.logo}" alt="Logo di ${SPON.name}"><div><em>Sponsor principale</em><b>${SPON.name}</b><small>${SPON.tag}. Tocca per info.</small></div></button>`:"";
+const SPB=()=>SPON_ON()?`<button class="spn" data-a="spon"><img src="${SPON.logo}" alt="Logo di ${SPON.name}"><div><em>Sponsor principale</em><b>${SPON.name}</b><small>${SPON.tag}. Tocca per info.</small></div><img class="pt" src="${BASE+SPON.photos[Math.floor(Math.random()*SPON.photos.length)][0]}" alt="" loading="lazy"></button>`:"";
 function spBanner(b){
   const el=b.querySelector('[data-a="spon"]');if(!el)return;
   el.onclick=()=>{adLog("open");sponsor(home)};
@@ -5410,14 +5430,18 @@ function sponsor(back){
   const wa="https://wa.me/"+waOf(SPON.phone)+"?text="+encodeURIComponent("Buongiorno, vi scrivo dall'app dei quiz dell'Autoscuola Valenti. Vorrei informazioni su Le Stanze di Eolo.");
   open("Sponsor",`${POSTER()}
     <p class="note" style="text-align:center;margin:12px 0 0"><b>Prenotazioni aperte</b> · soggiorni da marzo</p>
+    <div class="gal">${SPON.photos.map((f,i)=>`<button data-g="${i}" aria-label="${f[1]}"><img src="${BASE+f[0]}" alt="${f[1]}" loading="lazy"></button>`).join("")}</div>
     <a class="wab" data-k="wa" target="_blank" rel="noopener" href="${wa}">${IC.wa}Prenota su WhatsApp</a>
     <a class="bt" data-k="call" href="tel:+39${SPON.phone}">Chiama ${SPON.phoneTxt}</a>
     <a class="bt g" data-k="mail" href="mailto:${SPON.mail}">Scrivi una e-mail</a>
     ${SPON.social.map(s=>`<a class="bt g" data-k="site" target="_blank" rel="noopener" href="${s.u}">${esc(s.n)}</a>`).join("")}
-    <p class="note" style="font-size:11px">Pubblicità. Grafica illustrativa, non è una foto della struttura. CIN ${SPON.cin} · CIR ${SPON.cir}. Le Stanze di Eolo è la casa vacanze della famiglia dell'autoscuola.</p>
+    <p class="note" style="font-size:11px">Pubblicità. CIN ${SPON.cin} · CIR ${SPON.cir}. Le Stanze di Eolo è la casa vacanze della famiglia dell'autoscuola.</p>
     <button class="bt g" id="bk">Indietro</button>`,b=>{
-    b.querySelector("#bk").onclick=()=>back();
+    b.querySelector("#bk").onclick=()=>{clearInterval(phT);phT=0;back()};
     b.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("click",()=>adLog(el.dataset.k)));
+    phStart(b);
+    b.querySelectorAll("[data-g]").forEach(el=>el.onclick=()=>{const f=SPON.photos[+el.dataset.g],d=document.createElement("div");d.className="lbx";
+      d.innerHTML=`<img src="${BASE+f[0]}" alt="${f[1]}"><p>${f[1]}</p>`;d.onclick=()=>d.remove();(ov||document.body).appendChild(d)});
   });
 }
 /* pubblicità da 15 secondi: ogni tanto, tra una scheda e l'altra. Mai nelle sfide, mai a metà scheda. */
@@ -5429,12 +5453,12 @@ function adBreak(fn){
   if(!SPON_ON()||a.n<3||a.c>=3||Date.now()-(a.t||0)<8*60e3){memW(m);return fn()}
   a.n=0;a.t=Date.now();a.c++;memW(m);adLog("break");
   let s=15;
-  open("Sponsor",`<div class="pst">${SKY()}<div class="bd"><h2>${SPON.name}</h2><div class="fl" id="fl">${FEAT[0][1]}</div></div></div>
+  open("Sponsor",`<div class="pst">${HERO()}<div class="bd"><h2>${SPON.name}</h2><div class="fl" id="fl">${FEAT[0][1]}</div></div></div>
     <div class="bar" style="margin-top:22px"><i id="ab" style="width:0"></i></div>
     <button class="bt g" id="mo">Scopri di più</button><button class="bt" id="cn" disabled>Continua tra 15 s</button><button class="bt g" id="sk" style="display:none">Salta</button>
     <p class="note" style="text-align:center">Pubblicità. Succede ogni tanto, non a ogni scheda.</p>`,b=>{
-    clearInterval(adT);const go_=why=>{clearInterval(adT);adT=0;if(why)adLog(why);fn()};
-    b.querySelector("#mo").onclick=()=>{clearInterval(adT);adT=0;adLog("open");sponsor(fn)};
+    clearInterval(adT);phStart(b,2800);const go_=why=>{clearInterval(adT);adT=0;clearInterval(phT);phT=0;if(why)adLog(why);fn()};
+    b.querySelector("#mo").onclick=()=>{clearInterval(adT);adT=0;clearInterval(phT);phT=0;adLog("open");sponsor(fn)};
     b.querySelector("#cn").onclick=()=>go_();
     b.querySelector("#sk").onclick=()=>go_("skip");
     adT=setInterval(()=>{
@@ -5611,8 +5635,8 @@ window.dd14=quiz;
 /* ---------- per argomento / errori ---------- */
 function topics(){
   const n={};Q.d.forEach(r=>n[r[0]]=(n[r[0]]||0)+1);
-  open("Per argomento",Q.c.map((c,i)=>`<button class="glass card c14" data-c="${i}"><b>${c}</b><small>${n[i]} domande · 20 nuove ogni volta</small></button>`).join("")+`<button class="bt g" id="bk">Indietro</button>`,b=>{
-    b.querySelector("#bk").onclick=home;b.querySelectorAll("[data-c]").forEach(el=>el.onclick=()=>startTopic(+el.dataset.c));
+  open("Per argomento",Q.c.map((c,i)=>`<button class="glass card c14" data-c="${i}"><b>${c}</b><small>${n[i]} domande · 20 nuove ogni volta</small></button>`).join("")+SPB()+`<button class="bt g" id="bk">Indietro</button>`,b=>{
+    b.querySelector("#bk").onclick=home;b.querySelectorAll("[data-c]").forEach(el=>el.onclick=()=>startTopic(+el.dataset.c));spBanner(b);
   });
 }
 function errs(){
