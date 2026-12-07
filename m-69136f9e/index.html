@@ -5165,7 +5165,7 @@ const demoSB=(()=>{
     if(n==="qp_bonus_check"){const x=d.bonus[a.p_code];return ok(x?Object.assign({code:a.p_code,proof:[{at:x.at,secs:300,errors:0},{at:x.at,secs:410,errors:0}]},x):null)}
     if(n==="qp_bonus_redeem"){const x=d.bonus[a.p_code];if(!x||x.redeemed)return ok(false);x.redeemed=new Date().toISOString();sv(d);return ok(true)}
     if(n==="qp_staff_stats"){const ex=[["Sara","Pellegrino","Sara_P",3.2,2,5,120],["Luca","Vitale","Luca.V",1.8,0,9,380]];
-      return ok({school:{students:3,sharing:2,active7:2,schede7:14,exams:8,avg_err:2.4,pass_pct:75},list:ex.map((x,i)=>({id:"d"+i,first:x[0],last:x[1],nick:x[2],xp:x[6],streak:i+1,schede:x[5],s7:x[5]-2,at:new Date().toISOString(),ex:4,avg:x[3],best:x[4],pass:3}))})}
+      return ok({school:{students:2,sharing:2,active7:2,schede7:14,exams:8,avg_err:2.4,pass_pct:75},list:ex.map((x,i)=>({id:"d"+i,first:x[0],last:x[1],nick:x[2],xp:x[6],streak:i+1,schede:x[5],s7:x[5]-2,at:new Date().toISOString(),ex:4,avg:x[3],best:x[4],pass:3}))})}
     if(n==="qfeed_send"){d.feed=d.feed||[];d.feed.unshift({id:d.feed.length+1,kind:a.p_kind,body:a.p_body,ctx:a.p_ctx,nick:d.pf?d.pf.nick:null,name:null,at:new Date().toISOString(),done:false});sv(d);return ok(null)}
     if(n==="qfeed_list")return ok((d.feed||[]).filter(x=>a.p_filter==="all"||!x.done));
     if(n==="qfeed_done"){const x=(d.feed||[]).find(y=>y.id===a.p_id);if(x){x.done=!!a.p_done;sv(d)}return ok(null)}
@@ -5283,6 +5283,26 @@ html[data-theme=dark] #d14{background:#0F1114}
 #d14 .lvb{display:flex;gap:10px;align-items:center}#d14 .lvb .lv{flex:none;width:44px;height:44px;border-radius:50%;background:#FFC800;color:#12294F;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
 #d14 .xpn{font-size:34px;font-weight:900;color:#B8860B}
 #d14 .sec{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:20px 2px 0}
+#d14 .pst{border-radius:22px;overflow:hidden;background:var(--card,rgba(127,127,127,.08));border:1px solid rgba(127,127,127,.2)}
+#d14 .pst .hero{position:relative;height:196px;background:linear-gradient(180deg,#1F6FD1 0%,#52B6F2 42%,#FFD98A 72%,#FF9F57 100%);overflow:hidden}
+#d14 .pst .sun{position:absolute;left:50%;top:126px;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:radial-gradient(circle,#FFF6C9 0%,#FFD25A 55%,rgba(255,170,60,0) 72%)}
+#d14 .pst .wv{position:absolute;left:0;bottom:0;width:200%;height:78px}
+#d14 .pst .wv.a{animation:pw 9s linear infinite}#d14 .pst .wv.b{animation:pw 6s linear infinite reverse;opacity:.9}
+@keyframes pw{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#d14 .pst .tag{position:absolute;left:12px;top:12px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#12294F;background:rgba(255,255,255,.86);padding:5px 9px;border-radius:12px}
+#d14 .pst .hl{position:absolute;left:0;right:0;top:44px;text-align:center;color:#fff;text-shadow:0 2px 10px rgba(0,40,100,.45)}
+#d14 .pst .hl b{display:block;font-size:27px;line-height:1.05;font-weight:900}#d14 .pst .hl small{display:block;margin-top:6px;font-size:13px;font-weight:800;opacity:1}
+#d14 .pst .lg{position:relative;width:92px;height:92px;border-radius:50%;margin:-46px auto 0;border:4px solid #fff;box-shadow:0 6px 18px rgba(0,30,80,.3);background:#000;display:block;z-index:2}
+#d14 .pst .bd{padding:10px 16px 16px;text-align:center}
+#d14 .pst h2{margin:6px 0 2px;font-size:22px}
+#d14 .pst .ft{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px;text-align:left}
+#d14 .pst .ft div{display:flex;gap:9px;align-items:center;background:rgba(127,127,127,.1);border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:700;line-height:1.2}
+#d14 .pst .ft svg{width:22px;height:22px;flex:none}
+#d14 .pst .fl{margin:6px 0 0;font-size:14px;font-weight:800;min-height:20px;color:#1F6FD1}
+#d14 .pst .sm{font-size:10.5px;line-height:1.4;color:var(--muted);margin:10px 0 0}
+#d14 .wab{display:flex;gap:10px;align-items:center;justify-content:center;background:#25D366;color:#fff!important;text-decoration:none;font-weight:800;border-radius:16px;padding:14px;margin-top:12px;font-size:16px}
+#d14 .wab svg{width:24px;height:24px}
+@media (prefers-reduced-motion:reduce){#d14 .pst .wv{animation:none}}
 #d14 .spn{display:flex;gap:12px;align-items:center;margin-top:16px;padding:10px 12px;border-radius:16px;background:rgba(127,127,127,.1);border:1px solid rgba(127,127,127,.2);cursor:pointer;width:100%;font:inherit;color:var(--ink);text-align:left;box-sizing:border-box}
 #d14 .spn img{width:46px;height:46px;border-radius:50%;flex:none}#d14 .spn b{display:block;font-size:14.5px}#d14 .spn small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.3}
 #d14 .spn em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
@@ -5359,10 +5379,27 @@ const LVN=["Pedone","Monopattino","Bici","Motorino","Scooter","Auto","Rally","Pi
 const lvOf=x=>{let n=0;LVT.forEach((t,k)=>{if(x>=t)n=k});const nx=n+1<LVT.length?LVT[n+1]:null;return{n:n+1,name:LVN[n],nx,pct:nx==null?100:Math.round((x-LVT[n])/(nx-LVT[n])*100)}};
 const SPON={id:"eolo",name:"Le Stanze di Eolo",tag:"Casa vacanze a Marsala, a 500 metri dal mare",logo:BASE+"eolo.webp",phone:"3522771353",phoneTxt:"352 277 1353",mail:"lestanzedieolo@gmail.com",
   social:[] /* quando ci sono: [{n:"Instagram",u:"https://..."}] */,
-  pts:["5 stanze con aria condizionata e angolo cottura","Giardino con area giochi per i bambini","Parcheggio privato dentro la struttura, compreso nel prezzo","A circa 500 metri dal mare"]};
+  pts:["5 stanze con aria condizionata e angolo cottura","Giardino con area giochi per i bambini","Parcheggio privato dentro la struttura, compreso nel prezzo","A circa 500 metri dal mare"],
+  cin:"IT081011C2RSEIN515",cir:"19081011C214040"};
+const IC={
+  ac:'<svg viewBox="0 0 24 24" fill="none" stroke="#1F6FD1" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>',
+  cook:'<svg viewBox="0 0 24 24" fill="none" stroke="#E8741A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 5c0-1.5 1.5-1.5 1.5-3M14 5c0-1.5 1.5-1.5 1.5-3"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="none" stroke="#2E9E5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M8 21h8"/></svg>',
+  park:'<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1F6FD1"/><path d="M9 18V6h4.2a3.4 3.4 0 0 1 0 6.8H9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  sea:'<svg viewBox="0 0 24 24" fill="none" stroke="#1F9BD1" stroke-width="2" stroke-linecap="round"><path d="M2 9c2.5-3 4.5-3 7 0s4.5 3 7 0 4-2.5 6-1M2 15c2.5-3 4.5-3 7 0s4.5 3 7 0 4-2.5 6-1"/></svg>',
+  bed:'<svg viewBox="0 0 24 24" fill="none" stroke="#7A4BC9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>',
+  wa:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4z"/><path fill="#fff" d="M8.7 7.6c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6.3.5 1 1.5 2.2 2.1.4.2.6.2.8 0l.8-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.4 1.6-1.4 2-.9.4-2 .3-3.4-.4a9.6 9.6 0 0 1-4-3.9c-.7-1.2-.9-2.4-.1-3.4z"/></svg>'};
+const FEAT=[["bed","5 stanze, 3 sul retro per la tranquillità"],["ac","Aria condizionata in ogni stanza"],["cook","Angolo cottura"],["play","Giardino con area giochi"],["park","Parcheggio privato, compreso nel prezzo"],["sea","A circa 500 metri dal mare"]];
+const SKY=()=>`<div class="hero"><span class="tag">Sponsor principale</span><div class="hl"><b>Il tuo mare<br>in Sicilia</b><small>Casa vacanze a Marsala</small></div><div class="sun"></div>
+  <svg class="wv a" viewBox="0 0 800 78" preserveAspectRatio="none"><path d="M0 34Q50 8 100 34T200 34T300 34T400 34T500 34T600 34T700 34T800 34V78H0z" fill="#3E9FE6"/></svg>
+  <svg class="wv b" viewBox="0 0 800 78" preserveAspectRatio="none"><path d="M0 48Q50 26 100 48T200 48T300 48T400 48T500 48T600 48T700 48T800 48V78H0z" fill="#1F6FD1"/></svg></div>
+  <img class="lg" src="${SPON.logo}" alt="Logo di ${SPON.name}">`;
+const POSTER=()=>`<div class="pst">${SKY()}<div class="bd"><h2>${SPON.name}</h2>
+  <div class="note" style="margin:0">Casa vacanze · a 500 metri dal mare</div>
+  <div class="ft">${FEAT.map(f=>`<div>${IC[f[0]]}<span>${f[1]}</span></div>`).join("")}</div></div></div>`;
 const SPON_ON=()=>{try{return /valenti/i.test(SINGLE.name)}catch(e){return false}};
 const adLog=k=>{if(online())T(sb().rpc("qad_log",{p_kind:k,p_ad:SPON.id}),4000).catch(()=>{})};
-const SPB=()=>SPON_ON()?`<button class="spn" data-a="spon"><img src="${SPON.logo}" alt="Logo di ${SPON.name}"><div><em>Sponsor</em><b>${SPON.name}</b><small>${SPON.tag}. Tocca per info.</small></div></button>`:"";
+const SPB=()=>SPON_ON()?`<button class="spn" data-a="spon"><img src="${SPON.logo}" alt="Logo di ${SPON.name}"><div><em>Sponsor principale</em><b>${SPON.name}</b><small>${SPON.tag}. Tocca per info.</small></div></button>`:"";
 function spBanner(b){
   const el=b.querySelector('[data-a="spon"]');if(!el)return;
   el.onclick=()=>{adLog("open");sponsor(home)};
@@ -5371,13 +5408,13 @@ function spBanner(b){
 }
 function sponsor(back){
   const wa="https://wa.me/"+waOf(SPON.phone)+"?text="+encodeURIComponent("Buongiorno, vi scrivo dall'app dei quiz dell'Autoscuola Valenti. Vorrei informazioni su Le Stanze di Eolo.");
-  open("Sponsor",`<div class="adb" style="padding-top:6px"><em style="font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)">Sponsor</em><img src="${SPON.logo}" alt="Logo di ${SPON.name}" style="margin-top:10px"><h2>${SPON.name}</h2><p class="note" style="margin:0">${SPON.tag}</p></div>
-    <div class="glass card c14"><ul class="rt">${SPON.pts.map(t=>`<li>${t}</li>`).join("")}</ul></div>
+  open("Sponsor",`${POSTER()}
+    <p class="note" style="text-align:center;margin:12px 0 0"><b>Prenotazioni aperte</b> · soggiorni da marzo</p>
+    <a class="wab" data-k="wa" target="_blank" rel="noopener" href="${wa}">${IC.wa}Prenota su WhatsApp</a>
     <a class="bt" data-k="call" href="tel:+39${SPON.phone}">Chiama ${SPON.phoneTxt}</a>
-    <a class="bt g" data-k="wa" target="_blank" rel="noopener" href="${wa}">Scrivi su WhatsApp</a>
     <a class="bt g" data-k="mail" href="mailto:${SPON.mail}">Scrivi una e-mail</a>
     ${SPON.social.map(s=>`<a class="bt g" data-k="site" target="_blank" rel="noopener" href="${s.u}">${esc(s.n)}</a>`).join("")}
-    <p class="note">Contenuto pubblicitario. Le Stanze di Eolo è la casa vacanze della famiglia dell'autoscuola.</p>
+    <p class="note" style="font-size:11px">Pubblicità. Grafica illustrativa, non è una foto della struttura. CIN ${SPON.cin} · CIR ${SPON.cir}. Le Stanze di Eolo è la casa vacanze della famiglia dell'autoscuola.</p>
     <button class="bt g" id="bk">Indietro</button>`,b=>{
     b.querySelector("#bk").onclick=()=>back();
     b.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("click",()=>adLog(el.dataset.k)));
@@ -5392,7 +5429,7 @@ function adBreak(fn){
   if(!SPON_ON()||a.n<3||a.c>=3||Date.now()-(a.t||0)<8*60e3){memW(m);return fn()}
   a.n=0;a.t=Date.now();a.c++;memW(m);adLog("break");
   let s=15;
-  open("Sponsor",`<div class="adb"><em style="font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)">Sponsor</em><img src="${SPON.logo}" alt="Logo di ${SPON.name}" style="margin-top:10px"><h2>${SPON.name}</h2><p class="note" style="margin:0">${SPON.tag}</p></div>
+  open("Sponsor",`<div class="pst">${SKY()}<div class="bd"><h2>${SPON.name}</h2><div class="fl" id="fl">${FEAT[0][1]}</div></div></div>
     <div class="bar" style="margin-top:22px"><i id="ab" style="width:0"></i></div>
     <button class="bt g" id="mo">Scopri di più</button><button class="bt" id="cn" disabled>Continua tra 15 s</button><button class="bt g" id="sk" style="display:none">Salta</button>
     <p class="note" style="text-align:center">Pubblicità. Succede ogni tanto, non a ogni scheda.</p>`,b=>{
@@ -5402,7 +5439,7 @@ function adBreak(fn){
     b.querySelector("#sk").onclick=()=>go_("skip");
     adT=setInterval(()=>{
       const cn=document.getElementById("cn");if(!cn){clearInterval(adT);adT=0;return}
-      s--;const bar=document.getElementById("ab");if(bar)bar.style.width=((15-s)/15*100)+"%";
+      s--;const bar=document.getElementById("ab");if(bar)bar.style.width=((15-s)/15*100)+"%";const fl=document.getElementById("fl");if(fl)fl.textContent=FEAT[Math.min(FEAT.length-1,Math.floor((15-s)/2.5))][1];
       if(s<=0){cn.disabled=false;cn.textContent="Continua";clearInterval(adT);adT=0;const sk=document.getElementById("sk");if(sk)sk.style.display="none"}
       else{cn.textContent="Continua tra "+s+" s";if(s<=9){const sk=document.getElementById("sk");if(sk)sk.style.display="block"}}
     },1000);
@@ -5466,15 +5503,108 @@ function home(){
     <div class="sec">Altro</div>
     <div class="g2" style="margin-top:8px"><button class="glass card c14" data-a="scuola"><b>${esc(SINGLE.name)}</b><small>Telefono, WhatsApp, sito</small></button>
     <button class="glass card c14" data-a="fb"><b>Il tuo parere</b><small>Idee o problemi: arrivano a me</small></button></div>
+    <button class="glass card c14" data-a="pat" style="margin-top:10px"><b>🪪 La tua patente, in 3D</b><small>Mettici nome e foto e girala: vedi come starà</small></button>
     ${SPB()}
     ${DEMO?`<p class="note"><b>Versione di prova.</b> Classifica, sfide e segreteria usano ragazzi di esempio: i dati restano solo su questo telefono.</p>`:""}<p class="note">Banca dati ministeriale ${Q.v} (${Q.d.length.toLocaleString("it-IT")} domande vero/falso, fonte ${lic().src}). Potrebbe non coincidere con quella in vigore oggi: per l'esame fidati della tua autoscuola.</p>`,b=>{
     b.querySelectorAll("[data-l]").forEach(el=>el.onclick=()=>{const m=mem();m.lic=LIC=el.dataset.l;memW(m);need(home)});
-    b.querySelectorAll("[data-a]").forEach(el=>{if(el.dataset.a!=="spon")el.onclick=()=>({exam:startExam,mine:startMine,topics,errs,chal:()=>sfide(),board:()=>board(),prof:()=>profilo(home),claim,codes,scuola,fb:()=>feedback(home),auto:()=>{const m=mem();m.auto=!m.auto;memW(m);if(m.auto)say("Audio acceso");home()}})[el.dataset.a]()});
+    b.querySelectorAll("[data-a]").forEach(el=>{if(el.dataset.a!=="spon")el.onclick=()=>({exam:startExam,mine:startMine,topics,errs,chal:()=>sfide(),board:()=>board(),prof:()=>profilo(home),claim,codes,scuola,fb:()=>feedback(home),pat:()=>patente(home),auto:()=>{const m=mem();m.auto=!m.auto;memW(m);if(m.auto)say("Audio acceso");home()}})[el.dataset.a]()});
     spBanner(b);
     /* punti aggiornati dal server (se arrivo da un altro telefono o dopo una sfida) */
     if(PF&&online()&&TK()&&!home._r){home._r=1;T(sb().rpc("qp_me",{p_tok:TK()}),5000).then(r=>{home._r=0;if(r&&r.data&&ov&&ov.querySelector('[data-a="prof"]')&&(r.data.xp!==PF.xp||r.data.week!==PF.week||r.data.streak!==PF.streak)){PF=r.data;home()}},()=>{home._r=0})}
   });
 }
+/* ---------- la tua patente (simulazione, da girare in 3D) ---------- */
+const LCK=NS+"lic",LCATS=["AM","A1","A2","A","B","BE","C","D"];
+const fdt=v=>{if(!v)return"";const d=new Date(v+"T12:00:00");return isNaN(d)?"":d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"numeric"}).replace(/\//g,".")};
+const lcExp=v=>{if(!v)return"";const d=new Date(v+"T12:00:00");if(isNaN(d))return"";d.setFullYear(d.getFullYear()+10);return d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"numeric"}).replace(/\//g,".")};
+const LCSS=`#d14 .lcs{perspective:1100px;container-type:inline-size;max-width:380px;margin:6px auto 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+#d14 .lcs .sh{position:absolute;left:8%;right:8%;bottom:-16px;height:18px;border-radius:50%;background:rgba(0,20,60,.28);filter:blur(10px)}
+#d14 .lc{position:relative;width:100%;aspect-ratio:1.586;transform-style:preserve-3d;will-change:transform}
+#d14 .lc .fc{position:absolute;inset:0;border-radius:4.2cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 2cqw 6cqw rgba(0,30,80,.25)}
+#d14 .lc .fr{background:linear-gradient(135deg,#E6F1FF 0%,#FFF5D2 55%,#D7E8FF 100%);color:#0E2347}
+#d14 .lc .fr:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 78% 120%,rgba(31,111,209,.10) 0 .5cqw,transparent .5cqw 1.6cqw);}
+#d14 .lc .bk{transform:rotateY(180deg);background:linear-gradient(150deg,#12294F,#1F4C94 70%,#2B6CC4);color:#fff}
+#d14 .lc .hd{position:absolute;left:0;right:0;top:0;height:11cqw;background:linear-gradient(90deg,#12294F,#1F6FD1);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 4cqw;font-size:3.4cqw;font-weight:800;letter-spacing:.08em}
+#d14 .lc .hd i{font-style:normal;font-size:3cqw;font-weight:700;color:#FFD25A;letter-spacing:.04em}
+#d14 .lc .ph{position:absolute;left:4cqw;top:14.5cqw;width:27cqw;height:35cqw;border-radius:1.6cqw;background:#cfdcef;border:.5cqw solid #fff;box-shadow:0 .6cqw 2cqw rgba(0,30,80,.25);overflow:hidden}
+#d14 .lc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+#d14 .lc .ph svg{width:100%;height:100%;display:block}
+#d14 .lc .fd{position:absolute;left:34.5cqw;right:4cqw;top:14cqw;font-size:3.1cqw;line-height:1.25}
+#d14 .lc .fd div{display:flex;gap:1.6cqw;margin-bottom:1.35cqw;align-items:baseline}
+#d14 .lc .fd em{font-style:normal;font-weight:800;color:#1F6FD1;width:4.6cqw;flex:none;font-size:2.8cqw}
+#d14 .lc .fd b{font-size:4.1cqw;letter-spacing:.02em;word-break:break-word}
+#d14 .lc .fd span{font-weight:700;word-break:break-word}
+#d14 .lc .sg{position:absolute;left:4cqw;bottom:6.5cqw;width:27cqw;font:italic 700 4cqw Georgia,serif;color:#12294F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:.3cqw solid rgba(18,41,79,.35);padding-top:.8cqw}
+#d14 .lc .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:rotate(-24deg);font-weight:900;font-size:13cqw;letter-spacing:.06em;color:rgba(220,40,40,.15);white-space:nowrap}
+#d14 .lc .bn{position:absolute;left:0;right:0;bottom:0;height:5.4cqw;background:#D83A3A;color:#fff;text-align:center;font-size:2.7cqw;font-weight:800;letter-spacing:.09em;line-height:5.4cqw}
+#d14 .lc .shn{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light}
+#d14 .lc .bk .t{position:absolute;left:5cqw;top:5cqw;font-size:3.2cqw;font-weight:800;letter-spacing:.08em;color:#FFD25A}
+#d14 .lc .cats{position:absolute;left:5cqw;right:5cqw;top:12cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.8cqw}
+#d14 .lc .cats span{text-align:center;padding:2.2cqw 0;border-radius:1.6cqw;border:.4cqw solid rgba(255,255,255,.35);font-weight:800;font-size:4.2cqw}
+#d14 .lc .cats span.on{background:#FFD25A;color:#12294F;border-color:#FFD25A}
+#d14 .lc .ft{position:absolute;left:5cqw;right:5cqw;bottom:8.5cqw;font-size:3.1cqw;line-height:1.35;opacity:.92}
+#d14 .lc .ft b{display:block;font-size:3.6cqw}
+#d14 .lcf label{display:block}#d14 .lcf .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#d14 .lcf input,#d14 .lcf select{width:100%;box-sizing:border-box}
+#d14 .lcp{display:flex;gap:8px;margin-top:10px}#d14 .lcp .bt{margin:0;flex:1}
+@media (prefers-reduced-motion:reduce){#d14 .lc{transition:none!important}}`;
+const LCST=document.createElement("style");LCST.textContent=LCSS;document.head.appendChild(LCST);
+const SIL=`<svg viewBox="0 0 60 80"><rect width="60" height="80" fill="#cfdcef"/><circle cx="30" cy="30" r="12" fill="#9db3d3"/><path d="M6 80c2-20 12-28 24-28s22 8 24 28z" fill="#9db3d3"/></svg>`;
+function lcFaces(L){
+  const nome=esc((L.nome||"").trim()||"NOME"),cogn=esc((L.cognome||"").trim()||"COGNOME"),nasc=fdt(L.nato),luogo=esc((L.luogo||"").trim()),cat=LCATS.includes(L.cat)?L.cat:"B";
+  const ril=fdt(L.ril),sca=lcExp(L.ril),lv=PF&&PF.xp!=null?lvOf(PF.xp):null;
+  const front=`<div class="hd"><span>PATENTE</span><i>SIMULAZIONE</i></div>
+    <div class="ph">${L.foto?`<img src="${L.foto}" alt="La tua foto">`:SIL}</div>
+    <div class="fd"><div><em>1.</em><b>${cogn.toUpperCase()}</b></div><div><em>2.</em><b>${nome.toUpperCase()}</b></div>
+      <div><em>3.</em><span>${nasc||"gg.mm.aaaa"}${luogo?" · "+luogo.toUpperCase():""}</span></div>
+      <div><em>4a</em><span>${ril||"da conquistare"}</span></div><div><em>4b</em><span>${sca||"—"}</span></div>
+      <div><em>9.</em><span>${cat}</span></div></div>
+    <div class="sg">${(L.nome||L.cognome)?nome+" "+cogn:"firma"}</div>
+    <div class="wm">SIMULAZIONE</div><div class="bn">FAC-SIMILE · NON È UN DOCUMENTO VALIDO</div><div class="shn" data-sh></div>`;
+  const back=`<div class="t">CATEGORIE</div><div class="cats">${LCATS.map(c=>`<span class="${c===cat?"on":""}">${c}</span>`).join("")}</div>
+    <div class="ft"><b>${esc(SINGLE.name)} · Marsala</b>${lv?`Livello ${lv.n}, ${lv.name} · ${PF.xp||0} punti<br>`:""}La prima patente è una conquista: questa è solo la prova.</div>
+    <div class="wm" style="color:rgba(255,255,255,.10)">SIMULAZIONE</div><div class="bn">FAC-SIMILE · NON È UN DOCUMENTO VALIDO</div><div class="shn" data-sh></div>`;
+  return [front,back];
+}
+function patente(bk){
+  const L=Object.assign({cat:(LCATS.includes(LIC)?LIC:"B")},LS(LCK)||{});
+  if(!L.nome&&PF&&PF.first)L.nome=PF.first;
+  const sv=()=>LW(LCK,L);
+  open("La tua patente",`<div class="lcs" id="ls"><div class="sh"></div><div class="lc" id="lc"><div class="fc fr"></div><div class="fc bk"></div></div></div>
+    <p class="note" style="text-align:center;margin-top:22px">Trascinala per girarla, tocca per voltarla. È una <b>simulazione</b> per vedere come starà: non è un documento e non vale niente.</p>
+    <div class="glass card c14 lcf"><b>I tuoi dati</b>
+      <div class="r2"><div><label>Nome</label><input id="ln1" maxlength="22" autocomplete="off" value="${esc(L.nome||"")}"></div><div><label>Cognome</label><input id="ln2" maxlength="22" autocomplete="off" value="${esc(L.cognome||"")}"></div></div>
+      <div class="r2"><div><label>Data di nascita</label><input id="ln3" type="date" value="${esc(L.nato||"")}"></div><div><label>Luogo di nascita</label><input id="ln4" maxlength="22" autocomplete="off" value="${esc(L.luogo||"")}"></div></div>
+      <div class="r2"><div><label>Categoria che prenderai</label><select id="ln5">${LCATS.map(c=>`<option ${c===L.cat?"selected":""}>${c}</option>`).join("")}</select></div><div><label>Quando la prenderai (se vuoi)</label><input id="ln6" type="date" value="${esc(L.ril||"")}"></div></div>
+      <div class="lcp"><label class="bt g" style="text-align:center;cursor:pointer">Scegli la foto<input id="lph" type="file" accept="image/*" style="display:none"></label>${L.foto?`<button class="bt g" id="lpx">Togli la foto</button>`:""}</div>
+      <p class="note" style="margin:10px 0 0">Foto e dati restano solo su questo telefono: non li mandiamo a nessuno, nemmeno all'autoscuola.</p></div>
+    <button class="bt g" id="lrs">Cancella i miei dati</button><button class="bt g" id="bk">Indietro</button>`,b=>{
+    const card=b.querySelector("#lc"),host=b.querySelector("#ls");let ry=-16,rx=0,drag=null,moved=0,t0=performance.now(),idle=true,snap=false;
+    const paint=()=>{const [f,k]=lcFaces(L);card.children[0].innerHTML=f;card.children[1].innerHTML=k;shine()};
+    const shine=()=>{const a=((ry%360)+360)%360,p=50+Math.sin(ry*Math.PI/180)*45;card.querySelectorAll("[data-sh]").forEach(e=>e.style.background=`linear-gradient(${105+rx*2}deg,transparent ${p-30}%,rgba(255,255,255,.75) ${p}%,rgba(120,200,255,.5) ${p+8}%,transparent ${p+30}%)`)};
+    const apply=()=>{card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;shine()};
+    paint();apply();
+    const tick=t=>{if(!document.body.contains(card))return;if(idle&&!drag){const s=(t-t0)/1000;ry=-16+Math.sin(s*.9)*16;rx=Math.sin(s*.7)*4;apply()}requestAnimationFrame(tick)};
+    if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(tick);
+    host.addEventListener("pointerdown",e=>{drag={x:e.clientX,ry0:ry};moved=0;idle=false;card.style.transition="none";try{host.setPointerCapture(e.pointerId)}catch(x){}});
+    host.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));ry=drag.ry0+dx*0.7;apply()});
+    const end=()=>{if(!drag)return;const tap=moved<6;drag=null;card.style.transition="transform .55s cubic-bezier(.2,.9,.3,1)";
+      const base=Math.round(ry/180)*180;ry=tap?(Math.round(ry/180)*180+180):base;rx=0;apply()};
+    host.addEventListener("pointerup",end);host.addEventListener("pointercancel",end);
+    const bind=(id,k)=>b.querySelector(id).oninput=e=>{L[k]=e.target.value;sv();paint()};
+    bind("#ln1","nome");bind("#ln2","cognome");bind("#ln3","nato");bind("#ln4","luogo");bind("#ln6","ril");
+    b.querySelector("#ln5").onchange=e=>{L.cat=e.target.value;sv();paint()};
+    b.querySelector("#lph").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+      if(f.size>12e6)return toast("Foto troppo grande: sceglierne una più piccola");
+      const r=new FileReader();r.onerror=()=>toast("Non riesco a leggere la foto");r.onload=()=>{const im=new Image();im.onerror=()=>toast("Questa foto non si apre");im.onload=()=>{
+        const W=240,H=320,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+        L.foto=c.toDataURL("image/jpeg",.82);sv();patente(bk)};im.src=r.result};r.readAsDataURL(f)};
+    const px=b.querySelector("#lpx");if(px)px.onclick=()=>{delete L.foto;sv();patente(bk)};
+    b.querySelector("#lrs").onclick=()=>{if(!confirm("Cancello nome, foto e dati della patente da questo telefono?"))return;LW(LCK,null);toast("Fatto");patente(bk)};
+    b.querySelector("#bk").onclick=bk;
+  });
+}
+
 const quiz=()=>start(home);
 window.dd14=quiz;
 
@@ -5694,8 +5824,9 @@ function profilo(back){
     <div class="seg" id="al"><button data-y="1">Sì</button><button data-y="0">No</button></div>
     <p class="note" id="alt">Se dici sì, la segreteria controlla e ti dà la spunta gialla in classifica. Chi dice sì senza esserlo viene respinto.</p>
     <div class="glass card c14"><b>Cosa vuoi far vedere</b>
-      <label class="tgl"><input type="checkbox" id="psh" checked><span><b style="font-size:14.5px">Voglio comparire in classifica</b><small>Si vede solo il soprannome. Se non ti interessa, toglila: i punti li tieni per te.</small></span></label>
-      <label class="tgl"><input type="checkbox" id="psc" checked><span><b style="font-size:14.5px">Se sono allievo, l'autoscuola vede i miei risultati</b><small>Quante schede fai e la tua media. Se la togli, non vede niente. Puoi cambiare tutto dal profilo quando vuoi.</small></span></label></div>
+      <label class="tgl"><input type="checkbox" id="psh" checked><span><b style="font-size:14.5px">Voglio comparire in classifica</b><small>Gli altri ragazzi vedono solo il soprannome. Se non ti interessa, toglila: i punti li tieni per te.</small></span></label>
+</div>
+    <p class="note">🏫 <b>L'autoscuola vede sempre</b> come ti alleni (schede, media degli errori, punti), anche se non compari in classifica: serve a seguire chi va bene e chi ha bisogno di una mano. Gli altri ragazzi vedono solo il soprannome, e solo se lasci la spunta.</p>
     <label class="chk"><input type="checkbox" id="ag"><span>Ho almeno 14 anni, oppure un genitore sa che uso l'app e ha letto qui sotto cosa salviamo.</span></label>
     ${INFO}
     <button class="bt" id="go">Crea il profilo</button><button class="bt g" id="rs">Ho già un codice personale</button><button class="bt g" id="bk">Indietro</button>`,b=>{
@@ -5709,7 +5840,7 @@ function profilo(back){
       if(alu===null)return toast("Dicci se sei allievo dell'autoscuola: sì o no");
       if(!b.querySelector("#ag").checked)return toast("Serve la spunta sull'età o sul permesso");
       const tk=newTK(),btn=b.querySelector("#go");btn.disabled=true;
-      T(sb().rpc("qp_register",{p_tok:tk,p_first:f,p_last:l,p_nick:n,p_claim:alu,p_show:b.querySelector("#psh").checked,p_share:b.querySelector("#psc").checked})).then(({data,error})=>{
+      T(sb().rpc("qp_register",{p_tok:tk,p_first:f,p_last:l,p_nick:n,p_claim:alu,p_show:b.querySelector("#psh").checked})).then(({data,error})=>{
         btn.disabled=false;if(error)return toast(errMsg(error));
         LW(NS+"tk",tk);const m=mem();m.nick=n;memW(m);
         pfLoad(()=>open("Profilo creato",`<div class="glass card c14 big"><b>Benvenuto, ${esc(n)}!</b><small>${data&&data.st==="pending"?"La segreteria controlla che sei allievo: appena conferma compare la spunta gialla.":data&&data.st==="ok"?"Sei già riconosciuto come allievo: spunta gialla attiva.":"Sei in classifica con la spunta grigia."}</small></div>
@@ -5729,8 +5860,9 @@ function profiloView(bk){
   const px=PF.xp||0,lv=lvOf(px);
   open("Il mio profilo",`<div class="glass card c14 big"><div class="lvb"><div class="lv">${lv.n}</div><div style="flex:1;min-width:0"><b style="display:flex;gap:7px;align-items:center">${esc(PF.nick)} ${CHK(PF.st==="ok")}</b><small>${lv.name} · ${px} punti${PF.streak>1?` · 🔥 ${PF.streak} giorni`:""}</small></div></div><small style="margin-top:8px">${stTxt(PF)}</small></div>
     <div class="glass card c14"><b>Privacy</b>
-      <label class="tgl"><input type="checkbox" id="tsh" ${PF.show!==false?"checked":""}><span><b style="font-size:14.5px">Compaio in classifica</b><small>Si vede solo il soprannome. Se lo spegni nessuno ti vede in classifica e nelle sfide a caso: i punti li tieni lo stesso, solo per te.</small></span></label>
-      <label class="tgl"><input type="checkbox" id="tsc" ${PF.share!==false?"checked":""}><span><b style="font-size:14.5px">L'autoscuola vede i miei risultati</b><small>La segreteria vede quante schede fai e la tua media, e puoi comparire nella media degli allievi. Se lo spegni non vede niente di tutto questo. Nome e cognome restano alla segreteria: servono a confermare che sei un allievo.</small></span></label></div>
+      <label class="tgl"><input type="checkbox" id="tsh" ${PF.show!==false?"checked":""}><span><b style="font-size:14.5px">Compaio in classifica</b><small>Si vede solo il soprannome. Se lo spegni gli altri ragazzi non ti vedono in classifica né nelle sfide a caso: i punti li tieni lo stesso.</small></span></label>
+</div>
+    <p class="note">🏫 L'autoscuola vede sempre come ti alleni (schede, media degli errori, punti), anche se non compari in classifica. Nome e cognome li vede solo la segreteria.</p>
     <div class="glass card c14"><b>Cambia soprannome</b><small>Una volta al giorno.</small><input id="nk" maxlength="16" value="${esc(PF.nick)}" autocomplete="off" autocapitalize="off"><button class="bt" id="cn">Salva</button></div>
     <div class="glass card c14"><b>Il mio codice personale</b><small>Serve per rientrare da un altro telefono. Non darlo a nessuno.</small><div class="code s" id="cdv">••••••••••••••••••••••••</div><button class="bt g" id="sh">Mostra il codice</button></div>
     ${INFO}
@@ -5738,10 +5870,10 @@ function profiloView(bk){
     b.querySelector("#bk").onclick=bk;
     b.querySelector("#sh").onclick=()=>{b.querySelector("#cdv").textContent=TK();b.querySelector("#sh").remove()};
     const setT=(id,key,val)=>b.querySelector(id).onchange=e=>{const on=e.target.checked;
-      T(sb().rpc("qp_settings",{p_tok:TK(),p_show:key==="show"?on:null,p_share:key==="share"?on:null})).then(({data,error})=>{
+      T(sb().rpc("qp_settings",{p_tok:TK(),p_show:on,p_share:null})).then(({data,error})=>{
         if(error){e.target.checked=!on;return toast(errMsg(error))}
         if(data){PF.show=data.show;PF.share=data.share}toast("Fatto")},x=>{e.target.checked=!on;toast(errMsg(x))})};
-    setT("#tsh","show");setT("#tsc","share");
+    setT("#tsh","show");
     b.querySelector("#cn").onclick=()=>{const n=b.querySelector("#nk").value.trim();if(n===PF.nick)return toast("È già il tuo soprannome");
       T(sb().rpc("qp_nick",{p_tok:TK(),p_nick:n})).then(({data,error})=>{if(error)return toast(errMsg(error));PF.nick=data;const m=mem();m.nick=data;memW(m);toast("Fatto");profiloView(bk)},e=>toast(errMsg(e)))};
     b.querySelector("#dl").onclick=()=>{if(!confirm("Cancello nome, cognome, soprannome e tutti i risultati dal server? Non si torna indietro."))return;
@@ -5919,17 +6051,15 @@ function medie(ord){
   open("Allievi e medie",`<div class="glass card c14"><b>Carico…</b></div>`);
   T(sb().rpc("qp_staff_stats"),9000).then(({data,error})=>{
     if(error||!data)return open("Allievi e medie",`<div class="glass card c14"><b>Errore</b><small>${esc(error?errMsg(error):"Nessun dato")}</small></div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=gestione);
-    const S=data.school||{},L=(data.list||[]).slice(),hid=Math.max(0,(S.students||0)-(S.sharing||0));
-    const cmp={act:(a,b)=>String(b.at||"").localeCompare(String(a.at||"")),nome:(a,b)=>(a.last+a.first).localeCompare(b.last+b.first,"it"),err:(a,b)=>(b.avg==null?-1:+b.avg)-(a.avg==null?-1:+a.avg)};
+    const S=data.school||{},L=(data.list||[]).slice();
+    const cmp={act:(a,b)=>String(b.at||"").localeCompare(String(a.at||"")),nome:(a,b)=>(a.last+a.first).localeCompare(b.last+b.first,"it"),err:(a,b)=>(b.avg==null?-1:+b.avg)-(a.avg==null?-1:+a.avg),xp:(a,b)=>(b.xp||0)-(a.xp||0)};
     L.sort(cmp[ord]||cmp.act);
     open("Allievi e medie",`
-      <div class="stt"><div><b>${S.students||0}</b><small>allievi confermati</small></div><div><b>${S.sharing||0}</b><small>condividono i risultati</small></div>
-        <div><b>${S.active7||0}</b><small>attivi negli ultimi 7 giorni</small></div><div><b>${S.schede7||0}</b><small>schede negli ultimi 7 giorni</small></div>
+      <div class="stt"><div><b>${S.students||0}</b><small>allievi confermati</small></div>        <div><b>${S.active7||0}</b><small>attivi negli ultimi 7 giorni</small></div><div><b>${S.schede7||0}</b><small>schede negli ultimi 7 giorni</small></div>
         <div><b>${S.avg_err==null?"–":String(S.avg_err).replace(".",",")}</b><small>errori medi in simulazione (su 30)</small></div><div><b>${S.pass_pct==null?"–":S.pass_pct+"%"}</b><small>simulazioni superate (max 3 errori su 30)</small></div></div>
-      ${hid?`<p class="note">${hid} ${hid===1?"allievo ha scelto":"allievi hanno scelto"} di non far vedere i risultati: non compaiono qui né nelle medie.</p>`:""}
-      <div class="seg"><button data-o="act" class="${ord==="act"?"on":""}">Più recenti</button><button data-o="nome" class="${ord==="nome"?"on":""}">Cognome</button><button data-o="err" class="${ord==="err"?"on":""}">Più errori</button></div>
-      <div class="glass card c14">${L.length?L.map(p=>`<div class="rw"><div class="m"><b>${esc(p.first)} ${esc(p.last)}</b><small style="color:var(--muted)">${esc(p.nick)} · livello ${lvOf(p.xp||0).n} · ${p.schede} ${p.schede===1?"scheda":"schede"}${p.s7?` (${p.s7} negli ultimi 7 giorni)`:""}${p.streak>1?` · 🔥 ${p.streak}`:""}</small>
-        <small style="color:var(--muted)">${p.ex?`${p.ex} ${p.ex===1?"simulazione":"simulazioni"} · media <b style="display:inline">${String(p.avg).replace(".",",")}</b> errori · migliore ${p.best}${p.pass?` · superate ${p.pass}`:""}`:"nessuna simulazione negli ultimi 60 giorni"}${p.at?` · ultima attività ${new Date(p.at).toLocaleDateString("it-IT")}`:""}</small></div></div>`).join(""):`<b>Ancora nessun dato</b><small>Compaiono gli allievi confermati che hanno lasciato la spunta “L'autoscuola vede i miei risultati”.</small>`}</div>
+      <div class="seg"><button data-o="act" class="${ord==="act"?"on":""}">Più recenti</button><button data-o="nome" class="${ord==="nome"?"on":""}">Cognome</button><button data-o="err" class="${ord==="err"?"on":""}">Più errori</button><button data-o="xp" class="${ord==="xp"?"on":""}">Punti</button></div>
+      <div class="glass card c14">${L.length?L.map((p,i)=>`<div class="rw"><div class="m"><b>${ord==="xp"?(i+1)+". ":""}${esc(p.first)} ${esc(p.last)}</b><small style="color:var(--muted)">${esc(p.nick)} · livello ${lvOf(p.xp||0).n} (${p.xp||0} punti) · ${p.schede} ${p.schede===1?"scheda":"schede"}${p.s7?` (${p.s7} negli ultimi 7 giorni)`:""}${p.streak>1?` · 🔥 ${p.streak}`:""}</small>
+        <small style="color:var(--muted)">${p.ex?`${p.ex} ${p.ex===1?"simulazione":"simulazioni"} · media <b style="display:inline">${String(p.avg).replace(".",",")}</b> errori · migliore ${p.best}${p.pass?` · superate ${p.pass}`:""}`:"nessuna simulazione negli ultimi 60 giorni"}${p.at?` · ultima attività ${new Date(p.at).toLocaleDateString("it-IT")}`:""}</small></div></div>`).join(""):`<b>Ancora nessun dato</b><small>Compaiono gli allievi che hai confermato dalla segreteria, anche chi ha tolto il nome dalla classifica dei ragazzi.</small>`}</div>
       <p class="note">Gli errori delle simulazioni sono riportati su 30 domande, anche per la CQC. I punti dei ragazzi li manda l'app di chi gioca: sono utili per capire chi si allena, non sono una prova d'esame.</p><button class="bt g" id="bk">Indietro</button>`,b=>{
       b.querySelector("#bk").onclick=gestione;b.querySelectorAll("[data-o]").forEach(el=>el.onclick=()=>medie(el.dataset.o));
     });
