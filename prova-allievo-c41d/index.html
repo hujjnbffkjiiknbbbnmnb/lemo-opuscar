@@ -3945,7 +3945,7 @@ st.textContent=`
 .jr-c span{display:block;font-size:14px;line-height:1.35;margin-top:3px;font-weight:600}
 .trk-wx{display:none;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;line-height:1.3;color:var(--ink)}
 .trk-wx.on{display:flex}.trk-wx svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#E39B00}
-.trk-wx.r svg{color:#4DB2E6}
+.trk-wx.r svg{color:#4DB2E6}.trk-wx{flex-wrap:wrap}.trk-wx .wxh{flex-basis:100%;color:#B3261E}
 .trk-n{margin-top:10px;font-size:13px;line-height:1.35;color:var(--muted);font-weight:600}
 .logc{margin-top:12px;padding:14px 16px;cursor:pointer}
 .logs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
@@ -4334,7 +4334,7 @@ document.addEventListener("click",e=>{
 });
 
 /* ---------- meteo della prossima guida ---------- */
-const WX_URL="https://api.open-meteo.com/v1/forecast?latitude=37.7505&longitude=12.481&hourly=temperature_2m,weathercode&timezone=Europe%2FRome&forecast_days=10";
+const WX_URL="https://api.open-meteo.com/v1/forecast?latitude=37.7505&longitude=12.481&hourly=temperature_2m,weathercode&daily=sunset&timezone=Europe%2FRome&forecast_days=10";
 const WXS={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',cloud:'<path d="M7 18a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 8.5 4.8 4.8 0 0 1 17 18z"/>',rain:'<path d="M7 14a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 4.5 4.8 4.8 0 0 1 17 14zM8 17l-1 3M12 17l-1 3M16 17l-1 3"/>'};
 function wxDesc(c){
   if(c===0)return["sun","Sereno",""];if(c<=2)return["sun","Poco nuvoloso",""];if(c===3)return["cloud","Nuvoloso",""];
@@ -4347,16 +4347,29 @@ function wxDesc(c){
 function wxGet(){
   const c=LS(NS+"wx");if(c&&Date.now()-c.t<36e5)return Promise.resolve(c.d);
   const ac=typeof AbortController!=="undefined"?new AbortController():null,tm=setTimeout(()=>ac&&ac.abort(),5000);
-  return fetch(WX_URL,ac?{signal:ac.signal}:{}).then(r=>r.json()).then(d=>{clearTimeout(tm);if(d&&d.hourly){LW(NS+"wx",{t:Date.now(),d:d.hourly});return d.hourly}return null}).catch(()=>c?c.d:null);
+  return fetch(WX_URL,ac?{signal:ac.signal}:{}).then(r=>r.json()).then(d=>{clearTimeout(tm);if(d&&d.hourly){const h=Object.assign({},d.hourly,{sun:d.daily||null});LW(NS+"wx",{t:Date.now(),d:h});return h}return null}).catch(()=>c?c.d:null);
+}
+/* festività nazionali italiane, calcolate qui (niente servizi esterni, funzionano anche offline) */
+function itHol(y){
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;
+  const pq=new Date(y,mo-1,da),lu=new Date(y,mo-1,da+1),K=t=>pad(t.getMonth()+1)+"-"+pad(t.getDate());
+  return {"01-01":"Capodanno","01-06":"Epifania",[K(pq)]:"Pasqua",[K(lu)]:"Lunedì dell'Angelo","04-25":"Festa della Liberazione","05-01":"Festa dei lavoratori","06-02":"Festa della Repubblica","08-15":"Ferragosto","11-01":"Ognissanti","12-08":"Immacolata","12-25":"Natale","12-26":"Santo Stefano"};
 }
 function wxShow(l){
   const el=document.querySelector('[data-wx="'+l.id+'"]');if(!el||el.dataset.done)return;
-  const s=startOf(l),key=s.getFullYear()+"-"+pad(s.getMonth()+1)+"-"+pad(s.getDate())+"T"+pad(s.getHours())+":00";
+  const s=startOf(l),day=s.getFullYear()+"-"+pad(s.getMonth()+1)+"-"+pad(s.getDate()),key=day+"T"+pad(s.getHours())+":00";
+  const hol=itHol(s.getFullYear())[day.slice(5)];
+  const holNote=()=>hol?'<span class="wxh"><b>Festivo</b> · '+esc(hol)+': conferma con la segreteria</span>':"";
   wxGet().then(h=>{
-    if(!h||!h.time)return;const i=h.time.indexOf(key);if(i<0)return;
-    const [ic,t,tip]=wxDesc(h.weathercode[i]),el2=document.querySelector('[data-wx="'+l.id+'"]');if(!el2)return;
+    const el2=document.querySelector('[data-wx="'+l.id+'"]');if(!el2)return;
+    const i=h&&h.time?h.time.indexOf(key):-1;
+    if(i<0){if(hol){el2.dataset.done="1";el2.classList.add("on");el2.innerHTML=holNote()}return}
+    const [ic,t,tip]=wxDesc(h.weathercode[i]);
+    let dark="";const di=h.sun&&h.sun.time?h.sun.time.indexOf(day):-1;
+    if(di>=0&&h.sun.sunset&&h.sun.sunset[di]){const ss=h.sun.sunset[di],hm=ss.slice(11,16),sd=new Date(ss);
+      if(!isNaN(sd)&&s.getTime()+(+l.dur||60)*6e4>sd.getTime())dark=" · buio dalle "+hm+": fari accesi"}
     el2.dataset.done="1";el2.classList.add("on");if(ic==="rain")el2.classList.add("r");
-    el2.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+WXS[ic]+'</svg><span><b>'+Math.round(h.temperature_2m[i])+'°</b> · '+t+(tip?" — "+tip:"")+'</span>';
+    el2.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+WXS[ic]+'</svg><span><b>'+Math.round(h.temperature_2m[i])+'°</b> · '+t+(tip?" — "+tip:"")+esc(dark)+'</span>'+holNote();
   });
 }
 
