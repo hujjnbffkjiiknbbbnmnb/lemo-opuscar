@@ -3883,7 +3883,7 @@ splash();render();
   if(document.body)go();else addEventListener("DOMContentLoaded",go);
 })();
 
-const DD_SINGLE={"name": "Autoscuola Valenti", "city": "Marsala", "phone": "3276943462", "lic": ["AM", "A", "B", "C", "D", "CQC"], "addr": "", "hours": "Lun\u2013Gio \u00b7 17:00\u201320:00", "lat": 37.7505107, "lng": 12.4810053, "pid": "ChIJO3KanTPCGxMRZImvGpVnUD0"};
+const DD_SINGLE={"name": "Autoscuola Valenti", "city": "Marsala", "phone": "3276943462", "lic": ["AM", "A", "B", "C", "D", "CQC"], "addr": "", "hours": "Lun\u2013Gio \u00b7 17:00\u201320:00", "lat": 37.7505107, "lng": 12.4810053, "pid": "ChIJO3KanTPCGxMRZImvGpVnUD0", "site": "https://valenti-road-starts.preview.emergentagent.com/"};
 /* ================= V10: EDIZIONE AUTOSCUOLA VALENTI =================
    Una sola scuola. Chi entra vede solo lei: pagina della scuola, WhatsApp alla segreteria,
    risposte della scuola, offerte. Tutto il resto (guide, chat, stato patente, amici) resta com'è.
@@ -5120,6 +5120,7 @@ const demoSB=(()=>{
     staff:[{id:"d1",first:"Marco",last:"Esposito",nick:"Marco88",st:"pending",banned:false,strikes:0,reports:0},{id:"d2",first:"Sara",last:"Pellegrino",nick:"Sara_P",st:"ok",banned:false,strikes:0,reports:0},{id:"d3",first:"Luca",last:"Vitale",nick:"Luca.V",st:"ok",banned:false,strikes:0,reports:1},{id:"d4",first:"Davide",last:"Greco",nick:"MotoKing",st:"none",banned:false,strikes:2,reports:2}],
     rows:[{id:"r1",name:"Anna Bianchi",phone:"333 1112222",expires:day(9),done:false},{id:"r2",name:"Paolo Neri",phone:"",expires:day(-3),done:false},{id:"r3",name:"Lucia Verdi",phone:"3394445555",expires:day(75),done:false}]});
   const ld=()=>LS(K)||seed(),sv=d=>LW(K,d),ok=d=>Promise.resolve({data:d===undefined?null:d,error:null}),ko=m=>Promise.resolve({data:null,error:{message:m}});
+  const streakOf=days=>{let c=0,dt=new Date(),k=iso(dt);if(!days.includes(k)){dt.setDate(dt.getDate()-1);k=iso(dt)}while(days.includes(k)){c++;dt.setDate(dt.getDate()-1);k=iso(dt)}return c};
   const pts=()=>{const m=mem(),lim=Date.now()-7*864e5;return m.ex.filter(x=>x.t>lim&&x.s>=120).reduce((a,x)=>a+30-Math.min(30,Math.round(x.e*30/(x.n||30))),0)};
   const chain=tbl=>{const q={op:"select",f:[],args:null};
     const b={select(c,o){if(q.op==="select")q.args=[c,o];return b},eq(c,v){q.f.push(r=>r[c]===v);return b},lte(c,v){q.f.push(r=>r[c]<=v);return b},order(){return b},
@@ -5131,18 +5132,26 @@ const demoSB=(()=>{
         else if(q.op==="delete"){d.rows=all.filter(r=>!hit(r));sv(d)}
         return Promise.resolve(out).then(res,rej)}};return b};
   return{from:chain,rpc:(n,a)=>{const d=ld();
-    if(n==="qp_me")return ok(d.pf&&a.p_tok===d.tk?{nick:d.pf.nick,st:d.pf.st,first:d.pf.first,banned:false}:null);
+    if(n==="qp_me")return ok(d.pf&&a.p_tok===d.tk?{nick:d.pf.nick,st:d.pf.st,first:d.pf.first,banned:false,show:d.pf.show!==false,share:d.pf.share!==false,xp:d.pf.xp||0,streak:streakOf(d.pf.days||[]),week:d.pf.week||0}:null);
+    if(n==="qp_settings"){if(!d.pf)return ko("prima crea il profilo");if(a.p_show!=null)d.pf.show=!!a.p_show;if(a.p_share!=null)d.pf.share=!!a.p_share;sv(d);return ok({show:d.pf.show!==false,share:d.pf.share!==false})}
+    if(n==="qp_xp_log"){if(!d.pf)return ko("non autorizzato");const nn=Math.max(1,Math.min(70,a.p_n||1)),e=Math.max(0,Math.min(a.p_errors||0,nn)),s_=Math.max(0,a.p_secs||0);
+      if(s_<nn*2)return ok({xp:0,fast:true,total:d.pf.xp||0,streak:streakOf(d.pf.days||[])});
+      const lim=a.p_lic==="CM"||a.p_lic==="CP"?7:3,base=nn-e,bonus=a.p_kind==="exam"&&e<=lim?(e===0&&s_>=240?25:10):0,t=iso(new Date());d.pf.days=d.pf.days||[];const first_=d.pf.days.includes(t)?0:5;
+      if(!d.pf.days.includes(t))d.pf.days.push(t);const gain=base+bonus+first_;d.pf.xp=(d.pf.xp||0)+gain;d.pf.week=(d.pf.week||0)+gain;sv(d);
+      return ok({xp:gain,base,bonus,first:first_,total:d.pf.xp,streak:streakOf(d.pf.days)})}
     if(n==="qp_register"){if(profane(a.p_nick))return ko("scegli un altro soprannome");if(d.staff.some(x=>x.nick.toLowerCase()===a.p_nick.toLowerCase()))return ko("soprannome già preso");
-      d.tk=a.p_tok;d.pf={nick:a.p_nick,first:a.p_first,st:a.p_claim?"pending":"none"};if(a.p_claim)d.staff.unshift({id:"me",first:a.p_first,last:a.p_last,nick:a.p_nick,st:"pending",banned:false,strikes:0,reports:0});sv(d);return ok({nick:a.p_nick,st:d.pf.st})}
+      d.tk=a.p_tok;d.pf={nick:a.p_nick,first:a.p_first,st:a.p_claim?"pending":"none",show:a.p_show!==false,share:a.p_share!==false,xp:0,week:0,days:[]};if(a.p_claim)d.staff.unshift({id:"me",first:a.p_first,last:a.p_last,nick:a.p_nick,st:"pending",banned:false,strikes:0,reports:0});sv(d);return ok({nick:a.p_nick,st:d.pf.st})}
     if(n==="qp_nick"){if(profane(a.p_nick))return ko("scegli un altro soprannome");d.pf.nick=a.p_nick;sv(d);return ok(a.p_nick)}
     if(n==="qp_delete"){d.pf=null;d.tk="";d.staff=d.staff.filter(x=>x.id!=="me");sv(d);return ok(null)}
     if(n==="qp_exam_log"||n==="qp_strike"||n==="qp_report")return ok(null);
-    if(n==="qp_board"){const base=[["Luca.V",212,true],["MotoKing",180,false],["Sara_P",150,true],["Giuly_07",96,true],["Pilota77",64,false]];
-      if(a.p_kind==="serie")base.forEach(x=>x[1]=Math.round(x[1]/40));if(a.p_kind==="sfide")base.forEach(x=>x[1]=Math.round(x[1]/50));
-      let mine=a.p_kind==="punti"?pts():0;const L=base.map(x=>({nick:x[0],v:x[1],y:x[2]}));
-      if(d.pf&&mine>0)L.push({nick:d.pf.nick,v:mine,y:d.pf.st==="ok"});
-      L.sort((x,y)=>y.v-x.v);L.forEach((x,i)=>x.rk=i+1);const me_=d.pf&&L.find(x=>x.nick===d.pf.nick);
-      return ok({top:L.filter(x=>x.v>0),me:me_?{rk:me_.rk,v:me_.v}:null})}
+    if(n==="qp_board"){const K=a.p_kind==="punti"?"settimana":a.p_kind==="serie"?"giorni":a.p_kind;
+      const base=[["Luca.V",212,true],["MotoKing",180,false],["Sara_P",150,true],["Giuly_07",96,true],["Pilota77",64,false]],f=K==="giorni"?x=>Math.max(1,Math.round(x/40)):K==="sempre"?x=>x*5:K==="sfide"?x=>Math.round(x/50):x=>x;
+      const mine=!d.pf?0:K==="settimana"?(d.pf.week||0):K==="giorni"?streakOf(d.pf.days||[]):K==="sempre"?(d.pf.xp||0):0;
+      const L=base.map(x=>({nick:x[0],v:f(x[1]),y:x[2],lv:lvOf(x[1]*(K==="sempre"?5:3)).n})).filter(x=>x.v>0);
+      const hid=d.pf&&d.pf.show===false;if(d.pf&&!hid&&mine>0)L.push({nick:d.pf.nick,v:mine,y:d.pf.st==="ok",lv:lvOf(d.pf.xp||0).n});
+      L.sort((x,y)=>y.v-x.v);L.forEach((x,i)=>x.rk=i+1);const mi=d.pf&&!hid?L.findIndex(x=>x.nick===d.pf.nick):-1;
+      const me_=!d.pf?null:hid?{hidden:true,v:mine}:mi>=0?{rk:L[mi].rk,v:mine,up:mi>0?{nick:L[mi-1].nick,gap:L[mi-1].v-mine+1}:null}:null;
+      return ok({kind:K,top:L,me:me_,prev:K==="settimana"?{nick:"Luca.V",v:230}:null,ends:3*86400+5*3600})}
     if(n==="qch_find"){if(Math.random()<.35)return ok(null);const id=a.p_lic+"x";const cid=(LICS[a.p_lic]?LICS[a.p_lic].code:"b")+a.p_fmt+Math.random().toString(36).slice(2,10).padEnd(8,"x");
       const F=FM[a.p_fmt],score=a.p_fmt==="t"?12:a.p_fmt==="s"?7:7;const ms=a.p_fmt==="t"?60000:55000;d.ch[cid]={seed:Math.floor(Math.random()*2147483647),plays:[{nick:"Luca.V",score,ms,y:true}]};sv(d);
       return ok({id:cid,seed:d.ch[cid].seed,nick:"Luca.V",score,ms,y:true})}
@@ -5155,6 +5164,13 @@ const demoSB=(()=>{
     if(n==="qp_bonus_claim"){const c=Math.random().toString(36).slice(2,10).toUpperCase().padEnd(8,"0");d.bonus[c]={name:(d.pf?d.pf.first+" ("+d.pf.nick+")":"Allievo"),at:new Date().toISOString(),redeemed:null};sv(d);return ok(c)}
     if(n==="qp_bonus_check"){const x=d.bonus[a.p_code];return ok(x?Object.assign({code:a.p_code,proof:[{at:x.at,secs:300,errors:0},{at:x.at,secs:410,errors:0}]},x):null)}
     if(n==="qp_bonus_redeem"){const x=d.bonus[a.p_code];if(!x||x.redeemed)return ok(false);x.redeemed=new Date().toISOString();sv(d);return ok(true)}
+    if(n==="qp_staff_stats"){const ex=[["Sara","Pellegrino","Sara_P",3.2,2,5,120],["Luca","Vitale","Luca.V",1.8,0,9,380]];
+      return ok({school:{students:3,sharing:2,active7:2,schede7:14,exams:8,avg_err:2.4,pass_pct:75},list:ex.map((x,i)=>({id:"d"+i,first:x[0],last:x[1],nick:x[2],xp:x[6],streak:i+1,schede:x[5],s7:x[5]-2,at:new Date().toISOString(),ex:4,avg:x[3],best:x[4],pass:3}))})}
+    if(n==="qfeed_send"){d.feed=d.feed||[];d.feed.unshift({id:d.feed.length+1,kind:a.p_kind,body:a.p_body,ctx:a.p_ctx,nick:d.pf?d.pf.nick:null,name:null,at:new Date().toISOString(),done:false});sv(d);return ok(null)}
+    if(n==="qfeed_list")return ok((d.feed||[]).filter(x=>a.p_filter==="all"||!x.done));
+    if(n==="qfeed_done"){const x=(d.feed||[]).find(y=>y.id===a.p_id);if(x){x.done=!!a.p_done;sv(d)}return ok(null)}
+    if(n==="qad_log"){d.ad=d.ad||{};d.ad[a.p_kind]=(d.ad[a.p_kind]||0)+1;sv(d);return ok(null)}
+    if(n==="qad_stats")return ok({days:a.p_days,counts:d.ad||{}});
     return ok(null)}};
 })();
 
@@ -5258,6 +5274,23 @@ html[data-theme=dark] #d14{background:#0F1114}
 #d14 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;line-height:1.35}#d14 .chk input{width:auto;margin:3px 0 0;flex:none}
 #d14 .bot{margin-top:6px;font-size:13px;font-weight:800;color:#12294F;background:#FFC800;border-radius:10px;padding:5px 10px;display:inline-block}
 #d14 textarea{font:inherit;font-size:14px;width:100%;box-sizing:border-box;min-height:84px;padding:10px;border-radius:12px;border:1.5px solid rgba(127,127,127,.3);background:transparent;color:var(--ink);margin-top:8px}
+#d14 .vf button.sel{border-color:#12294F;background:#12294F;color:#fff}
+#d14 .nv{display:flex;gap:8px;margin-top:14px}#d14 .nv button{flex:1;font:inherit;font-weight:800;font-size:14px;padding:12px 4px;border-radius:13px;border:0;background:rgba(127,127,127,.18);color:var(--ink);cursor:pointer}#d14 .nv button:disabled{opacity:.35}#d14 .nv .pri{background:#FFC800;color:#12294F}
+#d14 .rg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}#d14 .rg button{font:inherit;font-weight:800;font-size:15px;padding:11px 0;border-radius:12px;border:2px solid transparent;cursor:pointer}
+#d14 .rg .an{background:#12294F;color:#fff}#d14 .rg .un{background:transparent;color:#E5484D;border-color:#E5484D}
+#d14 .figno{font-size:11.5px;color:var(--muted);text-align:center;margin:4px 0 0;display:block}
+#d14 .lnk{display:block;background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:12.5px;cursor:pointer;padding:0;margin-top:12px}
+#d14 .lvb{display:flex;gap:10px;align-items:center}#d14 .lvb .lv{flex:none;width:44px;height:44px;border-radius:50%;background:#FFC800;color:#12294F;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+#d14 .xpn{font-size:34px;font-weight:900;color:#B8860B}
+#d14 .sec{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:20px 2px 0}
+#d14 .spn{display:flex;gap:12px;align-items:center;margin-top:16px;padding:10px 12px;border-radius:16px;background:rgba(127,127,127,.1);border:1px solid rgba(127,127,127,.2);cursor:pointer;width:100%;font:inherit;color:var(--ink);text-align:left;box-sizing:border-box}
+#d14 .spn img{width:46px;height:46px;border-radius:50%;flex:none}#d14 .spn b{display:block;font-size:14.5px}#d14 .spn small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.3}
+#d14 .spn em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+#d14 .adb{text-align:center;padding-top:24px}#d14 .adb img{width:150px;height:150px;border-radius:50%;display:block;margin-left:auto;margin-right:auto}#d14 .adb h2{margin:16px 0 4px;font-size:24px}
+#d14 .tgl{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(127,127,127,.18);font-size:14px;line-height:1.35;margin-top:0;color:var(--ink)}#d14 .tgl input{width:auto;margin:3px 0 0;flex:none}
+#d14 .kp{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#d14 .kp button{font:inherit;font-weight:800;font-size:13px;padding:9px 13px;border-radius:20px;border:2px solid rgba(127,127,127,.3);background:transparent;color:var(--ink);cursor:pointer}#d14 .kp button.on{background:#12294F;border-color:#12294F;color:#fff}
+#d14 .stt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#d14 .stt div{background:rgba(127,127,127,.1);border-radius:12px;padding:10px 12px}#d14 .stt b{font-size:22px;display:block}#d14 .stt small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+#d14 summary{list-style:none}#d14 details small{margin-top:8px}
 `;
 document.head.appendChild(st);
 
@@ -5269,13 +5302,15 @@ function open(title,html,after){
   ov.innerHTML=`<div class="tp"><button class="x" aria-label="Chiudi">×</button><b>${title}</b></div><div class="bd">${html}</div>`;
   ov.querySelector(".x").onclick=close;ov.scrollTop=0;if(after)after(ov.querySelector(".bd"));
 }
-function close(){stop();hush();if(ov){ov.remove();ov=null}try{if(/[?&](sfida|quiz)=?/.test(location.search))history.replaceState(null,"",location.pathname)}catch(e){}}
+function close(){stop();hush();try{clearInterval(adT);adT=0}catch(e){}if(ov){ov.remove();ov=null}try{if(/[?&](sfida|quiz)=?/.test(location.search))history.replaceState(null,"",location.pathname)}catch(e){}}
 const need=fn=>{
   open("Quiz patente",`<div class="glass card c14"><b>Carico le domande…</b></div>`);
   if(!LICS[LIC])LIC="B";
   load().then(fn).catch(()=>{
-    if(LIC!=="B")return open(LICS[LIC].n,`<div class="glass card c14"><b>Le domande di questa patente non ci sono ancora</b><small>Arrivano dall'elenco ufficiale del Ministero, diverso da quello della B. Appena le carichiamo, compaiono qui.</small></div><button class="bt" id="tb">Passa alla patente A / B</button>`,b=>b.querySelector("#tb").onclick=()=>{LIC="B";const m=mem();m.lic="B";memW(m);need(home)});
-    open("Quiz patente",`<div class="glass card c14"><b>Non riesco a caricare le domande</b><small>Controlla la connessione e riprova.</small></div><button class="bt" id="rt">Riprova</button>`,b=>b.querySelector("#rt").onclick=()=>need(fn));
+    open("Quiz patente",`<div class="glass card c14"><b>Non riesco a caricare le domande</b><small>Controlla la connessione e riprova.${LIC!=="B"?" Se continua, intanto puoi passare alla patente A / B.":""}</small></div><button class="bt" id="rt">Riprova</button>${LIC!=="B"?`<button class="bt g" id="tb">Passa alla patente A / B</button>`:""}`,b=>{
+      b.querySelector("#rt").onclick=()=>need(fn);const t=b.querySelector("#tb");
+      if(t)t.onclick=()=>{LIC="B";const m=mem();m.lic="B";memW(m);need(home)};
+    });
   });
 };
 const start=fn=>{const m=mem();LIC=m.lic||userLic();open("Quiz patente",`<div class="glass card c14"><b>Carico…</b></div>`);pfLoad(()=>need(fn))};
@@ -5299,7 +5334,7 @@ function gate(){
     b.querySelector("#er").onclick=errs;b.querySelector("#ch").onclick=()=>sfide();b.querySelector("#bk").onclick=home});
   return false;
 }
-const go=fn=>{if(!gate())return;bump();fn()};
+const go=fn=>{if(!gate())return;bump();adBreak(fn)};
 const startExam=()=>go(()=>run({mode:"exam",ids:fresh(EN()),time:examT()}));
 const startTopic=c=>go(()=>run({mode:"topic",c,ids:fresh(20,Q.d.map((_,i)=>i).filter(i=>Q.d[i][0]===c))}));
 function startMine(){
@@ -5319,27 +5354,125 @@ function startMine(){
 /* ---------- home del quiz ---------- */
 const stTxt=p=>p.banned?"Sospeso per qualche giorno: niente classifica e sfide":p.st==="ok"?"Allievo confermato dalla segreteria":p.st==="pending"?"In attesa: la segreteria deve confermare che sei allievo":p.st==="no"?"La segreteria non ti ha riconosciuto come allievo":"Profilo senza spunta gialla";
 const MAS=()=>`<img class="masw" src="${BASE}mascotte.webp" alt="Mascotte di Autoscuola Valenti con il pollice alzato">`;
+/* ---------- livelli, sponsor, feedback, pagina dell'autoscuola ---------- */
+const LVN=["Pedone","Monopattino","Bici","Motorino","Scooter","Auto","Rally","Pilota","Campione","Leggenda"],LVT=[0,100,250,500,900,1500,2400,3800,6000,9500];
+const lvOf=x=>{let n=0;LVT.forEach((t,k)=>{if(x>=t)n=k});const nx=n+1<LVT.length?LVT[n+1]:null;return{n:n+1,name:LVN[n],nx,pct:nx==null?100:Math.round((x-LVT[n])/(nx-LVT[n])*100)}};
+const SPON={id:"eolo",name:"Le Stanze di Eolo",tag:"Casa vacanze a Marsala, a 500 metri dal mare",logo:BASE+"eolo.webp",phone:"3522771353",phoneTxt:"352 277 1353",mail:"lestanzedieolo@gmail.com",
+  social:[] /* quando ci sono: [{n:"Instagram",u:"https://..."}] */,
+  pts:["5 stanze con aria condizionata e angolo cottura","Giardino con area giochi per i bambini","Parcheggio privato dentro la struttura, compreso nel prezzo","A circa 500 metri dal mare"]};
+const SPON_ON=()=>{try{return /valenti/i.test(SINGLE.name)}catch(e){return false}};
+const adLog=k=>{if(online())T(sb().rpc("qad_log",{p_kind:k,p_ad:SPON.id}),4000).catch(()=>{})};
+const SPB=()=>SPON_ON()?`<button class="spn" data-a="spon"><img src="${SPON.logo}" alt="Logo di ${SPON.name}"><div><em>Sponsor</em><b>${SPON.name}</b><small>${SPON.tag}. Tocca per info.</small></div></button>`:"";
+function spBanner(b){
+  const el=b.querySelector('[data-a="spon"]');if(!el)return;
+  el.onclick=()=>{adLog("open");sponsor(home)};
+  const m=mem(),a=m.ad||(m.ad={n:0,t:0,d:"",c:0,bt:0});
+  if(Date.now()-(a.bt||0)>20*60e3){a.bt=Date.now();memW(m);adLog("banner")}
+}
+function sponsor(back){
+  const wa="https://wa.me/"+waOf(SPON.phone)+"?text="+encodeURIComponent("Buongiorno, vi scrivo dall'app dei quiz dell'Autoscuola Valenti. Vorrei informazioni su Le Stanze di Eolo.");
+  open("Sponsor",`<div class="adb" style="padding-top:6px"><em style="font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)">Sponsor</em><img src="${SPON.logo}" alt="Logo di ${SPON.name}" style="margin-top:10px"><h2>${SPON.name}</h2><p class="note" style="margin:0">${SPON.tag}</p></div>
+    <div class="glass card c14"><ul class="rt">${SPON.pts.map(t=>`<li>${t}</li>`).join("")}</ul></div>
+    <a class="bt" data-k="call" href="tel:+39${SPON.phone}">Chiama ${SPON.phoneTxt}</a>
+    <a class="bt g" data-k="wa" target="_blank" rel="noopener" href="${wa}">Scrivi su WhatsApp</a>
+    <a class="bt g" data-k="mail" href="mailto:${SPON.mail}">Scrivi una e-mail</a>
+    ${SPON.social.map(s=>`<a class="bt g" data-k="site" target="_blank" rel="noopener" href="${s.u}">${esc(s.n)}</a>`).join("")}
+    <p class="note">Contenuto pubblicitario. Le Stanze di Eolo è la casa vacanze della famiglia dell'autoscuola.</p>
+    <button class="bt g" id="bk">Indietro</button>`,b=>{
+    b.querySelector("#bk").onclick=()=>back();
+    b.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("click",()=>adLog(el.dataset.k)));
+  });
+}
+/* pubblicità da 15 secondi: ogni tanto, tra una scheda e l'altra. Mai nelle sfide, mai a metà scheda. */
+let adT=0;
+function adBreak(fn){
+  const m=mem(),a=m.ad||(m.ad={n:0,t:0,d:"",c:0,bt:0});
+  if(a.d!==today()){a.d=today();a.c=0}
+  a.n++;
+  if(!SPON_ON()||a.n<3||a.c>=3||Date.now()-(a.t||0)<8*60e3){memW(m);return fn()}
+  a.n=0;a.t=Date.now();a.c++;memW(m);adLog("break");
+  let s=15;
+  open("Sponsor",`<div class="adb"><em style="font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)">Sponsor</em><img src="${SPON.logo}" alt="Logo di ${SPON.name}" style="margin-top:10px"><h2>${SPON.name}</h2><p class="note" style="margin:0">${SPON.tag}</p></div>
+    <div class="bar" style="margin-top:22px"><i id="ab" style="width:0"></i></div>
+    <button class="bt g" id="mo">Scopri di più</button><button class="bt" id="cn" disabled>Continua tra 15 s</button><button class="bt g" id="sk" style="display:none">Salta</button>
+    <p class="note" style="text-align:center">Pubblicità. Succede ogni tanto, non a ogni scheda.</p>`,b=>{
+    clearInterval(adT);const go_=why=>{clearInterval(adT);adT=0;if(why)adLog(why);fn()};
+    b.querySelector("#mo").onclick=()=>{clearInterval(adT);adT=0;adLog("open");sponsor(fn)};
+    b.querySelector("#cn").onclick=()=>go_();
+    b.querySelector("#sk").onclick=()=>go_("skip");
+    adT=setInterval(()=>{
+      const cn=document.getElementById("cn");if(!cn){clearInterval(adT);adT=0;return}
+      s--;const bar=document.getElementById("ab");if(bar)bar.style.width=((15-s)/15*100)+"%";
+      if(s<=0){cn.disabled=false;cn.textContent="Continua";clearInterval(adT);adT=0;const sk=document.getElementById("sk");if(sk)sk.style.display="none"}
+      else{cn.textContent="Continua tra "+s+" s";if(s<=9){const sk=document.getElementById("sk");if(sk)sk.style.display="block"}}
+    },1000);
+  });
+}
+/* il tuo parere: arriva a Riccardo (chi gestisce l'app) */
+function feedback(back){
+  const bk=typeof back==="function"?back:home;let kind="idea";
+  if(!online())return open("Il tuo parere",`<div class="glass card c14"><b>Il parere si manda dalla versione online</b><small>Apri l'app dal link ufficiale.</small></div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=bk);
+  const K={idea:"Un'idea",problema:"Qualcosa non va",domanda:"Una domanda",altro:"Altro"};
+  open("Il tuo parere",`<div class="glass card c14"><b>Dimmi cosa ne pensi</b><small>Idee, errori, cose che non funzionano o che vorresti. Il messaggio arriva a chi gestisce l'app. ${PF?"Insieme al messaggio vedo il tuo soprannome.":"Senza profilo il messaggio è anonimo."} Non scrivere dati personali.</small></div>
+    <div class="kp" id="kp">${Object.keys(K).map(k=>`<button data-k="${k}" class="${k===kind?"on":""}">${K[k]}</button>`).join("")}</div>
+    <textarea id="tx" maxlength="800" placeholder="Scrivi qui…"></textarea><div class="qh"><span></span><span id="ct">0 / 800</span></div>
+    <button class="bt" id="go">Invia</button><button class="bt g" id="bk">Indietro</button>`,b=>{
+    b.querySelector("#bk").onclick=bk;
+    b.querySelectorAll("#kp button").forEach(el=>el.onclick=()=>{kind=el.dataset.k;b.querySelectorAll("#kp button").forEach(x=>x.classList.toggle("on",x===el))});
+    const tx=b.querySelector("#tx");tx.oninput=()=>b.querySelector("#ct").textContent=tx.value.length+" / 800";
+    b.querySelector("#go").onclick=()=>{
+      const t=tx.value.trim();if(t.length<3)return toast("Scrivi almeno qualche parola");
+      if(profane(t))return toast("Niente parolacce, per favore");
+      const btn=b.querySelector("#go");btn.disabled=true;
+      T(sb().rpc("qfeed_send",{p_tok:TK()||"",p_kind:kind,p_body:t,p_ctx:LIC+" · "+(navigator.userAgent.indexOf("Mobi")>=0?"telefono":"computer")}),7000).then(({error})=>{
+        if(error){btn.disabled=false;return toast(errMsg(error))}
+        open("Il tuo parere",`<div class="glass card c14 big"><b>Grazie, è arrivato!</b><small>Lo leggo io. Se è un errore in una domanda o qualcosa che non va, lo sistemo.</small></div><button class="bt g" id="bk">Torna ai quiz</button>`,bb=>bb.querySelector("#bk").onclick=bk);
+      },e=>{btn.disabled=false;toast(errMsg(e))});
+    };
+  });
+}
+function reportQ(id){
+  if(!online())return toast("La segnalazione funziona nella versione online");
+  const r=Q.d[id];if(!r||!confirm("Segnalo questa domanda come sbagliata o poco chiara?"))return;
+  T(sb().rpc("qfeed_send",{p_tok:TK()||"",p_kind:"problema",p_body:("Domanda "+LICS[LIC].s+" n."+id+": "+r[1]).slice(0,780),p_ctx:LIC+"#"+id}),6000).then(({error})=>toast(error?errMsg(error):"Segnalata, grazie"),e=>toast(errMsg(e)));
+}
+function scuola(){
+  const ph=String(SINGLE.phone||"").replace(/\s/g,"");
+  open(SINGLE.name,`<div class="glass card c14 big"><b>${esc(SINGLE.name)}</b><small>${esc(SINGLE.city||"")}${SINGLE.hours?" · Segreteria "+esc(SINGLE.hours):""}</small></div>
+    <p class="note">Per iscriverti, rinnovare la patente o avere informazioni, passa in sede o scrivici.</p>
+    ${ph?`<a class="bt" href="tel:+39${ph}">Chiama la segreteria</a><a class="bt g" target="_blank" rel="noopener" href="https://wa.me/${waOf(ph)}">Scrivi su WhatsApp</a>`:""}
+    ${SINGLE.site?`<a class="bt g" target="_blank" rel="noopener" href="${esc(SINGLE.site)}">Vai al sito dell'autoscuola</a>`:""}
+    <button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=home);
+}
 function home(){
   const m=mem(),E=m.errs[LIC],ne=Object.keys(E).length,ex=m.ex.filter(x=>(x.l||"B")===LIC),pas=ex.filter(x=>x.e<=PASSL()).length;
   const z=Math.min(m.z||0,5),claimOk=PF&&PF.st==="ok"&&!PF.banned,left=DAILY-used();
+  const px=PF?(PF.xp||0):0,lv=PF?lvOf(px):null;
   open("Quiz patente",`
     <div class="mas"><img src="${BASE}mascotte.webp" alt="Mascotte di Autoscuola Valenti"><div><b>Allenati con noi</b><small>Schede nuove ogni volta, firmate Autoscuola Valenti.</small></div></div>
-    <button class="glass card c14" data-a="prof">${PF?`<b style="display:flex;gap:7px;align-items:center">${esc(PF.nick)} ${CHK(PF.st==="ok")}</b><small>${stTxt(PF)}</small>`:`<b>Crea il tuo profilo (senza e-mail)</b><small>Nome, cognome e un soprannome: ti servono per classifica e sfide con gli altri. I quiz li fai anche senza.</small>`}</button>
+    <button class="glass card c14" data-a="prof">${PF?`<div class="lvb"><div class="lv">${lv.n}</div><div style="flex:1;min-width:0"><b style="display:flex;gap:7px;align-items:center">${esc(PF.nick)} ${CHK(PF.st==="ok")}</b><small>${lv.name} · ${px} punti${PF.streak>1?` · 🔥 ${PF.streak} giorni di fila`:""}</small></div></div><div class="bar"><i style="width:${lv.pct}%"></i></div><small>${lv.nx?`Ti mancano ${lv.nx-px} punti al livello ${lv.n+1}: ${LVN[lv.n]}.`:"Livello massimo: sei una leggenda."}${PF.st==="ok"?"":" "+stTxt(PF)+"."}</small>`:`<b>Crea il tuo profilo (senza e-mail)</b><small>Ogni scheda ti dà punti: sali di livello ed entri in classifica, anche senza sfidare nessuno. I quiz li fai anche senza profilo.</small>`}</button>
     <div class="seg">${Object.keys(LICS).map(k=>`<button data-l="${k}" class="${k===LIC?"on":""}">${LICS[k].s}</button>`).join("")}</div>
     <button class="glass card c14 big" data-a="exam" style="margin-top:12px"><b>Simulazione d'esame</b><small>${EN()} domande nuove · ${examT()/60} minuti · si passa con al massimo ${PASSL()} errori${ex.length?` · promosso ${pas} volte su ${ex.length}`:""}</small></button>
     <p class="note" style="margin-top:8px"><b>Schede di oggi: ${used()} su ${DAILY}</b> · ${left>0?`te ne restano ${left}, sempre diverse`:"per oggi hai finito, torna domani"}.</p>
-    <button class="glass card c14" data-a="mine"><b>Scheda su misura</b><small>${EN()} domande scelte sui tuoi punti deboli e sui tuoi errori. Solo per te: niente punti, niente classifica.</small></button>
+    <button class="glass card c14" data-a="mine"><b>Scheda su misura</b><small>${EN()} domande scelte sui tuoi punti deboli e sui tuoi errori. Conta anche questa per i punti.</small></button>
     <div class="g2"><button class="glass card c14" data-a="topics"><b>Per argomento</b><small>${Q.c.length} capitoli</small></button>
     <button class="glass card c14" data-a="errs"><b>I miei errori</b><small>${ne?ne+" da ripassare":"nessuno, per ora"}</small></button></div>
     ${TTS?`<button class="glass card c14" data-a="auto"><b>Audio: ${m.auto?"leggo io le domande":"spento"}</b><small>${m.auto?"Ogni domanda viene letta ad alta voce. Tocca per spegnere.":"Con il pulsante dell'altoparlante ascolti ogni domanda. Tocca qui per farle leggere da sole."}</small></button>`:""}
+    <button class="glass card c14" data-a="board"><b>Classifica dei ragazzi</b><small>${PF&&PF.show===false?"Hai scelto di non comparire: i tuoi punti restano privati.":`Conta solo il tuo punteggio: si vince anche senza sfide. ${PF?`Questa settimana hai ${PF.week||0} punti.`:"Si azzera ogni lunedì."}`}</small></button>
     <button class="glass card c14" data-a="chal"><b>Sfide</b><small>4 formati. Contro un amico (link), contro un avversario a caso o contro un bot se non c'è nessuno.</small></button>
-    <button class="glass card c14" data-a="board"><b>Classifica dei ragazzi</b><small>Tre modi di vincere: punti della settimana, serie senza errori, sfide vinte.</small></button>
     <div class="glass card c14"><b>Bonus “0 errori”</b><small>5 simulazioni di fila con 0 errori (almeno 4 minuti l'una) e ritiri un premio in segreteria.</small>
       <div class="bar"><i style="width:${z*20}%"></i></div><div class="qh"><span>${z} su 5</span><span>${claimOk?"":"serve il profilo con la spunta gialla"}</span></div>
       ${z>=5&&claimOk?`<button class="bt" data-a="claim">Ritira il codice</button>`:""}${m.bonus.length?`<button class="bt g" data-a="codes">I miei codici (${m.bonus.length})</button>`:""}</div>
+    <div class="sec">Altro</div>
+    <div class="g2" style="margin-top:8px"><button class="glass card c14" data-a="scuola"><b>${esc(SINGLE.name)}</b><small>Telefono, WhatsApp, sito</small></button>
+    <button class="glass card c14" data-a="fb"><b>Il tuo parere</b><small>Idee o problemi: arrivano a me</small></button></div>
+    ${SPB()}
     ${DEMO?`<p class="note"><b>Versione di prova.</b> Classifica, sfide e segreteria usano ragazzi di esempio: i dati restano solo su questo telefono.</p>`:""}<p class="note">Banca dati ministeriale ${Q.v} (${Q.d.length.toLocaleString("it-IT")} domande vero/falso, fonte ${lic().src}). Potrebbe non coincidere con quella in vigore oggi: per l'esame fidati della tua autoscuola.</p>`,b=>{
     b.querySelectorAll("[data-l]").forEach(el=>el.onclick=()=>{const m=mem();m.lic=LIC=el.dataset.l;memW(m);need(home)});
-    b.querySelectorAll("[data-a]").forEach(el=>el.onclick=()=>({exam:startExam,mine:startMine,topics,errs,chal:()=>sfide(),board:()=>board(),prof:()=>profilo(home),claim,codes,auto:()=>{const m=mem();m.auto=!m.auto;memW(m);if(m.auto)say("Audio acceso");home()}})[el.dataset.a]());
+    b.querySelectorAll("[data-a]").forEach(el=>{if(el.dataset.a!=="spon")el.onclick=()=>({exam:startExam,mine:startMine,topics,errs,chal:()=>sfide(),board:()=>board(),prof:()=>profilo(home),claim,codes,scuola,fb:()=>feedback(home),auto:()=>{const m=mem();m.auto=!m.auto;memW(m);if(m.auto)say("Audio acceso");home()}})[el.dataset.a]()});
+    spBanner(b);
+    /* punti aggiornati dal server (se arrivo da un altro telefono o dopo una sfida) */
+    if(PF&&online()&&TK()&&!home._r){home._r=1;T(sb().rpc("qp_me",{p_tok:TK()}),5000).then(r=>{home._r=0;if(r&&r.data&&ov&&ov.querySelector('[data-a="prof"]')&&(r.data.xp!==PF.xp||r.data.week!==PF.week||r.data.streak!==PF.streak)){PF=r.data;home()}},()=>{home._r=0})}
   });
 }
 const quiz=()=>start(home);
@@ -5360,23 +5493,47 @@ function errs(){
 
 /* ---------- il motore delle domande ---------- */
 function run(cfg){
-  stop();hush();const ids=cfg.ids,ans=[],t0=Date.now(),auto=mem().auto&&!cfg.per;let i=0,qt=0,locked=false;
-  const total=cfg.time||0,per=cfg.per||0,study=cfg.mode==="topic"||cfg.mode==="err"||cfg.mode==="mine";
-  const finish=()=>{stop();hush();end(cfg,ans,Math.round((Date.now()-t0)/1000),Date.now()-t0)};
+  stop();hush();const ids=cfg.ids,ans=[],t0=Date.now(),auto=mem().auto&&!cfg.per;let i=0,qt=0,locked=false,fromRev=false;
+  const total=cfg.time||0,per=cfg.per||0,study=cfg.mode==="topic"||cfg.mode==="err"||cfg.mode==="mine",NV=cfg.mode!=="ch",exam=cfg.mode==="exam";
+  const A=ids.map(()=>undefined),done=()=>A.filter(v=>v!==undefined).length;
+  const finish=()=>{stop();hush();end(cfg,NV?A.map(v=>v===undefined?null:v):ans,Math.round((Date.now()-t0)/1000),Date.now()-t0)};
   const ttl=cfg.title||({exam:"Simulazione d'esame",topic:"Argomento",err:"I miei errori",mine:"Scheda su misura"})[cfg.mode]||"Quiz";
+  const FIG=r=>r[3]?`<img class="qi" src="${BASE}i/${r[3]}.png" alt="">${String(r[3])[0]==="g"?`<p class="figno">Figura ridisegnata da noi: nel listato ufficiale era vuota.</p>`:""}`:"";
+  const fbHtml=(r,g)=>`<div class="fb"><b>${g===r[2]?"Giusto.":"Sbagliato."}</b> La risposta è <b>${r[2]?"Vero":"Falso"}</b>.</div><button class="bt" id="nx">${i+1<ids.length?"Avanti":"Fine"}</button><button class="lnk" id="fq">Domanda sbagliata o poco chiara? Segnalala</button>`;
+  const navHtml=()=>exam?`<div class="nv"><button id="pv" ${i?"":"disabled"}>‹ Indietro</button><button id="rv">Rivedi</button><button id="fw" class="pri">${i+1<ids.length?"Avanti ›":"Rivedi e consegna"}</button></div>`:(study&&i?`<div class="nv"><button id="pv">‹ Domanda precedente</button></div>`:"");
+  const bindFb=b=>{const nx=b.querySelector("#nx");if(nx)nx.onclick=()=>{i++;show()};const fq=b.querySelector("#fq");if(fq)fq.onclick=()=>reportQ(ids[i])};
   const show=()=>{
-    if(i>=ids.length)return finish();
-    const r=Q.d[ids[i]];locked=false;qt=Date.now();
+    if(i>=ids.length)return NV&&exam?review():finish();
+    const r=Q.d[ids[i]],g=NV?A[i]:undefined;locked=NV&&study&&g!==undefined;qt=Date.now();
+    const vb=(v,t)=>`<button data-v="${v}" class="${g===undefined?"":study?(v===r[2]?"ok":v===g?"no":""):(v===g?"sel":"")}" ${locked?"disabled":""}>${t}</button>`;
     open(ttl,`
-      <div class="qh"><span>${cfg.mode==="ch"&&(total||cfg.surv)?"Domanda "+(i+1):"Domanda "+(i+1)+" di "+ids.length}</span><span id="tm"></span></div><div class="bar"><i style="width:${total?0:i/ids.length*100}%"></i></div>
+      <div class="qh"><span>${cfg.mode==="ch"&&(total||cfg.surv)?"Domanda "+(i+1):"Domanda "+(i+1)+" di "+ids.length}</span><span id="tm"></span></div><div class="bar"><i style="width:${NV?done()/ids.length*100:(total?0:i/ids.length*100)}%"></i></div>
       ${cfg.bot?`<span class="bot">🤖 ${cfg.bot.name}: <b id="bs">0</b></span>`:""}
-      ${r[3]?`<img class="qi" src="${BASE}i/${r[3]}.png" alt="">`:""}
+      ${FIG(r)}
       <div class="qr"><div class="qt">${r[1]}</div>${TTS?`<button class="sp" id="sp" aria-label="Ascolta la domanda">${SPK}</button>`:""}</div>
-      <div class="vf"><button data-v="1">Vero</button><button data-v="0">Falso</button></div><div id="fb"></div>`,b=>{
+      <div class="vf">${vb(1,"Vero")}${vb(0,"Falso")}</div><div id="fb">${locked?fbHtml(r,g):""}</div>${NV?navHtml():""}`,b=>{
       b.querySelectorAll("[data-v]").forEach(el=>el.onclick=()=>answer(+el.dataset.v,b));
       const sp=b.querySelector("#sp");if(sp)sp.onclick=()=>say((r[3]?"Guarda l'immagine. ":"")+r[1]);
+      const pv=b.querySelector("#pv");if(pv)pv.onclick=()=>{fromRev=false;i--;show()};
+      const rv=b.querySelector("#rv");if(rv)rv.onclick=()=>review();
+      const fw=b.querySelector("#fw");if(fw)fw.onclick=()=>{fromRev=false;i++;show()};
+      bindFb(b);
     });
-    if(auto)say((r[3]?"Guarda l'immagine. ":"")+r[1]);
+    if(auto&&g===undefined)say((r[3]?"Guarda l'immagine. ":"")+r[1]);
+    tick();
+  };
+  /* simulazione: prima di consegnare si rivede tutto, si può tornare su qualsiasi domanda */
+  const review=()=>{
+    stop();hush();const un=A.filter(v=>v===undefined).length;
+    open(ttl,`<div class="qh"><span>Rivedi prima di consegnare</span><span id="tm"></span></div>
+      <p class="note" style="margin-top:10px">Tocca un numero per tornare a quella domanda e cambiare la risposta. Le domande senza risposta contano come sbagliate.</p>
+      <div class="rg">${ids.map((_,k)=>`<button data-k="${k}" class="${A[k]===undefined?"un":"an"}" aria-label="Domanda ${k+1}${A[k]===undefined?", senza risposta":""}">${k+1}</button>`).join("")}</div>
+      <p class="note"><b>${ids.length-un}</b> con risposta · <b>${un}</b> senza risposta</p>
+      <button class="bt" id="sub">Consegna la scheda</button><button class="bt g" id="bk">Torna alle domande</button>`,b=>{
+      b.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>{i=+el.dataset.k;fromRev=true;show()});
+      b.querySelector("#bk").onclick=()=>{fromRev=false;i=Math.max(0,A.findIndex(v=>v===undefined));if(i<0)i=ids.length-1;show()};
+      b.querySelector("#sub").onclick=()=>{if(un&&!confirm("Hai "+un+(un===1?" domanda senza risposta":" domande senza risposta")+": contano come sbagliate. Consegno lo stesso?"))return;finish()};
+    });
     tick();
   };
   const tick=()=>{
@@ -5388,16 +5545,28 @@ function run(cfg){
     f();tmr=setInterval(f,250);
   };
   const answer=(v,b)=>{
+    if(NV){
+      if(locked)return;hush();const r=Q.d[ids[i]],okk=v===r[2];A[i]=v;
+      if(study){
+        locked=true;stop();
+        const bb=ov.querySelector(".vf");if(bb){bb.querySelectorAll("button").forEach(x=>{x.disabled=true;if(+x.dataset.v===r[2])x.classList.add("ok");else if(+x.dataset.v===v)x.classList.add("no")})}
+        const bar=ov.querySelector(".bar i");if(bar)bar.style.width=done()/ids.length*100+"%";
+        const fb=ov.querySelector("#fb");fb.innerHTML=fbHtml(r,v);bindFb(ov);
+        try{navigator.vibrate&&navigator.vibrate(okk?8:[10,30,10])}catch(e){}   /* solo nell'allenamento: nella simulazione non deve dire se è giusta */
+        return;
+      }
+      if(fromRev){fromRev=false;return review()}
+      i++;show();return;
+    }
     if(locked)return;locked=true;hush();const r=Q.d[ids[i]],okk=v===r[2];ans.push(v);
-    if(study||per){
-      if(per)stop();
-      const bb=ov.querySelector(".vf");if(bb){bb.querySelectorAll("button").forEach(x=>{x.disabled=true;if(+x.dataset.v===r[2])x.classList.add("ok");else if(v!==null&&+x.dataset.v===v)x.classList.add("no")})}
-      if(per){setTimeout(()=>{if(cfg.surv&&!okk)return finish();i++;show()},650);return}
+    if(per){
       stop();
-      const fb=ov.querySelector("#fb");fb.innerHTML=`<div class="fb"><b>${okk?"Giusto.":"Sbagliato."}</b> La risposta è <b>${r[2]?"Vero":"Falso"}</b>.</div><button class="bt" id="nx">${i+1<ids.length?"Avanti":"Fine"}</button>`;
-      fb.querySelector("#nx").onclick=()=>{i++;show()};
-    }else{i++;show()}
-    try{navigator.vibrate&&navigator.vibrate(okk?8:[10,30,10])}catch(e){}
+      const bb=ov.querySelector(".vf");if(bb){bb.querySelectorAll("button").forEach(x=>{x.disabled=true;if(+x.dataset.v===r[2])x.classList.add("ok");else if(v!==null&&+x.dataset.v===v)x.classList.add("no")})}
+      setTimeout(()=>{if(cfg.surv&&!okk)return finish();i++;show()},650);
+      try{navigator.vibrate&&navigator.vibrate(okk?8:[10,30,10])}catch(e){}
+      return;
+    }
+    i++;show();
   };
   show();
 }
@@ -5443,6 +5612,19 @@ function coach(cfg,ids,ans,wrong,secs,prevEx){
     <p class="note">Drivy non è un'intelligenza artificiale vera: conta e confronta i tuoi errori con delle regole, direttamente sul tuo telefono. Non invia niente a nessuno.</p></div>`;
 }
 
+/* carta dei punti nel risultato */
+const xpCard=(r,pre)=>{
+  if(!r||r.error)return `<div class="glass card c14"><b>Punti</b><small>${esc(r&&r.error?errMsg(r.error):"Non sono riuscito a contare i punti, riprova più tardi.")}</small></div>`;
+  const d=r.data||{};
+  if(d.fast)return `<div class="glass card c14"><b>0 punti</b><small>Hai risposto a meno di 2 secondi a domanda: per i punti serve leggere le frasi con calma.</small></div>`;
+  const before=lvOf(pre),now=lvOf(d.total||0),up=now.n>before.n;
+  const parts=[`${d.base} ${d.base===1?"risposta giusta":"risposte giuste"}`];if(d.bonus)parts.push(`${d.bonus} di bonus simulazione`);if(d.first)parts.push(`${d.first} per il primo allenamento di oggi`);
+  const cap=d.xp<(d.base+d.bonus+d.first);
+  return `<div class="glass card c14" style="text-align:center"><div class="xpn">+${d.xp} punti</div><small style="text-align:center">${parts.join(" + ")}${cap?". Limite giornaliero raggiunto.":""}</small>
+    ${up?`<b style="text-align:center;margin-top:10px;color:#B8860B">Nuovo livello: ${now.n} · ${now.name}!</b>`:""}
+    <div class="bar"><i style="width:${now.pct}%"></i></div><div class="qh"><span>Livello ${now.n} · ${now.name}</span><span>${d.total} punti</span></div>
+    ${d.streak>1?`<small style="text-align:center">🔥 ${d.streak} giorni di fila: domani ne fai ${d.streak+1}.</small>`:d.streak===1?`<small style="text-align:center">🔥 Serie iniziata. Torna domani per farla crescere.</small>`:""}</div>`;
+};
 /* ---------- fine di una prova ---------- */
 function end(cfg,ans,secs,ms){
   const ids=cfg.ids,wrong=[];let right=0;
@@ -5453,23 +5635,33 @@ function end(cfg,ans,secs,ms){
   wrong.forEach(i=>E[i]=(E[i]||0)+1);
   ids.forEach(i=>{if(!wrong.includes(i)&&E[i]&&(cfg.mode==="err"||cfg.mode==="mine"))delete E[i]});
   const cs=m.cs[LIC];ids.forEach((id,k)=>{const c=Q.d[id][0];cs[c]=cs[c]||[0,0];cs[c][0]++;if(ans[k]!==Q.d[id][2])cs[c][1]++});
-  if(cfg.mode==="exam"){
-    m.ex.push({t:Date.now(),e,s:secs,l:LIC,n:ids.length});m.ex=m.ex.slice(-60);m.z=(e===0&&secs>=240)?(m.z||0)+1:0;
-    if(online()&&TK()&&PF&&!PF.banned)T(sb().rpc("qp_exam_log",{p_tok:TK(),p_errors:Math.min(30,Math.round(e*30/ids.length)),p_secs:Math.min(1500,secs),p_lic:LIC}),6000).then(r=>{if(r&&r.error&&/basta|presto/.test(r.error.message))toast(r.error.message)},()=>{});
-  }
+  if(cfg.mode==="exam"){m.ex.push({t:Date.now(),e,s:secs,l:LIC,n:ids.length});m.ex=m.ex.slice(-60);m.z=(e===0&&secs>=240)?(m.z||0)+1:0}
   memW(m);
+  /* punti: li assegna il server (con profilo); senza profilo mostro quanti ne avresti presi */
+  const n=ids.length,okp=online()&&TK()&&PF&&!PF.banned,pre=PF?(PF.xp||0):0;
+  const est=(n-e)+(cfg.mode==="exam"&&e<=PASSL()?(e===0&&secs>=240?25:10):0);
+  const xpP=okp?T(sb().rpc("qp_xp_log",{p_tok:TK(),p_kind:cfg.mode,p_lic:LIC,p_n:n,p_errors:e,p_secs:Math.min(7200,secs)}),8000).catch(x=>({error:x})):null;
   const passed=cfg.mode==="exam"?e<=PASSL():null,left=DAILY-used();
+  const wl=ids.map((id,k)=>[id,k]).filter(([id,k])=>ans[k]!==Q.d[id][2]);
   open("Risultato",`${passed||e===0?MAS():""}${passed!==null?`<div class="res" style="color:${passed?"#2FB45A":"#E5484D"}">${passed?"Promosso":"Bocciato"}</div><p style="text-align:center;margin:6px 0 0"><b>${e}</b> ${e===1?"errore":"errori"} su ${ids.length} · ${Math.floor(secs/60)} min ${secs%60} s</p>`:`<div class="res">${right}/${ids.length}</div><p style="text-align:center;margin:6px 0 0">risposte giuste</p>`}
+    <div id="xpc">${okp?`<div class="glass card c14"><small>Conto i punti…</small></div>`:online()&&!(PF&&PF.banned)?`<div class="glass card c14"><b>Con il profilo avresti preso ${est} punti</b><small>Crea il profilo (senza e-mail, 30 secondi): i punti contano per il livello e per la classifica della settimana, anche senza sfidare nessuno.</small><button class="bt" id="mk">Crea il profilo</button></div>`:""}</div>
     ${cfg.mode==="exam"&&e===0&&secs<240?`<p class="note">0 errori, ma in meno di 4 minuti: per il bonus non vale, prenditi il tempo di leggere.</p>`:""}
     ${cfg.mode==="exam"&&e===0&&secs>=240?`<p class="note">0 errori: ${Math.min(m.z,5)} su 5 per il bonus.</p>`:""}
     ${coach(cfg,ids,ans,wrong,secs,prevEx)}
     ${cfg.mode==="mine"&&cfg.weak&&cfg.weak.length?`<p class="note">Questa scheda puntava su: ${cfg.weak.map(c=>Q.c[c]).join(", ")}.</p>`:""}
     <p class="note">Schede di oggi: ${used()} su ${DAILY}${left>0?"":" · per oggi hai finito"}.</p>
-    ${wrong.length?`<div class="glass card c14"><b>Da rivedere (${wrong.length})</b>${wrong.map(i=>{const r=Q.d[i];return `<div class="rl">${r[3]?`<img src="${BASE}i/${r[3]}.png" alt="" style="display:block;max-height:90px;max-width:100%;background:#fff;border-radius:8px;padding:4px;margin-bottom:6px">`:""}${r[1]}<br><em>Era: ${r[2]?"Vero":"Falso"}</em></div>`}).join("")}</div>`:""}
-    ${cfg.mode!=="err"&&left>0?`<button class="bt" id="ag">${cfg.mode==="mine"?"Un'altra su misura":"Un'altra scheda nuova"}</button>`:""}<button class="bt g" id="hm">Torna ai quiz</button>`,b=>{
-    b.querySelector("#hm").onclick=home;
+    ${wl.length?`<div class="glass card c14"><b>Da rivedere (${wl.length})</b>${wl.map(([i,k])=>{const r=Q.d[i],g=ans[k];return `<div class="rl">${r[3]?`<img src="${BASE}i/${r[3]}.png" alt="" style="display:block;max-height:90px;max-width:100%;background:#fff;border-radius:8px;padding:4px;margin-bottom:6px">${String(r[3])[0]==="g"?`<span class="figno" style="text-align:left">Figura ridisegnata da noi (nel listato ufficiale era vuota)</span>`:""}`:""}${r[1]}<br><em>Era: ${r[2]?"Vero":"Falso"}</em> <span style="color:var(--muted);font-size:12.5px">· tu: ${g===null?"nessuna risposta":g?"Vero":"Falso"}</span> <button class="lnk" data-fq="${i}" style="margin:0 0 0 6px">segnala</button></div>`}).join("")}</div>`:""}
+    ${cfg.mode!=="err"&&left>0?`<button class="bt" id="ag">${cfg.mode==="mine"?"Un'altra su misura":"Un'altra scheda nuova"}</button>`:""}<button class="bt g" id="lb">Classifica</button><button class="bt g" id="hm">Torna ai quiz</button>${SPB()}`,b=>{
+    b.querySelector("#hm").onclick=home;b.querySelector("#lb").onclick=()=>board();
     b.querySelectorAll("[data-rc]").forEach(el=>el.onclick=()=>startTopic(+el.dataset.rc));
+    b.querySelectorAll("[data-fq]").forEach(el=>el.onclick=()=>reportQ(+el.dataset.fq));
     const ag=b.querySelector("#ag");if(ag)ag.onclick=()=>cfg.mode==="exam"?startExam():cfg.mode==="mine"?startMine():startTopic(cfg.c);
+    const mk=b.querySelector("#mk");if(mk)mk.onclick=()=>profilo(home);
+    spBanner(b);
+    if(xpP)xpP.then(r=>{
+      if(r&&r.data&&!r.error&&!r.data.fast){PF.xp=r.data.total;PF.streak=r.data.streak;PF.week=(PF.week||0)+(r.data.xp||0)}
+      const c=document.getElementById("xpc");if(c&&ov&&ov.contains(c))c.innerHTML=xpCard(r,pre);
+    });
   });
 }
 
@@ -5488,7 +5680,7 @@ function codes(last){
 }
 
 /* ---------- profilo: nome e cognome (li vede solo la segreteria), soprannome (lo vedono tutti), allievo sì/no ---------- */
-const INFO=`<div class="glass card c14"><b>Cosa salviamo</b><small>Nome e cognome: li vede solo la segreteria dell'autoscuola, per capire se sei un allievo. Soprannome: lo vedono tutti, scegline uno che non dica chi sei. I tuoi risultati. Niente e-mail, niente telefono. Il codice personale serve a rientrare da un altro telefono: non darlo a nessuno. Puoi cancellare tutto quando vuoi da questa schermata. Chi ha meno di 14 anni deve avere il permesso di un genitore.</small></div>`;
+const INFO=`<div class="glass card c14"><b>Cosa salviamo</b><small>Nome e cognome: li vede solo la segreteria dell'autoscuola, per capire se sei un allievo. Soprannome: lo vedono tutti in classifica (se non la togli), scegline uno che non dica chi sei. I tuoi punti e risultati: l'autoscuola li vede solo se lasci la spunta. Niente e-mail, niente telefono. Il codice personale serve a rientrare da un altro telefono: non darlo a nessuno. Puoi cancellare tutto quando vuoi da questa schermata. Chi ha meno di 14 anni deve avere il permesso di un genitore.</small></div>`;
 function profilo(back){
   const bk=typeof back==="function"?back:home;
   if(!online())return open("Profilo",`<div class="glass card c14"><b>Il profilo è nella versione online</b><small>Da qui puoi fare tutti i quiz e giocare contro il bot. Classifica e sfide con gli altri si fanno dal link ufficiale.</small></div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=bk);
@@ -5501,6 +5693,9 @@ function profilo(back){
     <label>Sei allievo dell'Autoscuola Valenti?</label>
     <div class="seg" id="al"><button data-y="1">Sì</button><button data-y="0">No</button></div>
     <p class="note" id="alt">Se dici sì, la segreteria controlla e ti dà la spunta gialla in classifica. Chi dice sì senza esserlo viene respinto.</p>
+    <div class="glass card c14"><b>Cosa vuoi far vedere</b>
+      <label class="tgl"><input type="checkbox" id="psh" checked><span><b style="font-size:14.5px">Voglio comparire in classifica</b><small>Si vede solo il soprannome. Se non ti interessa, toglila: i punti li tieni per te.</small></span></label>
+      <label class="tgl"><input type="checkbox" id="psc" checked><span><b style="font-size:14.5px">Se sono allievo, l'autoscuola vede i miei risultati</b><small>Quante schede fai e la tua media. Se la togli, non vede niente. Puoi cambiare tutto dal profilo quando vuoi.</small></span></label></div>
     <label class="chk"><input type="checkbox" id="ag"><span>Ho almeno 14 anni, oppure un genitore sa che uso l'app e ha letto qui sotto cosa salviamo.</span></label>
     ${INFO}
     <button class="bt" id="go">Crea il profilo</button><button class="bt g" id="rs">Ho già un codice personale</button><button class="bt g" id="bk">Indietro</button>`,b=>{
@@ -5514,7 +5709,7 @@ function profilo(back){
       if(alu===null)return toast("Dicci se sei allievo dell'autoscuola: sì o no");
       if(!b.querySelector("#ag").checked)return toast("Serve la spunta sull'età o sul permesso");
       const tk=newTK(),btn=b.querySelector("#go");btn.disabled=true;
-      T(sb().rpc("qp_register",{p_tok:tk,p_first:f,p_last:l,p_nick:n,p_claim:alu})).then(({data,error})=>{
+      T(sb().rpc("qp_register",{p_tok:tk,p_first:f,p_last:l,p_nick:n,p_claim:alu,p_show:b.querySelector("#psh").checked,p_share:b.querySelector("#psc").checked})).then(({data,error})=>{
         btn.disabled=false;if(error)return toast(errMsg(error));
         LW(NS+"tk",tk);const m=mem();m.nick=n;memW(m);
         pfLoad(()=>open("Profilo creato",`<div class="glass card c14 big"><b>Benvenuto, ${esc(n)}!</b><small>${data&&data.st==="pending"?"La segreteria controlla che sei allievo: appena conferma compare la spunta gialla.":data&&data.st==="ok"?"Sei già riconosciuto come allievo: spunta gialla attiva.":"Sei in classifica con la spunta grigia."}</small></div>
@@ -5531,13 +5726,22 @@ function ripristina(bk){
   });
 }
 function profiloView(bk){
-  open("Il mio profilo",`<div class="glass card c14 big"><b style="display:flex;gap:7px;align-items:center">${esc(PF.nick)} ${CHK(PF.st==="ok")}</b><small>${stTxt(PF)}</small></div>
+  const px=PF.xp||0,lv=lvOf(px);
+  open("Il mio profilo",`<div class="glass card c14 big"><div class="lvb"><div class="lv">${lv.n}</div><div style="flex:1;min-width:0"><b style="display:flex;gap:7px;align-items:center">${esc(PF.nick)} ${CHK(PF.st==="ok")}</b><small>${lv.name} · ${px} punti${PF.streak>1?` · 🔥 ${PF.streak} giorni`:""}</small></div></div><small style="margin-top:8px">${stTxt(PF)}</small></div>
+    <div class="glass card c14"><b>Privacy</b>
+      <label class="tgl"><input type="checkbox" id="tsh" ${PF.show!==false?"checked":""}><span><b style="font-size:14.5px">Compaio in classifica</b><small>Si vede solo il soprannome. Se lo spegni nessuno ti vede in classifica e nelle sfide a caso: i punti li tieni lo stesso, solo per te.</small></span></label>
+      <label class="tgl"><input type="checkbox" id="tsc" ${PF.share!==false?"checked":""}><span><b style="font-size:14.5px">L'autoscuola vede i miei risultati</b><small>La segreteria vede quante schede fai e la tua media, e puoi comparire nella media degli allievi. Se lo spegni non vede niente di tutto questo. Nome e cognome restano alla segreteria: servono a confermare che sei un allievo.</small></span></label></div>
     <div class="glass card c14"><b>Cambia soprannome</b><small>Una volta al giorno.</small><input id="nk" maxlength="16" value="${esc(PF.nick)}" autocomplete="off" autocapitalize="off"><button class="bt" id="cn">Salva</button></div>
     <div class="glass card c14"><b>Il mio codice personale</b><small>Serve per rientrare da un altro telefono. Non darlo a nessuno.</small><div class="code s" id="cdv">••••••••••••••••••••••••</div><button class="bt g" id="sh">Mostra il codice</button></div>
     ${INFO}
     <button class="bt g" id="dl" style="color:#E5484D">Cancella il mio profilo</button><button class="bt g" id="bk">Indietro</button>`,b=>{
     b.querySelector("#bk").onclick=bk;
     b.querySelector("#sh").onclick=()=>{b.querySelector("#cdv").textContent=TK();b.querySelector("#sh").remove()};
+    const setT=(id,key,val)=>b.querySelector(id).onchange=e=>{const on=e.target.checked;
+      T(sb().rpc("qp_settings",{p_tok:TK(),p_show:key==="show"?on:null,p_share:key==="share"?on:null})).then(({data,error})=>{
+        if(error){e.target.checked=!on;return toast(errMsg(error))}
+        if(data){PF.show=data.show;PF.share=data.share}toast("Fatto")},x=>{e.target.checked=!on;toast(errMsg(x))})};
+    setT("#tsh","show");setT("#tsc","share");
     b.querySelector("#cn").onclick=()=>{const n=b.querySelector("#nk").value.trim();if(n===PF.nick)return toast("È già il tuo soprannome");
       T(sb().rpc("qp_nick",{p_tok:TK(),p_nick:n})).then(({data,error})=>{if(error)return toast(errMsg(error));PF.nick=data;const m=mem();m.nick=data;memW(m);toast("Fatto");profiloView(bk)},e=>toast(errMsg(e)))};
     b.querySelector("#dl").onclick=()=>{if(!confirm("Cancello nome, cognome, soprannome e tutti i risultati dal server? Non si torna indietro."))return;
@@ -5659,24 +5863,36 @@ function incoming(id){
   }));
 }
 
-/* ---------- classifica dei ragazzi: soprannome, spunta gialla/grigia, tre modi di vincere ---------- */
-const KINDS={punti:["Punti","Simulazioni (30 meno gli errori, almeno 2 minuti) e sfide degli ultimi 7 giorni. Ogni parolaccia toglie 10 punti.","pt"],serie:["Serie","Simulazioni di fila con 0 errori (almeno 4 minuti l'una).","di fila"],sfide:["Sfide","Sfide vinte contro ragazzi veri negli ultimi 7 giorni (i bot non contano).","vinte"]};
+/* ---------- classifica: conta il tuo punteggio, non servono scontri ---------- */
+const KINDS={
+  settimana:["Settimana","Punti presi da lunedì con schede, simulazioni e sfide contro ragazzi veri. Si azzera ogni lunedì: tutti ripartono da zero.","punti"],
+  giorni:["Serie","Giorni di fila con almeno una scheda. Salti un giorno e riparti da uno.","giorni"],
+  sempre:["Sempre","Tutti i punti dal primo giorno. Da questi dipende il tuo livello.","punti"],
+  sfide:["Sfide","Sfide vinte contro ragazzi veri in questa settimana. I bot non contano.","vittorie"]};
+const un1=(v,U)=>v===1?U.replace(/i$/,"o").replace(/e$/,"a"):U;
+const medal=r=>r<=3?["🥇","🥈","🥉"][r-1]:r;
+const left_=s=>{s=Math.max(0,s|0);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60);return d?d+(d===1?" giorno":" giorni")+" e "+h+" h":h?h+" h e "+mi+" min":mi+" min"};
 function board(kind){
-  kind=kind||"punti";
+  kind=KINDS[kind]?kind:"settimana";
   const back=`<button class="bt g" id="bk">Indietro</button>`;
   if(!online())return open("Classifica dei ragazzi",`<div class="glass card c14"><b>La classifica è nella versione online</b></div>${back}`,b=>b.querySelector("#bk").onclick=home);
   T(sb().rpc("qp_board",{p_tok:TK()||"",p_kind:kind})).then(({data,error})=>{
-    const top=(data&&data.top)||[],me_=data&&data.me;
+    const top=(data&&data.top)||[],me_=data&&data.me,U=KINDS[kind][2],weekly=kind==="settimana"||kind==="sfide";
+    const inTop=PF&&top.some(r=>r.nick===PF.nick);
     open("Classifica dei ragazzi",`
       <div class="seg">${Object.keys(KINDS).map(k=>`<button data-k="${k}" class="${k===kind?"on":""}">${KINDS[k][0]}</button>`).join("")}</div>
-      <p class="note" style="margin-top:10px">${KINDS[kind][1]}</p>
-      <div class="glass card c14">${top.length?top.map(r=>`<div class="rk"><span class="n">${r.rk}</span><b style="${PF&&r.nick===PF.nick?"color:#B8860B":""}">${esc(r.nick)}</b>${CHK(r.y)}<span>${r.v} <small style="font-weight:600;color:var(--muted)">${KINDS[kind][2]}</small></span>${PF&&r.nick!==PF.nick?`<button class="fl" data-fl="${esc(r.nick)}" title="Segnala" aria-label="Segnala ${esc(r.nick)}">⚑</button>`:""}</div>`).join(""):`<b>${error?"Errore":"Ancora nessuno"}</b><small>${error?esc(errMsg(error)):"Fai una simulazione d'esame e sei il primo."}</small>`}</div>
-      <p class="note">${PF?(me_?`Tu sei <b>n° ${me_.rk}</b> con ${me_.v} ${KINDS[kind][2]}.`:"Tu non sei ancora in questa classifica."):"Per comparire in classifica crea il profilo (senza e-mail)."}</p>
+      <p class="note" style="margin-top:10px">${KINDS[kind][1]}${weekly&&data&&data.ends!=null?` <b>Finisce tra ${left_(data.ends)}.</b>`:""}</p>
+      ${weekly&&data&&data.prev&&kind==="settimana"?`<p class="note" style="margin-top:4px">Ha vinto la settimana scorsa: <b>${esc(data.prev.nick)}</b> con ${data.prev.v} punti.</p>`:""}
+      <div class="glass card c14">${top.length?top.map(r=>`<div class="rk"><span class="n">${medal(r.rk)}</span><b style="${PF&&r.nick===PF.nick?"color:#B8860B":""}">${esc(r.nick)} <small style="display:inline;font-weight:700;color:var(--muted)">Lv ${r.lv||1}</small></b>${CHK(r.y)}<span>${r.v} <small style="display:inline;font-weight:600;color:var(--muted)">${un1(r.v,U)}</small></span>${PF&&r.nick!==PF.nick?`<button class="fl" data-fl="${esc(r.nick)}" title="Segnala" aria-label="Segnala ${esc(r.nick)}">⚑</button>`:""}</div>`).join(""):`<b>${error?"Errore":"Ancora nessuno"}</b><small>${error?esc(errMsg(error)):"Fai una scheda e sei il primo: bastano pochi minuti."}</small>`}
+        ${PF&&me_&&me_.rk&&!inTop?`<div class="rk"><span class="n">${me_.rk}</span><b style="color:#B8860B">${esc(PF.nick)} (tu)</b>${CHK(PF.st==="ok")}<span>${me_.v} <small style="display:inline;font-weight:600;color:var(--muted)">${un1(me_.v,U)}</small></span></div>`:""}</div>
+      <p class="note">${PF?(me_&&me_.hidden?`Hai scelto di non comparire in classifica: i tuoi punti restano privati${kind==="settimana"?` (questa settimana: ${me_.v})`:""}. Puoi cambiare idea dal profilo.`:me_&&me_.rk?`Tu sei <b>n° ${me_.rk}</b> con ${me_.v} ${un1(me_.v,U)}. ${me_.up?`Per superare <b>${esc(me_.up.nick)}</b> ti ${me_.up.gap===1?"serve":"servono"} ${me_.up.gap} ${un1(me_.up.gap,U)}.`:"Sei in testa!"}`:"Non sei ancora in questa classifica: fai una scheda."):"Per comparire in classifica crea il profilo (senza e-mail): bastano le schede, non servono sfide."}</p>
+      <details class="glass card c14"><summary style="font-weight:800;cursor:pointer">Come si guadagnano i punti</summary><small>1 punto per ogni risposta giusta in una scheda o simulazione. +5 la prima scheda di ogni giorno. +10 se passi una simulazione, +25 se la chiudi con 0 errori (almeno 4 minuti). Sfide vinte contro ragazzi veri: altri punti. Massimo 600 al giorno. Le parolacce tolgono 10 punti. Se rispondi a meno di 2 secondi a domanda non valgono.</small></details>
       <p class="note" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${CHK(true)} allievo dell'Autoscuola Valenti &nbsp; ${CHK(false)} altri</p>
-      <p class="note">Si vedono solo i soprannomi. Chi scrive parolacce perde punti e viene sospeso. Il simbolo ⚑ segnala un soprannome o un comportamento scorretto alla segreteria. I punti li manda l'app di chi gioca: è un gioco, non una prova ufficiale.</p>
-      ${PF?"":`<button class="bt" id="cp">Crea il profilo</button>`}${back}`,b=>{
+      <p class="note">Si vedono solo i soprannomi, e solo di chi ha scelto di comparire. Il simbolo ⚑ segnala un soprannome scorretto alla segreteria. I punti li manda l'app di chi gioca: è un gioco, non una prova ufficiale.</p>
+      ${PF?"":`<button class="bt" id="cp">Crea il profilo</button>`}${back}${SPB()}`,b=>{
       b.querySelector("#bk").onclick=home;const cp=b.querySelector("#cp");if(cp)cp.onclick=()=>profilo(()=>board(kind));
       b.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>board(el.dataset.k));
+      spBanner(b);
       b.querySelectorAll("[data-fl]").forEach(el=>el.onclick=()=>{if(!confirm("Segnalo “"+el.dataset.fl+"” alla segreteria?"))return;
         T(sb().rpc("qp_report",{p_tok:TK(),p_nick:el.dataset.fl})).then(({error})=>toast(error?errMsg(error):"Segnalato, grazie. La segreteria controlla."),e=>toast(errMsg(e)))});
     });
@@ -5689,10 +5905,64 @@ let pendN=null;
 function gestione(){
   open("Quiz, scadenze e premi",`
     <button class="glass card c14 big" data-a="rag"><b>Ragazzi del quiz</b><small>${pendN?`<b style="display:inline">${pendN}</b> da confermare come allievi. `:""}Conferma chi è davvero allievo, guarda le segnalazioni, sospendi chi scrive parolacce.</small></button>
+    <button class="glass card c14" data-a="med"><b>Allievi e medie</b><small>Quanto si allenano gli allievi della scuola, errori medi in simulazione, nome e cognome di ognuno. Solo di chi ha scelto di condividere.</small></button>
     <button class="glass card c14" data-a="radar"><b>Radar scadenze patenti</b><small>Chi deve rinnovare nei prossimi 30 giorni, con il messaggio WhatsApp già pronto.</small></button>
-    <button class="glass card c14" data-a="premi"><b>Premi “0 errori”</b><small>Controlla e consegna il codice di un allievo.</small></button>`,b=>{
+    <button class="glass card c14" data-a="premi"><b>Premi “0 errori”</b><small>Controlla e consegna il codice di un allievo.</small></button>
+    <button class="glass card c14" data-a="feed"><b>Pareri dei ragazzi</b><small>Idee, problemi e domande sbagliate segnalate dall'app.</small></button>
+    <button class="glass card c14" data-a="ads"><b>Sponsor</b><small>Quante volte è stato visto Le Stanze di Eolo e quante volte hanno chiamato o scritto.</small></button>`,b=>{
     b.querySelector('[data-a="rag"]').onclick=()=>ragazzi(pendN?"pending":"all");b.querySelector('[data-a="radar"]').onclick=()=>radar("30");b.querySelector('[data-a="premi"]').onclick=premi;
+    b.querySelector('[data-a="med"]').onclick=()=>medie("act");b.querySelector('[data-a="feed"]').onclick=()=>pareri("new");b.querySelector('[data-a="ads"]').onclick=()=>sponsorStat(30);
   });
+}
+/* media degli allievi: solo chi è confermato e ha lasciato la spunta "l'autoscuola vede i miei risultati" */
+function medie(ord){
+  open("Allievi e medie",`<div class="glass card c14"><b>Carico…</b></div>`);
+  T(sb().rpc("qp_staff_stats"),9000).then(({data,error})=>{
+    if(error||!data)return open("Allievi e medie",`<div class="glass card c14"><b>Errore</b><small>${esc(error?errMsg(error):"Nessun dato")}</small></div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=gestione);
+    const S=data.school||{},L=(data.list||[]).slice(),hid=Math.max(0,(S.students||0)-(S.sharing||0));
+    const cmp={act:(a,b)=>String(b.at||"").localeCompare(String(a.at||"")),nome:(a,b)=>(a.last+a.first).localeCompare(b.last+b.first,"it"),err:(a,b)=>(b.avg==null?-1:+b.avg)-(a.avg==null?-1:+a.avg)};
+    L.sort(cmp[ord]||cmp.act);
+    open("Allievi e medie",`
+      <div class="stt"><div><b>${S.students||0}</b><small>allievi confermati</small></div><div><b>${S.sharing||0}</b><small>condividono i risultati</small></div>
+        <div><b>${S.active7||0}</b><small>attivi negli ultimi 7 giorni</small></div><div><b>${S.schede7||0}</b><small>schede negli ultimi 7 giorni</small></div>
+        <div><b>${S.avg_err==null?"–":String(S.avg_err).replace(".",",")}</b><small>errori medi in simulazione (su 30)</small></div><div><b>${S.pass_pct==null?"–":S.pass_pct+"%"}</b><small>simulazioni superate (max 3 errori su 30)</small></div></div>
+      ${hid?`<p class="note">${hid} ${hid===1?"allievo ha scelto":"allievi hanno scelto"} di non far vedere i risultati: non compaiono qui né nelle medie.</p>`:""}
+      <div class="seg"><button data-o="act" class="${ord==="act"?"on":""}">Più recenti</button><button data-o="nome" class="${ord==="nome"?"on":""}">Cognome</button><button data-o="err" class="${ord==="err"?"on":""}">Più errori</button></div>
+      <div class="glass card c14">${L.length?L.map(p=>`<div class="rw"><div class="m"><b>${esc(p.first)} ${esc(p.last)}</b><small style="color:var(--muted)">${esc(p.nick)} · livello ${lvOf(p.xp||0).n} · ${p.schede} ${p.schede===1?"scheda":"schede"}${p.s7?` (${p.s7} negli ultimi 7 giorni)`:""}${p.streak>1?` · 🔥 ${p.streak}`:""}</small>
+        <small style="color:var(--muted)">${p.ex?`${p.ex} ${p.ex===1?"simulazione":"simulazioni"} · media <b style="display:inline">${String(p.avg).replace(".",",")}</b> errori · migliore ${p.best}${p.pass?` · superate ${p.pass}`:""}`:"nessuna simulazione negli ultimi 60 giorni"}${p.at?` · ultima attività ${new Date(p.at).toLocaleDateString("it-IT")}`:""}</small></div></div>`).join(""):`<b>Ancora nessun dato</b><small>Compaiono gli allievi confermati che hanno lasciato la spunta “L'autoscuola vede i miei risultati”.</small>`}</div>
+      <p class="note">Gli errori delle simulazioni sono riportati su 30 domande, anche per la CQC. I punti dei ragazzi li manda l'app di chi gioca: sono utili per capire chi si allena, non sono una prova d'esame.</p><button class="bt g" id="bk">Indietro</button>`,b=>{
+      b.querySelector("#bk").onclick=gestione;b.querySelectorAll("[data-o]").forEach(el=>el.onclick=()=>medie(el.dataset.o));
+    });
+  },e=>toast(errMsg(e)));
+}
+function pareri(f){
+  open("Pareri dei ragazzi",`<div class="glass card c14"><b>Carico…</b></div>`);
+  T(sb().rpc("qfeed_list",{p_filter:f}),8000).then(({data,error})=>{
+    if(error)return open("Pareri dei ragazzi",`<div class="glass card c14"><b>Errore</b><small>${esc(errMsg(error))}</small></div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=gestione);
+    const L=data||[],KN={idea:"Idea",problema:"Problema",domanda:"Domanda",altro:"Altro"};
+    open("Pareri dei ragazzi",`<div class="seg"><button data-f="new" class="${f==="new"?"on":""}">Da leggere</button><button data-f="all" class="${f==="all"?"on":""}">Tutti</button></div>
+      <div class="glass card c14">${L.length?L.map(x=>`<div class="rw"><div class="m"><span class="chip ${x.kind==="problema"?"r":x.kind==="idea"?"y":""}">${KN[x.kind]||x.kind}</span> <small style="color:var(--muted);display:inline">${x.name?esc(x.name)+" · ":""}${x.nick?esc(x.nick)+" · ":"anonimo · "}${new Date(x.at).toLocaleDateString("it-IT")}</small><div style="margin-top:6px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.4">${esc(x.body)}</div>${x.ctx?`<small style="color:var(--muted)">${esc(x.ctx)}</small>`:""}</div><button data-d="${x.id}" data-v="${x.done?0:1}">${x.done?"Riapri":"Letto"}</button></div>`).join(""):`<b>Nessun messaggio</b><small>${f==="new"?"Niente da leggere.":"Ancora nessun parere."}</small>`}</div>
+      <button class="bt g" id="bk">Indietro</button>`,b=>{
+      b.querySelector("#bk").onclick=gestione;b.querySelectorAll("[data-f]").forEach(el=>el.onclick=()=>pareri(el.dataset.f));
+      b.querySelectorAll("[data-d]").forEach(el=>el.onclick=()=>T(sb().rpc("qfeed_done",{p_id:+el.dataset.d,p_done:el.dataset.v==="1"})).then(({error:e2})=>e2?toast(errMsg(e2)):pareri(f),e=>toast(errMsg(e))));
+    });
+  },e=>toast(errMsg(e)));
+}
+function sponsorStat(d){
+  open("Sponsor",`<div class="glass card c14"><b>Carico…</b></div>`);
+  T(sb().rpc("qad_stats",{p_days:d}),8000).then(({data,error})=>{
+    if(error)return open("Sponsor",`<div class="glass card c14"><b>Errore</b><small>${esc(errMsg(error))}</small></div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=gestione);
+    const c=(data&&data.counts)||{},g=k=>c[k]||0;
+    open("Sponsor",`<div class="glass card c14"><b>${SPON.name}</b><small>Ultimi ${d} giorni. Sono conteggi anonimi di aperture e tocchi, non persone: la stessa persona può contare più volte.</small></div>
+      <div class="stt"><div><b>${g("banner")}</b><small>volte che compare il banner</small></div><div><b>${g("break")}</b><small>pubblicità da 15 secondi mostrate</small></div>
+      <div><b>${g("open")}</b><small>aperture della scheda sponsor</small></div><div><b>${g("skip")}</b><small>pubblicità saltate prima della fine</small></div>
+      <div><b>${g("call")}</b><small>tocchi su “Chiama”</small></div><div><b>${g("wa")}</b><small>tocchi su WhatsApp</small></div>
+      <div><b>${g("mail")}</b><small>tocchi su e-mail</small></div><div><b>${g("site")}</b><small>tocchi sui social</small></div></div>
+      <div class="seg"><button data-d="7" class="${d===7?"on":""}">7 giorni</button><button data-d="30" class="${d===30?"on":""}">30 giorni</button><button data-d="90" class="${d===90?"on":""}">90 giorni</button></div>
+      <p class="note">Un tocco su “Chiama” non vuol dire che la chiamata sia partita o che qualcuno abbia prenotato.</p><button class="bt g" id="bk">Indietro</button>`,b=>{
+      b.querySelector("#bk").onclick=gestione;b.querySelectorAll("[data-d]").forEach(el=>el.onclick=()=>sponsorStat(+el.dataset.d));
+    });
+  },e=>toast(errMsg(e)));
 }
 function ragazzi(f){
   open("Ragazzi del quiz",`<div class="glass card c14"><b>Carico…</b></div>`);
