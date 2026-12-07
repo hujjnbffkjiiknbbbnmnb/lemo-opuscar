@@ -191,7 +191,7 @@ function friendsView(){
     const a=$("#meav");if(a)a.onclick=()=>go("me");
   });
   return `<div class="bar"><h1>Amici</h1>${u.role==="allievo"?`<button class="avbtn" id="meav">${av(u,34)}</button>`:""}</div><div class="wrap">
-    <input class="inp glass" id="fq" placeholder="Cerca persone su Drivedar" value="${esc(FQ)}">
+    <input class="inp glass" id="fq" placeholder="Cerca persone su DriveDar" value="${esc(FQ)}">
     ${q?`<div class="sec">Risultati</div>${found.length?`<div class="glass list">${found.map(x=>row(x)).join("")}</div>`:`<div class="glass card note">Nessuno con questo nome.</div>`}`:""}
     ${inc.length?`<div class="sec">Richieste di amicizia · ${inc.length}</div><div class="glass list">${inc.map(f=>{const x=user(f.a);if(!x)return"";const m=mutual(u.id,x.id).length;return `<div class="li click" data-pu="${x.id}">${av(x,50)}<div class="grow"><b class="ell">${esc(fullname(x))}</b><div class="s">${m?m+" amici in comune · ":""}${ago(f.ts)}</div></div><button class="btn d sm" data-acc="${f.id}">Accetta</button><button class="btn g sm" data-rej="${f.id}">No</button></div>`}).join("")}</div>`:""}
     <div class="sec">I tuoi amici · ${mine.length}</div>
@@ -220,7 +220,7 @@ function userProfile(){
       ${m.length?`<div class="sch-f" style="justify-content:center;margin-top:10px">${faces(m,22)}<span>${m.length} amici in comune</span></div>`:""}
       <div class="two" style="margin-top:16px">${!f?`<button class="btn y" id="fa">${IC.addu} Aggiungi</button>`:ok?`<button class="btn g" id="fr">✓ Amici</button>`:f.a===u.id?`<button class="btn g" id="fr">Richiesta inviata</button>`:`<button class="btn d" id="fc">Accetta richiesta</button>`}
         ${canChat(u,x)?`<button class="btn g" id="fm">${IC.chat} Messaggio</button>`:`<button class="btn g" disabled>${IC.chat} Messaggio</button>`}</div>
-      ${ok?`<button class="btn g full" id="fcl" style="margin-top:10px">${IC.phone} Chiama su Drivedar</button>`:""}
+      ${ok?`<button class="btn g full" id="fcl" style="margin-top:10px">${IC.phone} Chiama su DriveDar</button>`:""}
     </div>
     ${x.role==="allievo"&&x.priv.showStep?`<div class="status" style="margin-top:12px"><div class="i">${STEP_IC[x.step]}</div><div class="grow"><small>STATO PATENTE ${esc(x.lic)}</small><b>${STEPS[x.step]}</b></div></div>`:""}
     ${!ok&&!canChat(u,x)?`<p class="note" style="margin:12px 4px">Diventate amici per scrivervi e chiamarvi.</p>`:""}

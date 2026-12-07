@@ -58,13 +58,13 @@ function aiContext(){const u=me(),s=mySchool(u);return JSON.stringify({autoscuol
 async function aiAsk(q){
   AIC.push({me:1,t:esc(q)});let a=aiAnswer(q);
   if(a===null&&AI){AIC.push({t:"…",wait:1});aiDraw();
-    try{const r=await AI(`Sei l'assistente di un'autoscuola italiana dentro l'app Drivedar. Rispondi in italiano, breve e pratico, solo con i dati qui sotto. Se i dati non bastano dillo.\nDATI: ${aiContext()}\nDOMANDA: ${q}`,{modelTier:"quick"});AIC.pop();a=esc(r.text).replace(/\n/g,"<br>")}catch(e){AIC.pop();a=null}}
+    try{const r=await AI(`Sei l'assistente di un'autoscuola italiana dentro l'app DriveDar. Rispondi in italiano, breve e pratico, solo con i dati qui sotto. Se i dati non bastano dillo.\nDATI: ${aiContext()}\nDOMANDA: ${q}`,{modelTier:"quick"});AIC.pop();a=esc(r.text).replace(/\n/g,"<br>")}catch(e){AIC.pop();a=null}}
   AIC.push({t:a||"Questo non lo so ancora fare. Prova con una delle domande qui sotto: guide di oggi o domani, pagamenti, fogli rosa, esami, guide obbligatorie, richieste, settimana."});aiDraw();
 }
 function aiDraw(){const b=$("#aib");if(!b)return;b.innerHTML=AIC.map(m=>`<div class="aim ${m.me?"me":""}">${m.t}</div>`).join("");b.scrollTop=b.scrollHeight;const w=document.scrollingElement;w.scrollTop=w.scrollHeight}
 function aiView(){
   const u=me();
-  if(!AIC.length)AIC=[{t:`Ciao ${esc(u.first)}. Sono l'assistente di ${esc(mySchool(u)?.name||"Drivedar")}: leggo agenda, allievi e pagamenti e ti rispondo subito. Chiedimi pure.`}];
+  if(!AIC.length)AIC=[{t:`Ciao ${esc(u.first)}. Sono l'assistente di ${esc(mySchool(u)?.name||"DriveDar")}: leggo agenda, allievi e pagamenti e ti rispondo subito. Chiedimi pure.`}];
   then(()=>{aiDraw();$$("[data-aq]").forEach(b=>b.onclick=()=>aiAsk(b.textContent));const i=$("#aiq");const send=()=>{const v=i.value.trim();if(v){i.value="";aiAsk(v)}};$("#ais").onclick=send;i.onkeydown=e=>{if(e.key==="Enter")send()}});
   return `<div class="bar"><div class="word">${logo(30)} Assistente</div><h1 class="dt">Assistente</h1></div>
   <div class="wrap"><div class="aibox glass"><div id="aib" class="aib"></div>
@@ -82,7 +82,7 @@ function a2hsSheet(){
   const share=SV('<path d="M12 3v12M8 7l4-4 4 4"/><rect x="5" y="10" width="14" height="11" rx="2.5"/>',20);
   const steps=isIOS?[`Tocca <b>Condividi</b> ${share} in basso in Safari`,`Scorri e scegli <b>Aggiungi alla schermata Home</b>`,`Tocca <b>Aggiungi</b> in alto a destra`]
     :[`Apri il menu <b>⋮</b> in alto a destra in Chrome`,`Tocca <b>Aggiungi a schermata Home</b> oppure <b>Installa app</b>`,`Conferma con <b>Aggiungi</b>`];
-  sheet("",`<div class="a2hs"><div class="a2-ic">${logo(84)}<span>Drivedar</span></div><h2>Mettila sulla schermata Home</h2><p class="note">Si apre a schermo intero, come un'app, con la sua icona. Ci vogliono 5 secondi.</p>
+  sheet("",`<div class="a2hs"><div class="a2-ic">${logo(84)}<span>DriveDar</span></div><h2>Mettila sulla schermata Home</h2><p class="note">Si apre a schermo intero, come un'app, con la sua icona. Ci vogliono 5 secondi.</p>
     ${BIP?`<button class="btn y full big2" id="a2i">Aggiungi alla schermata Home</button>`:`<ol class="a2-steps">${steps.map((x,i)=>`<li><span>${i+1}</span><div>${x}</div></li>`).join("")}</ol>`}
     <button class="btn g full" style="margin-top:10px" id="a2n">Più tardi</button></div>`,()=>{
     const i=$("#a2i");if(i)i.onclick=async()=>{BIP.prompt();const r=await BIP.userChoice.catch(()=>({}));BIP=null;closeSheet();if(r.outcome==="accepted")toast("Fatto: la trovi nella schermata Home")};

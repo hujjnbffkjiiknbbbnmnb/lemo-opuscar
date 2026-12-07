@@ -1,4 +1,4 @@
-/* ===== Drivedar · Autoscuola Valenti — Campus della Mobilità (v2: quiz per tutti) =====
+/* ===== DriveDar · Autoscuola Valenti — Campus della Mobilità (v2: quiz per tutti) =====
    Quiz ufficiali (schede infinite, max 10 al giorno) · scheda su misura · sfide (amico, avversario a caso, bot)
    · classifica con soprannome · profilo senza e-mail · filtro parolacce · radar scadenze e segreteria (solo Gestione).
    Banca dati: QuizPatenteB (MIT), edizione 2023. */
@@ -891,7 +891,7 @@ function end(cfg,ans,secs,ms){
     if(passed||(e===0&&n>=10)||newT.length)party();
     b.querySelector("#shr").onclick=()=>{
       const sq=ans.map((a,k)=>a===Q.d[ids[k]][2]?"🟩":"🟥"),rowsq=[];for(let i=0;i<sq.length;i+=10)rowsq.push(sq.slice(i,i+10).join(""));
-      const tx=`${SINGLE.name} · Quiz patente\n${passed!==null?`${passed?"Promosso":"Bocciato"} · ${e} ${e===1?"errore":"errori"} su ${n}`:`${right} giuste su ${n}`}\n${rowsq.join("\n")}${SINGLE.site?"\n"+SINGLE.site:""}`;
+      const tx=`${SINGLE.name} · Quiz patente\n${passed!==null?`${passed?"Promosso":"Bocciato"} · ${e} ${e===1?"errore":"errori"} su ${n}`:`${right} giuste su ${n}`}\n${rowsq.join("\n")}${SINGLE.app?"\n"+SINGLE.app:""}`;
       if(navigator.share)navigator.share({text:tx}).catch(()=>{});
       else if(navigator.clipboard)navigator.clipboard.writeText(tx).then(()=>toast("Risultato copiato: incollalo dove vuoi"),()=>toast("Non riesco a copiare"));
       else toast("Condividere non funziona su questo telefono");
@@ -1111,7 +1111,7 @@ function incoming(id){
 
 /* ---------- classifica: conta il tuo punteggio, non servono scontri ---------- */
 const KINDS={
-  settimana:["Settimana","Punti presi da lunedì con schede, simulazioni e sfide contro ragazzi veri. Si azzera ogni lunedì: tutti ripartono da zero.","punti"],
+  settimana:["Settimana","Punti presi da lunedì con schede e simulazioni. Si azzera ogni lunedì: tutti ripartono da zero.","punti"],
   giorni:["Serie","Giorni di fila con almeno una scheda. Salti un giorno e riparti da uno.","giorni"],
   sempre:["Sempre","Tutti i punti dal primo giorno. Da questi dipende il tuo livello.","punti"],
   sfide:["Sfide","Sfide vinte contro ragazzi veri in questa settimana. I bot non contano.","vittorie"]};
@@ -1135,7 +1135,7 @@ function board(kind){
       </div>
       <p class="note">${PF?(me_&&me_.hidden?`Hai scelto di non comparire in classifica: i tuoi punti restano privati${kind==="settimana"?` (questa settimana: ${me_.v})`:""}. Puoi cambiare idea dal profilo.`:me_&&me_.rk?(inTop?`${me_.rk===1?"Sei in testa! 🏆":"Sei tra i primi 5! 🎉"} Hai ${me_.v} ${un1(me_.v,U)}.${me_.up?` Per superare <b>${esc(me_.up.nick)}</b> ti ${me_.up.gap===1?"serve":"servono"} ${me_.up.gap} ${un1(me_.up.gap,U)}.`:""}`:`Hai ${me_.v} ${un1(me_.v,U)}.${data&&data.five!=null?` Per entrare nei primi 5 ${Math.max(1,data.five-me_.v+1)===1?"ti manca":"ti mancano"} <b>${Math.max(1,data.five-me_.v+1)}</b> ${un1(Math.max(1,data.five-me_.v+1),U)}.`:" La classifica ha ancora posto: continua così."}`):"Non sei ancora in questa classifica: fai una scheda."):"Per comparire in classifica crea il profilo (senza e-mail): bastano le schede, non servono sfide."}</p>
       ${data&&data.n!=null&&data.n<10?`<div class="glass card c14"><b>Siete ancora pochi 😊</b><small>Più amici ci sono, più è bello. Invita un amico a fare i quiz con te.</small><button class="bt" id="inv">Invita un amico</button></div>`:""}
-      <details class="glass card c14"><summary style="font-weight:800;cursor:pointer">Come si guadagnano i punti</summary><small>1 punto per ogni risposta giusta in una scheda o simulazione. +5 la prima scheda di ogni giorno. +10 se passi una simulazione, +25 se la chiudi con 0 errori (almeno 4 minuti). Sfide vinte contro ragazzi veri: altri punti, ma le sfide sono solo un gioco e non danno premi. Massimo 600 al giorno. Le parolacce tolgono 10 punti. Se rispondi a meno di 2 secondi a domanda non valgono.</small></details>
+      <details class="glass card c14"><summary style="font-weight:800;cursor:pointer">Come si guadagnano i punti</summary><small>1 punto per ogni risposta giusta in una scheda o simulazione. +5 la prima scheda di ogni giorno. +10 se passi una simulazione, +25 se la chiudi con 0 errori (almeno 4 minuti). Le sfide sono solo un gioco: non danno punti né premi. Massimo 600 al giorno. Le parolacce tolgono 10 punti. Se rispondi a meno di 2 secondi a domanda non valgono.</small></details>
       <p class="note" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${CHK(true)} allievo dell'Autoscuola Valenti &nbsp; ${CHK(false)} altri</p>
       <p class="note">Si vedono solo i primi 5, con il soprannome, e solo di chi ha scelto di comparire. Il simbolo ⚑ segnala un soprannome scorretto alla segreteria. I punti li manda l'app di chi gioca: è un gioco, non una prova ufficiale.</p>
       ${PF?"":`<button class="bt" id="cp">Crea il profilo</button>`}${back}`,b=>{

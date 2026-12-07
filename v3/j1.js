@@ -38,13 +38,13 @@ function curTheme(){const t=db.app&&db.app.theme;return t&&t!=="auto"&&THEMES[t]
 let _lg=0;
 logo=function(s=40,theme){
   const t=THEMES[theme||curTheme()]||THEMES.classico;const id="lg"+(++_lg);const small=s<34;
-  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="Drivedar" style="flex:none;display:block"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.bg[0]}"/><stop offset="1" stop-color="${t.bg[1]}"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#${id})"/>${t.snow?'<g fill="#fff" opacity=".85"><circle cx="80" cy="16" r="2.4"/><circle cx="88" cy="30" r="1.6"/><circle cx="72" cy="84" r="2"/><circle cx="86" cy="70" r="1.5"/><circle cx="14" cy="12" r="1.5"/></g>':""}<path d="M24 20h22a30 30 0 0 1 0 60H24z" fill="${t.d}"/>${small?`<path d="M33 72V28h12a22 22 0 0 1 0 44" fill="none" stroke="${t.dash||"#fff"}" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>`:`<path d="M33 72V28h12a22 22 0 0 1 0 44" fill="none" stroke="${t.dash||"#fff"}" stroke-width="2.8" stroke-dasharray="6 5" stroke-linecap="round"/>`}<circle cx="45" cy="72" r="5.5" fill="${t.dot}"/></svg>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="DriveDar" style="flex:none;display:block"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.bg[0]}"/><stop offset="1" stop-color="${t.bg[1]}"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#${id})"/>${t.snow?'<g fill="#fff" opacity=".85"><circle cx="80" cy="16" r="2.4"/><circle cx="88" cy="30" r="1.6"/><circle cx="72" cy="84" r="2"/><circle cx="86" cy="70" r="1.5"/><circle cx="14" cy="12" r="1.5"/></g>':""}<path d="M24 20h22a30 30 0 0 1 0 60H24z" fill="${t.d}"/>${small?`<path d="M33 72V28h12a22 22 0 0 1 0 44" fill="none" stroke="${t.dash||"#fff"}" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>`:`<path d="M33 72V28h12a22 22 0 0 1 0 44" fill="none" stroke="${t.dash||"#fff"}" stroke-width="2.8" stroke-dasharray="6 5" stroke-linecap="round"/>`}<circle cx="45" cy="72" r="5.5" fill="${t.dot}"/></svg>`;
 };
 
 /* ---------- suoni ---------- */
 function tone(f,t0,d,type="sine",vol=.22){const a=ac();if(!a)return;const t=a.currentTime+t0;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.setValueAtTime(vol,t+d*.7);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
 function ding(){tone(1318,0,.16);tone(1760,.12,.32)}
-/* squillo Drivedar: motore che sale di giri + doppio clacson */
+/* squillo DriveDar: motore che sale di giri + doppio clacson */
 function carRing(){
   const a=ac();if(!a)return;try{a.resume()}catch(e){}const t=a.currentTime;
   const o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o.type="sawtooth";

@@ -44,7 +44,7 @@ scorePost=function(p,u){
   const r=_score5(p,u);if(!r)return r;
   const as=aff(A,p.school,"s"),ak=aff(A,kindKey(p),"k");
   r.sc+=22*as+10*ak;r.aff=as;
-  const generic=/^(Nuovo su Drivedar|Popolare su Drivedar|Offerta di un'autoscuola)$/.test(r.why);
+  const generic=/^(Nuovo su DriveDar|Popolare su DriveDar|Offerta di un'autoscuola)$/.test(r.why);
   if(as>.35&&generic){const s=school(p.school);r.why="Segui spesso "+(s?s.name:"questa autoscuola")}
   else if(ak>.4&&generic)r.why=p.kind==="promo"?"Guardi spesso le offerte":p.kind==="patentato"?"Ti piacciono i nuovi patentati":r.why;
   if(as<-.3)r.sc-=25;

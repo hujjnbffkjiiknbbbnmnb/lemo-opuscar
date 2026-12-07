@@ -30,7 +30,7 @@ render=function(){fixDb();
   const html=map[V.tab]();
   const act=k=>V.tab===k||ACT2[V.tab]===k||(V.tab==="schoolp"&&k===(isStaff(u)?"school":"scopri"))||(V.tab==="me"&&k==="me");
   $("#app").innerHTML=`<div class="shell">
-    <aside class="side"><div class="brand" data-l5="1">${logo(36)} Drivedar</div>
+    <aside class="side"><div class="brand" data-l5="1">${logo(36)} DriveDar</div>
       ${tabs.map(([k,t,i,n])=>`<button class="nv ${act(k)?"on":""}" data-go="${k}">${i}${t}${n?`<span class="pip">${n}</span>`:""}</button>`).join("")}
       <div class="me glass" data-go="me">${av(u,40)}<div class="grow"><b class="ell">${esc(fullname(u))}</b><span class="ell">${ROLE[u.role]}${s?" · "+esc(s.name):""}</span></div></div>
     </aside>
@@ -59,13 +59,13 @@ function bind5(){$$("[data-l5]").forEach(el=>el.addEventListener("click",()=>{co
 /* ================= SPLASH ================= */
 function splash(){
   const el=document.createElement("div");el.id="splash";
-  el.innerHTML=`<div class="sp-logo">${logo(112)}</div><div class="sp-word">Drivedar</div><div class="sp-road"><i></i></div><div class="sp-sl">${esc(db.app.slogan)}</div>`;
+  el.innerHTML=`<div class="sp-logo">${logo(112)}</div><div class="sp-word">DriveDar</div><div class="sp-road"><i></i></div><div class="sp-sl">${esc(db.app.slogan)}</div>`;
   document.body.appendChild(el);setTimeout(()=>el.classList.add("out"),1150);setTimeout(()=>el.remove(),1600);
 }
 
 /* ================= REGOLE E COOKIE ================= */
 const TXT={
-  reg:`<h4>Regolamento di Drivedar</h4><p>Drivedar è il social delle autoscuole: allievi, staff e chi guarda le offerte.</p><ol>
+  reg:`<h4>Regolamento di DriveDar</h4><p>DriveDar è il social delle autoscuole: allievi, staff e chi guarda le offerte.</p><ol>
 <li><b>Età.</b> Serve avere almeno 13 anni. Sotto i 14 anni serve il consenso di un genitore.</li>
 <li><b>Persone vere.</b> Nome e cognome veri. Un account a testa. Lo staff dichiara il ruolo che ha davvero.</li>
 <li><b>Rispetto.</b> Niente insulti, minacce, prese in giro o contenuti volgari, nei post, nei commenti e in chat.</li>
@@ -73,12 +73,12 @@ const TXT={
 <li><b>Autoscuole.</b> Le offerte devono essere vere e con il prezzo chiaro. La spunta blu va solo alle autoscuole che esistono davvero.</li>
 <li><b>Disdette e pagamenti.</b> Le regole le decide ogni autoscuola e le vedi prima di disdire.</li>
 <li><b>Segnalazioni.</b> Chi non rispetta le regole può essere sospeso.</li></ol>`,
-  priv:`<h4>Privacy</h4><p>Usiamo nome, contatto, ruolo, foto e messaggi solo per far funzionare Drivedar: agenda, chat, bacheca, amici. Non vendiamo i tuoi dati. Puoi decidere chi vede il tuo stato patente e la tua autoscuola, e puoi eliminare l'account.</p>`,
-  cookie:`<h4>Cookie</h4><p><b>Necessari</b> (sempre attivi): tengono aperto il tuo accesso, ricordano le tue scelte e salvano i dati dell'app sul dispositivo. Senza, Drivedar non funziona.</p><p><b>Statistiche</b> (facoltativi): contano in forma anonima quali schermate si usano di più, per migliorare l'app.</p>`
+  priv:`<h4>Privacy</h4><p>Usiamo nome, contatto, ruolo, foto e messaggi solo per far funzionare DriveDar: agenda, chat, bacheca, amici. Non vendiamo i tuoi dati. Puoi decidere chi vede il tuo stato patente e la tua autoscuola, e puoi eliminare l'account.</p>`,
+  cookie:`<h4>Cookie</h4><p><b>Necessari</b> (sempre attivi): tengono aperto il tuo accesso, ricordano le tue scelte e salvano i dati dell'app sul dispositivo. Senza, DriveDar non funziona.</p><p><b>Statistiche</b> (facoltativi): contano in forma anonima quali schermate si usano di più, per migliorare l'app.</p>`
 };
 function consentView(){
   let ok=false;
-  $("#app").innerHTML=`<div class="consent"><div class="c-top">${logo(64)}<h1>Benvenuto su Drivedar</h1><p>${esc(db.app.slogan)}. Prima di entrare, due cose importanti.</p></div>
+  $("#app").innerHTML=`<div class="consent"><div class="c-top">${logo(64)}<h1>Benvenuto su DriveDar</h1><p>${esc(db.app.slogan)}. Prima di entrare, due cose importanti.</p></div>
     <div class="c-card glass strong">
       <button class="c-row" data-t="reg">${IC.shield}<div class="grow"><b>Regolamento</b><span>Età minima 13 anni, rispetto, foto e sondaggi</span></div>${IC.right}</button>
       <button class="c-row" data-t="priv">${IC.info}<div class="grow"><b>Privacy</b><span>Cosa usiamo e cosa decidi tu</span></div>${IC.right}</button>
@@ -102,7 +102,7 @@ authView=function(){
   const step=R.step||"welcome";
   if(step==="welcome"){
     const saved=db.accounts.map(user).filter(Boolean);
-    authFrame(`<div class="hero w3"><div data-l5="1" class="pop">${logo(108)}</div><h1>Drivedar</h1><p>${esc(db.app.slogan)}</p>
+    authFrame(`<div class="hero w3"><div data-l5="1" class="pop">${logo(108)}</div><h1>DriveDar</h1><p>${esc(db.app.slogan)}</p>
       <div class="feat"><span>🚗 Guide e promemoria</span><span>👥 Amici e bacheca</span><span>🏷️ Offerte delle autoscuole</span></div></div>
       ${saved.length?`<div class="sec" style="margin-top:0">Account su questo dispositivo</div><div class="glass list" style="margin-bottom:14px">${saved.map(x=>`<div class="li click" data-sa="${x.id}">${av(x,40)}<div class="grow"><b class="ell">${esc(fullname(x))}</b><div class="s">${ROLE[x.role]}</div></div>${IC.right}</div>`).join("")}</div>`:""}
       <div style="display:flex;flex-direction:column;gap:10px"><button class="btn y full" id="reg">Crea un account</button><button class="btn g full" id="log">Accedi</button></div>`);
@@ -125,7 +125,7 @@ authView=function(){
     const st=[["titolare","Creo la mia autoscuola","Sono il titolare",IC.key],["segreteria","Sono segretario/a","Iscrizioni, agenda, pagamenti",IC.desk],["istruttore","Sono un istruttore","Faccio le guide",IC.car],["insegnante","Insegno teoria","Lezioni in aula",IC.book]];
     const btn=([k,t,s,i])=>`<button class="role glass ${R.role===k?"on":""}" data-r="${k}"><div class="ic">${i}</div><div><b>${t}</b><span>${s}</span></div></button>`;
     authFrame(`<button class="back" id="bk">${IC.back} Indietro</button><div class="dots"><i class="on"></i><i></i><i></i></div>
-      <div class="h">${work?"Che ruolo hai?":"Come usi Drivedar?"}</div><p class="hs">${work?"Scegli quello che ti descrive meglio.":"Ognuno vede quello che gli serve."}</p>
+      <div class="h">${work?"Che ruolo hai?":"Come usi DriveDar?"}</div><p class="hs">${work?"Scegli quello che ti descrive meglio.":"Ognuno vede quello che gli serve."}</p>
       ${(work?st:o).map(btn).join("")}
       ${work?`<div style="height:8px"></div><button class="btn d full" id="nx" ${R.role?"":"disabled"}>Continua</button>`:""}`);
     $("#bk").onclick=()=>{if(work){R.grp="";R.role="";authView()}else{R={};authView()}};
@@ -179,7 +179,7 @@ switcher=function(){
   });
 };
 logout=function(){$("#toast").classList.remove("show");resetAlerts();db.accounts=db.accounts.filter(x=>x!==db.session);db.session=null;save();R={};V={tab:"home"};render()};
-function blockedView(u){authFrame(`<div class="hero"><div class="empty" style="padding:0"><div class="e">⛔</div></div><div class="h" style="margin:0">Account sospeso</div><p>Questo account non rispetta il Regolamento di Drivedar.</p></div><button class="btn g full" id="lo">Esci</button>`);$("#lo").onclick=logout}
+function blockedView(u){authFrame(`<div class="hero"><div class="empty" style="padding:0"><div class="e">⛔</div></div><div class="h" style="margin:0">Account sospeso</div><p>Questo account non rispetta il Regolamento di DriveDar.</p></div><button class="btn g full" id="lo">Esci</button>`);$("#lo").onclick=logout}
 
 /* ================= OSPITI: 2 ORE AL GIORNO ================= */
 function usageOf(u){const d=today();const x=db.usage[u.id];if(!x||x.day!==d)db.usage[u.id]={day:d,sec:0};return db.usage[u.id]}

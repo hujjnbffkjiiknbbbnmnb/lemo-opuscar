@@ -17,7 +17,7 @@ function setTheme(p){try{localStorage.setItem(TM_KEY,p)}catch(e){}applyTheme();r
 const DROAD="M31 23H47A27 27 0 0 1 47 77H31Z";
 logo=function(s=40,theme){
   const t=THEMES[theme||curTheme()]||THEMES.classico;const id="lg"+(++_lg);const sm=s<34;
-  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="Drivedar" style="flex:none;display:block"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.bg[0]}"/><stop offset="1" stop-color="${t.bg[1]}"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#${id})"/>${t.snow?'<g fill="#fff" opacity=".85"><circle cx="82" cy="14" r="2.4"/><circle cx="90" cy="28" r="1.6"/><circle cx="80" cy="88" r="2"/><circle cx="12" cy="12" r="1.5"/></g>':""}<path d="${DROAD}" fill="none" stroke="${t.d}" stroke-width="${sm?17:15}" stroke-linejoin="round"/><path d="${DROAD}" fill="none" stroke="${t.dash||"#fff"}" stroke-width="${sm?3.4:2.4}" stroke-dasharray="${sm?"8 6":"5.5 4.5"}"/></svg>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="DriveDar" style="flex:none;display:block"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.bg[0]}"/><stop offset="1" stop-color="${t.bg[1]}"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="url(#${id})"/>${t.snow?'<g fill="#fff" opacity=".85"><circle cx="82" cy="14" r="2.4"/><circle cx="90" cy="28" r="1.6"/><circle cx="80" cy="88" r="2"/><circle cx="12" cy="12" r="1.5"/></g>':""}<path d="${DROAD}" fill="none" stroke="${t.d}" stroke-width="${sm?17:15}" stroke-linejoin="round"/><path d="${DROAD}" fill="none" stroke="${t.dash||"#fff"}" stroke-width="${sm?3.4:2.4}" stroke-dasharray="${sm?"8 6":"5.5 4.5"}"/></svg>`;
 };
 
 /* ---------- IA dentro l'app (moderazione) e app per computer ---------- */
@@ -43,7 +43,7 @@ showAlert=function(title,text,kind,go2){
 };
 async function aiJudge(text,ctx){
   if(!AI)return null;
-  const prompt=`Sei il moderatore di Drivedar, social italiano delle autoscuole usato anche da ragazzi dai 13 anni.
+  const prompt=`Sei il moderatore di DriveDar, social italiano delle autoscuole usato anche da ragazzi dai 13 anni.
 Classifica il COMMENTO. Rispondi solo con JSON: {"esito":"ok"|"revisione"|"rimuovi","motivo":"massimo 8 parole in italiano"}
 - "rimuovi": insulti, minacce, volgarità, contenuti sessuali, odio o discriminazione, dati personali di altri (telefoni, indirizzi, targhe), spam o truffe.
 - "revisione": commento negativo, critica o lamentela verso persone o autoscuole anche se educata, accuse, contenuti dubbi.
@@ -129,9 +129,9 @@ function scorePost(p,u){
     if(u.lic&&t.includes(("patente "+u.lic).toLowerCase())){sc+=15;why=why||"Offerta per la patente "+u.lic}
     why=why||"Offerta di un'autoscuola"}
   const eng=p.bips.length*3+p.comments.filter(okC).length*5;sc+=Math.min(40,eng);
-  if(!why&&eng>=12)why="Popolare su Drivedar";
+  if(!why&&eng>=12)why="Popolare su DriveDar";
   const seen=db.seen["f|"+u.id+"|"+p.id];if(seen&&seen<T0)sc-=30;
-  return{p,sc,why:why||"Nuovo su Drivedar"};
+  return{p,sc,why:why||"Nuovo su DriveDar"};
 }
 function rankFeed(u,posts){
   if(feedMode()==="recenti")return posts.filter(p=>scorePost(p,u)).sort((a,b)=>b.ts-a.ts).map(p=>({p,why:""}));
@@ -147,7 +147,7 @@ function feedSection(u,posts,title,empty){
   ${items.length?items.map(x=>postCard(x.p,x.why)).join(""):`<div class="glass card note">${empty}</div>`}`;
 }
 function algoSheet(){
-  sheet("Come funziona il feed",`<div class="legal"><p>Con <b>Per te</b> Drivedar mette in alto quello che probabilmente ti interessa di più. Conta queste cose, in quest'ordine:</p><ol>
+  sheet("Come funziona il feed",`<div class="legal"><p>Con <b>Per te</b> DriveDar mette in alto quello che probabilmente ti interessa di più. Conta queste cose, in quest'ordine:</p><ol>
   <li>Gli <b>avvisi della tua autoscuola</b>: sempre in cima.</li><li>I post della <b>tua autoscuola</b>.</li><li>I post a cui hanno messo <b>Bip i tuoi amici</b>, e le autoscuole dove sono iscritti.</li>
   <li>Le <b>offerte</b> adatte a te: patente che stai prendendo, rinnovo se hai più di 18 anni. Se sei già iscritto a un'autoscuola, le offerte delle altre scendono.</li>
   <li>Quanto è <b>recente</b> e quanti Bip e commenti ha.</li><li>Quello che hai <b>già visto</b> scende.</li></ol>
@@ -163,7 +163,7 @@ studentHome=function(){
 const _sv4=scopriView;
 scopriView=function(){
   const u=me();let h=_sv4();const posts=db.posts.filter(p=>p.kind!=="avviso");
-  const tail=feedSection(u,posts,"Bacheca di Drivedar","Quando le autoscuole pubblicano, i post compaiono qui.");
+  const tail=feedSection(u,posts,"Bacheca di DriveDar","Quando le autoscuole pubblicano, i post compaiono qui.");
   const j=h.lastIndexOf("</div>");return h.slice(0,j)+tail+h.slice(j);
 };
 
@@ -215,7 +215,7 @@ schoolProfile=function(sid){
 };
 
 /* ---------- testi legali ---------- */
-TXT.reg=`<h4>Regolamento di Drivedar</h4><p>Drivedar è il social delle autoscuole: allievi, staff e chi guarda le offerte.</p><ol>
+TXT.reg=`<h4>Regolamento di DriveDar</h4><p>DriveDar è il social delle autoscuole: allievi, staff e chi guarda le offerte.</p><ol>
 <li><b>Età.</b> Serve avere almeno 13 anni. Sotto i 14 anni serve il consenso di un genitore.</li>
 <li><b>Persone vere.</b> Nome e cognome veri, un account a testa. Lo staff dichiara il ruolo che ha davvero.</li>
 <li><b>Rispetto.</b> Niente insulti, minacce, prese in giro, odio o contenuti volgari: nei post, nei commenti e in chat.</li>
@@ -225,15 +225,16 @@ TXT.reg=`<h4>Regolamento di Drivedar</h4><p>Drivedar è il social delle autoscuo
 <li><b>Autoscuole e offerte.</b> Le offerte devono essere vere e con il prezzo chiaro. La spunta blu va solo alle autoscuole che esistono davvero.</li>
 <li><b>Disdette e pagamenti.</b> Le regole le decide ogni autoscuola e le vedi prima di disdire.</li>
 <li><b>Segnalazioni.</b> Puoi segnalare post e commenti. Chi non rispetta le regole può essere sospeso, e gli spieghiamo il perché.</li></ol>`;
-TXT.priv=`<h4>Informativa privacy</h4>
-<p><b>Titolare del trattamento:</b> da completare prima del lancio (nome dell'azienda, sede, Partita IVA, email per la privacy).</p>
+Object.defineProperty(TXT,"priv",{configurable:true,enumerable:true,get(){return `<h4>Informativa privacy</h4>
+<p><b>Titolare del trattamento:</b> ${typeof SINGLE!=="undefined"&&SINGLE?`${SINGLE.name}, ${SINGLE.city}, tel. ${SINGLE.phone}. Ragione sociale, Partita IVA ed email per la privacy: da completare prima di aprire l'app ad altri.`:"da completare prima del lancio (nome dell'azienda, sede, Partita IVA, email per la privacy)."}</p>
 <p><b>Dati che usiamo:</b> nome, email o telefono, ruolo, fascia d'età, foto se la metti, autoscuola, guide e pagamenti segnati dall'autoscuola, messaggi, post, commenti, amicizie.</p>
 <p><b>Perché:</b> per farti usare l'app (agenda, chat, bacheca, amici) e per tenerla sicura (controllo dei commenti, segnalazioni). Le statistiche anonime solo se le accetti.</p>
+<p><b>Schede guida da foto:</b> se la segreteria fotografa la scheda cartacea delle guide, la foto viene mandata a un servizio di intelligenza artificiale (Google Gemini) soltanto per leggere date e orari; l'app non la salva.</p>
 <p><b>Minori:</b> sotto i 14 anni serve il consenso di chi esercita la responsabilità genitoriale.</p>
 <p><b>Decisioni automatiche:</b> i commenti sono controllati in automatico; se uno viene bloccato puoi chiedere che lo riveda una persona.</p>
 <p><b>Feed:</b> l'ordine dei post dipende dall'autoscuola, dagli amici e da cosa è recente. Puoi scegliere l'ordine Recenti. Non usiamo la tua posizione.</p>
 <p><b>I tuoi diritti:</b> vedere, correggere, scaricare ed eliminare i tuoi dati (dal Profilo), opporti, e fare reclamo al Garante per la protezione dei dati personali.</p>
-<p><b>Quanto li teniamo:</b> finché hai l'account. Se lo elimini cancelliamo profilo, messaggi, commenti e amicizie; l'autoscuola può tenere i registri delle guide che la legge le chiede.</p>`;
+<p><b>Quanto li teniamo:</b> finché hai l'account. Se lo elimini cancelliamo profilo, messaggi, commenti e amicizie; l'autoscuola può tenere i registri delle guide che la legge le chiede.</p>`}});
 
 /* ---------- profilo: aspetto, dati, eliminazione, app per computer ---------- */
 const _pv4=profileView;
@@ -241,7 +242,7 @@ profileView=function(){
   const u=me();let h=_pv4();
   const tp=themePref();
   const look=`<div class="sec">Aspetto</div><div class="glass card"><div class="themepick">${[["light","Chiaro",["#F3F1EA","#FFD60A"]],["dark","Scuro",["#0F1114","#2E333B"]],["auto","Automatico",["#F3F1EA","#0F1114"]]].map(([k,t,c])=>`<button class="${tp===k?"on":""}" data-tm="${k}"><span class="sw2"><i style="background:${c[0]}"></i><i style="background:${c[1]}"></i></span>${t}</button>`).join("")}</div><div class="note" style="margin-top:8px">Automatico segue il tema del telefono o del computer.</div></div>`;
-  const inst=INST==="available"?`<div class="installcard">${logo(52)}<div class="grow"><b>Drivedar sul computer</b><span>Installala come app, con la sua icona e le notifiche.</span></div><button class="btn y sm" id="inst">Installa</button></div>`:"";
+  const inst=INST==="available"?`<div class="installcard">${logo(52)}<div class="grow"><b>DriveDar sul computer</b><span>Installala come app, con la sua icona e le notifiche.</span></div><button class="btn y sm" id="inst">Installa</button></div>`:"";
   const dn=DESK&&DESK.notification?`<button class="btn g full" id="dnt" style="margin-top:10px">${IC.bell} Attiva le notifiche del computer</button>`:"";
   h=h.replace('<div class="sec">Notifiche</div>',inst+look+'<div class="sec">Notifiche</div>');
   h=h.replace(`${IC.bell} Attiva le notifiche del telefono</button>`,`${IC.bell} Attiva le notifiche del telefono</button>${dn}`);
@@ -249,7 +250,7 @@ profileView=function(){
   h=h.replace(/<p class="note" style="text-align:center;margin-top:18px" data-l5="1">/,`<button class="btn g full" style="margin-top:12px;color:var(--red)" id="del">Elimina il mio account</button><p class="note" style="text-align:center;margin-top:18px" data-l5="1">`);
   then(()=>{
     $$("[data-tm]").forEach(b=>b.onclick=()=>setTheme(b.dataset.tm));
-    const i=$("#inst");if(i)i.onclick=()=>DESK.install.request().then(r=>{if(r==="installed")toast("Drivedar installata sul computer")}).catch(()=>toast("Installazione non riuscita"));
+    const i=$("#inst");if(i)i.onclick=()=>DESK.install.request().then(r=>{if(r==="installed")toast("DriveDar installata sul computer")}).catch(()=>toast("Installazione non riuscita"));
     const d=$("#dnt");if(d)d.onclick=()=>DESK.permissions.request(["notifications"]).then(r=>toast(r.notifications==="granted"?"Notifiche del computer attive":"Notifiche non concesse")).catch(()=>toast("Notifiche non disponibili"));
     $("#ck").onclick=cookieSheet;$("#alg").onclick=algoSheet;$("#dat").onclick=()=>copyData(u);
     const x=$("#del");x.onclick=()=>{

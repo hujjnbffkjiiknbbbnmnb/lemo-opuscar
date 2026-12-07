@@ -4,7 +4,7 @@ function consoleExit(){CS.in=false;V={tab:"home"};try{if(location.hash)history.r
 function conFrame(inner,nav=true){
   const tabs=[["home","Panoramica"],["rev","Revisione"],["ver","Verifiche"],["sch","Autoscuole"],["usr","Utenti"],["look","Aspetto"],["set","Impostazioni"]];
   const pend=db.schools.filter(s=>s.verify?.status==="pending").length;
-  $("#app").innerHTML=`<div class="con"><header>${logo(34)}<div class="grow"><b>Drivedar Console</b><span>Area riservata al creatore</span></div><button class="btn g sm" id="cxit">Esci</button></header>
+  $("#app").innerHTML=`<div class="con"><header>${logo(34)}<div class="grow"><b>DriveDar Console</b><span>Area riservata al creatore</span></div><button class="btn g sm" id="cxit">Esci</button></header>
     ${nav?`<nav>${tabs.map(([k,t])=>`<button class="${CS.tab===k?"on":""}" data-ct="${k}">${t}${k==="ver"&&pend?` <i>${pend}</i>`:""}</button>`).join("")}</nav>`:""}<section>${inner}</section></div>`;
   $("#cxit").onclick=consoleExit;$$("[data-ct]").forEach(b=>b.onclick=()=>{CS.tab=b.dataset.ct;consoleView()});
 }

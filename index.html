@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Drivedar</title>
+<title>DriveDar</title>
 <meta name="theme-color" content="#FFD60A">
 <style>
 :root{
@@ -439,7 +439,7 @@ const LOGOS={
   C:['M19 27H31A23 23 0 0 1 31 73H19Z','M81 27H69A23 23 0 0 0 69 73H81Z']};
 function logo(s=40,v=db.logo){
   const[a,b]=LOGOS[v]||LOGOS.C;const small=s<36;
-  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="Drivedar" style="flex:none;display:block"><rect width="100" height="100" rx="24" fill="#FFD60A"/><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${a}" stroke="#3A3F47" stroke-width="${small?13:11}"/><path d="${b}" stroke="#3A3F47" stroke-width="${small?13:11}"/>${small?"":`<path d="${a}" stroke="#fff" stroke-width="1.8" stroke-dasharray="4.2 3.6"/><path d="${b}" stroke="#fff" stroke-width="1.8" stroke-dasharray="4.2 3.6"/>`}</g></svg>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="DriveDar" style="flex:none;display:block"><rect width="100" height="100" rx="24" fill="#FFD60A"/><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${a}" stroke="#3A3F47" stroke-width="${small?13:11}"/><path d="${b}" stroke="#3A3F47" stroke-width="${small?13:11}"/>${small?"":`<path d="${a}" stroke="#fff" stroke-width="1.8" stroke-dasharray="4.2 3.6"/><path d="${b}" stroke="#fff" stroke-width="1.8" stroke-dasharray="4.2 3.6"/>`}</g></svg>`;
 }
 function badge(s=16){
   const n=12,R=10,r=8.6,p=[];
@@ -570,7 +570,7 @@ function render(){
   const s=mySchool(u);
   const act=k=>V.tab===k||ACTIVE[V.tab]===k||(V.tab==="schoolp"&&k===(isStaff(u)?"school":"home"));
   $("#app").innerHTML=`<div class="shell">
-    <aside class="side"><div class="brand">${logo(36)} Drivedar</div>
+    <aside class="side"><div class="brand">${logo(36)} DriveDar</div>
       ${tabs.map(([k,t,i,n])=>`<button class="nv ${act(k)?"on":""}" data-go="${k}">${i}${t}${n?`<span class="pip">${n}</span>`:""}</button>`).join("")}
       <div class="me glass" data-go="me">${av(u,40)}<div class="grow"><b class="ell">${esc(fullname(u))}</b><span class="ell">${ROLE[u.role]} · ${esc(s.name)}</span></div></div>
     </aside>
@@ -592,19 +592,19 @@ function rail(u){
   <div class="sec">${isStaff(u)?"Prossimi appuntamenti":"Le tue prossime guide"}</div>
   ${up.length?`<div class="glass list">${up.slice(0,5).map(l=>`<div class="li click" data-l="${l.id}"><div class="av" style="width:40px;height:40px;border-radius:13px;font-size:18px;background:${l.type==="teoria"?"rgba(46,51,59,.1)":"rgba(255,214,10,.35)"}">${l.type==="teoria"?"📚":"🚗"}</div><div class="grow"><b class="ell">${l.type==="teoria"?"Teoria":isStaff(u)?esc(lname(l)):"Guida"}</b><div class="s">${esc(rel(l))}</div></div></div>`).join("")}</div>`:`<div class="glass card note">Niente in programma.</div>`}
   ${u.role==="allievo"?`<div class="sec">Semaforo</div>${semaforo(u)}`:""}
-  <p class="note" style="margin:22px 4px">Drivedar · prototipo · i dati restano su questo dispositivo</p>`;
+  <p class="note" style="margin:22px 4px">DriveDar · prototipo · i dati restano su questo dispositivo</p>`;
 }
 
 /* ================= AUTH ================= */
 let R={};
 function authFrame(inner){
-  $("#app").innerHTML=`<div class="auth"><div class="art">${logo(84)}<h2>Il radar delle tue guide.</h2><p>Agenda, promemoria, chat e bacheca tra autoscuola e allievi. Con Drivedar non fai mai brutta figura.</p>
+  $("#app").innerHTML=`<div class="auth"><div class="art">${logo(84)}<h2>Il radar delle tue guide.</h2><p>Agenda, promemoria, chat e bacheca tra autoscuola e allievi. Con DriveDar non fai mai brutta figura.</p>
     <svg class="road" width="560" height="560" viewBox="0 0 100 100"><g fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".18"><path d="${LOGOS[db.logo][0]}" stroke="#2E333B" stroke-width="11"/><path d="${LOGOS[db.logo][1]}" stroke="#2E333B" stroke-width="11"/></g></svg></div><div class="panel">${inner}</div></div>`;
 }
 function authView(){
   const step=R.step||"welcome";
   if(step==="welcome"){
-    authFrame(`<div class="hero">${logo(104)}<h1>Drivedar</h1><p>Il radar delle tue guide. Con Drivedar non fai mai brutta figura.</p></div>
+    authFrame(`<div class="hero">${logo(104)}<h1>DriveDar</h1><p>Il radar delle tue guide. Con DriveDar non fai mai brutta figura.</p></div>
       <div style="display:flex;flex-direction:column;gap:10px"><button class="btn y full" id="reg">Crea un account</button><button class="btn g full" id="log">Accedi</button>
       ${db.users.length?`<button class="note" id="quick" style="margin-top:8px;text-decoration:underline">Prova: cambia account su questo dispositivo</button>`:""}</div>`);
     $("#reg").onclick=()=>{R={step:"role"};authView()};
@@ -638,7 +638,7 @@ function authView(){
       <div class="field"><label>Email o telefono</label><input id="li" value="${esc(R.li)}" autocomplete="username" placeholder="nome@email.it oppure 333 123 4567"></div>
       <div class="field"><label>Password</label><input id="pw" type="password" autocomplete="new-password" placeholder="Almeno 6 caratteri"></div>
       ${st?`<div class="field"><label>Patente che stai prendendo</label><div class="chips" id="lc">${LIC.map(l=>`<button class="chip ${(R.lic||"B")===l?"on":""}" data-l="${l}">${l}</button>`).join("")}</div></div>
-      <label class="tick"><input type="checkbox" id="ag"> Ho almeno 14 anni. Se sono minorenne, un mio genitore sa che uso Drivedar.</label>`
+      <label class="tick"><input type="checkbox" id="ag"> Ho almeno 14 anni. Se sono minorenne, un mio genitore sa che uso DriveDar.</label>`
       :`<label class="tick"><input type="checkbox" id="ag"> Lavoro davvero in un'autoscuola con questo ruolo.</label>`}
       <div class="err" id="er"></div><button class="btn d full" id="nx">Continua</button>
       <p class="note" style="text-align:center;margin-top:12px">La foto profilo non è obbligatoria. Prototipo: l'account resta su questo dispositivo.</p>`);
@@ -824,7 +824,7 @@ function studentHome(){
     const nl=$("#nl");if(nl)nl.onclick=()=>lessonSheet(nx);
     $("#hc").onclick=()=>go("chat");
   });
-  return `<div class="bar"><div class="word">${logo(32)} Drivedar</div><h1 class="dt">Ciao ${esc(u.first)}</h1><button class="ib g" id="hc" aria-label="Chat">${IC.chat}${un?`<span class="pip" style="top:-4px;left:auto;right:-4px">${un}</span>`:""}</button></div>
+  return `<div class="bar"><div class="word">${logo(32)} DriveDar</div><h1 class="dt">Ciao ${esc(u.first)}</h1><button class="ib g" id="hc" aria-label="Chat">${IC.chat}${un?`<span class="pip" style="top:-4px;left:auto;right:-4px">${un}</span>`:""}</button></div>
   <div class="wrap">
     ${storiesRow(s)}
     ${nx?`<div class="next" id="nl" style="cursor:pointer">${lane}
@@ -1017,7 +1017,7 @@ function people(){
     <input class="inp glass" id="q" placeholder="Cerca un allievo" value="${esc(pq)}" style="margin-bottom:10px">
     ${studs.length?`<div class="glass list">${studs.map(x=>{const ls=db.lessons.filter(l=>l.student===x.id&&l.type==="guida");const nx=ls.filter(l=>l.status==="prog"&&startOf(l)>Date.now()).sort((a,b)=>startOf(a)-startOf(b))[0];const due=ls.filter(l=>owed(l)).length;
       return `<div class="li click" data-s="${x.id}"><div style="position:relative">${av(x,48)}${x.light?`<span class="ldot ${x.light}" style="position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border:2.5px solid #fff"></span>`:""}</div><div class="grow"><b class="ell">${esc(fullname(x))}</b><div class="s ell">${esc(x.lic)} · ${STEP_IC[x.step]} ${STEPS[x.step]}${nx?" · "+esc(rel(nx)):""}</div></div>${due?`<span class="tag r">${due} da pagare</span>`:""}</div>`}).join("")}</div>`
-      :`<div class="glass card empty"><div class="e">👋</div><b>Nessun allievo ancora</b>Gli allievi si registrano su Drivedar, cercano ${esc(s.name)} e premono "Entra a far parte". Tu confermi qui.</div>`}
+      :`<div class="glass card empty"><div class="e">👋</div><b>Nessun allievo ancora</b>Gli allievi si registrano su DriveDar, cercano ${esc(s.name)} e premono "Entra a far parte". Tu confermi qui.</div>`}
   </div>`;
 }
 function studentCard(){
@@ -1111,7 +1111,7 @@ function chatThread(){
 function callScreen(o){
   const el=$("#call");const u=me();
   el.innerHTML=`<div class="who pulse">${av(o,128)}<h2>${esc(fullname(o))}</h2><p>${ROLE[o.role]}${o.phone?" · "+esc(o.phone):""}</p></div>
-    <p class="hint">${o.phone?"La chiamata parte dal tuo telefono, con il tuo piano. Drivedar la segna nella chat.":"Si è registrato con l'email: non c'è un numero da chiamare. Scrivigli in chat."}</p>
+    <p class="hint">${o.phone?"La chiamata parte dal tuo telefono, con il tuo piano. DriveDar la segna nella chat.":"Si è registrato con l'email: non c'è un numero da chiamare. Scrivigli in chat."}</p>
     <div class="ctr"><button class="cb no" id="cx"><span>${IC.hang}</span>Chiudi</button>${o.phone?`<a class="cb go" id="cg" href="tel:${esc(o.phone)}"><span>${IC.phone}</span>Chiama</a>`:`<button class="cb go" id="cm"><span>${IC.chat}</span>Scrivi</button>`}</div>`;
   el.classList.add("open");
   $("#cx").onclick=()=>el.classList.remove("open");
@@ -1202,7 +1202,7 @@ function profileView(){
   const done=db.lessons.filter(l=>l.student===u.id&&l.type==="guida"&&l.status==="fatta").length;
   then(()=>{
     $$("[data-pv]").forEach(b=>b.onclick=()=>{u.priv[b.dataset.pv]=!u.priv[b.dataset.pv];save();render()});
-    $("#tr").onclick=()=>showAlert("Tra 30 minuti hai la guida","Prova del promemoria · con Drivedar non fai mai brutta figura");
+    $("#tr").onclick=()=>showAlert("Tra 30 minuti hai la guida","Prova del promemoria · con DriveDar non fai mai brutta figura");
     $("#nt").onclick=async()=>{try{const p=await Notification.requestPermission();toast(p==="granted"?"Notifiche attive":"Notifiche non concesse")}catch(e){toast("Qui le notifiche non sono disponibili")}};
     $("#sw").onclick=switcher;$("#lo").onclick=logout;
     $("#ph").onclick=()=>pickImage(d=>{const o=u.photo;u.photo=d;if(!save())u.photo=o;render()},512);
@@ -1233,7 +1233,7 @@ function profileView(){
     <div class="sec">Account</div>
     <div class="glass list"><div class="li click" id="sw">${IC.swap}<b class="grow">Cambia account (prova)</b></div><div class="li click" id="lo">${IC.out}<b class="grow">Esci</b></div></div>
     ${u.role!=="titolare"?`<button class="btn g full" style="margin-top:12px;color:var(--red)" id="lv">Lascia ${esc(s.name)}</button>`:""}
-    <p class="note" style="text-align:center;margin-top:18px">Drivedar · prototipo v2. I dati restano su questo dispositivo.</p>
+    <p class="note" style="text-align:center;margin-top:18px">DriveDar · prototipo v2. I dati restano su questo dispositivo.</p>
   </div>`;
 }
 

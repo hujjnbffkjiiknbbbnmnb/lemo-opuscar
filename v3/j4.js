@@ -18,7 +18,7 @@ bubble=function(m,u,first){
     return `<div class="${cls} card ${c?"cx":""}"><div class="ch">${c?"❌ GUIDA DISDETTA":m.kind==="moved"?"🔁 GUIDA SPOSTATA":"🚗 GUIDA FISSATA"}</div><div class="cb">${l?`<b>${esc(longDate(l.date).replace(/^\w/,c=>c.toUpperCase()))}</b><div class="s">ore ${l.time}–${endTime(l)} · con ${esc(fullname(user(c?l.student:l.instructor)))}</div>${c?`<div class="s" style="margin-top:4px">${l.charged?"Disdetta tardi: la guida resta da pagare":"Disdetta gratis, nei tempi"}</div>`:`<div class="s" style="margin-top:4px">🔔 Promemoria attivi</div>`}`:`<b>Guida non più in agenda</b>`}${meta}</div>${l&&!c?`<button class="cbtn" data-ol="${l.id}">Vedi la guida</button>`:""}</div>`;
   }
   if(m.kind==="lead"){const s=school(m.school);return `<div class="${cls} card lead"><div class="ch">📩 RICHIESTA INFORMAZIONI</div><div class="cb"><b>${esc(m.interest)}</b>${s?`<div class="s">per ${esc(s.name)}</div>`:""}${m.text?`<div style="margin-top:6px">${esc(m.text)}</div>`:""}${meta}</div></div>`}
-  if(m.kind==="call"){const miss=m.st==="missed"||m.st==="declined";return `<div class="${cls} callb ${miss?"miss":""}"><div class="ci">${miss?"📵":IC.phone}</div><div class="grow"><b style="font-size:14.5px">${m.st==="declined"?"Chiamata rifiutata":miss?(mine?"Non ha risposto":"Chiamata persa"):"Chiamata Drivedar"}</b><div class="note" style="font-size:12.5px">${mine?"In uscita":"In arrivo"}</div></div><button class="rcall" data-rc="1">${mine?"Richiama":"Richiama"}</button>${meta}</div>`}
+  if(m.kind==="call"){const miss=m.st==="missed"||m.st==="declined";return `<div class="${cls} callb ${miss?"miss":""}"><div class="ci">${miss?"📵":IC.phone}</div><div class="grow"><b style="font-size:14.5px">${m.st==="declined"?"Chiamata rifiutata":miss?(mine?"Non ha risposto":"Chiamata persa"):"Chiamata DriveDar"}</b><div class="note" style="font-size:12.5px">${mine?"In uscita":"In arrivo"}</div></div><button class="rcall" data-rc="1">${mine?"Richiama":"Richiama"}</button>${meta}</div>`}
   if(m.kind==="stk")return `<div class="bub stkb ${mine?"me":"them"}">${stkSvg(m.stk,124,m.school)}<span class="meta">${hm(m.ts)}${mine?rr(m.read):""}</span></div>`;
   if(m.kind==="img")return `<div class="${cls}"><img src="${m.img}" alt="">${m.text?esc(m.text):""}${meta}</div>`;
   return `<div class="${cls}">${esc(m.text)}${meta}</div>`;
@@ -47,8 +47,8 @@ chatThread=function(){
     $("#tho").onclick=()=>go({tab:isStaff(o)&&!isStaff(u)&&mySchool(o)?"schoolp":"user",id:isStaff(o)&&!isStaff(u)&&mySchool(o)?mySchool(o).id:o.id,back:"chat"});
   });
   const quick=same&&(isStaff(u)||isStaff(o))?(isStaff(u)?["Ti ricordo la guida di domani","Puoi passare in segreteria?","Ricordati il foglio rosa"]:["Posso spostare la guida?","Arrivo 5 minuti in ritardo","Grazie!"]):[];
-  return `<div class="thread t3"><div class="th"><button class="ib" id="bk" aria-label="Indietro">${IC.back}</button><div class="row grow" id="tho" style="gap:10px;cursor:pointer;min-width:0">${av(o,40)}<div class="grow" style="min-width:0"><b class="ell">${esc(fullname(o))}</b><span class="ell">${isStaff(o)&&mySchool(o)?ROLE[o.role]+" · "+esc(mySchool(o).name):same?"Allievo · "+esc(s.name):frel(u.id,o.id)?.status==="ok"?"Amici su Drivedar":ROLE[o.role]}</span></div></div><button class="ib" id="cl" aria-label="Chiama">${IC.phone}</button></div>
-    <div class="wall" id="wall">${ms.length?html:`<div class="dsep"><span>Inizio della chat</span></div><div class="hello">${s?av(s,64):logo(64)}<b>${esc(o.first)} e ${esc(u.first)}</b><span>${same?"Chat dentro "+esc(s.name):"Chat su Drivedar"}</span></div>`}</div>
+  return `<div class="thread t3"><div class="th"><button class="ib" id="bk" aria-label="Indietro">${IC.back}</button><div class="row grow" id="tho" style="gap:10px;cursor:pointer;min-width:0">${av(o,40)}<div class="grow" style="min-width:0"><b class="ell">${esc(fullname(o))}</b><span class="ell">${isStaff(o)&&mySchool(o)?ROLE[o.role]+" · "+esc(mySchool(o).name):same?"Allievo · "+esc(s.name):frel(u.id,o.id)?.status==="ok"?"Amici su DriveDar":ROLE[o.role]}</span></div></div><button class="ib" id="cl" aria-label="Chiama">${IC.phone}</button></div>
+    <div class="wall" id="wall">${ms.length?html:`<div class="dsep"><span>Inizio della chat</span></div><div class="hello">${s?av(s,64):logo(64)}<b>${esc(o.first)} e ${esc(u.first)}</b><span>${same?"Chat dentro "+esc(s.name):"Chat su DriveDar"}</span></div>`}</div>
     ${stkOpen&&stk?`<div class="stkp">${s?`<button data-stk="school">${stkSvg("school",64,s.id)}</button>`:""}${keys.map(k=>`<button data-stk="${k}">${stkSvg(k,64)}</button>`).join("")}</div>`:""}
     ${quick.length&&!stkOpen?`<div class="qr">${quick.map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`:""}
     <div class="cbar"><div class="box">${stk?`<button class="att" id="sb" aria-label="Adesivi">${IC.smile}</button>`:""}<input id="ti" placeholder="Scrivi…" autocomplete="off"><button class="att" id="at" aria-label="Foto">${IC.clip}</button></div><button class="snd" id="sd" aria-label="Invia">${IC.send}</button></div></div>`;
@@ -92,7 +92,7 @@ function drawOut(o,st){
 }
 function drawIn(c){
   const o=user(c.from);
-  callUI(o,"DRIVEDAR · CHIAMATA IN ARRIVO",isStaff(o)&&mySchool(o)?esc(mySchool(o).name):"Su Drivedar",`<button class="cb no" id="cr"><span>${IC.hang}</span>Rifiuta</button><button class="cb go" id="ca"><span>${IC.phone}</span>Rispondi</button>`,"pulse in");
+  callUI(o,"DRIVEDAR · CHIAMATA IN ARRIVO",isStaff(o)&&mySchool(o)?esc(mySchool(o).name):"Su DriveDar",`<button class="cb no" id="cr"><span>${IC.hang}</span>Rifiuta</button><button class="cb go" id="ca"><span>${IC.phone}</span>Rispondi</button>`,"pulse in");
   const k=()=>db.calls.find(x=>x.id===c.id)||c;
   $("#cr").onclick=()=>{const x=k();x.status="declined";endCallMsg(x);save();closeCall()};
   $("#ca").onclick=()=>{const x=k();x.status="answered";endCallMsg(x);save();stopLoop();CALL.st="answered";
@@ -111,7 +111,7 @@ function callTick(){
     return}
   const inc=db.calls.find(c=>c.to===u.id&&c.status==="ringing"&&now-c.ts<30000);
   if(inc&&!$("#call").classList.contains("open")){CALL={id:inc.id,st:"ringing",loop:null};drawIn(inc);carRing();CALL.loop=setInterval(carRing,2700);
-    try{if(document.visibilityState!=="visible"&&"Notification" in window&&Notification.permission==="granted")new Notification("Drivedar · chiamata",{body:fullname(user(inc.from))+" ti sta chiamando"})}catch(e){}}
+    try{if(document.visibilityState!=="visible"&&"Notification" in window&&Notification.permission==="granted")new Notification("DriveDar · chiamata",{body:fullname(user(inc.from))+" ti sta chiamando"})}catch(e){}}
 }
 
 /* ================= NOTIFICHE (anche dei messaggi) ================= */
@@ -133,7 +133,7 @@ function notifyTick(){
   if(here.length){here.forEach(m=>m.read=true);ding()}
   if(rest.length){const by=[...new Set(rest.map(m=>m.from))];
     if(rest.length<=2)rest.forEach(m=>showAlert(fullname(user(m.from)),preview(m),"msg",m.from));
-    else showAlert(by.length===1?fullname(user(by[0])):"Drivedar",rest.length+" nuovi messaggi"+(by.length>1?" da "+by.length+" persone":""),"msg",by.length===1?by[0]:null)}
+    else showAlert(by.length===1?fullname(user(by[0])):"DriveDar",rest.length+" nuovi messaggi"+(by.length>1?" da "+by.length+" persone":""),"msg",by.length===1?by[0]:null)}
   db.friends.filter(f=>f.b===u.id&&f.status==="pending"&&!db.notified["f"+f.id]).forEach(f=>{db.notified["f"+f.id]=1;ch=true;showAlert("Richiesta di amicizia",fullname(user(f.a))+" vuole aggiungerti","friend")});
   db.schools.filter(s=>s.owner===u.id&&s.verify&&s.verify.status==="ok"&&!s.verify.seen).forEach(s=>{s.verify.seen=1;ch=true;showAlert("Spunta blu attiva",s.name+" ora è verificata")});
   if(ch){save();if(here.length||(rest.length&&!$("#ov").classList.contains("open")))render()}
@@ -209,6 +209,6 @@ profileView=function(){
     <div class="sec">Account</div>
     <div class="glass list"><div class="li click" id="sw">${IC.swap}<b class="grow">Cambia account</b></div><div class="li click" id="rg">${IC.shield}<b class="grow">Regolamento, privacy e cookie</b></div><div class="li click" id="lo">${IC.out}<b class="grow">Esci</b></div></div>
     ${s&&u.role!=="titolare"?`<button class="btn g full" style="margin-top:12px;color:var(--red)" id="lv">Lascia ${esc(s.name)}</button>`:""}
-    <p class="note" style="text-align:center;margin-top:18px" data-l5="1">Drivedar · ${esc(db.app.slogan)}</p>
+    <p class="note" style="text-align:center;margin-top:18px" data-l5="1">DriveDar · ${esc(db.app.slogan)}</p>
   </div>`;
 };

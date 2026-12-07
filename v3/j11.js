@@ -255,7 +255,7 @@ const errIt=e=>{const m=(e&&(e.code||e.message)||"")+"";
   if(/invalid_credentials|Invalid login/i.test(m))return"Email o password sbagliate. Tocca l'occhio 👁 per vedere cosa scrivi; se non la ricordi usa «Password dimenticata?».";
   if(/email_not_confirmed|not confirmed/i.test(m))return"Prima conferma l'email: apri il link che ti abbiamo mandato.";
   if(/weak_password|at least/i.test(m))return"Password troppo corta: scrivine almeno 6 caratteri.";
-  if(/rate|too many|429|over_email_send/i.test(m))return"Troppi tentativi: riprova tra qualche minuto.";
+  if(/rate|too many|429|over_email_send/i.test(m))return"Troppi tentativi ravvicinati: aspetta un minuto e riprova.";
   if(/not authorized|address/i.test(m))return"Il server non può ancora mandare email a questo indirizzo: va attivato l'invio email (SMTP).";
   if(/fetch|network|Failed/i.test(m))return"Nessuna connessione. Controlla internet e riprova.";
   if(/sending|smtp|confirmation email/i.test(m))return"Il server non riesce a mandare l'email di conferma (invio email da configurare in Supabase).";
@@ -271,10 +271,10 @@ if(!MGMT){
 const _authV9=authView;
 authView=function(){
   const step=R.step||"welcome";
-  if(SBX.connecting){authFrame(`<div class="hero">${logo(96)}<h1>Drivedar</h1><p><span class="lk-spin dark"></span> Collegamento in corso…</p></div>`);return}
+  if(SBX.connecting){authFrame(`<div class="hero">${logo(96)}<h1>DriveDar</h1><p><span class="lk-spin dark"></span> Collegamento in corso…</p></div>`);return}
   if(step==="welcome"){
     const kn=knownList();
-    authFrame(`<div class="hero w3"><div data-l5="1" class="pop">${logo(108)}</div><h1>Drivedar</h1><p>${esc(db.app.slogan)}</p>
+    authFrame(`<div class="hero w3"><div data-l5="1" class="pop">${logo(108)}</div><h1>DriveDar</h1><p>${esc(db.app.slogan)}</p>
       <div class="feat"><span>🚗 Guide e promemoria</span><span>👥 Amici e bacheca</span><span>🏷️ Offerte delle autoscuole</span></div></div>
       ${kn.length?`<div class="sec" style="margin-top:0">Account usati su questo telefono</div><div class="glass list" style="margin-bottom:14px">${kn.map(x=>`<div class="li click" data-ke="${esc(x.email)}">${av(x,40)}<div class="grow"><b class="ell">${esc(x.first+" "+x.last)}</b><div class="s ell">${esc(x.email)}</div></div>${IC.right}</div>`).join("")}</div>`:""}
       <div style="display:flex;flex-direction:column;gap:10px"><button class="btn y full" id="reg">Crea un account</button><button class="btn g full" id="log">Accedi</button></div>
@@ -325,7 +325,7 @@ authView=function(){
     const f=$("#li");if(f){f.type="email";f.inputMode="email";f.autocapitalize="off";f.placeholder="nome@email.it";const lb=f.closest(".field").querySelector("label");if(lb)lb.textContent="Email";
       f.closest(".field").insertAdjacentHTML("afterend",`<div class="field"><label>Telefono ${staff?"":"(facoltativo: lo vede solo la tua autoscuola)"}</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" value="${esc(R.ph||"")}" placeholder="333 123 4567"></div>`)}
     const pw=$("#pw");if(pw)pw.placeholder="Almeno 6 caratteri";
-    const note=$(".panel .note:last-child");if(note&&/facoltativa/.test(note.textContent))note.innerHTML="La foto profilo è facoltativa. I tuoi dati restano sul server di Drivedar: li vedono solo le persone giuste.";
+    const note=$(".panel .note:last-child");if(note&&/facoltativa/.test(note.textContent))note.innerHTML="La foto profilo è facoltativa. I tuoi dati restano sul server di DriveDar: li vedono solo le persone giuste.";
     const keep=()=>{R.fn=$("#fn").value;R.ln=$("#ln").value;R.li=$("#li").value;R.ph=$("#ph").value};
     $$("#lc .chip").forEach(b=>b.onclick=()=>{keep();R.lic=b.dataset.l;authView()});
     $$("#ag2 .chip").forEach(b=>b.onclick=()=>{keep();R.age=b.dataset.a;authView()});
@@ -406,7 +406,7 @@ async function mgOpen(){
 SBX.mgOpen=mgOpen;
 const box=()=>{
   if(!ST.need)return `<div class="cbox ddsrv ok"><div class="row" style="justify-content:space-between;gap:10px"><div><b>Server collegato</b><div class="note">${esc((SBX.user&&SBX.user.email)||"")} · numeri veri da tutti i telefoni</div></div><button class="btn g sm" id="srvr">Aggiorna</button><button class="btn g sm" id="srvx">Scollega</button></div></div>`;
-  if(ST.need==="login")return `<div class="cbox ddsrv"><h3>Collega il server</h3><p class="note">Entra con l'account Drivedar dell'amministratore (la stessa email scritta nel SQL).</p>
+  if(ST.need==="login")return `<div class="cbox ddsrv"><h3>Collega il server</h3><p class="note">Entra con l'account DriveDar dell'amministratore (la stessa email scritta nel SQL).</p>
     <div class="field"><input id="se" type="email" autocomplete="username" placeholder="Email"></div><div class="field"><input id="sp" type="password" autocomplete="current-password" placeholder="Password"></div>
     <div class="err" id="ser">${esc(ST.msg)}</div><div class="row" style="gap:8px"><button class="btn y" id="sgo">Entra</button><button class="btn g" id="snew">Crea l'account admin</button></div></div>`;
   if(ST.need==="enroll")return `<div class="cbox ddsrv"><h3>Proteggi l'account admin</h3><p class="note">Il server vuole anche un codice di 6 cifre dall'app di autenticazione. Si imposta una volta sola.</p>

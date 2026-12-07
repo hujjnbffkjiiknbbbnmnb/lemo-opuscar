@@ -1,4 +1,4 @@
-/* Demo di Drivedar per Autoscuola Valenti: finti allievi, istruttori, guide, post e chat.
+/* Demo di DriveDar per Autoscuola Valenti: finti allievi, istruttori, guide, post e chat.
    Si rigenera ogni giorno rispetto alla data di oggi, così sembra sempre un'autoscuola viva.
    I nomi sono inventati: non sono persone vere. */
 function demoEnsure(KEY,who){

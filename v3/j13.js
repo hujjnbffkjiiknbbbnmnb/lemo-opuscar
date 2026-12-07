@@ -1,4 +1,4 @@
-/* ===== Drivedar · Autoscuola Valenti — i dettagli che si scoprono usandola =====
+/* ===== DriveDar · Autoscuola Valenti — i dettagli che si scoprono usandola =====
    doppio tocco con il Bip, tracciamento della guida (stile ordini), calendario,
    traguardi, quiz del giorno con serie, coriandoli, macchinina nascosta, copia dei messaggi */
 if(typeof SINGLE!=="undefined"&&SINGLE){(()=>{
@@ -253,7 +253,7 @@ document.addEventListener("pointerdown",e=>{
 });
 ["pointerup","pointercancel","scroll"].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(lp),true));
 
-/* ---------- la macchinina nascosta: tocca 7 volte "Drivedar" ---------- */
+/* ---------- la macchinina nascosta: tocca 7 volte "DriveDar" ---------- */
 let egg={n:0,t:0};
 document.addEventListener("click",e=>{
   if(!(e.target.closest&&e.target.closest(".bar .word")))return;
@@ -517,7 +517,7 @@ function wrSlides(u,D){
   const L=[],pass=D.step>=7,lic=esc(u.lic||"B"),fn=esc(u.first),sh=(x,st)=>`<i class="wr-sh" style="${st}"></i>`;
   const n=(v,d)=>`<span data-n="${v}" data-d="${d||0}">0</span>`;
   L.push({bg:"linear-gradient(160deg,#0B1B3A,#1D4F9C 60%,#4B2BD9)",h:`${sh(0,"width:300px;height:300px;right:-110px;top:80px;background:rgba(255,214,10,.2)")}${sh(0,"width:200px;height:200px;left:-80px;bottom:90px;background:rgba(255,255,255,.1)")}
-   <div class="k rv">Autoscuola ${esc(SINGLE.name.replace(/^Autoscuola\s*/i,""))}</div><div class="h rv d1" style="font-size:clamp(46px,14vw,66px)">Il tuo<br>Drivedar<br><span style="color:#FFD60A">Wrapped</span></div>
+   <div class="k rv">Autoscuola ${esc(SINGLE.name.replace(/^Autoscuola\s*/i,""))}</div><div class="h rv d1" style="font-size:clamp(46px,14vw,66px)">Il tuo<br>DriveDar<br><span style="color:#FFD60A">Wrapped</span></div>
    <div class="t rv d3">${fn}, ${pass?"hai preso la patente "+lic+". Rivediamo insieme com'è andata.":"ecco il tuo viaggio verso la patente "+lic+" fino a oggi."}</div><div class="sm rv d5">Tocca per andare avanti</div>`});
   L.push({bg:"linear-gradient(160deg,#FFD60A,#FF9F0A)",ink:"#12294F",h:`${sh(0,"width:340px;height:340px;right:-140px;top:40px;background:rgba(255,255,255,.28)")}
    <div class="k rv">Il tuo percorso</div><div class="t rv d1" style="margin-top:12px">Ti sei iscritto ${D.days} giorni fa.</div><div class="big rv d2">${n(D.days)}</div><div class="h rv d3" style="font-size:34px">giorni di strada,<br>un passo alla volta.</div>`});
@@ -570,7 +570,7 @@ function wrCard(u,D){
   items.forEach((it,i)=>{const cx=90+(i%2)*470,cy=800+Math.floor(i/2)*380;x.fillStyle="rgba(255,255,255,.14)";x.beginPath();x.roundRect(cx,cy,430,330,40);x.fill();
     x.fillStyle="#fff";x.font="900 150px "+F;x.fillText(String(it[0]),cx+34,cy+190);x.font="700 40px "+F;x.fillStyle="rgba(255,255,255,.85)";x.fillText(it[1],cx+34,cy+270)});
   x.fillStyle="#FFD60A";x.font="900 54px "+F;x.fillText("Autoscuola "+SINGLE.name.replace(/^Autoscuola\s*/i,""),90,1740);
-  x.fillStyle="rgba(255,255,255,.7)";x.font="600 38px "+F;x.fillText(SINGLE.city+" · app Drivedar",90,1805);
+  x.fillStyle="rgba(255,255,255,.7)";x.font="600 38px "+F;x.fillText(SINGLE.city+" · app DriveDar",90,1805);
   return c;
 }
 function wrapped(u){
@@ -594,7 +594,7 @@ function wrapped(u){
   el.addEventListener("click",e=>{
     if(e.target.closest("#wr-re")){show(0);return}
     if(e.target.closest("#wr-sh")){const c=wrCard(u,D);c.toBlob(async b=>{const f=new File([b],"drivedar-wrapped.png",{type:"image/png"});
-      try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Il mio Drivedar Wrapped",text:"Il mio viaggio verso la patente con "+SINGLE.name});return}}catch(x){if(x&&x.name==="AbortError")return}
+      try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Il mio DriveDar Wrapped",text:"Il mio viaggio verso la patente con "+SINGLE.name});return}}catch(x){if(x&&x.name==="AbortError")return}
       const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="drivedar-wrapped.png";document.body.appendChild(a);a.click();a.remove();if(typeof toast==="function")toast("Immagine salvata")},"image/png")}});
   requestAnimationFrame(()=>{el.classList.add("on");show(0);raf=requestAnimationFrame(tick)});
 }
@@ -602,7 +602,7 @@ window.wrapped=wrapped;
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-d13-wr]")){const u=me();if(u)wrapped(u)}});
 function wrCardHtml(u){
   const pass=(+u.step||0)>=7;
-  return `<button class="wrc ${pass?"go":""}" data-d13="wr" data-d13-wr="1"><i class="o1"></i><i class="o2"></i><div class="in"><small>${pass?"PRONTO PER TE":"ANTEPRIMA"}</small><b>Il tuo Drivedar Wrapped</b><p>${pass?"Il tuo viaggio verso la patente, in storie.":"Si completa quando prendi la patente. Intanto guarda com'è andata finora."}</p></div><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>`;
+  return `<button class="wrc ${pass?"go":""}" data-d13="wr" data-d13-wr="1"><i class="o1"></i><i class="o2"></i><div class="in"><small>${pass?"PRONTO PER TE":"ANTEPRIMA"}</small><b>Il tuo DriveDar Wrapped</b><p>${pass?"Il tuo viaggio verso la patente, in storie.":"Si completa quando prendi la patente. Intanto guarda com'è andata finora."}</p></div><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>`;
 }
 
 

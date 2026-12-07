@@ -30,7 +30,7 @@ logo=function(s=40){
   const bg=GEST?["#1A3F7A","#0B1E40"]:["#FFE766","#FFC800"];
   const sw=GEST?["#FFC800","#FFE766"]:["#1457B8","#5CC4F5"];
   const hl=GEST?"#FFF6C2":"#9ADCFA", body=GEST?"#FFFFFF":"#FFC800", line=GEST?"#0B1E40":"#10131A";
-  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="Drivedar" style="flex:none;display:block"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient><linearGradient id="${id}g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${sw[0]}"/><stop offset="1" stop-color="${sw[1]}"/></linearGradient><clipPath id="${id}k"><rect width="100" height="100" rx="23"/></clipPath></defs><g clip-path="url(#${id}k)"><rect width="100" height="100" fill="url(#${id}b)"/><svg x="0" y="0" width="100" height="100" viewBox="-1 -65 740 740"><path d="${DV_SW}" fill="url(#${id}g)"/><path d="${DV_HL}" fill="${hl}" opacity=".95"/>${dvCar(body,line,"#EAF6FF")}</svg></g></svg>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="DriveDar" style="flex:none;display:block"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient><linearGradient id="${id}g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${sw[0]}"/><stop offset="1" stop-color="${sw[1]}"/></linearGradient><clipPath id="${id}k"><rect width="100" height="100" rx="23"/></clipPath></defs><g clip-path="url(#${id}k)"><rect width="100" height="100" fill="url(#${id}b)"/><svg x="0" y="0" width="100" height="100" viewBox="-1 -65 740 740"><path d="${DV_SW}" fill="url(#${id}g)"/><path d="${DV_HL}" fill="${hl}" opacity=".95"/>${dvCar(body,line,"#EAF6FF")}</svg></g></svg>`;
 };
 const wordmark=(extra="",box="")=>stemma(!!box);
 
@@ -53,10 +53,10 @@ authFrame=function(inner){_af(inner);
 splash=function(){
   const el=document.createElement("div");el.id="splash";
   if(GEST){el.className="vsplash";
-    el.innerHTML=`<div class="vs-glow"></div><div class="vs-logo">${logo(118)}</div><div class="vs-word">Drivedar <span>Gestione</span></div><div class="vs-road"><i></i></div><div class="vs-sl">${esc(SINGLE.name)}</div><div class="vs-foot">${esc(SINGLE.city)}</div>`;
+    el.innerHTML=`<div class="vs-glow"></div><div class="vs-logo">${logo(118)}</div><div class="vs-word">DriveDar <span>Gestione</span></div><div class="vs-road"><i></i></div><div class="vs-sl">${esc(SINGLE.name)}</div><div class="vs-foot">${esc(SINGLE.city)}</div>`;
     document.body.appendChild(el);setTimeout(()=>el.classList.add("out"),1500);setTimeout(()=>el.remove(),2100);return}
   el.className="vsplash vy-splash";
-  el.innerHTML=`<div class="vy-s2">${stemma(true)}</div><div class="vy-s3">Drivedar</div><div class="vs-foot dark">${esc(SINGLE.city)}</div>`;
+  el.innerHTML=`<div class="vy-s2">${stemma(true)}</div><div class="vy-s3">DriveDar</div><div class="vs-foot dark">${esc(SINGLE.city)}</div>`;
   document.body.appendChild(el);setTimeout(()=>el.classList.add("out"),2900);setTimeout(()=>el.remove(),3250);
 };
 const MAPS_LINK=`https://www.google.com/maps/search/?api=1&query=${SINGLE.lat},${SINGLE.lng}&query_place_id=${SINGLE.pid}`;
@@ -70,11 +70,11 @@ function welcomeView(){
   let kn=[];try{kn=typeof knownList==="function"?knownList().map(x=>({k:x.email,n:x.first,t:"e"})):db.accounts.map(user).filter(Boolean).map(x=>({k:x.login,n:x.first,t:"l"}))}catch(e){}
   const knh=kn.length?`<button class="vy-kn" data-k="${esc(kn[0].k)}">Continua come <b>${esc(kn[0].n)}</b></button>`:"";
   if(GEST){
-    $("#app").innerHTML=`<div class="vw">${WROAD}<div class="vw-top"><div class="vw-logo">${logo(104)}</div><h1>Drivedar <span>Gestione</span></h1><div class="vw-sch">${esc(SINGLE.name.toUpperCase())}</div><p>Agenda, allievi e conti, in un posto solo</p></div>
+    $("#app").innerHTML=`<div class="vw">${WROAD}<div class="vw-top"><div class="vw-logo">${logo(104)}</div><h1>DriveDar <span>Gestione</span></h1><div class="vw-sch">${esc(SINGLE.name.toUpperCase())}</div><p>Agenda, allievi e conti, in un posto solo</p></div>
       <div class="vw-mid">${["📅 Agenda e guide","👥 Allievi","💶 Conti"].map(x=>`<span>${x}</span>`).join("")}</div>
       <div class="vw-bot">${kn.length?`<div class="vw-kn"><button data-k="${esc(kn[0].k)}">Continua come <b>${esc(kn[0].n)}</b></button></div>`:""}<button class="vw-b y" id="log">Accedi</button><button class="vw-b g" id="reg">Crea un account</button><div class="vw-f">${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div></div></div>`;
   }else{
-    $("#app").innerHTML=`<div class="vy"><div class="vy-top">${stemma(true)}<div class="vy-app">Drivedar</div><p>La tua patente, prima di tutto</p>
+    $("#app").innerHTML=`<div class="vy"><div class="vy-top">${stemma(true)}<div class="vy-app">DriveDar</div><p>La tua patente, prima di tutto</p>
       <div class="vy-chips">${["🚗 Guide e promemoria","💬 Chat con la segreteria","🏷️ Offerte"].map(x=>`<span>${x}</span>`).join("")}</div></div>
       <div class="vy-sheet">${knh}<button class="vy-b a" id="log">Accedi</button><button class="vy-b b" id="reg">Crea un account</button><button class="vy-l" id="look">Guarda l'autoscuola senza account</button><div class="vy-f">${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div></div></div>`;
   }
@@ -205,8 +205,8 @@ authView=function(){
   }
 };
 function wrongPlace(toGest){
-  authFrame(`<div class="hero">${logo(96)}<h1 style="font-size:26px">${toGest?"Questa è l'app per gli allievi":"Questa è la Gestione"}</h1><p>${toGest?"Il tuo account è dello staff: agenda, allievi e conti sono nella Gestione.":"Il tuo account è da allievo: guide, chat e offerte sono nell'app Drivedar."}</p></div>
-    <div style="display:flex;flex-direction:column;gap:10px"><a class="btn y full" href="${typeof DD_DEMO!=="undefined"?(toGest?"../prova-gestione-c41d/":"../prova-allievo-c41d/"):(toGest?"../m-69136f9e/":"../drivedar/")}" style="text-align:center">${toGest?"Apri la Gestione":"Apri l'app Drivedar"}</a><button class="btn g full" id="lo">Esci</button></div>`);
+  authFrame(`<div class="hero">${logo(96)}<h1 style="font-size:26px">${toGest?"Questa è l'app per gli allievi":"Questa è la Gestione"}</h1><p>${toGest?"Il tuo account è dello staff: agenda, allievi e conti sono nella Gestione.":"Il tuo account è da allievo: guide, chat e offerte sono nell'app DriveDar."}</p></div>
+    <div style="display:flex;flex-direction:column;gap:10px"><a class="btn y full" href="${typeof DD_DEMO!=="undefined"?(toGest?"../prova-gestione-c41d/":"../prova-allievo-c41d/"):(toGest?"../m-69136f9e/":"../drivedar/")}" style="text-align:center">${toGest?"Apri la Gestione":"Apri l'app DriveDar"}</a><button class="btn g full" id="lo">Esci</button></div>`);
   $("#lo").onclick=logout;
 }
 const _rd=render;
