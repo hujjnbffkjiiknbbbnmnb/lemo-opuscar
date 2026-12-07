@@ -5546,6 +5546,59 @@ function scuola(){
     ${SINGLE.site?`<a class="bt g" target="_blank" rel="noopener" href="${esc(SINGLE.site)}">Vai al sito dell'autoscuola</a>`:""}
     <button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=home);
 }
+/* ---------- trofei, progressi, obiettivo del giorno, coriandoli, condividi ---------- */
+const GOAL=3;
+const TROS=[
+ ["p1","🚀","Prima scheda","Hai fatto la tua prima scheda",(m,t)=>t.n>=1],
+ ["a100","💯","100 risposte","Cento risposte date",(m,t)=>t.n>=100],
+ ["a500","🏅","500 risposte","Cinquecento risposte date",(m,t)=>t.n>=500],
+ ["pas","✅","Promosso","Una simulazione d'esame superata",(m,t)=>t.pas>=1],
+ ["pas5","🏆","5 promozioni","Cinque simulazioni superate",(m,t)=>t.pas>=5],
+ ["zero","🎯","Zero errori","Una simulazione senza errori",(m,t)=>t.zero>=1],
+ ["s3","🔥","3 giorni di fila","Ti alleni da 3 giorni di fila",(m,t)=>t.st>=3],
+ ["s7","⚡","7 giorni di fila","Una settimana intera",(m,t)=>t.st>=7],
+ ["exp","🧭","Esploratore","Hai provato metà degli argomenti",(m,t)=>t.cat>=Math.ceil(Q.c.length/2)],
+ ["pat","🪪","La tua patente","Hai creato la tua patente in 3D",(m,t)=>t.pat]
+];
+const streakL=m=>{const d=m.dl||[];let c=0,dt=new Date();if(!d.includes(iso(dt)))dt.setDate(dt.getDate()-1);while(d.includes(iso(dt))){c++;dt.setDate(dt.getDate()-1)}return c};
+const tStats=m=>{const cs=m.cs[LIC]||{};let n=0,w=0,cat=0;Object.keys(cs).forEach(k=>{n+=cs[k][0];w+=cs[k][1];if(cs[k][0]>=3)cat++});
+  const ex=m.ex.filter(x=>(x.l||"B")===LIC);
+  return{n,w,cat,pas:ex.filter(x=>x.e<=PASSL()).length,zero:ex.filter(x=>x.e===0).length,st:Math.max(streakL(m),PF&&PF.streak||0),pat:!!LS(LCK)}};
+function checkTro(m){m.tro=m.tro||{};const t=tStats(m),nw=[];TROS.forEach(r=>{if(!m.tro[r[0]]&&r[4](m,t)){m.tro[r[0]]=Date.now();nw.push(r)}});if(nw.length)memW(m);return nw}
+const ring=(n,t)=>{const p=Math.min(1,n/t),r=26,c=2*Math.PI*r;return `<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="${n} su ${t} schede oggi"><circle cx="32" cy="32" r="${r}" fill="none" stroke="rgba(127,127,127,.25)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${p>=1?"#2FB45A":"#FFC400"}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">${n}/${t}</text></svg>`};
+function party(){
+  try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(e){}
+  const w=document.createElement("div");w.className="d14cf";w.setAttribute("aria-hidden","true");const C=["#FFC400","#2FB45A","#4C8DFF","#FF5C8A","#9B6BFF"];
+  for(let i=0;i<46;i++){const e=document.createElement("i");e.style.cssText=`left:${(Math.random()*100).toFixed(1)}%;background:${C[i%5]};animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(1.8+Math.random()*1.4).toFixed(2)}s;--dx:${(Math.random()*160-80)|0}px`;w.appendChild(e)}
+  document.body.appendChild(w);setTimeout(()=>w.remove(),3700);
+}
+const PGCSS=`#d14 .gl{display:flex;gap:12px;align-items:center;margin-top:8px}#d14 .gl svg{flex:none}
+#d14 .pgs{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px}#d14 .pgs b{font-size:24px;display:block}
+#d14 .wk{display:flex;justify-content:space-between;margin-top:12px}#d14 .wk span{width:34px;text-align:center;font-size:11px}#d14 .wk i{display:block;width:26px;height:26px;margin:0 auto 3px;border-radius:50%;background:rgba(127,127,127,.22)}#d14 .wk i.on{background:#FFC400}
+#d14 .tpr{margin-top:8px}#d14 .tpr .br{height:8px;border-radius:5px;background:rgba(127,127,127,.22);overflow:hidden;margin-top:7px}#d14 .tpr .br i{display:block;height:100%;border-radius:5px}
+#d14 .tg .tc{opacity:.5;filter:grayscale(1);margin:0}#d14 .tg .tc.on{opacity:1;filter:none}#d14 .tg .tc .e{font-size:26px;display:block;margin-bottom:4px}
+#d14 .trn{display:flex;gap:12px;align-items:center}#d14 .tri{font-size:30px}
+.d14cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2147483000}.d14cf i{position:absolute;top:-16px;width:8px;height:14px;border-radius:2px;animation:d14cff linear forwards}
+@keyframes d14cff{to{transform:translate(var(--dx),108vh) rotate(720deg)}}`;
+{const st=document.createElement("style");st.textContent=PGCSS;document.head.appendChild(st)}
+function progress(bk){
+  const m=mem(),t=tStats(m),cs=m.cs[LIC]||{},dl=m.dl||[],pc=t.n?Math.round(100*(t.n-t.w)/t.n):0,tro=m.tro||{};
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(iso(d))}
+  const rows=Q.c.map((c,i)=>{const a=cs[i]||[0,0];return{c,i,a:a[0],p:a[0]?Math.round(100*(a[0]-a[1])/a[0]):null}}).sort((x,y)=>(x.p==null)-(y.p==null)||(x.p||0)-(y.p||0));
+  const nT=TROS.filter(r=>tro[r[0]]).length;
+  open("I tuoi progressi",`<div class="glass card c14 big"><div class="pgs"><div><b>${t.n}</b><small>risposte</small></div><div><b>${pc}%</b><small>giuste</small></div><div><b>${t.pas}</b><small>promosse</small></div></div>
+    <div class="wk">${days.map(d=>`<span><i class="${dl.includes(d)?"on":""}"></i>${"DLMMGVS"[new Date(d+"T12:00:00").getDay()]}</span>`).join("")}</div>
+    <small style="display:block;margin-top:8px">Ultimi 7 giorni: giallo = ti sei allenato.</small></div>
+    <div class="sec">Per argomento</div>${t.n?"":`<p class="note">Fai la prima scheda e qui vedi come vai su ogni argomento.</p>`}
+    ${rows.map(r=>`<button class="glass card c14 tpr" data-c="${r.i}"><b>${r.c}</b><small>${r.a?`${r.p}% giuste · ${r.a} ${r.a===1?"risposta":"risposte"}`:"non ancora provato"}</small><div class="br"><i style="width:${r.p||0}%;background:${r.p==null?"transparent":r.p>=80?"#2FB45A":r.p>=60?"#FFC400":"#E5484D"}"></i></div></button>`).join("")}
+    <div class="sec">Trofei (${nT} su ${TROS.length})</div>
+    <div class="g2 tg" style="margin-top:8px">${TROS.map(r=>`<div class="glass card c14 tc${tro[r[0]]?" on":""}"><span class="e">${tro[r[0]]?r[1]:"🔒"}</span><b>${r[2]}</b><small>${r[3]}</small></div>`).join("")}</div>
+    <button class="bt g" id="bk">Indietro</button>`,b=>{
+    b.querySelector("#bk").onclick=bk;b.querySelectorAll("[data-c]").forEach(el=>el.onclick=()=>startTopic(+el.dataset.c));
+  });
+}
+
 function home(){
   const m=mem(),E=m.errs[LIC],ne=Object.keys(E).length,ex=m.ex.filter(x=>(x.l||"B")===LIC),pas=ex.filter(x=>x.e<=PASSL()).length;
   const z=Math.min(m.z||0,5),claimOk=PF&&PF.st==="ok"&&!PF.banned,left=DAILY-used();
@@ -5555,11 +5608,12 @@ function home(){
     <button class="glass card c14" data-a="prof">${PF?`<div class="lvb"><div class="lv">${lv.n}</div><div style="flex:1;min-width:0"><b style="display:flex;gap:7px;align-items:center">${esc(PF.nick)} ${CHK(PF.st==="ok")}</b><small>${lv.name} · ${px} punti${PF.streak>1?` · 🔥 ${PF.streak} giorni di fila`:""}</small></div></div><div class="bar"><i style="width:${lv.pct}%"></i></div><small>${lv.nx?`Ti mancano ${lv.nx-px} punti al livello ${lv.n+1}: ${LVN[lv.n]}.`:"Livello massimo: sei una leggenda."}${PF.st==="ok"?"":" "+stTxt(PF)+"."}</small>`:`<b>Crea il tuo profilo (senza e-mail)</b><small>Ogni scheda ti dà punti: sali di livello ed entri in classifica, anche senza sfidare nessuno. I quiz li fai anche senza profilo.</small>`}</button>
     <div class="seg">${Object.keys(LICS).map(k=>`<button data-l="${k}" class="${k===LIC?"on":""}">${LICS[k].s}</button>`).join("")}</div>
     <button class="glass card c14 big" data-a="exam" style="margin-top:12px"><b>Simulazione d'esame</b><small>${EN()} domande nuove · ${examT()/60} minuti · si passa con al massimo ${PASSL()} errori${ex.length?` · promosso ${pas} volte su ${ex.length}`:""}</small></button>
-    <p class="note" style="margin-top:8px"><b>Schede di oggi: ${used()} su ${DAILY}</b> · ${left>0?`te ne restano ${left}, sempre diverse`:"per oggi hai finito, torna domani"}.</p>
+    <div class="glass card c14 gl">${ring(Math.min(used(),GOAL),GOAL)}<div><b>${used()>=GOAL?"Obiettivo di oggi raggiunto":`Obiettivo di oggi: ${GOAL} schede`}</b><small>${Math.max(streakL(m),PF&&PF.streak||0)>0?`🔥 ${Math.max(streakL(m),PF&&PF.streak||0)} ${Math.max(streakL(m),PF&&PF.streak||0)===1?"giorno":"giorni"} di fila · `:""}${left>0?`te ne restano ${left} di oggi, sempre diverse`:"per oggi hai finito, torna domani"}.</small></div></div>
     <button class="glass card c14" data-a="mine"><b>Scheda su misura</b><small>${EN()} domande scelte sui tuoi punti deboli e sui tuoi errori. Conta anche questa per i punti.</small></button>
     <div class="g2"><button class="glass card c14" data-a="topics"><b>Per argomento</b><small>${Q.c.length} capitoli</small></button>
     <button class="glass card c14" data-a="errs"><b>I miei errori</b><small>${ne?ne+" da ripassare":"nessuno, per ora"}</small></button></div>
     ${TTS?`<button class="glass card c14" data-a="auto"><b>Audio: ${m.auto?"leggo io le domande":"spento"}</b><small>${m.auto?"Ogni domanda viene letta ad alta voce. Tocca per spegnere.":"Con il pulsante dell'altoparlante ascolti ogni domanda. Tocca qui per farle leggere da sole."}</small></button>`:""}
+    <button class="glass card c14" data-a="prog"><b>I tuoi progressi e trofei</b><small>${TROS.filter(r=>(m.tro||{})[r[0]]).length} trofei su ${TROS.length} · come vai su ogni argomento</small></button>
     <button class="glass card c14" data-a="board"><b>Classifica dei ragazzi</b><small>${PF&&PF.show===false?"Hai scelto di non comparire: i tuoi punti restano privati.":`Conta solo il tuo punteggio: si vince anche senza sfide. ${PF?`Questa settimana hai ${PF.week||0} punti.`:"Si azzera ogni lunedì."}`}</small></button>
     <button class="glass card c14" data-a="chal"><b>Sfide</b><small>4 formati. Contro un amico (link), contro un avversario a caso o contro un bot se non c'è nessuno.</small></button>
     <div class="glass card c14"><b>Bonus “0 errori”</b><small>5 simulazioni di fila con 0 errori (almeno 4 minuti l'una) e ritiri un premio in segreteria.</small>
@@ -5572,7 +5626,7 @@ function home(){
     ${SPB()}
     ${DEMO?`<p class="note"><b>Versione di prova.</b> Classifica, sfide e segreteria usano ragazzi di esempio: i dati restano solo su questo telefono.</p>`:""}<p class="note">Banca dati ministeriale ${Q.v} (${Q.d.length.toLocaleString("it-IT")} domande vero/falso, fonte ${lic().src}). Potrebbe non coincidere con quella in vigore oggi: per l'esame fidati della tua autoscuola.</p>`,b=>{
     b.querySelectorAll("[data-l]").forEach(el=>el.onclick=()=>{const m=mem();m.lic=LIC=el.dataset.l;memW(m);need(home)});
-    b.querySelectorAll("[data-a]").forEach(el=>{if(el.dataset.a!=="spon")el.onclick=()=>({exam:startExam,mine:startMine,topics,errs,chal:()=>sfide(),board:()=>board(),prof:()=>profilo(home),claim,codes,scuola,fb:()=>feedback(home),pat:()=>patente(home),auto:()=>{const m=mem();m.auto=!m.auto;memW(m);if(m.auto)say("Audio acceso");home()}})[el.dataset.a]()});
+    b.querySelectorAll("[data-a]").forEach(el=>{if(el.dataset.a!=="spon")el.onclick=()=>({exam:startExam,mine:startMine,topics,errs,chal:()=>sfide(),board:()=>board(),prof:()=>profilo(home),claim,codes,scuola,fb:()=>feedback(home),pat:()=>patente(home),prog:()=>progress(home),auto:()=>{const m=mem();m.auto=!m.auto;memW(m);if(m.auto)say("Audio acceso");home()}})[el.dataset.a]()});
     spBanner(b);strip();SCR="home";
     /* punti aggiornati dal server (se arrivo da un altro telefono o dopo una sfida) */
     if(PF&&online()&&TK()&&!home._r){home._r=1;T(sb().rpc("qp_me",{p_tok:TK()}),5000).then(r=>{home._r=0;if(r&&r.data&&ov&&ov.querySelector('[data-a="prof"]')&&(r.data.xp!==PF.xp||r.data.week!==PF.week||r.data.streak!==PF.streak)){PF=r.data;home()}},()=>{home._r=0})}
@@ -5582,61 +5636,65 @@ function home(){
 const LCK=NS+"lic",LCATS=["AM","A1","A2","A","B","BE","C","D"];
 const fdt=v=>{if(!v)return"";const d=new Date(v+"T12:00:00");return isNaN(d)?"":d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"numeric"}).replace(/\//g,".")};
 const lcExp=v=>{if(!v)return"";const d=new Date(v+"T12:00:00");if(isNaN(d))return"";d.setFullYear(d.getFullYear()+10);return d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit",year:"numeric"}).replace(/\//g,".")};
-const LCSS=`#d14 .lcs{perspective:1100px;container-type:inline-size;max-width:380px;margin:6px auto 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
-#d14 .lcs .sh{position:absolute;left:8%;right:8%;bottom:-16px;height:18px;border-radius:50%;background:rgba(0,20,60,.28);filter:blur(10px)}
+const LCSS=`#d14 .lcs{perspective:1200px;container-type:inline-size;max-width:390px;margin:6px auto 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}
+#d14 .lcs .sh{position:absolute;left:8%;right:8%;bottom:-18px;height:18px;border-radius:50%;background:rgba(80,10,40,.28);filter:blur(11px)}
 #d14 .lc{position:relative;width:100%;aspect-ratio:1.586;transform-style:preserve-3d;will-change:transform}
-#d14 .lc .fc{position:absolute;inset:0;border-radius:4.2cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 2cqw 6cqw rgba(0,30,80,.25)}
-#d14 .lc .fr{background:linear-gradient(135deg,#E6F1FF 0%,#FFF5D2 55%,#D7E8FF 100%);color:#0E2347}
-#d14 .lc .fr:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 78% 120%,rgba(31,111,209,.10) 0 .5cqw,transparent .5cqw 1.6cqw);}
-#d14 .lc .bk{transform:rotateY(180deg);background:linear-gradient(150deg,#12294F,#1F4C94 70%,#2B6CC4);color:#fff}
-#d14 .lc .hd{position:absolute;left:0;right:0;top:0;height:11cqw;background:linear-gradient(90deg,#12294F,#1F6FD1);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 4cqw;font-size:3.4cqw;font-weight:800;letter-spacing:.08em}
-#d14 .lc .hd i{font-style:normal;font-size:3cqw;font-weight:700;color:#FFD25A;letter-spacing:.04em}
-#d14 .lc .ph{position:absolute;left:4cqw;top:14.5cqw;width:27cqw;height:35cqw;border-radius:1.6cqw;background:#cfdcef;border:.5cqw solid #fff;box-shadow:0 .6cqw 2cqw rgba(0,30,80,.25);overflow:hidden}
-#d14 .lc .ph img{width:100%;height:100%;object-fit:cover;display:block}
-#d14 .lc .ph svg{width:100%;height:100%;display:block}
-#d14 .lc .fd{position:absolute;left:34.5cqw;right:4cqw;top:14cqw;font-size:3.1cqw;line-height:1.25}
-#d14 .lc .fd div{display:flex;gap:1.6cqw;margin-bottom:1.35cqw;align-items:baseline}
-#d14 .lc .fd em{font-style:normal;font-weight:800;color:#1F6FD1;width:4.6cqw;flex:none;font-size:2.8cqw}
-#d14 .lc .fd b{font-size:4.1cqw;letter-spacing:.02em;word-break:break-word}
-#d14 .lc .fd span{font-weight:700;word-break:break-word}
-#d14 .lc .sg{position:absolute;left:4cqw;bottom:6.5cqw;width:27cqw;font:italic 700 4cqw Georgia,serif;color:#12294F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:.3cqw solid rgba(18,41,79,.35);padding-top:.8cqw}
-#d14 .lc .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:rotate(-24deg);font-weight:900;font-size:13cqw;letter-spacing:.06em;color:rgba(220,40,40,.15);white-space:nowrap}
-#d14 .lc .bn{position:absolute;left:0;right:0;bottom:0;height:5.4cqw;background:#D83A3A;color:#fff;text-align:center;font-size:2.7cqw;font-weight:800;letter-spacing:.09em;line-height:5.4cqw}
+#d14 .lc .ed{position:absolute;inset:0;border-radius:4.2cqw;background:#D98FA7;backface-visibility:visible}
+#d14 .lc .fc{position:absolute;inset:0;border-radius:4.2cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 0 0 .25cqw rgba(120,30,70,.25)}
+#d14 .lc .fr{background:linear-gradient(135deg,#FAD3DE 0%,#F4B4C8 42%,#FBD9E2 70%,#F2AFC4 100%);color:#4A1030;transform:translateZ(1.9px)}
+#d14 .lc .bk{background:linear-gradient(150deg,#F7C4D3 0%,#F2ADC3 55%,#FAD0DC 100%);color:#4A1030;transform:rotateY(180deg) translateZ(1.9px)}
+#d14 .lc .gl{position:absolute;inset:0;background:repeating-radial-gradient(circle at 88% 110%,rgba(180,40,100,.13) 0 .35cqw,transparent .35cqw 1.5cqw),repeating-radial-gradient(circle at 8% -10%,rgba(255,255,255,.30) 0 .3cqw,transparent .3cqw 1.8cqw)}
+#d14 .lc .mt{position:absolute;left:0;right:0;font-size:1.7cqw;font-weight:800;letter-spacing:.18em;white-space:nowrap;overflow:hidden;color:rgba(140,30,80,.38)}
+#d14 .lc .hd{position:absolute;left:4cqw;right:4cqw;top:3.4cqw;display:flex;justify-content:space-between;align-items:flex-start}
+#d14 .lc .hd b{display:block;font-size:4.4cqw;letter-spacing:.06em;line-height:1.05}#d14 .lc .hd small{display:block;font-size:2.4cqw;letter-spacing:.14em;font-weight:700;opacity:.75}
+#d14 .lc .hd i{font-style:normal;font-size:2.6cqw;font-weight:900;letter-spacing:.1em;color:#fff;background:#C42B5E;border-radius:2cqw;padding:1.2cqw 2.2cqw;margin-top:.4cqw}
+#d14 .lc .ph{position:absolute;left:4cqw;top:17cqw;width:27cqw;height:34cqw;border-radius:1cqw;background:#e6bfcb;border:.4cqw solid rgba(255,255,255,.85);box-shadow:0 .5cqw 1.6cqw rgba(90,10,50,.28);overflow:hidden}
+#d14 .lc .ph img{width:100%;height:100%;object-fit:cover;display:block}#d14 .lc .ph svg{width:100%;height:100%;display:block}
+#d14 .lc .fd{position:absolute;left:34.5cqw;right:3.5cqw;top:16.5cqw;font-size:3cqw;line-height:1.2}
+#d14 .lc .fd div{display:flex;gap:1.5cqw;margin-bottom:1.35cqw;align-items:baseline}
+#d14 .lc .fd em{font-style:normal;font-weight:800;color:#B02157;width:4.4cqw;flex:none;font-size:2.7cqw}
+#d14 .lc .fd b{font-size:4cqw;letter-spacing:.02em;word-break:break-word}#d14 .lc .fd span{font-weight:700;word-break:break-word}
+#d14 .lc .sg{position:absolute;left:4cqw;bottom:8.6cqw;width:27cqw;font:italic 700 3.8cqw Georgia,serif;color:#4A1030;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:.3cqw solid rgba(74,16,48,.4);padding-top:.7cqw}
+#d14 .lc .sg:before{content:"7.";position:absolute;left:0;top:-3.3cqw;font:800 2.6cqw system-ui,sans-serif;color:#B02157}
+#d14 .lc .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transform:rotate(-24deg);font-weight:900;font-size:13cqw;letter-spacing:.06em;color:rgba(196,43,94,.17);white-space:nowrap}
+#d14 .lc .bn{position:absolute;left:0;right:0;bottom:0;height:5.4cqw;background:#C42B5E;color:#fff;text-align:center;font-size:2.7cqw;font-weight:800;letter-spacing:.09em;line-height:5.4cqw}
 #d14 .lc .shn{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light}
-#d14 .lc .bk .t{position:absolute;left:5cqw;top:5cqw;font-size:3.2cqw;font-weight:800;letter-spacing:.08em;color:#FFD25A}
-#d14 .lc .cats{position:absolute;left:5cqw;right:5cqw;top:12cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.8cqw}
-#d14 .lc .cats span{text-align:center;padding:2.2cqw 0;border-radius:1.6cqw;border:.4cqw solid rgba(255,255,255,.35);font-weight:800;font-size:4.2cqw}
-#d14 .lc .cats span.on{background:#FFD25A;color:#12294F;border-color:#FFD25A}
-#d14 .lc .ft{position:absolute;left:5cqw;right:5cqw;bottom:8.5cqw;font-size:3.1cqw;line-height:1.35;opacity:.92}
-#d14 .lc .ft b{display:block;font-size:3.6cqw}
+#d14 .lc .tb{position:absolute;left:4cqw;right:4cqw;top:9cqw;font-size:2.5cqw;line-height:1.1}
+#d14 .lc .tb .r{display:grid;grid-template-columns:7cqw 1fr 1fr 1fr;gap:1cqw;padding:.6cqw 1.2cqw;border-bottom:.25cqw solid rgba(176,33,87,.28);font-weight:700}
+#d14 .lc .tb .r.h{font-weight:800;color:#B02157;font-size:2.4cqw;border-bottom:.4cqw solid rgba(176,33,87,.5)}
+#d14 .lc .tb .r.on{background:rgba(255,255,255,.55);border-radius:1cqw;font-weight:900}
+#d14 .lc .bk .nt{position:absolute;left:4cqw;right:4cqw;bottom:6.8cqw;font-size:2.4cqw;line-height:1.3;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #d14 .lcf label{display:block}#d14 .lcf .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 #d14 .lcf input,#d14 .lcf select{width:100%;box-sizing:border-box}
 #d14 .lcp{display:flex;gap:8px;margin-top:10px}#d14 .lcp .bt{margin:0;flex:1}
 @media (prefers-reduced-motion:reduce){#d14 .lc{transition:none!important}}`;
 const LCST=document.createElement("style");LCST.textContent=LCSS;document.head.appendChild(LCST);
-const SIL=`<svg viewBox="0 0 60 80"><rect width="60" height="80" fill="#cfdcef"/><circle cx="30" cy="30" r="12" fill="#9db3d3"/><path d="M6 80c2-20 12-28 24-28s22 8 24 28z" fill="#9db3d3"/></svg>`;
+const SIL=`<svg viewBox="0 0 60 80"><rect width="60" height="80" fill="#e6bfcb"/><circle cx="30" cy="30" r="12" fill="#c997a8"/><path d="M6 80c2-20 12-28 24-28s22 8 24 28z" fill="#c997a8"/></svg>`;
+const MT=t=>(t+" ").repeat(14);
 function lcFaces(L){
   const nome=esc((L.nome||"").trim()||"NOME"),cogn=esc((L.cognome||"").trim()||"COGNOME"),nasc=fdt(L.nato),luogo=esc((L.luogo||"").trim()),cat=LCATS.includes(L.cat)?L.cat:"B";
   const ril=fdt(L.ril),sca=lcExp(L.ril),lv=PF&&PF.xp!=null?lvOf(PF.xp):null;
-  const front=`<div class="hd"><span>PATENTE</span><i>SIMULAZIONE</i></div>
+  const WM='<div class="wm">SIMULAZIONE</div><div class="bn">FAC-SIMILE · NON È UN DOCUMENTO VALIDO</div>';
+  const front=`<div class="gl"></div><div class="mt" style="top:1.1cqw">${MT("SIMULAZIONE · NON VALIDA ·")}</div>
+    <div class="hd"><div><b>PATENTE DI GUIDA</b><small>DRIVING LICENCE</small></div><i>SIMULAZIONE</i></div>
     <div class="ph">${L.foto?`<img src="${L.foto}" alt="La tua foto">`:SIL}</div>
     <div class="fd"><div><em>1.</em><b>${cogn.toUpperCase()}</b></div><div><em>2.</em><b>${nome.toUpperCase()}</b></div>
       <div><em>3.</em><span>${nasc||"gg.mm.aaaa"}${luogo?" · "+luogo.toUpperCase():""}</span></div>
       <div><em>4a</em><span>${ril||"da conquistare"}</span></div><div><em>4b</em><span>${sca||"—"}</span></div>
-      <div><em>9.</em><span>${cat}</span></div></div>
-    <div class="sg">${(L.nome||L.cognome)?nome+" "+cogn:"firma"}</div>
-    <div class="wm">SIMULAZIONE</div><div class="bn">FAC-SIMILE · NON È UN DOCUMENTO VALIDO</div><div class="shn" data-sh></div>`;
-  const back=`<div class="t">CATEGORIE</div><div class="cats">${LCATS.map(c=>`<span class="${c===cat?"on":""}">${c}</span>`).join("")}</div>
-    <div class="ft"><b>${esc(SINGLE.name)} · Marsala</b>${lv?`Livello ${lv.n}, ${lv.name} · ${PF.xp||0} punti<br>`:""}La prima patente è una conquista: questa è solo la prova.</div>
-    <div class="wm" style="color:rgba(255,255,255,.10)">SIMULAZIONE</div><div class="bn">FAC-SIMILE · NON È UN DOCUMENTO VALIDO</div><div class="shn" data-sh></div>`;
+      <div><em>4c</em><span>SIMULAZIONE</span></div><div><em>9.</em><span>${cat}</span></div></div>
+    <div class="sg">${(L.nome||L.cognome)?nome+" "+cogn:"firma"}</div>${WM}<div class="shn" data-sh></div>`;
+  const rows=["AM","A1","A2","A","B","C","D","BE"].map(c=>`<div class="r${c===cat?" on":""}"><span>${c}</span><span>${c===cat?(ril||"—"):""}</span><span>${c===cat?(sca||"—"):""}</span><span></span></div>`).join("");
+  const back=`<div class="gl"></div><div class="mt" style="top:1.1cqw">${MT("SIMULAZIONE · NON VALIDA ·")}</div>
+    <div class="tb"><div class="r h"><span>9.</span><span>10.</span><span>11.</span><span>12.</span></div>${rows}</div>
+    <div class="nt"><b>${esc(SINGLE.name)}</b> · solo una prova: quella vera la prendi con l'esame${lv?` · Livello ${lv.n}`:""}</div>${WM}<div class="shn" data-sh></div>`;
   return [front,back];
 }
 function patente(bk){
   const L=Object.assign({cat:(LCATS.includes(LIC)?LIC:"B")},LS(LCK)||{});
   if(!L.nome&&PF&&PF.first)L.nome=PF.first;
   const sv=()=>LW(LCK,L);
-  open("La tua patente",`<div class="lcs" id="ls"><div class="sh"></div><div class="lc" id="lc"><div class="fc fr"></div><div class="fc bk"></div></div></div>
-    <p class="note" style="text-align:center;margin-top:22px">Trascinala per girarla, tocca per voltarla. È una <b>simulazione</b> per vedere come starà: non è un documento e non vale niente.</p>
+  open("La tua patente",`<div class="lcs" id="ls"><div class="sh"></div><div class="lc" id="lc">${[-1.4,-.7,0,.7,1.4].map(z=>`<div class="ed" style="transform:translateZ(${z}px)"></div>`).join("")}<div class="fc fr"></div><div class="fc bk"></div></div></div>
+    <p class="note" style="text-align:center;margin-top:22px">Trascinala per girarla, tocca per voltarla. È una <b>simulazione</b> per vedere come starà: non è un documento e non vale niente. Non ha stemma né bandiera: la patente vera la dà solo lo Stato.</p>
     <div class="glass card c14 lcf"><b>I tuoi dati</b>
       <div class="r2"><div><label>Nome</label><input id="ln1" maxlength="22" autocomplete="off" value="${esc(L.nome||"")}"></div><div><label>Cognome</label><input id="ln2" maxlength="22" autocomplete="off" value="${esc(L.cognome||"")}"></div></div>
       <div class="r2"><div><label>Data di nascita</label><input id="ln3" type="date" value="${esc(L.nato||"")}"></div><div><label>Luogo di nascita</label><input id="ln4" maxlength="22" autocomplete="off" value="${esc(L.luogo||"")}"></div></div>
@@ -5645,7 +5703,7 @@ function patente(bk){
       <p class="note" style="margin:10px 0 0">Foto e dati restano solo su questo telefono: non li mandiamo a nessuno, nemmeno all'autoscuola.</p></div>
     <button class="bt g" id="lrs">Cancella i miei dati</button><button class="bt g" id="bk">Indietro</button>`,b=>{
     const card=b.querySelector("#lc"),host=b.querySelector("#ls");let ry=-16,rx=0,drag=null,moved=0,t0=performance.now(),idle=true,snap=false;
-    const paint=()=>{const [f,k]=lcFaces(L);card.children[0].innerHTML=f;card.children[1].innerHTML=k;shine()};
+    const paint=()=>{const [f,k]=lcFaces(L);card.querySelector(".fr").innerHTML=f;card.querySelector(".bk").innerHTML=k;shine()};
     const shine=()=>{const a=((ry%360)+360)%360,p=50+Math.sin(ry*Math.PI/180)*45;card.querySelectorAll("[data-sh]").forEach(e=>e.style.background=`linear-gradient(${105+rx*2}deg,transparent ${p-30}%,rgba(255,255,255,.75) ${p}%,rgba(120,200,255,.5) ${p+8}%,transparent ${p+30}%)`)};
     const apply=()=>{card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;shine()};
     paint();apply();
@@ -5831,7 +5889,8 @@ function end(cfg,ans,secs,ms){
   ids.forEach(i=>{if(!wrong.includes(i)&&E[i]&&(cfg.mode==="err"||cfg.mode==="mine"))delete E[i]});
   const cs=m.cs[LIC];ids.forEach((id,k)=>{const c=Q.d[id][0];cs[c]=cs[c]||[0,0];cs[c][0]++;if(ans[k]!==Q.d[id][2])cs[c][1]++});
   if(cfg.mode==="exam"){m.ex.push({t:Date.now(),e,s:secs,l:LIC,n:ids.length});m.ex=m.ex.slice(-60);m.z=(e===0&&secs>=240)?(m.z||0)+1:0}
-  memW(m);
+  if(!m.dl)m.dl=[];if(!m.dl.includes(today()))m.dl.push(today());m.dl=m.dl.slice(-40);
+  memW(m);const newT=checkTro(m);
   /* punti: li assegna il server (con profilo); senza profilo mostro quanti ne avresti presi */
   const n=ids.length,okp=online()&&TK()&&PF&&!PF.banned,pre=PF?(PF.xp||0):0;
   const est=(n-e)+(cfg.mode==="exam"&&e<=PASSL()?(e===0&&secs>=240?25:10):0);
@@ -5840,14 +5899,23 @@ function end(cfg,ans,secs,ms){
   const wl=ids.map((id,k)=>[id,k]).filter(([id,k])=>ans[k]!==Q.d[id][2]);
   open("Risultato",`${passed||e===0?MAS():""}${passed!==null?`<div class="res" style="color:${passed?"#2FB45A":"#E5484D"}">${passed?"Promosso":"Bocciato"}</div><p style="text-align:center;margin:6px 0 0"><b>${e}</b> ${e===1?"errore":"errori"} su ${ids.length} · ${Math.floor(secs/60)} min ${secs%60} s</p>`:`<div class="res">${right}/${ids.length}</div><p style="text-align:center;margin:6px 0 0">risposte giuste</p>`}
     <div id="xpc">${okp?`<div class="glass card c14"><small>Conto i punti…</small></div>`:online()&&!(PF&&PF.banned)?`<div class="glass card c14"><b>Con il profilo avresti preso ${est} punti</b><small>Crea il profilo (senza e-mail, 30 secondi): i punti contano per il livello e per la classifica della settimana, anche senza sfidare nessuno.</small><button class="bt" id="mk">Crea il profilo</button></div>`:""}</div>
+    ${newT.map(r=>`<div class="glass card c14 trn"><div class="tri">${r[1]}</div><div><b>Nuovo trofeo: ${r[2]}</b><small>${r[3]}</small></div></div>`).join("")}
     ${cfg.mode==="exam"&&e===0&&secs<240?`<p class="note">0 errori, ma in meno di 4 minuti: per il bonus non vale, prenditi il tempo di leggere.</p>`:""}
     ${cfg.mode==="exam"&&e===0&&secs>=240?`<p class="note">0 errori: ${Math.min(m.z,5)} su 5 per il bonus.</p>`:""}
     ${coach(cfg,ids,ans,wrong,secs,prevEx)}
     ${cfg.mode==="mine"&&cfg.weak&&cfg.weak.length?`<p class="note">Questa scheda puntava su: ${cfg.weak.map(c=>Q.c[c]).join(", ")}.</p>`:""}
     <p class="note">Schede di oggi: ${used()} su ${DAILY}${left>0?"":" · per oggi hai finito"}.</p>
     ${wl.length?`<div class="glass card c14"><b>Da rivedere (${wl.length})</b>${wl.map(([i,k])=>{const r=Q.d[i],g=ans[k];return `<div class="rl">${r[3]?`<img src="${BASE}i/${r[3]}.png" alt="" style="display:block;max-height:90px;max-width:100%;background:#fff;border-radius:8px;padding:4px;margin-bottom:6px">${String(r[3])[0]==="g"?`<span class="figno" style="text-align:left">Figura ridisegnata da noi (nel listato ufficiale era vuota)</span>`:""}`:""}${r[1]}<br><em>Era: ${r[2]?"Vero":"Falso"}</em> <span style="color:var(--muted);font-size:12.5px">· tu: ${g===null?"nessuna risposta":g?"Vero":"Falso"}</span> <button class="lnk" data-fq="${i}" style="margin:0 0 0 6px">segnala</button></div>`}).join("")}</div>`:""}
-    ${cfg.mode!=="err"&&left>0?`<button class="bt" id="ag">${cfg.mode==="mine"?"Un'altra su misura":"Un'altra scheda nuova"}</button>`:""}<button class="bt g" id="lb">Classifica</button><button class="bt g" id="hm">Torna ai quiz</button>`,b=>{
-    b.querySelector("#hm").onclick=home;b.querySelector("#lb").onclick=()=>board();
+    ${cfg.mode!=="err"&&left>0?`<button class="bt" id="ag">${cfg.mode==="mine"?"Un'altra su misura":"Un'altra scheda nuova"}</button>`:""}<button class="bt g" id="shr">Condividi il risultato</button><button class="bt g" id="lb">Classifica</button><button class="bt g" id="hm">Torna ai quiz</button>`,b=>{
+    b.querySelector("#hm").onclick=home;
+    if(passed||(e===0&&n>=10)||newT.length)party();
+    b.querySelector("#shr").onclick=()=>{
+      const sq=ans.map((a,k)=>a===Q.d[ids[k]][2]?"🟩":"🟥"),rowsq=[];for(let i=0;i<sq.length;i+=10)rowsq.push(sq.slice(i,i+10).join(""));
+      const tx=`${SINGLE.name} · Quiz patente\n${passed!==null?`${passed?"Promosso":"Bocciato"} · ${e} ${e===1?"errore":"errori"} su ${n}`:`${right} giuste su ${n}`}\n${rowsq.join("\n")}${SINGLE.site?"\n"+SINGLE.site:""}`;
+      if(navigator.share)navigator.share({text:tx}).catch(()=>{});
+      else if(navigator.clipboard)navigator.clipboard.writeText(tx).then(()=>toast("Risultato copiato: incollalo dove vuoi"),()=>toast("Non riesco a copiare"));
+      else toast("Condividere non funziona su questo telefono");
+    };b.querySelector("#lb").onclick=()=>board();
     b.querySelectorAll("[data-rc]").forEach(el=>el.onclick=()=>startTopic(+el.dataset.rc));
     b.querySelectorAll("[data-fq]").forEach(el=>el.onclick=()=>reportQ(+el.dataset.fq));
     const ag=b.querySelector("#ag");if(ag)ag.onclick=()=>cfg.mode==="exam"?startExam():cfg.mode==="mine"?startMine():startTopic(cfg.c);
@@ -5875,7 +5943,7 @@ function codes(last){
 }
 
 /* ---------- profilo: nome e cognome (li vede solo la segreteria), soprannome (lo vedono tutti), allievo sì/no ---------- */
-const INFO=`<div class="glass card c14"><b>Cosa salviamo</b><small>Nome e cognome: li vede solo la segreteria dell'autoscuola, per capire se sei un allievo. Soprannome: lo vedono tutti in classifica (se non la togli), scegline uno che non dica chi sei. I tuoi punti e risultati: l'autoscuola li vede solo se lasci la spunta. Niente e-mail, niente telefono. Il codice personale serve a rientrare da un altro telefono: non darlo a nessuno. Puoi cancellare tutto quando vuoi da questa schermata. Chi ha meno di 14 anni deve avere il permesso di un genitore.</small></div>`;
+const INFO=`<div class="glass card c14"><b>Cosa salviamo</b><small>Nome e cognome: li vede solo la segreteria dell'autoscuola, per capire se sei un allievo. Soprannome: lo vedono tutti in classifica (se non la togli), scegline uno che non dica chi sei. I tuoi punti e risultati: l'autoscuola li vede sempre (se sei un suo allievo confermato), gli altri ragazzi solo se lasci la spunta in classifica. Niente e-mail, niente telefono. Il codice personale serve a rientrare da un altro telefono: non darlo a nessuno. Puoi cancellare tutto quando vuoi da questa schermata. Chi ha meno di 14 anni deve avere il permesso di un genitore.</small></div>`;
 function profilo(back){
   const bk=typeof back==="function"?back:home;
   if(!online())return open("Profilo",`<div class="glass card c14"><b>Il profilo è nella versione online</b><small>Da qui puoi fare tutti i quiz e giocare contro il bot. Classifica e sfide con gli altri si fanno dal link ufficiale.</small></div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=bk);
