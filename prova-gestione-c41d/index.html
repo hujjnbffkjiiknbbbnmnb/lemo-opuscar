@@ -4747,7 +4747,7 @@ const demoSB=(()=>{
       const hid=d.pf&&d.pf.show===false;if(d.pf&&!hid&&mine>0)L.push({nick:d.pf.nick,v:mine,y:d.pf.st==="ok",lv:lvOf(d.pf.xp||0).n});
       L.sort((x,y)=>y.v-x.v);L.forEach((x,i)=>x.rk=i+1);const mi=d.pf&&!hid?L.findIndex(x=>x.nick===d.pf.nick):-1;
       const me_=!d.pf?null:hid?{hidden:true,v:mine}:mi>=0?{rk:L[mi].rk,v:mine,up:mi>0?{nick:L[mi-1].nick,gap:L[mi-1].v-mine+1}:null}:null;
-      return ok({kind:K,top:L,me:me_,prev:K==="settimana"?{nick:"Luca.V",v:230}:null,ends:3*86400+5*3600})}
+      return ok({kind:K,top:L.slice(0,5),me:me_,five:L[4]?L[4].v:null,n:L.length,prev:K==="settimana"?{nick:"Luca.V",v:230}:null,ends:3*86400+5*3600})}
     if(n==="qch_find"){if(Math.random()<.35)return ok(null);const id=a.p_lic+"x";const cid=(LICS[a.p_lic]?LICS[a.p_lic].code:"b")+a.p_fmt+Math.random().toString(36).slice(2,10).padEnd(8,"x");
       const F=FM[a.p_fmt],score=a.p_fmt==="t"?12:a.p_fmt==="s"?7:7;const ms=a.p_fmt==="t"?60000:55000;d.ch[cid]={seed:Math.floor(Math.random()*2147483647),plays:[{nick:"Luca.V",score,ms,y:true}]};sv(d);
       return ok({id:cid,seed:d.ch[cid].seed,nick:"Luca.V",score,ms,y:true})}
@@ -4761,7 +4761,7 @@ const demoSB=(()=>{
     if(n==="qp_bonus_check"){const x=d.bonus[a.p_code];return ok(x?Object.assign({code:a.p_code,proof:[{at:x.at,secs:300,errors:0},{at:x.at,secs:410,errors:0}]},x):null)}
     if(n==="qp_bonus_redeem"){const x=d.bonus[a.p_code];if(!x||x.redeemed)return ok(false);x.redeemed=new Date().toISOString();sv(d);return ok(true)}
     if(n==="qp_staff_stats"){const ex=[["Sara","Pellegrino","Sara_P",3.2,2,5,120],["Luca","Vitale","Luca.V",1.8,0,9,380]];
-      return ok({school:{students:2,sharing:2,active7:2,schede7:14,exams:8,avg_err:2.4,pass_pct:75},list:ex.map((x,i)=>({id:"d"+i,first:x[0],last:x[1],nick:x[2],xp:x[6],streak:i+1,schede:x[5],s7:x[5]-2,at:new Date().toISOString(),ex:4,avg:x[3],best:x[4],pass:3}))})}
+      return ok({school:{students:2,sharing:2,active7:2,schede7:14,exams:8,avg_err:2.4,pass_pct:75},list:ex.map((x,i)=>({id:"d"+i,first:x[0],last:x[1],nick:x[2],xp:x[6],streak:i+1,schede:x[5],s7:x[5]-2,w:x[6]/2|0,pw:i?190:240,at:new Date().toISOString(),ex:4,avg:x[3],best:x[4],pass:3}))})}
     if(n==="qfeed_send"){d.feed=d.feed||[];d.feed.unshift({id:d.feed.length+1,kind:a.p_kind,body:a.p_body,ctx:a.p_ctx,nick:d.pf?d.pf.nick:null,name:null,at:new Date().toISOString(),done:false});sv(d);return ok(null)}
     if(n==="qfeed_list")return ok((d.feed||[]).filter(x=>a.p_filter==="all"||!x.done));
     if(n==="qfeed_done"){const x=(d.feed||[]).find(y=>y.id===a.p_id);if(x){x.done=!!a.p_done;sv(d)}return ok(null)}
@@ -4865,7 +4865,7 @@ html[data-theme=dark] #d14{background:#0F1114}
 #d14 .qr{display:flex;gap:10px;align-items:flex-start}#d14 .qr .qt{flex:1}
 #d14 .sp{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#FFC800;color:#12294F;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:12px}
 #d14 .seg{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}#d14 .seg button{flex:1;font:inherit;font-weight:800;font-size:14px;padding:11px 6px;border-radius:13px;border:0;background:rgba(127,127,127,.18);color:var(--ink);cursor:pointer;min-width:70px}
-#d14 .seg button.on{background:#12294F;color:#fff}
+#d14 .seg.fl button{flex:1 1 auto}#d14 .seg button.on{background:#12294F;color:#fff}
 #d14 .rk i{font-style:normal;flex:none}
 #d14 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13.5px;line-height:1.35}#d14 .chk input{width:auto;margin:3px 0 0;flex:none}
 #d14 .bot{margin-top:6px;font-size:13px;font-weight:800;color:#12294F;background:#FFC800;border-radius:10px;padding:5px 10px;display:inline-block}
@@ -5202,7 +5202,27 @@ function progress(bk){
   });
 }
 
+/* ---------- giro veloce con la mascotte: spiega cosa si può fare, si può saltare ---------- */
+function tour(i){
+  const m=mem();if(!m.tour){m.tour=1;memW(m)}
+  const S=[
+   {t:"Ciao, benvenuto!",x:["Qui ti alleni ai quiz della patente, gratis e senza e-mail.","Ti faccio fare un giro veloce: ci metti mezzo minuto e puoi saltarlo quando vuoi."]},
+   {e:"📝",t:"Schede e simulazione",x:["Le schede sono quiz sempre nuovi: le scegli per argomento oppure miste.","La simulazione d'esame è come quella vera: 30 domande e il tempo che scorre."]},
+   {e:"🎯",t:"Impari dai tuoi errori",x:["Le domande sbagliate restano in “I miei errori” finché non le sai.","La “scheda su misura” sceglie proprio i tuoi punti deboli, e a fine scheda ti dico cosa ripassare."]},
+   {e:"⭐",t:"Punti, livelli e trofei",x:["Ogni risposta giusta dà punti e ti fa salire di livello.","Il cerchio in alto ti dice quante schede mancano all'obiettivo di oggi. Se vieni ogni giorno si accende la serie e sblocchi i trofei."]},
+   {e:"🏆",t:"Classifica e premio",x:["In classifica si vedono solo i primi 5 della settimana.","Chi chiude la settimana in testa e ha la spunta gialla (allievo dell'autoscuola) può ricevere un premio.","Le sfide con gli amici sono solo un gioco: niente premi, ma sono divertenti."]},
+   {e:"🪪",t:"E c'è anche questo",x:["Con l'audio ti leggo le domande ad alta voce.","Puoi creare la tua patente in 3D con nome e foto, per vedere come sarà: è solo una simulazione.","Nel tuo profilo scegli se comparire in classifica."]}
+  ],c=S[i],last=i===S.length-1;
+  open("Come funziona",`<div style="text-align:center">${i===0?`<img src="${BASE}mascotte.webp" alt="La mascotte di ${esc(SINGLE.name)}" style="width:170px;max-width:55%;display:block;margin:4px auto 0">`:`<div style="font-size:64px;line-height:1.15;margin-top:10px" aria-hidden="true">${c.e}</div>`}</div>
+    <div class="glass card c14 big" style="margin-top:12px"><b style="font-size:20px">${c.t}</b>${c.x.map(t=>`<p style="margin:10px 0 0;line-height:1.45">${t}</p>`).join("")}</div>
+    <div style="text-align:center;margin:12px 0 4px" aria-hidden="true">${S.map((_,j)=>`<span style="display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px;background:${j===i?"#FFC400":"rgba(127,127,127,.35)"}"></span>`).join("")}</div>
+    <button class="bt" id="nx">${last?"Iniziamo":"Avanti"}</button><button class="bt g" id="bk">${last?"Chiudi":"Salta"}</button>`,b=>{
+    b.querySelector("#nx").onclick=()=>last?home():tour(i+1);b.querySelector("#bk").onclick=home;
+  });
+}
+
 function home(){
+  if(!mem().tour)return tour(0);
   const m=mem(),E=m.errs[LIC],ne=Object.keys(E).length,ex=m.ex.filter(x=>(x.l||"B")===LIC),pas=ex.filter(x=>x.e<=PASSL()).length;
   const z=Math.min(m.z||0,5),claimOk=PF&&PF.st==="ok"&&!PF.banned,left=DAILY-used();
   const px=PF?(PF.xp||0):0,lv=PF?lvOf(px):null;
@@ -5225,11 +5245,12 @@ function home(){
     <div class="sec">Altro</div>
     <div class="g2" style="margin-top:8px"><button class="glass card c14" data-a="scuola"><b>${esc(SINGLE.name)}</b><small>Telefono, WhatsApp, sito</small></button>
     <button class="glass card c14" data-a="fb"><b>Il tuo parere</b><small>Idee o problemi: arrivano a me</small></button></div>
+    <button class="glass card c14" data-a="tour" style="margin-top:10px"><b>Come funziona</b><small>Il giro veloce con la mascotte: cosa puoi fare qui dentro</small></button>
     <button class="glass card c14" data-a="pat" style="margin-top:10px"><b>🪪 La tua patente, in 3D</b><small>Mettici nome e foto e girala: vedi come starà</small></button>
     ${SPB()}
     ${DEMO?`<p class="note"><b>Versione di prova.</b> Classifica, sfide e segreteria usano ragazzi di esempio: i dati restano solo su questo telefono.</p>`:""}<p class="note">Banca dati ministeriale ${Q.v} (${Q.d.length.toLocaleString("it-IT")} domande vero/falso, fonte ${lic().src}). Potrebbe non coincidere con quella in vigore oggi: per l'esame fidati della tua autoscuola.</p>`,b=>{
     b.querySelectorAll("[data-l]").forEach(el=>el.onclick=()=>{const m=mem();m.lic=LIC=el.dataset.l;memW(m);need(home)});
-    b.querySelectorAll("[data-a]").forEach(el=>{if(el.dataset.a!=="spon")el.onclick=()=>({exam:startExam,mine:startMine,topics,errs,chal:()=>sfide(),board:()=>board(),prof:()=>profilo(home),claim,codes,scuola,fb:()=>feedback(home),pat:()=>patente(home),prog:()=>progress(home),auto:()=>{const m=mem();m.auto=!m.auto;memW(m);if(m.auto)say("Audio acceso");home()}})[el.dataset.a]()});
+    b.querySelectorAll("[data-a]").forEach(el=>{if(el.dataset.a!=="spon")el.onclick=()=>({exam:startExam,mine:startMine,topics,errs,chal:()=>sfide(),board:()=>board(),prof:()=>profilo(home),claim,codes,scuola,fb:()=>feedback(home),pat:()=>patente(home),prog:()=>progress(home),tour:()=>tour(0),auto:()=>{const m=mem();m.auto=!m.auto;memW(m);if(m.auto)say("Audio acceso");home()}})[el.dataset.a]()});
     spBanner(b);strip();SCR="home";
     /* punti aggiornati dal server (se arrivo da un altro telefono o dopo una sfida) */
     if(PF&&online()&&TK()&&!home._r){home._r=1;T(sb().rpc("qp_me",{p_tok:TK()}),5000).then(r=>{home._r=0;if(r&&r.data&&ov&&ov.querySelector('[data-a="prof"]')&&(r.data.xp!==PF.xp||r.data.week!==PF.week||r.data.streak!==PF.streak)){PF=r.data;home()}},()=>{home._r=0})}
@@ -5639,8 +5660,9 @@ function chRun(f,seed,bot,onEnd){
 }
 let SF="c";
 function sfide(){
-  open("Sfide",`<div class="seg">${Object.keys(FM).map(k=>`<button data-f="${k}" class="${k===SF?"on":""}">${FM[k].n}</button>`).join("")}</div>
+  open("Sfide",`<div class="seg fl">${Object.keys(FM).map(k=>`<button data-f="${k}" class="${k===SF?"on":""}">${FM[k].n}</button>`).join("")}</div>
     <p class="note" style="margin-top:10px"><b>${FM[SF].n}</b>: ${FM[SF].d}. Stesse domande per tutti e due, vince chi ne azzecca di più (a pari merito, chi è più veloce).</p>
+    <p class="note" style="margin-top:4px">🎮 Le sfide sono solo un gioco per divertirsi: non danno premi. Il premio è per chi chiude la settimana in testa alla classifica.</p>
     <button class="glass card c14 big" data-a="rand"><b>Contro un avversario a caso</b><small>Cerco un ragazzo vero. Se non c'è nessuno giochi contro un bot, e la tua partita resta aperta per chi arriva dopo.</small></button>
     <button class="glass card c14" data-a="friend"><b>Contro un amico</b><small>Giochi tu, poi mandi il link su WhatsApp. Il tuo amico non deve iscriversi.</small></button>
     <button class="glass card c14" data-a="bot"><b>Contro il bot</b><small>Tre livelli: facile, medio, difficile. Si gioca anche senza internet e senza profilo.</small></button>
@@ -5668,7 +5690,7 @@ function vsBot(f,lv,post){
     open("Sfida finita",`<div class="res" style="color:${d?"inherit":w?"#2FB45A":"#E5484D"}">${d?"Pareggio":w?"Hai vinto!":"Ha vinto il bot"}</div>
       <div class="glass card c14"><div class="rk"><span class="n">1</span><b>Tu</b><span>${sc(f,r.right)} · ${Math.round(r.ms/1000)} s</span></div><div class="rk"><span class="n">🤖</span><b>${bot.name}</b><span>${sc(f,bot.score)} · ${Math.round(bot.ms/1000)} s</span></div></div>${posted}
       <button class="bt" id="rv">Rivincita</button><button class="bt g" id="ch">Altre sfide</button><button class="bt g" id="hm">Torna ai quiz</button>`,b=>{
-      b.querySelector("#rv").onclick=()=>vsBot(f,lv,false);b.querySelector("#ch").onclick=()=>sfide();b.querySelector("#hm").onclick=home});
+      b.querySelector("#rv").onclick=()=>vsBot(f,lv,false);b.querySelector("#ch").onclick=()=>sfide();b.querySelector("#hm").onclick=home;if(w&&!d)party()});
   });
 }
 function casuale(f){
@@ -5704,12 +5726,12 @@ function chShow(id,mine,fresh_){
   const f=id[1];
   T(sb().rpc("qch_get",{p_id:id})).then(({data,error})=>{
     if(error||!data)return open("Sfida",`<div class="glass card c14"><b>Sfida non trovata</b><small>Il link potrebbe essere sbagliato.</small></div><button class="bt g" id="bk">Chiudi</button>`,b=>b.querySelector("#bk").onclick=home);
-    const pl=data.plays.slice().sort((a,b)=>b.score-a.score||a.ms-b.ms);
-    open("Sfida · "+FM[f].n,`${mine?`<div class="res">${sc(f,mine.right)}</div><p style="text-align:center;margin:6px 0 0">${fresh_?"Ora manda la sfida a un amico":"Ecco com'è andata"}</p>`:""}
+    const pl=data.plays.slice().sort((a,b)=>b.score-a.score||a.ms-b.ms),won=!!(mine&&!fresh_&&pl.length>1&&pl[0].score===mine.right&&pl[0].ms===mine.ms);
+    open("Sfida · "+FM[f].n,`${mine?`<div class="res">${sc(f,mine.right)}</div><p style="text-align:center;margin:6px 0 0">${fresh_?"Ora manda la sfida a un amico":won?"<b style=\"color:#2FB45A\">Hai vinto la sfida! 🎉</b>":"Ecco com'è andata"}</p>`:""}
       <div class="glass card c14"><b>Classifica di questa sfida</b>${pl.map((p,k)=>`<div class="rk"><span class="n">${k+1}</span><b>${esc(p.nick)}</b>${CHK(p.y)}<span>${sc(f,p.score)} · ${Math.round(p.ms/1000)} s</span></div>`).join("")}</div>
       <a class="bt" target="_blank" rel="noopener" href="${waShare(id,"Ti sfido al quiz patente! "+FM[f].n+": "+FM[f].d+". Vediamo chi va meglio.")}">Manda su WhatsApp</a>
       <button class="bt g" id="rf">Aggiorna</button><button class="bt g" id="hm">Torna ai quiz</button>`,b=>{
-      b.querySelector("#rf").onclick=()=>chShow(id,mine,false);b.querySelector("#hm").onclick=()=>start(home);
+      b.querySelector("#rf").onclick=()=>chShow(id,mine,false);b.querySelector("#hm").onclick=()=>start(home);if(won)party();
     });
   },e=>toast(errMsg(e)));
 }
@@ -5751,14 +5773,19 @@ function board(kind){
       <div class="seg">${Object.keys(KINDS).map(k=>`<button data-k="${k}" class="${k===kind?"on":""}">${KINDS[k][0]}</button>`).join("")}</div>
       <p class="note" style="margin-top:10px">${KINDS[kind][1]}${weekly&&data&&data.ends!=null?` <b>Finisce tra ${left_(data.ends)}.</b>`:""}</p>
       ${weekly&&data&&data.prev&&kind==="settimana"?`<p class="note" style="margin-top:4px">Ha vinto la settimana scorsa: <b>${esc(data.prev.nick)}</b> con ${data.prev.v} punti.</p>`:""}
-      <div class="glass card c14">${top.length?top.map(r=>`<div class="rk"><span class="n">${medal(r.rk)}</span><b style="${PF&&r.nick===PF.nick?"color:#B8860B":""}">${esc(r.nick)} <small style="display:inline;font-weight:700;color:var(--muted)">Lv ${r.lv||1}</small></b>${CHK(r.y)}<span>${r.v} <small style="display:inline;font-weight:600;color:var(--muted)">${un1(r.v,U)}</small></span>${PF&&r.nick!==PF.nick?`<button class="fl" data-fl="${esc(r.nick)}" title="Segnala" aria-label="Segnala ${esc(r.nick)}">⚑</button>`:""}</div>`).join(""):`<b>${error?"Errore":"Ancora nessuno"}</b><small>${error?esc(errMsg(error)):"Fai una scheda e sei il primo: bastano pochi minuti."}</small>`}
-        ${PF&&me_&&me_.rk&&!inTop?`<div class="rk"><span class="n">${me_.rk}</span><b style="color:#B8860B">${esc(PF.nick)} (tu)</b>${CHK(PF.st==="ok")}<span>${me_.v} <small style="display:inline;font-weight:600;color:var(--muted)">${un1(me_.v,U)}</small></span></div>`:""}</div>
-      <p class="note">${PF?(me_&&me_.hidden?`Hai scelto di non comparire in classifica: i tuoi punti restano privati${kind==="settimana"?` (questa settimana: ${me_.v})`:""}. Puoi cambiare idea dal profilo.`:me_&&me_.rk?`Tu sei <b>n° ${me_.rk}</b> con ${me_.v} ${un1(me_.v,U)}. ${me_.up?`Per superare <b>${esc(me_.up.nick)}</b> ti ${me_.up.gap===1?"serve":"servono"} ${me_.up.gap} ${un1(me_.up.gap,U)}.`:"Sei in testa!"}`:"Non sei ancora in questa classifica: fai una scheda."):"Per comparire in classifica crea il profilo (senza e-mail): bastano le schede, non servono sfide."}</p>
-      <details class="glass card c14"><summary style="font-weight:800;cursor:pointer">Come si guadagnano i punti</summary><small>1 punto per ogni risposta giusta in una scheda o simulazione. +5 la prima scheda di ogni giorno. +10 se passi una simulazione, +25 se la chiudi con 0 errori (almeno 4 minuti). Sfide vinte contro ragazzi veri: altri punti. Massimo 600 al giorno. Le parolacce tolgono 10 punti. Se rispondi a meno di 2 secondi a domanda non valgono.</small></details>
+      ${kind==="settimana"?`<div class="glass card c14 trn"><div class="tri">🎁</div><div><b>Premio al primo della settimana</b><small>Chi chiude la settimana in testa e ha la spunta gialla (allievo dell'autoscuola) può ricevere un premio: lo ritira in segreteria.</small></div></div>`:""}
+      <div class="sec" style="margin-top:12px">I primi 5</div>
+      <div class="glass card c14" style="margin-top:8px">${top.length?top.map(r=>`<div class="rk"><span class="n">${medal(r.rk)}</span><b style="${PF&&r.nick===PF.nick?"color:#B8860B":""}">${esc(r.nick)} <small style="display:inline;font-weight:700;color:var(--muted)">Lv ${r.lv||1}</small></b>${CHK(r.y)}<span>${r.v} <small style="display:inline;font-weight:600;color:var(--muted)">${un1(r.v,U)}</small></span>${PF&&r.nick!==PF.nick?`<button class="fl" data-fl="${esc(r.nick)}" title="Segnala" aria-label="Segnala ${esc(r.nick)}">⚑</button>`:""}</div>`).join(""):`<b>${error?"Errore":"Ancora nessuno"}</b><small>${error?esc(errMsg(error)):"Fai una scheda e sei il primo: bastano pochi minuti."}</small>`}
+      </div>
+      <p class="note">${PF?(me_&&me_.hidden?`Hai scelto di non comparire in classifica: i tuoi punti restano privati${kind==="settimana"?` (questa settimana: ${me_.v})`:""}. Puoi cambiare idea dal profilo.`:me_&&me_.rk?(inTop?`${me_.rk===1?"Sei in testa! 🏆":"Sei tra i primi 5! 🎉"} Hai ${me_.v} ${un1(me_.v,U)}.${me_.up?` Per superare <b>${esc(me_.up.nick)}</b> ti ${me_.up.gap===1?"serve":"servono"} ${me_.up.gap} ${un1(me_.up.gap,U)}.`:""}`:`Hai ${me_.v} ${un1(me_.v,U)}.${data&&data.five!=null?` Per entrare nei primi 5 ${Math.max(1,data.five-me_.v+1)===1?"ti manca":"ti mancano"} <b>${Math.max(1,data.five-me_.v+1)}</b> ${un1(Math.max(1,data.five-me_.v+1),U)}.`:" La classifica ha ancora posto: continua così."}`):"Non sei ancora in questa classifica: fai una scheda."):"Per comparire in classifica crea il profilo (senza e-mail): bastano le schede, non servono sfide."}</p>
+      ${data&&data.n!=null&&data.n<10?`<div class="glass card c14"><b>Siete ancora pochi 😊</b><small>Più amici ci sono, più è bello. Invita un amico a fare i quiz con te.</small><button class="bt" id="inv">Invita un amico</button></div>`:""}
+      <details class="glass card c14"><summary style="font-weight:800;cursor:pointer">Come si guadagnano i punti</summary><small>1 punto per ogni risposta giusta in una scheda o simulazione. +5 la prima scheda di ogni giorno. +10 se passi una simulazione, +25 se la chiudi con 0 errori (almeno 4 minuti). Sfide vinte contro ragazzi veri: altri punti, ma le sfide sono solo un gioco e non danno premi. Massimo 600 al giorno. Le parolacce tolgono 10 punti. Se rispondi a meno di 2 secondi a domanda non valgono.</small></details>
       <p class="note" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${CHK(true)} allievo dell'Autoscuola Valenti &nbsp; ${CHK(false)} altri</p>
-      <p class="note">Si vedono solo i soprannomi, e solo di chi ha scelto di comparire. Il simbolo ⚑ segnala un soprannome scorretto alla segreteria. I punti li manda l'app di chi gioca: è un gioco, non una prova ufficiale.</p>
+      <p class="note">Si vedono solo i primi 5, con il soprannome, e solo di chi ha scelto di comparire. Il simbolo ⚑ segnala un soprannome scorretto alla segreteria. I punti li manda l'app di chi gioca: è un gioco, non una prova ufficiale.</p>
       ${PF?"":`<button class="bt" id="cp">Crea il profilo</button>`}${back}`,b=>{
       b.querySelector("#bk").onclick=home;const cp=b.querySelector("#cp");if(cp)cp.onclick=()=>profilo(()=>board(kind));
+      const iv=b.querySelector("#inv");if(iv)iv.onclick=()=>{const url=location.origin+location.pathname+"?quiz",tx=`Vieni a fare i quiz patente con me: ${SINGLE.name}.`;
+        if(navigator.share)navigator.share({text:tx,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(tx+" "+url).then(()=>toast("Link copiato: mandalo a un amico"),()=>toast("Non riesco a copiare"));else toast("Condividere non funziona su questo telefono")};
       b.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>board(el.dataset.k));
       strip();
       b.querySelectorAll("[data-fl]").forEach(el=>el.onclick=()=>{if(!confirm("Segnalo “"+el.dataset.fl+"” alla segreteria?"))return;
@@ -5773,14 +5800,35 @@ let pendN=null;
 function gestione(){
   open("Quiz, scadenze e premi",`
     <button class="glass card c14 big" data-a="rag"><b>Ragazzi del quiz</b><small>${pendN?`<b style="display:inline">${pendN}</b> da confermare come allievi. `:""}Conferma chi è davvero allievo, guarda le segnalazioni, sospendi chi scrive parolacce.</small></button>
+    <button class="glass card c14 big" data-a="cls"><b>Classifica allievi</b><small>Tutti gli allievi in ordine di punti, con nome e cognome. Qui vedi chi ha vinto la settimana e può ricevere il premio.</small></button>
     <button class="glass card c14" data-a="med"><b>Allievi e medie</b><small>Quanto si allenano gli allievi della scuola, errori medi in simulazione, nome e cognome di ognuno. Solo di chi ha scelto di condividere.</small></button>
     <button class="glass card c14" data-a="radar"><b>Radar scadenze patenti</b><small>Chi deve rinnovare nei prossimi 30 giorni, con il messaggio WhatsApp già pronto.</small></button>
     <button class="glass card c14" data-a="premi"><b>Premi “0 errori”</b><small>Controlla e consegna il codice di un allievo.</small></button>
     <button class="glass card c14" data-a="feed"><b>Pareri dei ragazzi</b><small>Idee, problemi e domande sbagliate segnalate dall'app.</small></button>
     <button class="glass card c14" data-a="ads"><b>Sponsor</b><small>Quante volte è stato visto Le Stanze di Eolo e quante volte hanno chiamato o scritto.</small></button>`,b=>{
     b.querySelector('[data-a="rag"]').onclick=()=>ragazzi(pendN?"pending":"all");b.querySelector('[data-a="radar"]').onclick=()=>radar("30");b.querySelector('[data-a="premi"]').onclick=premi;
-    b.querySelector('[data-a="med"]').onclick=()=>medie("act");b.querySelector('[data-a="feed"]').onclick=()=>pareri("new");b.querySelector('[data-a="ads"]').onclick=()=>sponsorStat(30);
+    b.querySelector('[data-a="med"]').onclick=()=>medie("act");b.querySelector('[data-a="cls"]').onclick=()=>classifica("w");b.querySelector('[data-a="feed"]').onclick=()=>pareri("new");b.querySelector('[data-a="ads"]').onclick=()=>sponsorStat(30);
   });
+}
+/* classifica completa degli allievi, per la segreteria (sul telefono dei ragazzi si vedono solo i primi 5) */
+function classifica(k){
+  k=["w","pw","xp"].includes(k)?k:"w";
+  open("Classifica allievi",`<div class="glass card c14"><b>Carico…</b></div>`);
+  T(sb().rpc("qp_staff_stats"),9000).then(({data,error})=>{
+    if(error||!data)return open("Classifica allievi",`<div class="glass card c14"><b>Errore</b><small>${esc(error?errMsg(error):"Nessun dato")}</small></div><button class="bt g" id="bk">Indietro</button>`,b=>b.querySelector("#bk").onclick=gestione);
+    const L=(data.list||[]).map(p=>Object.assign({},p,{v:+(p[k]||0)})).sort((a,b)=>b.v-a.v||String(a.last).localeCompare(String(b.last),"it")),act=L.filter(p=>p.v>0),rest=L.length-act.length;
+    const top=act.length?act.filter(p=>p.v===act[0].v):[];
+    const lab={w:"Questa settimana",pw:"Settimana scorsa",xp:"Sempre"};
+    open("Classifica allievi",`
+      <div class="seg">${["w","pw","xp"].map(x=>`<button data-k="${x}" class="${x===k?"on":""}">${lab[x]}</button>`).join("")}</div>
+      ${k!=="xp"&&top.length?`<div class="glass card c14 trn"><div class="tri">🏆</div><div><b>${k==="pw"?"Ha vinto la settimana scorsa":"In testa adesso"}: ${top.map(p=>esc(p.first)+" "+esc(p.last)).join(", ")}</b><small>${top.length>1?"Pari merito, ":""}${top[0].v} punti${top.length===1?" · soprannome "+esc(top[0].nick):""}. ${k==="pw"?"Può ricevere il premio: controlla i suoi risultati prima di consegnarlo.":"La settimana si chiude di lunedì."}</small></div></div>`:""}
+      <div class="glass card c14">${act.length?act.map((p,i)=>`<div class="rk"><span class="n">${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}</span><b>${esc(p.first)} ${esc(p.last)} <small style="display:inline;font-weight:700;color:var(--muted)">${esc(p.nick)}</small></b><span>${p.v} <small style="display:inline;font-weight:600;color:var(--muted)">${p.v===1?"punto":"punti"}</small></span></div>`).join(""):`<b>Nessun punto ${k==="w"?"questa settimana":k==="pw"?"la settimana scorsa":"ancora"}</b><small>Appena un allievo confermato fa una scheda compare qui.</small>`}</div>
+      ${rest>0&&act.length?`<p class="note">${rest} ${rest===1?"allievo non ha":"allievi non hanno"} ancora punti in questo periodo.</p>`:""}
+      <p class="note">Qui ci sono solo gli allievi confermati dalla segreteria, anche chi ha scelto di non comparire sul telefono dei ragazzi: loro vedono solo i primi 5. I punti li manda l'app di chi gioca: è un gioco, prima di dare un premio dai un'occhiata ai risultati.</p>
+      <button class="bt g" id="bk">Indietro</button>`,b=>{
+      b.querySelector("#bk").onclick=gestione;b.querySelectorAll("[data-k]").forEach(el=>el.onclick=()=>classifica(el.dataset.k));
+    });
+  },e=>toast(errMsg(e)));
 }
 /* media degli allievi: solo chi è confermato e ha lasciato la spunta "l'autoscuola vede i miei risultati" */
 function medie(ord){
