@@ -113,7 +113,7 @@ begin
   s := case when member then 'ok' when p_claim then 'pending' else 'none' end;
   begin
     insert into public.dd_qp(tok, school_id, first, last, nick, st, nick_at, show_board, share_school)
-      values (encode(sha256(convert_to(p_tok, 'UTF8')), 'hex'), sid, f, l, n, s, now() - interval '2 days', coalesce(p_show, true), coalesce(p_share, true));
+      values (encode(sha256(convert_to(p_tok, 'UTF8')), 'hex'), sid, f, l, n, s, now() - interval '2 days', coalesce(p_show, true), true);
   exception when unique_violation then raise exception 'soprannome già preso';
   end;
   return jsonb_build_object('nick', n, 'st', s);
@@ -124,7 +124,7 @@ language plpgsql volatile security definer set search_path = public as $$
 declare q uuid := public.dd_qpid(p_tok);
 begin
   if q is null then raise exception 'prima crea il profilo'; end if;
-  update public.dd_qp set show_board = coalesce(p_show, show_board), share_school = coalesce(p_share, share_school) where id = q;
+  update public.dd_qp set show_board = coalesce(p_show, show_board) where id = q;   -- p_share ignorato: la segreteria vede sempre gli allievi confermati
   return (select jsonb_build_object('show', show_board, 'share', share_school) from public.dd_qp where id = q);
 end $$;
 
@@ -228,7 +228,7 @@ begin
 end $$;
 
 -- ------------------------------------------------------------ segreteria: medie degli allievi
--- Solo allievi confermati dalla segreteria che hanno scelto di condividere i risultati.
+-- Tutti gli allievi confermati dalla segreteria (anche chi ha nascosto il nome dalla classifica).
 create or replace function public.qp_staff_stats() returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 declare sid text; res jsonb;
@@ -236,7 +236,7 @@ begin
   select id into sid from public.dd_schools order by created_at limit 1;
   if sid is null or not public.dd_is_manager(sid) then raise exception 'non autorizzato'; end if;
   with st as (select * from public.dd_qp where school_id = sid and st = 'ok' and not banned),
-       sh as (select * from st where share_school),
+       sh as (select * from st),   -- la segreteria vede sempre tutti gli allievi confermati, anche chi non compare in classifica
        ex as (select e.qp, count(*) n, avg(e.errors) avg_e, min(e.errors) best, count(*) filter (where e.errors <= 3) passed
               from public.dd_qexam e where e.created_at > now() - interval '60 days' and e.qp in (select id from sh) group by e.qp),
        act as (select x.qp, count(*) schede, max(x.created_at) last_at, count(*) filter (where x.day >= public.dd_rome_today() - 6) s7
