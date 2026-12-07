@@ -4828,6 +4828,7 @@ html[data-theme=dark] #d14{background:#0F1114}
 #d14 input,#d14 select{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:12px 13px;border-radius:12px;border:1.5px solid rgba(127,127,127,.3);background:transparent;color:var(--ink);margin-top:8px}
 #d14 label{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-top:12px}
 #d14 .note{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:12px}
+#d14 .mas{display:flex;align-items:center;gap:12px;margin:0 0 12px}#d14 .mas img{width:42%;max-width:170px;height:auto;flex:none}#d14 .mas b{display:block;font-size:17px;line-height:1.25}#d14 .mas small{display:block;color:var(--muted);font-size:13px;margin-top:3px;line-height:1.35}#d14 .masw{display:block;margin:0 auto 6px;width:62%;max-width:230px;height:auto}
 #d14 .rob{display:flex;gap:12px;align-items:flex-start}#d14 .rob svg{flex:none;width:64px;height:64px}
 #d14 .rob .rbb{flex:1;min-width:0;background:rgba(18,41,79,.08);border-radius:16px 16px 16px 4px;padding:11px 13px;font-size:14.5px;line-height:1.45}
 #d14 .rob .rbb b{display:block;margin-bottom:3px}#d14 .c14 .rt b{display:inline;font-size:inherit}
@@ -4913,10 +4914,12 @@ function startMine(){
 
 /* ---------- home del quiz ---------- */
 const stTxt=p=>p.banned?"Sospeso per qualche giorno: niente classifica e sfide":p.st==="ok"?"Allievo confermato dalla segreteria":p.st==="pending"?"In attesa: la segreteria deve confermare che sei allievo":p.st==="no"?"La segreteria non ti ha riconosciuto come allievo":"Profilo senza spunta gialla";
+const MAS=()=>`<img class="masw" src="${BASE}mascotte.webp" alt="Mascotte di Autoscuola Valenti con il pollice alzato">`;
 function home(){
   const m=mem(),E=m.errs[LIC],ne=Object.keys(E).length,ex=m.ex.filter(x=>(x.l||"B")===LIC),pas=ex.filter(x=>x.e<=PASSL()).length;
   const z=Math.min(m.z||0,5),claimOk=PF&&PF.st==="ok"&&!PF.banned,left=DAILY-used();
   open("Quiz patente",`
+    <div class="mas"><img src="${BASE}mascotte.webp" alt="Mascotte di Autoscuola Valenti"><div><b>Allenati con noi</b><small>Schede nuove ogni volta, firmate Autoscuola Valenti.</small></div></div>
     <button class="glass card c14" data-a="prof">${PF?`<b style="display:flex;gap:7px;align-items:center">${esc(PF.nick)} ${CHK(PF.st==="ok")}</b><small>${stTxt(PF)}</small>`:`<b>Crea il tuo profilo (senza e-mail)</b><small>Nome, cognome e un soprannome: ti servono per classifica e sfide con gli altri. I quiz li fai anche senza.</small>`}</button>
     <div class="seg">${Object.keys(LICS).map(k=>`<button data-l="${k}" class="${k===LIC?"on":""}">${LICS[k].s}</button>`).join("")}</div>
     <button class="glass card c14 big" data-a="exam" style="margin-top:12px"><b>Simulazione d'esame</b><small>${EN()} domande nuove · ${examT()/60} minuti · si passa con al massimo ${PASSL()} errori${ex.length?` · promosso ${pas} volte su ${ex.length}`:""}</small></button>
@@ -5011,7 +5014,7 @@ function coach(cfg,ids,ans,wrong,secs,prevEx){
   /* 1. com'è andata */
   let head,mood="ok";
   if(e===0){head="Zero errori. Perfetta!";mood="up";tips.push("Per il bonus serve farlo cinque volte di fila, con calma: leggi bene ogni frase anche quando ti sembra facile.")}
-  else if(ex&&e<=lim){head=`Promosso, con ${e} ${e===1?"errore":"errori"}`;mood="up";tips.push(`Il margine è di ${lim-e}: all'esame vero un errore in più non ti boccia, ma due o tre sì. Sistema i punti qui sotto.`)}
+  else if(ex&&e<=lim){head=`Promosso, con ${e} ${e===1?"errore":"errori"}`;mood="up";tips.push(`All'esame vero ti bocciano dal ${lim+1}° errore: te ne restano ${lim-e} di scorta, ma non contarci. Sistema i punti qui sotto.`)}
   else if(ex){head=`Ti mancavano ${e-lim} ${e-lim===1?"errore":"errori"} per passare`;mood="down"}
   else if(e<=Math.ceil(n*.1)){head="Bel lavoro, quasi tutto giusto";mood="up"}
   else{head=`${e} errori su ${n}`;mood=e>n*.3?"down":"ok"}
@@ -5052,7 +5055,7 @@ function end(cfg,ans,secs,ms){
   }
   memW(m);
   const passed=cfg.mode==="exam"?e<=PASSL():null,left=DAILY-used();
-  open("Risultato",`${passed!==null?`<div class="res" style="color:${passed?"#2FB45A":"#E5484D"}">${passed?"Promosso":"Bocciato"}</div><p style="text-align:center;margin:6px 0 0"><b>${e}</b> errori su ${ids.length} · ${Math.floor(secs/60)} min ${secs%60} s</p>`:`<div class="res">${right}/${ids.length}</div><p style="text-align:center;margin:6px 0 0">risposte giuste</p>`}
+  open("Risultato",`${passed||e===0?MAS():""}${passed!==null?`<div class="res" style="color:${passed?"#2FB45A":"#E5484D"}">${passed?"Promosso":"Bocciato"}</div><p style="text-align:center;margin:6px 0 0"><b>${e}</b> ${e===1?"errore":"errori"} su ${ids.length} · ${Math.floor(secs/60)} min ${secs%60} s</p>`:`<div class="res">${right}/${ids.length}</div><p style="text-align:center;margin:6px 0 0">risposte giuste</p>`}
     ${cfg.mode==="exam"&&e===0&&secs<240?`<p class="note">0 errori, ma in meno di 4 minuti: per il bonus non vale, prenditi il tempo di leggere.</p>`:""}
     ${cfg.mode==="exam"&&e===0&&secs>=240?`<p class="note">0 errori: ${Math.min(m.z,5)} su 5 per il bonus.</p>`:""}
     ${coach(cfg,ids,ans,wrong,secs,prevEx)}
