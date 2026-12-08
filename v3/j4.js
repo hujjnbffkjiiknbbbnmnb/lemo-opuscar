@@ -18,7 +18,7 @@ bubble=function(m,u,first){
     return `<div class="${cls} card ${c?"cx":""}"><div class="ch">${c?"❌ GUIDA DISDETTA":m.kind==="moved"?"🔁 GUIDA SPOSTATA":"🚗 GUIDA FISSATA"}</div><div class="cb">${l?`<b>${esc(longDate(l.date).replace(/^\w/,c=>c.toUpperCase()))}</b><div class="s">ore ${l.time}–${endTime(l)} · con ${esc(fullname(user(c?l.student:l.instructor)))}</div>${c?`<div class="s" style="margin-top:4px">${l.charged?"Disdetta tardi: la guida resta da pagare":"Disdetta gratis, nei tempi"}</div>`:`<div class="s" style="margin-top:4px">🔔 Promemoria attivi</div>`}`:`<b>Guida non più in agenda</b>`}${meta}</div>${l&&!c?`<button class="cbtn" data-ol="${l.id}">Vedi la guida</button>`:""}</div>`;
   }
   if(m.kind==="lead"){const s=school(m.school);return `<div class="${cls} card lead"><div class="ch">📩 RICHIESTA INFORMAZIONI</div><div class="cb"><b>${esc(m.interest)}</b>${s?`<div class="s">per ${esc(s.name)}</div>`:""}${m.text?`<div style="margin-top:6px">${esc(m.text)}</div>`:""}${meta}</div></div>`}
-  if(m.kind==="call"){const miss=m.st==="missed"||m.st==="declined";return `<div class="${cls} callb ${miss?"miss":""}"><div class="ci">${miss?"📵":IC.phone}</div><div class="grow"><b style="font-size:14.5px">${m.st==="declined"?"Chiamata rifiutata":miss?(mine?"Non ha risposto":"Chiamata persa"):"Chiamata DriveDar"}</b><div class="note" style="font-size:12.5px">${mine?"In uscita":"In arrivo"}</div></div><button class="rcall" data-rc="1">${mine?"Richiama":"Richiama"}</button>${meta}</div>`}
+  if(m.kind==="call"){const miss=m.st==="missed"||m.st==="declined";return `<div class="${cls} callb ${miss?"miss":""}"><div class="ci">${miss?"📵":IC.phone}</div><div class="grow"><b style="font-size:14.5px">${m.st==="declined"?"Chiamata rifiutata":miss?(mine?"Non ha risposto":"Chiamata persa"):"Chiamata DriveDar"}</b><div class="note" style="font-size:12.5px">${mine?"In uscita":"In arrivo"}</div></div>${meta}</div>`}
   if(m.kind==="stk")return `<div class="bub stkb ${mine?"me":"them"}">${stkSvg(m.stk,124,m.school)}<span class="meta">${hm(m.ts)}${mine?rr(m.read):""}</span></div>`;
   if(m.kind==="img")return `<div class="${cls}"><img src="${m.img}" alt="">${m.text?esc(m.text):""}${meta}</div>`;
   return `<div class="${cls}">${esc(m.text)}${meta}</div>`;
@@ -33,7 +33,7 @@ chatThread=function(){
   ms.forEach(m=>{const d=dayLabel(m.ts);if(d!==lastDay){html+=`<div class="dsep"><span>${d}</span></div>`;lastDay=d;lastFrom=""}html+=bubble(m,u,m.from!==lastFrom);lastFrom=m.from});
   const keys=Object.keys(STK);const stk=db.app.feat.stickers;
   then(()=>{
-    $("#bk").onclick=()=>{stkOpen=false;go("chat")};$("#cl").onclick=()=>callScreen(o);
+    $("#bk").onclick=()=>{stkOpen=false;go("chat")};
     const w=$("#wall");w.scrollTop=w.scrollHeight;
     const push=m=>{db.msgs.push(Object.assign({id:uid(),from:u.id,to:o.id,ts:Date.now(),read:false},m));if(!save()){db.msgs.pop();return}render()};
     const send=()=>{const t=$("#ti").value.trim();if(!t)return;$("#ti").value="";push({kind:"text",text:t});setTimeout(()=>{const n=$("#ti");if(n)n.focus()},0)};
@@ -47,7 +47,7 @@ chatThread=function(){
     $("#tho").onclick=()=>go({tab:isStaff(o)&&!isStaff(u)&&mySchool(o)?"schoolp":"user",id:isStaff(o)&&!isStaff(u)&&mySchool(o)?mySchool(o).id:o.id,back:"chat"});
   });
   const quick=same&&(isStaff(u)||isStaff(o))?(isStaff(u)?["Ti ricordo la guida di domani","Puoi passare in segreteria?","Ricordati il foglio rosa"]:["Posso spostare la guida?","Arrivo 5 minuti in ritardo","Grazie!"]):[];
-  return `<div class="thread t3"><div class="th"><button class="ib" id="bk" aria-label="Indietro">${IC.back}</button><div class="row grow" id="tho" style="gap:10px;cursor:pointer;min-width:0">${av(o,40)}<div class="grow" style="min-width:0"><b class="ell">${esc(fullname(o))}</b><span class="ell">${isStaff(o)&&mySchool(o)?ROLE[o.role]+" · "+esc(mySchool(o).name):same?"Allievo · "+esc(s.name):frel(u.id,o.id)?.status==="ok"?"Amici su DriveDar":ROLE[o.role]}</span></div></div><button class="ib" id="cl" aria-label="Chiama">${IC.phone}</button></div>
+  return `<div class="thread t3"><div class="th"><button class="ib" id="bk" aria-label="Indietro">${IC.back}</button><div class="row grow" id="tho" style="gap:10px;cursor:pointer;min-width:0">${av(o,40)}<div class="grow" style="min-width:0"><b class="ell">${esc(fullname(o))}</b><span class="ell">${isStaff(o)&&mySchool(o)?ROLE[o.role]+" · "+esc(mySchool(o).name):same?"Allievo · "+esc(s.name):frel(u.id,o.id)?.status==="ok"?"Amici su DriveDar":ROLE[o.role]}</span></div></div></div>
     <div class="wall" id="wall">${ms.length?html:`<div class="dsep"><span>Inizio della chat</span></div><div class="hello">${s?av(s,64):logo(64)}<b>${esc(o.first)} e ${esc(u.first)}</b><span>${same?"Chat dentro "+esc(s.name):"Chat su DriveDar"}</span></div>`}</div>
     ${stkOpen&&stk?`<div class="stkp">${s?`<button data-stk="school">${stkSvg("school",64,s.id)}</button>`:""}${keys.map(k=>`<button data-stk="${k}">${stkSvg(k,64)}</button>`).join("")}</div>`:""}
     ${quick.length&&!stkOpen?`<div class="qr">${quick.map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`:""}

@@ -220,7 +220,7 @@ function userProfile(){
       ${m.length?`<div class="sch-f" style="justify-content:center;margin-top:10px">${faces(m,22)}<span>${m.length} amici in comune</span></div>`:""}
       <div class="two" style="margin-top:16px">${!f?`<button class="btn y" id="fa">${IC.addu} Aggiungi</button>`:ok?`<button class="btn g" id="fr">✓ Amici</button>`:f.a===u.id?`<button class="btn g" id="fr">Richiesta inviata</button>`:`<button class="btn d" id="fc">Accetta richiesta</button>`}
         ${canChat(u,x)?`<button class="btn g" id="fm">${IC.chat} Messaggio</button>`:`<button class="btn g" disabled>${IC.chat} Messaggio</button>`}</div>
-      ${ok?`<button class="btn g full" id="fcl" style="margin-top:10px">${IC.phone} Chiama su DriveDar</button>`:""}
+      
     </div>
     ${x.role==="allievo"&&x.priv.showStep?`<div class="status" style="margin-top:12px"><div class="i">${STEP_IC[x.step]}</div><div class="grow"><small>STATO PATENTE ${esc(x.lic)}</small><b>${STEPS[x.step]}</b></div></div>`:""}
     ${!ok&&!canChat(u,x)?`<p class="note" style="margin:12px 4px">Diventate amici per scrivervi e chiamarvi.</p>`:""}

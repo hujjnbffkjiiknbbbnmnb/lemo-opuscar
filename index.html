@@ -971,7 +971,7 @@ function lessonSheet(l){
       <div class="kv"><span>Stato</span><b>${l.status==="fatta"?'<span class="tag g">Fatta</span>':l.status==="assente"?'<span class="tag r">Assente</span>':'<span class="tag y">In programma</span>'}</b></div>
       ${l.tip?`<div class="kv"><span>Consiglio</span><b style="max-width:65%">“${esc(l.tip)}”</b></div>`:""}
     </div>
-    ${l.type==="guida"?`<div class="two" style="margin-top:12px"><button class="btn g" id="cl">${IC.phone} Chiama</button><button class="btn g" id="msg">${IC.chat} Messaggio</button></div>`:""}
+    ${l.type==="guida"?`<div style="margin-top:12px"><button class="btn g" id="msg">${IC.chat} Messaggio</button></div>`:""}
     ${canEdit&&l.status==="prog"?`<div class="two" style="margin-top:10px"><button class="btn d" id="done">✓ Fatta</button><button class="btn r" id="abs">Assente</button></div>`:""}
     ${canEdit&&l.status!=="prog"?`<button class="btn g full" style="margin-top:10px" id="reopen">Rimetti in programma</button>`:""}
     ${canManage(u)&&l.type==="guida"?`<button class="btn ${l.paid?"g":"y"} full" style="margin-top:10px" id="pay">${l.paid?"Segna come da pagare":"Segna come pagata"}</button>`:""}
@@ -1026,7 +1026,7 @@ function studentCard(){
   const u=me(),x=user(V.id);if(!x)return people();
   const ls=db.lessons.filter(l=>l.student===x.id&&l.type==="guida").sort((a,b)=>startOf(b)-startOf(a));
   then(()=>{
-    $("#bk").onclick=()=>go("people");$("#ms").onclick=()=>openThread(x.id);$("#cl").onclick=()=>callScreen(x);
+    $("#bk").onclick=()=>go("people");$("#ms").onclick=()=>openThread(x.id);
     $("#nl").onclick=()=>lessonForm(null,x.id);
     $("#stp").onclick=()=>stepSheet(x);
     $$("[data-lt]").forEach(b=>b.onclick=()=>{x.light=b.dataset.lt;x.lightBy=u.id;x.lightTs=Date.now();save();render();toast("Semaforo: "+LIGHT[x.light][1])});
@@ -1034,7 +1034,7 @@ function studentCard(){
   });
   return `<div class="bar"><button class="ib g" id="bk">${IC.back}</button><h1 style="font-size:19px">${esc(fullname(x))}</h1></div><div class="wrap">
     <div class="glass card" style="display:flex;align-items:center;gap:14px">${av(x,72)}<div class="grow"><b style="font-size:19px">${esc(fullname(x))}</b><div class="note">${esc(x.login)}</div><div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap"><span class="tag n">Patente ${esc(x.lic)}</span></div></div></div>
-    <div class="two" style="margin-top:10px"><button class="btn g" id="cl">${IC.phone} Chiama</button><button class="btn g" id="ms">${IC.chat} Messaggio</button></div>
+    <div style="margin-top:10px"><button class="btn g" id="ms">${IC.chat} Messaggio</button></div>
     <button class="btn y full" style="margin-top:10px" id="nl">${IC.plus} Fissa una guida</button>
     <div class="status" id="stp" style="margin-top:12px"><div class="i">${STEP_IC[x.step]}</div><div class="grow"><small>STATO PATENTE</small><b>${STEPS[x.step]}</b></div>${IC.right}</div>
     <div class="sec">Semaforo per l'esame</div>
@@ -1096,7 +1096,7 @@ function chatThread(){
   let html="",lastDay="",lastFrom="";
   ms.forEach(m=>{const d=dayLabel(m.ts);if(d!==lastDay){html+=`<div class="dsep">${d}</div>`;lastDay=d;lastFrom=""}html+=bubble(m,u,m.from!==lastFrom);lastFrom=m.from});
   then(()=>{
-    $("#bk").onclick=()=>go("chat");$("#cl").onclick=()=>callScreen(o);
+    $("#bk").onclick=()=>go("chat");
     const w=$("#wall");w.scrollTop=w.scrollHeight;
     const send=()=>{const t=$("#ti").value.trim();if(!t)return;db.msgs.push({id:uid(),from:u.id,to:o.id,kind:"text",text:t,ts:Date.now(),read:false});save();render();setTimeout(()=>$("#ti").focus(),0)};
     $("#sd").onclick=send;$("#ti").onkeydown=e=>{if(e.key==="Enter")send()};
@@ -1105,7 +1105,7 @@ function chatThread(){
     $$("[data-ol]").forEach(b=>b.onclick=()=>lessonSheet(db.lessons.find(x=>x.id===b.dataset.ol)));
   });
   const quick=isStaff(u)?["Ti ricordo la guida di domani","Puoi passare in segreteria?","Ricordati il foglio rosa"]:["Posso spostare la guida?","Arrivo 5 minuti in ritardo","Grazie!"];
-  return `<div class="thread"><div class="th"><button class="ib" id="bk" aria-label="Indietro">${IC.back}</button>${av(o,40)}<div class="grow"><b class="ell">${esc(fullname(o))}</b><span>${ROLE[o.role]}${isStaff(o)?" · "+esc(mySchool(o)?.name||""):""}</span></div><button class="ib" id="cl" aria-label="Chiama">${IC.phone}</button></div>
+  return `<div class="thread"><div class="th"><button class="ib" id="bk" aria-label="Indietro">${IC.back}</button>${av(o,40)}<div class="grow"><b class="ell">${esc(fullname(o))}</b><span>${ROLE[o.role]}${isStaff(o)?" · "+esc(mySchool(o)?.name||""):""}</span></div></div>
     <div class="wall" id="wall">${ms.length?html:`<div class="dsep">🔒 Chat tra ${esc(u.first)} e ${esc(o.first)} dentro ${esc(mySchool(u).name)}</div>`}</div>
     <div class="qr">${quick.map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
     <div class="cbar"><div class="box"><input id="ti" placeholder="Messaggio" autocomplete="off"><button class="att" id="at" aria-label="Foto">${IC.clip}</button></div><button class="snd" id="sd" aria-label="Invia">${IC.send}</button></div></div>`;
@@ -1148,7 +1148,7 @@ function schoolProfile(sid){
     <div class="note" style="margin:0 4px">Autoscuola · ${esc(s.city)} · Patenti ${s.lic.join(", ")}</div>
     ${s.bio?`<p style="margin:10px 4px 0;white-space:pre-wrap">${esc(s.bio)}</p>`:mine?`<p class="note" style="margin:10px 4px 0">Aggiungi una descrizione da "Modifica profilo".</p>`:""}
     <div class="pstats"><div><b>${ps.length}</b><span>post</span></div><div><b>${membersOf(sid,"allievo").length}</b><span>allievi</span></div><div><b>${pat.length}</b><span>patentati</span></div>${mine&&canManage(u)?`<div><b style="${toCollect?"color:var(--red)":""}">${toCollect}</b><span>da incassare</span></div>`:""}</div>
-    <div class="two" style="margin-top:12px">${mine?`<button class="btn g" id="ed">Modifica profilo</button><button class="btn y" id="pp">${IC.plus} Pubblica</button>`:`<button class="btn y" id="mm">${IC.chat} Messaggio</button><button class="btn g" id="cc">${IC.phone} Chiama</button>`}</div>
+    <div ${mine?`class="two"`:""} style="margin-top:12px">${mine?`<button class="btn g" id="ed">Modifica profilo</button><button class="btn y" id="pp">${IC.plus} Pubblica</button>`:`<button class="btn y" id="mm" style="width:100%">${IC.chat} Messaggio</button>`}</div>
     ${mine&&!s.verified&&u.role==="titolare"?`<div class="glass card" style="margin-top:12px"><div class="row"><div style="flex:none">${badge(36)}</div><div class="grow"><b>Ottieni la spunta blu</b><div class="note">Nella versione vera ci mandi un documento che prova che l'autoscuola è tua. Nel prototipo basta un tocco.</div></div></div><button class="btn d full" style="margin-top:12px" id="ver">Richiedi la verifica</button></div>`:""}
     <div class="ptabs"><button class="${ptab==="post"?"on":""}" data-pt="post">Post</button><button class="${ptab==="pat"?"on":""}" data-pt="pat">Patentati</button><button class="${ptab==="info"?"on":""}" data-pt="info">Info</button></div>
     ${ptab==="post"?(ps.length?`<div class="grid">${ps.map(p=>`<div data-gp="${p.id}">${p.img?`<img src="${p.img}" alt="">`:`<div class="t" style="width:100%;height:100%">${p.kind==="patentato"?"🎉 "+esc(user(p.student)?.first||""):esc(p.text.slice(0,60))}</div>`}</div>`).join("")}</div>`:`<div class="glass card empty"><div class="e">📸</div><b>Ancora nessun post</b>${mine?"Pubblica la prima foto: un nuovo patentato, la sede, le auto.":""}</div>`)
