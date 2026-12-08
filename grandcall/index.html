@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GrandCall</title>
+<meta name="description" content="GrandCall: le foto delle persone care, un tocco e parte la videochiamata.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GrandCall">
+<style>
+:root{--bg:#FFFFFF;--card:#FFFFFF;--soft:#F4F4F2;--ink:#111111;--mut:#6A6A66;--line:#E3E3DF;--btn:#111111;--btnInk:#FFFFFF;--red:#B3261E;--redLine:#F0C4C0;--shade:rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000000;--card:#0F0F0F;--soft:#1A1A1A;--ink:#F5F5F2;--mut:#A3A39E;--line:#2C2C2A;--btn:#F5F5F2;--btnInk:#000000;--red:#FF7B70;--redLine:#5A2A26;--shade:rgba(0,0,0,.7)}}
+:root[data-theme=dark]{--bg:#000000;--card:#0F0F0F;--soft:#1A1A1A;--ink:#F5F5F2;--mut:#A3A39E;--line:#2C2C2A;--btn:#F5F5F2;--btnInk:#000000;--red:#FF7B70;--redLine:#5A2A26;--shade:rgba(0,0,0,.7)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:20px;line-height:1.35}
+body{min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,a.btn{font:inherit;color:inherit;cursor:pointer}
+.serif,h1,h2,.word{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px 40px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 2px}
+.logo{display:flex;align-items:center;gap:12px}
+.crest{width:44px;height:53px;color:var(--ink);flex:none;display:block}
+.crest.big{width:128px;height:154px;margin:6px auto 14px}
+.word{font-weight:700;font-size:27px;letter-spacing:.2px}
+.gear{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center}
+.gear svg{width:25px;height:25px;fill:none;stroke:var(--mut);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:34px;line-height:1.1;margin:18px 0 4px;letter-spacing:-.4px;font-weight:700}
+.sub{color:var(--mut);margin:0 0 18px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:340px){.grid{grid-template-columns:1fr}}
+.pc{background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:18px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-height:196px;width:100%}
+.pc:active{transform:scale(.97);border-color:var(--ink)}
+.ph{width:112px;height:112px;border-radius:50%;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;font-size:46px;font-weight:700;color:var(--mut);overflow:hidden;box-shadow:0 0 0 1.5px var(--line),0 0 0 5px var(--bg),0 0 0 6.5px var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+.pc b{font-size:23px;line-height:1.15;overflow-wrap:anywhere;font-weight:700;margin-top:4px}
+.pc small{display:flex;align-items:center;gap:6px;color:var(--mut);font-weight:600;font-size:17px}
+.pc small svg{width:20px;height:20px;fill:currentColor}
+.empty{background:var(--card);border:1.5px dashed var(--line);border-radius:26px;padding:26px 20px;text-align:center}
+.empty p{margin:8px 0 18px;color:var(--mut)}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:22px;min-height:68px;padding:12px 20px;font-size:23px;font-weight:700;text-decoration:none;width:100%}
+.btn svg{width:28px;height:28px;fill:currentColor;flex:none}
+.btn.go{background:var(--btn);color:var(--btnInk)}.btn.go:active{opacity:.82}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-size:21px;min-height:60px}
+.btn.soft{background:var(--soft);color:var(--ink);font-size:21px;min-height:60px}
+.btn.dng{background:transparent;color:var(--red);border:1.5px solid var(--redLine);font-size:19px;min-height:54px}
+.btn.sm{min-height:52px;font-size:19px;border-radius:16px}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.ov{position:fixed;inset:0;background:var(--shade);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;border-radius:30px 30px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-height:94dvh;overflow:auto;border:1px solid var(--line);border-bottom:0}
+.sheet.full{height:94dvh}
+.call{text-align:center}
+.call .ph{width:168px;height:168px;font-size:68px;margin:6px auto 16px}
+.call h2{font-size:34px;margin:6px 0 14px}
+.welcome{text-align:center;padding-top:8px}
+.welcome h2{font-size:32px;margin:0 0 8px}
+.welcome p{color:var(--mut);margin:0 0 22px}
+.tip{background:var(--soft);border-radius:18px;padding:13px 15px;margin:14px 0;color:var(--mut);font-size:18px;text-align:left}
+.tip b{color:var(--ink)}
+.row{display:flex;gap:12px;margin-top:12px}
+.row>*{flex:1}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input[type=text],input[type=tel],input[type=password],input[type=search]{width:100%;font:inherit;font-size:22px;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+input:focus{outline:3px solid var(--line);border-color:var(--ink)}
+.seg{display:grid;gap:8px}
+.seg label{margin:0;display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:600}
+.seg input{width:26px;height:26px;accent-color:var(--ink)}
+.seg small{display:block;color:var(--mut);font-weight:400;font-size:16px}
+.li{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:10px 12px;margin:10px 0}
+.li .ph{width:56px;height:56px;font-size:24px;flex:none;box-shadow:0 0 0 1.5px var(--line)}
+.li b{flex:1;overflow-wrap:anywhere;font-size:20px}
+.li .note{font-weight:400}
+.li button{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:20px;font-weight:700}
+.li.pick{cursor:pointer}
+.li.pick input{width:28px;height:28px;accent-color:var(--ink);flex:none}
+.tag{font-size:14px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:8px;padding:2px 7px;color:var(--ink)}
+.tag.mut{border-color:var(--line);color:var(--mut)}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.hd h2{margin:0;font-size:28px;flex:1}
+.x{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:26px;font-weight:600}
+.note{color:var(--mut);font-size:17px;margin:8px 0}
+.err{color:var(--red);font-weight:700;margin:8px 0;min-height:1em}
+.pin{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.pin button{height:72px;font-size:30px;font-weight:700;border-radius:20px;border:1.5px solid var(--line);background:var(--card)}
+.dots{display:flex;justify-content:center;gap:14px;margin:12px 0}
+.dots i{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--mut)}.dots i.on{background:var(--ink);border-color:var(--ink)}
+.photo-pick{display:flex;align-items:center;gap:14px}
+.photo-pick .ph{width:84px;height:84px;font-size:36px;flex:none}
+.steps{display:flex;gap:8px;justify-content:center;margin:0 0 14px}
+.steps i{width:30px;height:5px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--ink)}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.themes button{min-height:54px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-size:18px;font-weight:700}
+.themes button.on{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--btn);color:var(--btnInk);padding:14px 20px;border-radius:16px;font-weight:700;z-index:20;max-width:92%;text-align:center;display:none}
+.toast.on{display:block}
+.ring{align-items:center}.ringbox{background:var(--bg);border:1px solid var(--line);border-radius:30px;padding:28px 22px;width:calc(100% - 32px);max-width:420px;text-align:center;margin:0 auto}
+.ringbox .ph{width:150px;height:150px;font-size:60px;margin:6px auto 16px}.ringbox h2{font-size:32px;margin:0}.ringbox p{color:var(--mut);margin:6px 0 20px}
+.vid{position:fixed;inset:0;background:#000;z-index:30;display:none;color:#fff}.vid.on{display:block}
+#rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:none}
+#lv{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));width:96px;height:128px;object-fit:cover;border-radius:16px;border:2px solid rgba(255,255,255,.75);transform:scaleX(-1);background:#222;z-index:2;display:none}
+.vcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:1;background:#000}
+.vcard .ph{width:160px;height:160px;font-size:64px;background-color:#1a1a1a;color:#aaa;box-shadow:0 0 0 1.5px #444,0 0 0 5px #000,0 0 0 6.5px #fff}
+.vcard h2{color:#fff;font-size:34px;margin:20px 0 0}.vcard p{color:#bbb;font-size:21px;margin:6px 0 0;min-height:1.4em}
+.vbar{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:30px;z-index:3}
+.vb{width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center}.vb svg{width:34px;height:34px;fill:currentColor}
+.vb.end{background:#D92D20;width:92px;height:92px}.vb.on{background:#fff;color:#000}
+.vact{position:absolute;left:18px;right:18px;bottom:calc(28px + env(safe-area-inset-bottom));z-index:4;display:none;flex-direction:column;gap:12px}.vact.on{display:flex}
+.vact .btn.soft{background:#222;color:#fff}.vact .btn.go{background:#fff;color:#000}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="crest" viewBox="0 0 200 240"><path d="M100 30C82 40 60 45 40 45V110C40 156 68 190 100 207C132 190 160 156 160 110V45C140 45 118 40 100 30Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/><path d="M100 30C82 40 60 45 40 45V110C40 156 68 190 100 207C132 190 160 156 160 110V45C140 45 118 40 100 30Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" transform="translate(100 120) scale(.86) translate(-100 -120)"/><g fill="currentColor"><polygon points="76.0,59.8 77.5,63.9 81.9,64.1 78.5,66.8 79.6,71.0 76.0,68.6 72.4,71.0 73.5,66.8 70.1,64.1 74.5,63.9"/><polygon points="100.0,52.6 101.8,57.5 107.0,57.7 103.0,61.0 104.3,66.0 100.0,63.1 95.7,66.0 97.0,61.0 93.0,57.7 98.2,57.5"/><polygon points="124.0,59.8 125.5,63.9 129.9,64.1 126.5,66.8 127.6,71.0 124.0,68.6 120.4,71.0 121.5,66.8 118.1,64.1 122.5,63.9"/></g><path fill="currentColor" d="M100 126C100 126 70 108 70 90C70 79 78 73 86 73C92 73 97 76 100 82C103 76 108 73 114 73C122 73 130 79 130 90C130 108 100 126 100 126Z"/><g fill="currentColor"><rect x="80" y="137" width="28" height="22" rx="5"/><path d="M112 144.5L124 138V158L112 151.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></g><g fill="currentColor"><path d="M92 222 C36 212 10 150 22 84" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="73.4" cy="221.8" rx="6.3" ry="2.5" transform="rotate(-208.6 73.4 221.8)"/><ellipse cx="76.6" cy="212.6" rx="6.3" ry="2.5" transform="rotate(-112.6 76.6 212.6)"/><ellipse cx="56.8" cy="212.8" rx="6.5" ry="2.6" transform="rotate(-195.7 56.8 212.8)"/><ellipse cx="62.2" cy="204.3" rx="6.5" ry="2.6" transform="rotate(-99.7 62.2 204.3)"/><ellipse cx="42.8" cy="200.7" rx="6.8" ry="2.7" transform="rotate(-183.3 42.8 200.7)"/><ellipse cx="50.2" cy="193.2" rx="6.8" ry="2.7" transform="rotate(-87.3 50.2 193.2)"/><ellipse cx="31.5" cy="185.8" rx="7.1" ry="2.9" transform="rotate(-172.0 31.5 185.8)"/><ellipse cx="40.6" cy="179.6" rx="7.1" ry="2.9" transform="rotate(-76.0 40.6 179.6)"/><ellipse cx="23.1" cy="168.7" rx="7.0" ry="2.8" transform="rotate(-161.9 23.1 168.7)"/><ellipse cx="33.1" cy="164.3" rx="7.0" ry="2.8" transform="rotate(-65.9 33.1 164.3)"/><ellipse cx="17.6" cy="150.0" rx="6.7" ry="2.7" transform="rotate(-152.9 17.6 150.0)"/><ellipse cx="27.7" cy="147.3" rx="6.7" ry="2.7" transform="rotate(-56.9 27.7 147.3)"/><ellipse cx="14.7" cy="129.9" rx="6.5" ry="2.6" transform="rotate(-144.8 14.7 129.9)"/><ellipse cx="24.6" cy="128.8" rx="6.5" ry="2.6" transform="rotate(-48.8 24.6 128.8)"/><ellipse cx="14.4" cy="108.9" rx="6.2" ry="2.5" transform="rotate(-137.3 14.4 108.9)"/><ellipse cx="24.0" cy="109.0" rx="6.2" ry="2.5" transform="rotate(-41.3 24.0 109.0)"/><ellipse cx="16.8" cy="87.2" rx="5.9" ry="2.4" transform="rotate(-130.2 16.8 87.2)"/><ellipse cx="25.8" cy="88.4" rx="5.9" ry="2.4" transform="rotate(-34.2 25.8 88.4)"/><ellipse cx="23.1" cy="78.1" rx="6.5" ry="2.7" transform="rotate(-79.7 23.1 78.1)"/><path d="M108 222 C164 212 190 150 178 84" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="123.4" cy="212.6" rx="6.3" ry="2.5" transform="rotate(-67.4 123.4 212.6)"/><ellipse cx="126.6" cy="221.8" rx="6.3" ry="2.5" transform="rotate(28.6 126.6 221.8)"/><ellipse cx="137.8" cy="204.3" rx="6.5" ry="2.6" transform="rotate(-80.3 137.8 204.3)"/><ellipse cx="143.2" cy="212.8" rx="6.5" ry="2.6" transform="rotate(15.7 143.2 212.8)"/><ellipse cx="149.8" cy="193.2" rx="6.8" ry="2.7" transform="rotate(-92.7 149.8 193.2)"/><ellipse cx="157.2" cy="200.7" rx="6.8" ry="2.7" transform="rotate(3.3 157.2 200.7)"/><ellipse cx="159.4" cy="179.6" rx="7.1" ry="2.9" transform="rotate(-104.0 159.4 179.6)"/><ellipse cx="168.5" cy="185.8" rx="7.1" ry="2.9" transform="rotate(-8.0 168.5 185.8)"/><ellipse cx="166.9" cy="164.3" rx="7.0" ry="2.8" transform="rotate(-114.1 166.9 164.3)"/><ellipse cx="176.9" cy="168.7" rx="7.0" ry="2.8" transform="rotate(-18.1 176.9 168.7)"/><ellipse cx="172.3" cy="147.3" rx="6.7" ry="2.7" transform="rotate(-123.1 172.3 147.3)"/><ellipse cx="182.4" cy="150.0" rx="6.7" ry="2.7" transform="rotate(-27.1 182.4 150.0)"/><ellipse cx="175.4" cy="128.8" rx="6.5" ry="2.6" transform="rotate(-131.2 175.4 128.8)"/><ellipse cx="185.3" cy="129.9" rx="6.5" ry="2.6" transform="rotate(-35.2 185.3 129.9)"/><ellipse cx="176.0" cy="109.0" rx="6.2" ry="2.5" transform="rotate(-138.7 176.0 109.0)"/><ellipse cx="185.6" cy="108.9" rx="6.2" ry="2.5" transform="rotate(-42.7 185.6 108.9)"/><ellipse cx="174.2" cy="88.4" rx="5.9" ry="2.4" transform="rotate(-145.8 174.2 88.4)"/><ellipse cx="183.2" cy="87.2" rx="5.9" ry="2.4" transform="rotate(-49.8 183.2 87.2)"/><ellipse cx="176.9" cy="78.1" rx="6.5" ry="2.7" transform="rotate(-100.3 176.9 78.1)"/></g></symbol></defs></svg>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><svg class="crest" aria-hidden="true"><use href="#crest"/></svg><span class="word">GrandCall</span></div>
+    <button class="gear" id="gear" aria-label="Per la famiglia: modifica le persone"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </header>
+  <h1 id="hello">Ciao!</h1>
+  <p class="sub" id="sub">Tocca la foto di chi vuoi chiamare.</p>
+  <main id="home"></main>
+</div>
+
+<div class="ov" id="ovCall"><div class="sheet call" id="callBox"></div></div>
+<div class="ov" id="ovSet"><div class="sheet full" id="setBox"></div></div>
+<div class="ov" id="ovImp"><div class="sheet" id="impBox"></div></div>
+<div class="ov ring" id="ovRing"><div class="ringbox"><span class="ph" id="ringPh"></span><h2 id="ringName"></h2><p>ti chiama in videochiamata</p>
+  <button class="btn go" id="ringYes">Rispondi</button><button class="btn dng" id="ringNo" style="margin-top:12px">Non ora</button></div></div>
+<div class="vid" id="ovVid"><video id="rv" autoplay playsinline></video><video id="lv" autoplay playsinline muted></video>
+  <div class="vcard" id="vcard"><span class="ph" id="vph"></span><h2 id="vn"></h2><p id="vs" role="status"></p></div>
+  <div class="vbar" id="vbar"><button class="vb" id="vmute" aria-label="Spegni il microfono"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg></button>
+  <button class="vb end" id="vend" aria-label="Chiudi la chiamata"><svg viewBox="0 0 24 24" style="transform:rotate(135deg)"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></button></div>
+  <div class="vact" id="vact"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const KEY="grandcall_v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IC={cam:'<svg viewBox="0 0 24 24"><path d="M3 7a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v2.4l4.3-2.6a1 1 0 0 1 1.5.86v10.7a1 1 0 0 1-1.5.86L16 14.6V17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/></svg>',
+ tel:'<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>'};
+const THEMES=["auto","light","dark"];
+let S={pin:"",people:[],setup:false,theme:"auto",role:"",fc:"",dev:"",me:{label:"",key:""},nl:"",push:null};
+try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r&&Array.isArray(r.people)){const pp=r.people.filter(valid);
+  S={pin:String(r.pin||""),people:pp,setup:r.setup===undefined?pp.length>0:!!r.setup,theme:THEMES.includes(r.theme)?r.theme:"auto",
+   role:["nonno","fam"].includes(r.role)?r.role:"",fc:/^[A-Za-z0-9_-]{20,64}$/.test(r.fc||"")?r.fc:"",
+   dev:/^[0-9a-f-]{36}$/i.test(r.dev||"")?r.dev:"",me:{label:String(r.me&&r.me.label||"").slice(0,40),key:String(r.me&&r.me.key||"").replace(/\D/g,"").slice(0,20)},
+   nl:String(r.nl||"").slice(0,40),push:(r.push&&typeof r.push.endpoint==="string"&&r.push.keys)?r.push:null}}}catch(e){}
+function valid(p){return p&&typeof p.name==="string"&&typeof p.phone==="string"&&["wa","ft","tel"].includes(p.how)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast("Non riesco a salvare: la memoria del telefono è piena.");return false}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),3600)}
+function applyTheme(){const d=document.documentElement;if(S.theme==="auto")d.removeAttribute("data-theme");else d.dataset.theme=S.theme;
+  const dark=S.theme==="dark"||(S.theme==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches);
+  $("meta[name=theme-color]").content=dark?"#000000":"#FFFFFF"}
+applyTheme();try{matchMedia("(prefers-color-scheme:dark)").addEventListener("change",applyTheme)}catch(e){}
+
+/* numero: lo salvo sempre in forma internazionale (+39… per i numeri italiani) */
+function normPhone(raw){let d=String(raw||"").replace(/[^\d+]/g,"");if(d.startsWith("00"))d="+"+d.slice(2);if(!d.startsWith("+")){if(/^3\d{8,9}$/.test(d)||/^0\d{5,10}$/.test(d))d="+39"+d;else return""}
+  d="+"+d.slice(1).replace(/\D/g,"");return d.length>=9&&d.length<=16?d:""}
+const digits=p=>p.replace(/\D/g,"");
+function bestTel(list){const v=list.map(normPhone).filter(Boolean);return v.find(x=>/^\+393/.test(x))||v[0]||""}
+function phStyle(p){return p.photo&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p.photo)?`style="background-image:url(${p.photo})"`:""}
+function initial(p){return p.photo?"":esc((p.name.trim()[0]||"?").toUpperCase())}
+const HOW={wa:{t:"WhatsApp",tip:"Si apre WhatsApp. Tocca la videocamera in alto per far partire la videochiamata.",href:p=>"https://wa.me/"+digits(p.phone)},
+ ft:{t:"FaceTime",tip:"Si apre FaceTime e la videochiamata parte da sola. Funziona solo con iPhone e iPad.",href:p=>"facetime:"+p.phone},
+ tel:{t:"Solo telefono",tip:"",href:null}};
+
+function greet(){const h=new Date().getHours();return h<5?"Buonanotte!":h<13?"Buongiorno!":h<18?"Buon pomeriggio!":"Buonasera!"}
+function renderFam(box){
+  const nl=S.nl||"Nonno";$("#sub").textContent="Tocca per chiamare.";
+  box.innerHTML=`<button class="pc" id="callN" style="min-height:250px"><span class="ph" style="width:140px;height:140px;font-size:58px">${esc((nl.trim()[0]||"N").toUpperCase())}</span><b>${esc(nl)}</b><small>${IC.cam}Videochiama</small></button>
+   <div class="tip">Quando ${esc(nl)} ti chiama, ti arriva un avviso: toccalo per rispondere. Avvisi: <b>${notifState()}</b>.</div>`;
+  $("#callN").onclick=()=>startCall({to:"nonno",name:nl,photo:"",person:null})}
+function tapPerson(id){const p=S.people.find(x=>x.id===id);if(!p)return;
+  if(S.role==="nonno"&&S.fc&&S.dev&&navigator.mediaDevices&&window.RTCPeerConnection)startCall({to:digits(p.phone),name:p.name,photo:p.photo,person:p});else openCall(id)}
+function renderHome(){
+  $("#hello").textContent=greet();
+  const box=$("#home");
+  if(S.role==="fam"&&S.setup)return renderFam(box);
+  if(!S.people.length){
+    if(!S.setup){
+      $("#sub").textContent="Prima di cominciare serve una piccola configurazione.";
+      box.innerHTML=`<div class="empty"><b style="font-size:24px">Configuriamo GrandCall</b><p>Si fa una volta sola: scegli le persone da chiamare e metti le loro foto.</p><button class="btn go" id="first">Comincia</button></div>`;
+      $("#first").onclick=()=>openWizard(0);return}
+    $("#sub").textContent="Qui compariranno le persone da chiamare.";
+    box.innerHTML=`<div class="empty"><b style="font-size:24px">Non c'è ancora nessuno</b><p>Un familiare può aggiungere le persone: tocca l'ingranaggio in alto a destra.</p><button class="btn go" id="first">Aggiungi persone</button></div>`;
+    $("#first").onclick=openSettings;return}
+  $("#sub").textContent="Tocca la foto di chi vuoi chiamare.";
+  box.innerHTML=`<div class="grid">${S.people.map(p=>`<button class="pc" data-id="${esc(p.id)}"><span class="ph" ${phStyle(p)}>${initial(p)}</span><b>${esc(p.name)}</b>${p.how==="tel"?`<small>${IC.tel}Telefona</small>`:`<small>${IC.cam}Videochiama</small>`}</button>`).join("")}</div>`;
+  box.querySelectorAll(".pc").forEach(b=>b.onclick=()=>tapPerson(b.dataset.id));
+}
+function openCall(id,reason){
+  const p=S.people.find(x=>x.id===id);if(!p)return;const h=HOW[p.how];
+  $("#callBox").innerHTML=`<div class="call"><span class="ph" ${phStyle(p)}>${initial(p)}</span><h2>${esc(p.name)}</h2>
+   ${reason?`<div class="tip" style="text-align:center;margin-top:0">${esc(reason)}</div>`:""}
+   ${h.href?`<a class="btn go" href="${esc(h.href(p))}" id="vc">${IC.cam}Videochiama</a><div class="tip">${esc(h.tip)}</div>`:""}
+   <a class="btn ${h.href?"sec":"go"}" href="tel:${esc(p.phone)}">${IC.tel}Telefona</a>
+   ${reason&&S.role==="nonno"?`<button class="btn soft sm" id="retry" style="margin-top:12px">Riprova la videochiamata</button>`:""}
+   <button class="btn soft sm" id="back" style="margin-top:12px">Indietro</button></div>`;
+  const rt=$("#retry");if(rt)rt.onclick=()=>{$("#ovCall").classList.remove("on");tapPerson(id)};
+  $("#ovCall").classList.add("on");$("#back").onclick=()=>$("#ovCall").classList.remove("on");
+}
+$("#ovCall").addEventListener("click",e=>{if(e.target.id==="ovCall")$("#ovCall").classList.remove("on")});
+
+/* ---------- contatti del telefono ---------- */
+const hasPicker=()=>"contacts" in navigator&&"ContactsManager" in window;
+const toBlob=async src=>src instanceof Blob?src:await (await fetch(src)).blob();
+function shrink(file){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);
+  im.onload=()=>{try{const s=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=160;
+    c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.72))}catch(e){rej(e)}};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("foto"))};im.src=u})}
+async function addCandidates(sel){
+  let added=0,dup=0,full=false;
+  for(const c of sel){
+    if(S.people.length>=12){full=true;break}
+    if(S.people.some(x=>digits(x.phone)===digits(c.phone))){dup++;continue}
+    let photo="";if(c.photo){try{photo=await shrink(await toBlob(c.photo))}catch(e){}}
+    S.people.push({id:uid(),name:(c.name||c.phone).trim().slice(0,24),phone:c.phone,how:"wa",photo});added++}
+  save();
+  return {added,dup,full};
+}
+function report(r){toast(r.full?"Al massimo 12 persone: le altre non sono entrate.":r.added?`Aggiunte ${r.added} ${r.added===1?"persona":"persone"}`+(r.dup?` (${r.dup} c'erano già)`:""):"Erano già tutte nella lista.")}
+async function pickFromContacts(back){
+  try{
+    const r=await navigator.contacts.select(["name","tel","icon"],{multiple:true});
+    const cands=r.map(c=>({name:((c.name&&c.name[0])||"").trim(),phone:bestTel(c.tel||[]),photo:(c.icon&&c.icon[0])||null})).filter(c=>c.phone);
+    if(!r.length)return;
+    if(!cands.length)return toast("In quelle persone non c'è un numero di cellulare.");
+    report(await addCandidates(cands));back();
+  }catch(e){if(e&&e.name==="AbortError")return;toast("Non riesco ad aprire i contatti. Prova con il file o scrivi a mano.")}
+}
+/* file contatti .vcf: lo mandano iPhone e Android da «Condividi contatto» */
+function vdec(v,params){let s=v;if(/QUOTED-PRINTABLE/.test(params)){try{s=decodeURIComponent(s.replace(/=([0-9A-F]{2})/gi,"%$1"))}catch(e){}}return s.replace(/\\n/gi," ").replace(/\\([,;\\])/g,"$1").trim()}
+function parseVcf(txt){
+  const t=txt.replace(/\r\n?/g,"\n").replace(/\n[ \t]/g,"");const out=[];
+  for(const blk of t.split(/BEGIN:VCARD/i).slice(1)){
+    let fn="",n="",tels=[],photo=null;
+    for(const L of blk.split("\n")){
+      const m=L.match(/^(?:[\w-]+\.)?([A-Za-z-]+)((?:;[^:]*)?):(.*)$/);if(!m)continue;
+      const k=m[1].toUpperCase(),pr=m[2].toUpperCase(),v=m[3];
+      if(k==="FN")fn=vdec(v,pr);
+      else if(k==="N"&&!n){const p=vdec(v,pr).split(";");n=((p[1]||"")+" "+(p[0]||"")).trim()}
+      else if(k==="TEL")tels.push(v.trim());
+      else if(k==="PHOTO"&&!photo){
+        if(/^data:image\/(jpeg|png|webp|gif);base64,/i.test(v))photo=v;
+        else if(/ENCODING=B|BASE64/.test(pr)&&/^[A-Za-z0-9+\/=\s]+$/.test(v))photo="data:image/"+(/PNG/.test(pr)?"png":"jpeg")+";base64,"+v.replace(/\s/g,"")}
+    }
+    const phone=bestTel(tels);if(phone)out.push({name:fn||n,phone,photo});
+  }
+  return out.sort((a,b)=>a.name.localeCompare(b.name,"it"));
+}
+function pickScreen(cands,back){
+  const b=$("#setBox"),room=12-S.people.length;
+  const draw=q=>{const list=cands.filter(c=>!q||(c.name+" "+c.phone).toLowerCase().includes(q.toLowerCase())).slice(0,300);
+    $("#plist").innerHTML=list.map(c=>{const i=cands.indexOf(c);return `<label class="li pick"><input type="checkbox" data-i="${i}" ${sel.has(i)?"checked":""}><b>${esc(c.name||"(senza nome)")}<br><span class="note">${esc(c.phone)}</span></b></label>`}).join("")||`<p class="note">Nessun risultato.</p>`;
+    $("#plist").querySelectorAll("input").forEach(x=>x.onchange=()=>{x.checked?sel.add(+x.dataset.i):sel.delete(+x.dataset.i);cnt()})};
+  const sel=new Set();
+  const cnt=()=>{const o=$("#pok");o.textContent=sel.size?`Aggiungi ${sel.size} ${sel.size===1?"persona":"persone"}`:"Scegli almeno una persona";o.disabled=!sel.size||sel.size>room;$("#pe").textContent=sel.size>room?`Puoi aggiungere ancora ${room} ${room===1?"persona":"persone"}.`:""};
+  b.innerHTML=`<div class="hd"><h2>Chi aggiungo?</h2><button class="x" id="px" aria-label="Indietro">×</button></div>
+   <p class="note">Ho trovato ${cands.length} ${cands.length===1?"persona":"persone"} con un numero di cellulare. Spunta quelle che il nonno deve poter chiamare.</p>
+   ${cands.length>12?`<input type="search" id="pq" placeholder="Cerca per nome" autocomplete="off">`:""}
+   <div id="plist"></div><div class="err" id="pe"></div>
+   <button class="btn go" id="pok" style="position:sticky;bottom:0"></button>`;
+  draw("");cnt();
+  const q=$("#pq");if(q)q.oninput=()=>draw(q.value.trim());
+  $("#px").onclick=back;
+  $("#pok").onclick=async()=>{$("#pok").disabled=true;report(await addCandidates([...sel].sort((a,b)=>a-b).map(i=>cands[i])));back()};
+}
+async function readVcfFile(f,back){
+  if(!f)return;
+  if(f.size>8e6)return toast("Il file è troppo grande.");
+  let cands;try{cands=parseVcf(await f.text())}catch(e){cands=[]}
+  if(!cands.length)return toast("In questo file non trovo persone con un numero di cellulare.");
+  pickScreen(cands,back);
+}
+/* schermata «aggiungi persone»: serve sia alla configurazione iniziale sia alle impostazioni */
+function addPeople(back,next,pre){
+  const b=$("#setBox"),pk=hasPicker();
+  b.innerHTML=`${pre||""}<div class="hd"><h2>Aggiungi persone</h2><button class="x" id="ax" aria-label="Indietro">×</button></div>
+   ${S.people.length?`<p class="note">Già nella lista: <b>${S.people.map(p=>esc(p.name)).join(", ")}</b>.</p>`:""}
+   ${pk?`<button class="btn go" id="a1">Scegli dai contatti del telefono</button>`:""}
+   <label class="btn ${pk?"sec":"go"}" for="avcf" style="margin:12px 0 0">Da un file di contatti (.vcf)</label>
+   <input type="file" id="avcf" accept=".vcf,text/vcard,text/x-vcard,text/directory" style="position:absolute;left:-9999px">
+   <button class="btn soft" id="a3" style="margin-top:12px">Scrivi nome e numero</button>
+   <div class="tip"><b>E i contatti di WhatsApp?</b><br>WhatsApp non lascia a nessuna app leggere la sua rubrica. Ma usa gli stessi contatti del telefono: scegli le persone da lì e GrandCall le aprirà su WhatsApp.</div>
+   ${pk?"":`<div class="tip"><b>Su iPhone</b><br>Il browser non può leggere i contatti. Apri l'app Contatti, tocca una persona, poi «Condividi contatto» e «Salva su File». Poi scegli qui quel file.</div>`}
+   ${next?`<button class="btn go" id="anext" style="margin-top:6px" ${S.people.length?"":"disabled"}>Avanti</button>`:""}`;
+  $("#ax").onclick=back;
+  const again=()=>addPeople(back,next,pre);
+  const a1=$("#a1");if(a1)a1.onclick=()=>pickFromContacts(again);
+  $("#avcf").onchange=e=>{const f=e.target.files[0];e.target.value="";readVcfFile(f,again)};
+  $("#a3").onclick=()=>editPerson(null,again);
+  const an=$("#anext");if(an)an.onclick=next;
+}
+
+/* ---------- configurazione iniziale (una volta sola) ---------- */
+let installEvt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e});
+const standalone=()=>navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function openWizard(n){$("#ovSet").classList.add("on");wiz(n===undefined?((isIOS()&&!standalone())?"home":0):n)}
+const dots=(n,t)=>`<div class="steps">${Array.from({length:t},(_,i)=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
+const two=(a,b)=>`<span style="text-align:left;line-height:1.2">${a}<small style="display:block;font-weight:400;font-size:17px;opacity:.8">${b}</small></span>`;
+function wiz(n){
+  const b=$("#setBox");
+  if(n==="home"){
+    b.innerHTML=`<div class="welcome"><svg class="crest big" aria-hidden="true"><use href="#crest"/></svg><h2>Prima: mettila nella Home</h2><p>Su iPhone, GrandCall aperta da Safari e GrandCall nella Home sono due cose separate. Se la prepari qui, nella Home la ritroverai vuota.</p>
+     <div class="tip"><b>Come si fa</b><br>Tocca <b>Condividi</b> (il quadrato con la freccia), poi <b>Aggiungi a Home</b>. Poi apri GrandCall dall'icona nella Home e continua da lì.</div>
+     <button class="btn soft sm" id="hc" style="margin-top:6px">Continuo comunque qui</button><button class="btn soft sm" id="hx" style="margin-top:10px">Chiudi</button></div>`;
+    $("#hc").onclick=()=>wiz(0);$("#hx").onclick=closeSettings;return}
+  if(n===0){
+    b.innerHTML=`<div class="welcome"><svg class="crest big" aria-hidden="true"><use href="#crest"/></svg><h2>Benvenuto in GrandCall</h2><p>Prepariamo il telefono <b>una volta sola</b>. Dopo, un tocco sulla foto e parte la videochiamata.</p>
+     <button class="btn go" id="w0">Iniziamo</button><button class="btn soft sm" id="wl" style="margin-top:12px">Più tardi</button></div>`;
+    $("#w0").onclick=()=>wiz("who");$("#wl").onclick=closeSettings;return}
+  if(n==="who"){
+    b.innerHTML=`<div class="hd"><h2>Che telefono è questo?</h2><button class="x" id="wx" aria-label="Chiudi">×</button></div>
+     <button class="btn go" id="r1" style="margin-top:10px">${two("Di chi riceve le chiamate","Nonno o nonna: vede le foto e chiama con un tocco")}</button>
+     <button class="btn sec" id="r2" style="margin-top:12px">${two("Di un familiare","Chiama il nonno e riceve le sue chiamate")}</button>`;
+    $("#wx").onclick=closeSettings;
+    $("#r1").onclick=()=>{S.role="nonno";ensureIds();wiz("nlabel")};
+    $("#r2").onclick=()=>{S.role="fam";save();(S.people.length&&S.fc)?wiz("whoami"):wiz("flink")};return}
+  if(n==="nlabel"){
+    b.innerHTML=`${dots(1,5)}<div class="hd"><h2>Come si chiama?</h2></div><p class="note">Il nome di chi usa questo telefono, come lo vedono i familiari quando chiama. Per esempio «Nonna Lina».</p>
+     <input type="text" id="nl" maxlength="24" value="${esc(S.me.label||S.nl||"")}" placeholder="Es. Nonna Lina" autocomplete="off"><div class="err" id="er"></div>
+     <button class="btn go" id="nn">Avanti</button>`;
+    $("#nn").onclick=()=>{const v=$("#nl").value.trim();if(!v)return $("#er").textContent="Scrivi un nome.";S.me={label:v,key:""};S.nl=v;save();wiz("add")};return}
+  if(n==="add"){addPeople(()=>wiz("nlabel"),()=>wiz("check"),dots(2,5));return}
+  if(n==="check"){
+    b.innerHTML=`${dots(3,5)}<div class="hd"><h2>Controlla</h2></div><p class="note">Aggiungi una foto a ogni persona: si riconosce una faccia più in fretta di un nome. Tocca la matita per cambiare foto o nome.</p>
+     ${S.people.map(p=>`<div class="li"><span class="ph" ${phStyle(p)}>${initial(p)}</span><b>${esc(p.name)}<br><span class="note">${esc(p.phone)}</span></b><button data-ed="${esc(p.id)}" aria-label="Modifica ${esc(p.name)}">✎</button></div>`).join("")}
+     <button class="btn soft sm" id="wm" style="margin-top:6px">＋ Aggiungi altre persone</button>
+     <button class="btn go" id="wn" style="margin-top:14px" ${S.people.length?"":"disabled"}>Avanti</button>`;
+    b.querySelectorAll("[data-ed]").forEach(x=>x.onclick=()=>editPerson(x.dataset.ed,()=>wiz("check")));
+    $("#wm").onclick=()=>wiz("add");$("#wn").onclick=()=>wiz("alerts");return}
+  if(n==="flink"){
+    b.innerHTML=`${dots(1,4)}<div class="hd"><h2>Il link della famiglia</h2><button class="x" id="wx" aria-label="Indietro">×</button></div>
+     <p class="note">Sul telefono del nonno, in GrandCall: ingranaggio, poi «Manda o aggiorna la lista». Mandati quel link, copialo (tienilo premuto, «Copia») e incollalo qui.</p>
+     <input type="text" id="lk" placeholder="Incolla qui il link" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="err" id="er"></div>
+     <button class="btn go" id="lgo">Avanti</button>`;
+    $("#wx").onclick=()=>wiz("who");
+    $("#lgo").onclick=()=>{const v=$("#lk").value.trim();if(!/c=[A-Za-z0-9_-]{8,}\s*$/.test(v))return $("#er").textContent="Non vedo un link di GrandCall. Copialo di nuovo per intero.";
+      if(!checkImport(v,{after:()=>wiz("whoami")}))return};return}
+  if(n==="whoami"){
+    b.innerHTML=`${dots(2,4)}<div class="hd"><h2>Tu chi sei?</h2><button class="x" id="wx" aria-label="Indietro">×</button></div><p class="note">Tocca il tuo nome: così, quando ${esc(S.nl||"il nonno")} ti chiama, GrandCall sa che sei tu.</p>
+     ${S.people.map(p=>`<button class="li" data-w="${esc(p.id)}" style="width:100%;text-align:left"><span class="ph" ${phStyle(p)}>${initial(p)}</span><b>${esc(p.name)}</b></button>`).join("")}`;
+    $("#wx").onclick=()=>wiz("who");
+    b.querySelectorAll("[data-w]").forEach(x=>x.onclick=()=>{const p=S.people.find(q=>q.id===x.dataset.w);if(!p)return;S.role="fam";ensureIds();S.me={label:p.name,key:digits(p.phone)};save();wiz("alerts")});return}
+  /* alerts: videocamera e avvisi */
+  const tot=S.role==="fam"?4:5,at=S.role==="fam"?3:4;
+  const ios=isIOS();
+  b.innerHTML=`${dots(at,tot)}<div class="hd"><h2>Videocamera e avvisi</h2></div>
+   <p class="note">Per le videochiamate GrandCall deve usare la videocamera e il microfono, e deve poterti avvisare quando qualcuno chiama.</p>
+   <button class="btn soft" id="al1">Prova videocamera e microfono</button><div class="note" id="al1s" style="min-height:1.2em"></div>
+   <button class="btn soft" id="al2" style="margin-top:6px">Attiva gli avvisi</button><div class="note" id="al2s" style="min-height:1.2em"></div>
+   ${standalone()?"":`<div class="tip">${ios?`<b>iPhone</b><br>Gli avvisi funzionano solo se GrandCall è nella Home (Condividi, poi «Aggiungi a Home») e con iOS 16.4 o più nuovo.`:`<b>Android</b><br>Meglio mettere GrandCall tra le app: menu del browser, poi «Installa app».`}</div>`}
+   <div class="tip"><b>Un avviso non è uno squillo.</b> Quando qualcuno chiama, il telefono mostra una notifica: toccandola si apre GrandCall e si risponde. Con l'app già aperta compare subito la schermata di risposta.</div>
+   <button class="btn go" id="alok" style="margin-top:6px">Ho finito</button>`;
+  $("#al1").onclick=async()=>{$("#al1s").textContent="Un attimo…";try{const s=await getMedia();s.getTracks().forEach(t=>t.stop());$("#al1s").textContent="✓ La videocamera e il microfono funzionano."}catch(e){$("#al1s").textContent="Non ha il permesso. Cambialo nelle impostazioni del telefono, nella sezione del browser o di GrandCall."}};
+  $("#al2").onclick=async()=>{$("#al2s").textContent="Un attimo…";try{const r=await enablePush();
+    $("#al2s").textContent=r==="ok"?"✓ Avvisi attivi.":r==="denied"?"Hai detto di no. Puoi cambiarlo nelle impostazioni del telefono.":"Questo telefono non li permette da qui."+(ios?" Prima aggiungi GrandCall alla Home.":"")}catch(e){$("#al2s").textContent="Non riesco a collegarmi a internet. Riprova."}};
+  $("#alok").onclick=async()=>{$("#alok").disabled=true;$("#alok").textContent="Collego…";
+    S.setup=true;ensureIds();save();try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}
+    const ok=await joinServer();startIncoming();closeSettings();
+    toast(ok?"Tutto pronto. Il telefono è configurato.":"Configurato. Non riesco a collegarmi a internet: riprovo da solo.")};
+}
+
+/* ---------- area per la famiglia ---------- */
+$("#gear").onclick=openSettings;
+function openSettings(){
+  $("#ovSet").classList.add("on");
+  if(S.pin)pinScreen(()=>settingsMain());else settingsMain();
+}
+function closeSettings(){$("#ovSet").classList.remove("on");renderHome()}
+function pinScreen(ok){
+  let v="";const b=$("#setBox");
+  const draw=(err)=>{b.innerHTML=`<div class="hd"><h2>Per la famiglia</h2><button class="x" id="px" aria-label="Chiudi">×</button></div><p class="note">Scrivi il PIN di 4 cifre.</p><div class="dots">${[0,1,2,3].map(i=>`<i class="${i<v.length?"on":""}"></i>`).join("")}</div><div class="err" id="pe">${err||""}</div>
+   <div class="pin">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}</button>`).join("")}<button data-n="c" style="font-size:20px">Cancella</button><button data-n="0">0</button><span></span></div>`;
+   $("#px").onclick=closeSettings;
+   b.querySelectorAll("[data-n]").forEach(k=>k.onclick=()=>{const n=k.dataset.n;if(n==="c")v=v.slice(0,-1);else if(v.length<4)v+=n;
+     if(v.length===4){if(v===S.pin)return ok();v="";return draw("PIN sbagliato, riprova.")}draw()})};
+  draw();
+}
+function settingsMain(){
+  const b=$("#setBox");
+  b.innerHTML=`<div class="hd"><h2>Per la famiglia</h2><button class="x" id="sx" aria-label="Chiudi">×</button></div>
+   <p class="note">Qui un familiare sceglie chi comparirà sul telefono del nonno.</p>
+   ${S.people.map((p,i)=>`<div class="li"><span class="ph" ${phStyle(p)}>${initial(p)}</span><b>${esc(p.name)}</b>
+     <button data-up="${i}" aria-label="Sposta su" ${i===0?"disabled style='opacity:.35'":""}>↑</button><button data-ed="${esc(p.id)}" aria-label="Modifica ${esc(p.name)}">✎</button></div>`).join("")}
+   <button class="btn go" id="add" style="margin-top:12px">＋ Aggiungi persone</button>
+   ${S.people.length?`<button class="btn sec" id="share" style="margin-top:12px">Manda o aggiorna la lista su un altro telefono</button>`:""}
+   <button class="btn soft" id="paste" style="margin-top:12px">Ho ricevuto un link: aggiorna da qui</button>
+   <label>Aspetto</label>
+   <div class="themes">${[["auto","Automatico"],["light","Bianco"],["dark","Nero"]].map(([k,t])=>`<button data-th="${k}" class="${S.theme===k?"on":""}">${t}</button>`).join("")}</div>
+   <label>Videochiamata</label>
+   ${S.role?`<div class="tip" style="margin-top:6px">Questo telefono è di <b>${esc(S.me.label||"…")}</b> (${S.role==="nonno"?"chi riceve le chiamate":"un familiare"}). Avvisi: <b>${notifState()}</b>.</div>
+     <button class="btn soft sm" id="alerts">Controlla videocamera e avvisi</button><button class="btn soft sm" id="rerole" style="margin-top:10px">Cambia chi usa questo telefono</button>`
+   :`<button class="btn go sm" id="vcon">Attiva la videochiamata in GrandCall</button>`}
+   <div class="tip" style="margin-top:18px"><b>Come funziona</b><br>Tra due telefoni con GrandCall la videochiamata parte da sola. Per chi non ce l'ha, GrandCall apre WhatsApp o FaceTime.</div>
+   ${standalone()?"":`<div class="tip"><b>Metterla tra le app del telefono</b><br>iPhone: tocca Condividi, poi «Aggiungi a Home». Android: menu del browser, poi «Installa app».</div>`}
+   <label>PIN per proteggere questa pagina</label>
+   <p class="note" style="margin-top:0">Serve a non cambiare le persone per sbaglio. Non è una protezione forte.</p>
+   <div class="row"><input type="password" id="pin" inputmode="numeric" maxlength="4" placeholder="${S.pin?"PIN attivo (4 cifre)":"4 cifre"}" autocomplete="off"><button class="btn soft sm" id="pinok" style="flex:0 0 auto;width:auto">${S.pin?"Cambia":"Imposta"}</button></div>
+   ${S.pin?`<button class="btn soft sm" id="pinoff" style="margin-top:10px">Togli il PIN</button>`:""}
+   <div class="err" id="pe"></div>`;
+  $("#sx").onclick=closeSettings;$("#add").onclick=()=>addPeople(settingsMain);
+  b.querySelectorAll("[data-ed]").forEach(x=>x.onclick=()=>editPerson(x.dataset.ed,settingsMain));
+  b.querySelectorAll("[data-th]").forEach(x=>x.onclick=()=>{S.theme=x.dataset.th;save();applyTheme();settingsMain()});
+  b.querySelectorAll("[data-up]").forEach(x=>x.onclick=()=>{const i=+x.dataset.up;if(i>0){[S.people[i-1],S.people[i]]=[S.people[i],S.people[i-1]];save();settingsMain()}});
+  const sh=$("#share");if(sh)sh.onclick=shareScreen;$("#paste").onclick=pasteScreen;
+  const al=$("#alerts");if(al)al.onclick=()=>wiz("alerts");const rr=$("#rerole");if(rr)rr.onclick=()=>wiz("who");const vc=$("#vcon");if(vc)vc.onclick=()=>wiz("who");
+  $("#pinok").onclick=()=>{const v=$("#pin").value;if(!/^\d{4}$/.test(v))return $("#pe").textContent="Il PIN deve avere 4 cifre.";S.pin=v;save();toast("PIN impostato");settingsMain()};
+  const po=$("#pinoff");if(po)po.onclick=()=>{S.pin="";save();toast("PIN tolto");settingsMain()};
+}
+function editPerson(id,back){
+  back=back||settingsMain;
+  const old=id?S.people.find(x=>x.id===id):null;const p=Object.assign({id:uid(),name:"",phone:"",how:"wa",photo:""},old||{});
+  const b=$("#setBox");
+  b.innerHTML=`<div class="hd"><h2>${old?"Modifica":"Nuova persona"}</h2><button class="x" id="ex" aria-label="Indietro">×</button></div>
+   <div class="photo-pick"><span class="ph" id="pp" ${phStyle(p)}>${initial(p)||"＋"}</span><div style="flex:1"><label for="pf" class="btn soft sm" style="margin:0">Scegli la foto</label><input type="file" id="pf" accept="image/*" style="position:absolute;left:-9999px"></div></div>
+   <label for="nm">Nome (come lo chiama il nonno)</label><input type="text" id="nm" maxlength="24" value="${esc(p.name)}" placeholder="Es. Marco, il nipote" autocomplete="off">
+   <label for="ph">Numero di cellulare</label><input type="tel" id="ph" value="${esc(p.phone)}" placeholder="Es. 333 1234567" autocomplete="off">
+   <label>Come la chiama?</label>
+   <div class="seg">${["wa","ft","tel"].map(k=>`<label><input type="radio" name="how" value="${k}" ${p.how===k?"checked":""}><span>${HOW[k].t}<small>${k==="wa"?"Vale per quasi tutti. Serve WhatsApp.":k==="ft"?"Solo se tutti e due hanno un iPhone.":"Niente video: parte una telefonata normale."}</small></span></label>`).join("")}</div>
+   <div class="err" id="er"></div>
+   <button class="btn go" id="ok">Salva</button>
+   ${old?`<button class="btn dng" id="del" style="margin-top:12px">Togli questa persona</button>`:""}`;
+  $("#ex").onclick=back;
+  $("#pf").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{p.photo=await shrink(f);const el=$("#pp");el.style.backgroundImage=`url(${p.photo})`;el.textContent=""}catch(x){$("#er").textContent="Non riesco a leggere questa foto. Prova con un'altra."}};
+  $("#ok").onclick=()=>{
+    const name=$("#nm").value.trim(),ph=normPhone($("#ph").value),how=(document.querySelector('input[name=how]:checked')||{}).value||"wa";
+    if(!name)return $("#er").textContent="Scrivi il nome.";
+    if(!ph)return $("#er").textContent="Il numero non sembra giusto. Scrivilo con il prefisso, per esempio +39 333 1234567.";
+    if(!old&&S.people.length>=12)return $("#er").textContent="Al massimo 12 persone.";
+    Object.assign(p,{name,phone:ph,how});
+    if(old)S.people[S.people.findIndex(x=>x.id===old.id)]=p;else S.people.push(p);
+    if(save()){toast("Salvato");back()}};
+  const d=$("#del");if(d)d.onclick=()=>{d.outerHTML=`<div class="tip" style="border:1.5px solid var(--redLine)">Togliere <b>${esc(old.name)}</b>?<div class="row"><button class="btn dng sm" id="dy">Sì, toglila</button><button class="btn sec sm" id="dn">No</button></div></div>`;
+    $("#dy").onclick=()=>{S.people=S.people.filter(x=>x.id!==old.id);save();back()};$("#dn").onclick=()=>editPerson(id,back)};
+}
+
+/* ---------- mandare o aggiornare la lista su un altro telefono (link con i dati dentro) ---------- */
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
+function shareLink(){ensureIds();return location.origin+location.pathname+"#c="+b64e({p:S.people.map(p=>({n:p.name,t:p.phone,h:p.how,f:p.photo})),fc:S.fc,nl:S.nl||S.me.label||""})}
+function shareScreen(){
+  const link=shareLink(),b=$("#setBox"),kb=Math.round(link.length/1024);
+  b.innerHTML=`<div class="hd"><h2>Manda la lista</h2><button class="x" id="sx" aria-label="Indietro">×</button></div>
+   <p class="note">Apri questo link sul telefono del nonno: lo aggiorna con la tua lista. Quando cambi qualcosa, rimanda lo stesso tipo di link: la lista del nonno si aggiorna da sola, senza rifare la configurazione.</p>
+   <a class="btn go" id="wa" href="https://wa.me/?text=${encodeURIComponent("Apri questo link per aggiornare le persone su GrandCall: "+link)}">Manda con WhatsApp</a>
+   <button class="btn sec" id="cp" style="margin-top:12px">Copia il link</button>
+   <p class="note">Il link è lungo (circa ${kb} KB) perché contiene anche le foto. Mandalo solo a persone di cui ti fidi: chiunque lo apra potrà usare questa lista. Serve anche come copia di sicurezza.</p>`;
+  $("#sx").onclick=settingsMain;
+  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(link);toast("Link copiato")}catch(e){const t=document.createElement("textarea");t.value=link;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("Link copiato")}catch(x){toast("Non riesco a copiare.")}t.remove()}};
+}
+function pasteScreen(){
+  const b=$("#setBox");
+  b.innerHTML=`<div class="hd"><h2>Aggiorna da un link</h2><button class="x" id="sx" aria-label="Indietro">×</button></div>
+   <p class="note">Un familiare ti ha mandato un link di GrandCall? Copialo (tienilo premuto, poi «Copia») e incollalo qui sotto. Su iPhone, se lo apri dal messaggio, si apre in Safari e non in quest'app: da qui invece si aggiorna l'app giusta.</p>
+   <input type="text" id="lk" placeholder="Incolla qui il link" autocomplete="off" autocapitalize="off" spellcheck="false">
+   <div class="err" id="er"></div>
+   <button class="btn go" id="lgo">Controlla la lista</button>`;
+  $("#sx").onclick=settingsMain;
+  $("#lgo").onclick=()=>{const v=$("#lk").value.trim();if(!/c=[A-Za-z0-9_-]{8,}\s*$/.test(v))return $("#er").textContent="Non vedo un link di GrandCall. Copialo di nuovo per intero.";
+    $("#ovSet").classList.remove("on");if(!checkImport(v)){$("#ovSet").classList.add("on")}};
+}
+function checkImport(str,opts){
+  opts=opts||{};
+  const m=String(str===undefined?location.hash:str).match(/#?c=([A-Za-z0-9_-]{8,})\s*$/);if(!m)return false;
+  const bad=()=>{if(location.hash)history.replaceState(null,"",location.pathname);toast("Il link non è valido o è incompleto.");return true};
+  let L;try{L=b64d(m[1])}catch(e){return bad()}
+  const arr=Array.isArray(L)?L:(L&&Array.isArray(L.p)?L.p:null);
+  if(!arr||!arr.length||arr.length>12)return bad();
+  const fc=(!Array.isArray(L)&&/^[A-Za-z0-9_-]{20,64}$/.test(String(L.fc||"")))?L.fc:"";
+  const nl=!Array.isArray(L)?String(L.nl||"").replace(/[<>\u0000-\u001f]/g,"").slice(0,40):"";
+  const P=[];for(const x of arr){if(!x||typeof x.n!=="string"||typeof x.t!=="string"||!["wa","ft","tel"].includes(x.h))return bad();
+    const t=normPhone(x.t);if(!t)return bad();
+    P.push({name:x.n.slice(0,24),phone:t,how:x.h,photo:(typeof x.f==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{20,60000}$/.test(x.f))?x.f:""})}
+  /* confronto con la lista che c'è già: stesso numero = stessa persona */
+  const info=P.map(p=>{const ex=S.people.find(e=>digits(e.phone)===digits(p.phone));
+    return {p,ex,st:!ex?"nuova":(ex.name!==p.name||ex.how!==p.how||(p.photo&&ex.photo!==p.photo))?"cambiata":"uguale"}});
+  const nNew=info.filter(i=>i.st==="nuova").length,nCh=info.filter(i=>i.st==="cambiata").length;
+  const other=!!(fc&&S.fc&&fc!==S.fc&&S.role);
+  const imp=$("#impBox"),have=S.people.length>0;
+  imp.innerHTML=`<h2 style="font-size:28px;margin:4px 0 8px">${have?"Aggiornare la lista?":"Usare questa lista?"}</h2>
+   <p class="note">${have?`Dalla lista nuova: ${nNew} ${nNew===1?"persona nuova":"persone nuove"}, ${nCh} ${nCh===1?"cambiata":"cambiate"}.`:`Qualcuno ti ha mandato ${P.length} ${P.length===1?"persona":"persone"} per GrandCall.`} Controlla i nomi e i numeri:</p>
+   ${info.map(i=>`<div class="li"><span class="ph" ${phStyle(i.p)}>${initial(i.p)}</span><b>${esc(i.p.name)}<br><span class="note">${esc(i.p.phone)}</span></b>${have?`<span class="tag ${i.st==="uguale"?"mut":""}">${i.st}</span>`:""}</div>`).join("")}
+   ${other?`<p class="err">Questo link è di un'altra famiglia: se continui, questo telefono passa a quella.</p>`:""}
+   <button class="btn go" id="iy">${have?"Aggiorna (tengo anche chi c'è già)":"Sì, usa questa lista"}</button>
+   ${have?`<button class="btn sec sm" id="ir" style="margin-top:12px">Sostituisci tutta la lista</button>`:""}
+   <button class="btn soft sm" id="in" style="margin-top:12px">No, lascia com'è</button>`;
+  $("#ovImp").classList.add("on");
+  const done=msg=>{if(location.hash)history.replaceState(null,"",location.pathname);$("#ovImp").classList.remove("on");if(msg)toast(msg);renderHome()};
+  const apply=replace=>{
+    const out=[];for(const i of info){const base=i.ex||{id:uid()};out.push({id:base.id,name:i.p.name,phone:i.p.phone,how:i.p.how,photo:i.p.photo||(i.ex&&i.ex.photo)||""})}
+    if(!replace)for(const e of S.people)if(!out.some(o=>digits(o.phone)===digits(e.phone)))out.push(e);
+    S.people=out.slice(0,12);
+    if(fc&&fc!==S.fc){if(S.fc&&S.dev)api("leave",{fc:S.fc,dev:S.dev}).catch(()=>{});S.fc=fc;S.dev=crypto.randomUUID()}
+    if(nl)S.nl=nl;
+    if(S.role&&S.setup)S.setup=true;
+    if(!save())return;
+    done("Lista aggiornata");
+    if(S.role&&S.setup)joinServer();
+    if(opts.after)opts.after();else if(!S.role)openWizard("who")};
+  $("#iy").onclick=()=>apply(false);const ir=$("#ir");if(ir)ir.onclick=()=>apply(true);$("#in").onclick=()=>done();
+  return true;
+}
+/* ---------- server e videochiamata dentro GrandCall ---------- */
+const API=window.GC_API||"https://zukyunsdujbohfitiocg.supabase.co/functions/v1/grandcall";
+async function api(a,body,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||9000);
+  try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({a},body)),signal:c.signal});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||"errore"),{status:r.status});return j}finally{clearTimeout(t)}}
+const rnd=n=>{const A="abcdefghijklmnopqrstuvwxyz234567",a=crypto.getRandomValues(new Uint8Array(n));return [...a].map(x=>A[x%32]).join("")};
+function ensureIds(){if(!S.dev)S.dev=crypto.randomUUID();if(!S.fc)S.fc=rnd(24);save()}
+async function joinServer(){if(!S.role||!S.fc||!S.dev)return false;
+  try{await api("join",{fc:S.fc,dev:S.dev,role:S.role,key:S.me.key||"",label:S.me.label||"",push:S.push||null});return true}catch(e){return false}}
+const pushOK=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const u8=s=>{const p="=".repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function enablePush(){
+  if(!pushOK())return "no";
+  const perm=Notification.permission==="granted"?"granted":await Notification.requestPermission();
+  if(perm!=="granted")return "denied";
+  const reg=await navigator.serviceWorker.ready,cfg=await api("config",{});
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub){try{sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(cfg.vapid)})}catch(e){return "no"}}
+  S.push=sub.toJSON();save();return "ok"}
+const notifState=()=>!pushOK()?"non disponibili qui":Notification.permission==="granted"&&S.push?"attivi":Notification.permission==="denied"?"bloccati dal telefono":"non attivi";
+
+async function getMedia(){
+  const c={video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:{echoCancellation:true,noiseSuppression:true}};
+  try{return await navigator.mediaDevices.getUserMedia(c)}catch(e){
+    if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError"))throw e;
+    try{return await navigator.mediaDevices.getUserMedia({audio:true})}catch(x){throw e}}}
+const iceDone=(pc,ms)=>new Promise(r=>{if(pc.iceGatheringState==="complete")return r();const t=setTimeout(r,ms);
+  pc.addEventListener("icegatheringstatechange",()=>{if(pc.iceGatheringState==="complete"){clearTimeout(t);r()}})});
+
+let CALL=null,RING=null;
+function setStatus(t){$("#vs").textContent=t||""}
+function showVid(name,photo,status){
+  $("#vn").textContent=name;const ph=$("#vph");ph.style.backgroundImage=photo&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(photo)?`url(${photo})`:"";ph.textContent=photo?"":(name.trim()[0]||"?").toUpperCase();
+  $("#vcard").style.display="";$("#rv").style.display="none";$("#lv").style.display="none";$("#vbar").style.display="";$("#vact").classList.remove("on");
+  $("#vmute").classList.remove("on");setStatus(status);$("#ovVid").classList.add("on")}
+function hideVid(){$("#ovVid").classList.remove("on");$("#rv").srcObject=null;$("#lv").srcObject=null}
+function connectedUI(c){$("#vcard").style.display="none";$("#rv").style.display="block";setStatus("");
+  if(navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>{c.wl=w;if(c.dead)w.release().catch(()=>{})}).catch(()=>{})}
+function cleanup(c){clearTimeout(c.timer);clearTimeout(c.dt);if(c.stream)c.stream.getTracks().forEach(t=>t.stop());
+  if(c.pc){try{c.pc.close()}catch(e){}}if(c.wl){c.wl.release().catch(()=>{})}$("#rv").srcObject=null;$("#lv").srcObject=null}
+const sendSig=(c,kind,payload)=>api("send",{fc:S.fc,dev:S.dev,room:c.room,kind,payload:payload||""}).catch(()=>{});
+function endCall(c,msg,o){o=o||{};if(c.dead)return;c.dead=true;
+  if(!o.noSig&&c.room)sendSig(c,"bye");
+  cleanup(c);if(CALL===c)CALL=null;
+  if(!msg){hideVid();return}
+  setStatus(msg);$("#vcard").style.display="";$("#rv").style.display="none";$("#lv").style.display="none";$("#vbar").style.display="none";
+  const a=$("#vact");a.innerHTML=(o.retry&&c.out?`<button class="btn go" id="vretry">Riprova</button>`:"")+(o.retry&&c.out&&c.opt.person?`<button class="btn soft" id="vother">Chiama con WhatsApp o telefono</button>`:"")+`<button class="btn soft" id="vclose">Chiudi</button>`;
+  a.classList.add("on");
+  $("#vclose").onclick=hideVid;
+  const rt=$("#vretry");if(rt)rt.onclick=()=>{hideVid();startCall(c.opt)};
+  const ot=$("#vother");if(ot)ot.onclick=()=>{hideVid();openCall(c.opt.person.id)}}
+function newPC(c,ice){
+  const pc=new RTCPeerConnection({iceServers:ice||[{urls:"stun:stun.l.google.com:19302"}]});
+  pc.ontrack=e=>{const rv=$("#rv");if(rv.srcObject!==e.streams[0])rv.srcObject=e.streams[0];const p=rv.play&&rv.play();if(p&&p.catch)p.catch(()=>{})};
+  pc.onconnectionstatechange=()=>{const s=pc.connectionState;if(c.dead)return;
+    if(s==="connected"){clearTimeout(c.dt);if(!c.connected){c.connected=true;connectedUI(c)}}
+    else if(s==="failed")endCall(c,"Non riesco a collegarmi. Può dipendere dalla rete: riprova, oppure usa WhatsApp.",{retry:true});
+    else if(s==="disconnected"){clearTimeout(c.dt);c.dt=setTimeout(()=>{if(!c.dead&&c.pc.connectionState!=="connected")endCall(c,"La chiamata si è interrotta.")},8000)}};
+  return pc}
+function setLocal(c){const lv=$("#lv");lv.srcObject=c.stream;if(c.stream.getVideoTracks().length)lv.style.display="block";const p=lv.play&&lv.play();if(p&&p.catch)p.catch(()=>{})}
+const camMsg="Non posso usare la videocamera. Controlla che GrandCall abbia il permesso di usarla.";
+
+/* chi chiama */
+async function startCall(opt){
+  if(CALL||RING)return;
+  const c=CALL={out:true,opt,dead:false,after:0};
+  showVid(opt.name,opt.photo,"Preparo la videocamera…");
+  try{c.stream=await getMedia()}catch(e){return endCall(c,camMsg,{noSig:true})}
+  if(c.dead)return;
+  setLocal(c);setStatus("Chiamo…");
+  let r;
+  try{r=await api("ring",{fc:S.fc,dev:S.dev,to:opt.to,label:S.me.label})}
+  catch(e){if(e.status===429)return endCall(c,"Troppe chiamate di seguito: aspetta un minuto.",{noSig:true});
+    cleanup(c);CALL=null;hideVid();return fallbackSheet(opt,"Non riesco a collegarmi a internet.")}
+  if(c.dead)return;
+  if(!r.devices){cleanup(c);CALL=null;hideVid();return fallbackSheet(opt,`${opt.name} non ha ancora GrandCall sul telefono.`)}
+  c.room=r.room;
+  try{const pc=c.pc=newPC(c,r.ice);c.stream.getTracks().forEach(t=>pc.addTrack(t,c.stream));
+    await pc.setLocalDescription(await pc.createOffer());await iceDone(pc,3500);
+    await api("send",{fc:S.fc,dev:S.dev,room:c.room,kind:"offer",payload:JSON.stringify(pc.localDescription)})}
+  catch(e){return endCall(c,"Non riesco a preparare la chiamata. Riprova.",{retry:true})}
+  if(c.dead)return;
+  setStatus(r.pushed?"Squilla…":"Chiamo… aspetto che apra GrandCall");
+  pollLoop(c)}
+function fallbackSheet(opt,reason){if(opt.person)openCall(opt.person.id,reason);else toast(reason)}
+function pollLoop(c){
+  const t0=Date.now();
+  const tick=async()=>{
+    if(c.dead)return;
+    try{const r=await api("poll",{fc:S.fc,dev:S.dev,room:c.room,after:c.after},8000);
+      for(const s of r.signals){c.after=Math.max(c.after,s.seq);
+        if(s.kind==="answer"&&c.out&&!c.answered){c.answered=true;setStatus("Collego…");
+          try{await c.pc.setRemoteDescription(JSON.parse(s.payload))}catch(e){return endCall(c,"Non riesco a collegarmi. Riprova.",{retry:true})}}
+        else if(s.kind==="decline")return endCall(c,`${c.opt.name} non può rispondere adesso.`,{noSig:true,retry:true});
+        else if(s.kind==="bye")return endCall(c,c.connected?"Chiamata finita.":"Chiamata annullata.",{noSig:true})}
+    }catch(e){if(e.status===404)return endCall(c,"La chiamata non c'è più.",{noSig:true})}
+    if(c.dead)return;
+    if(c.out&&!c.answered&&Date.now()-t0>55000){sendSig(c,"bye");return endCall(c,`${c.opt.name} non risponde.`,{noSig:true,retry:true})}
+    c.timer=setTimeout(tick,c.answered?2000:1200)};
+  tick()}
+
+/* chi riceve */
+function closeRing(msg){const R=RING;if(!R)return;R.dead=true;clearTimeout(R.timer);RING=null;$("#ovRing").classList.remove("on");if(msg)toast(msg)}
+function showRing(room,from){
+  if(CALL||RING)return;
+  const R=RING={room,from:from||"GrandCall",dead:false,t0:Date.now()};
+  if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(g=>g&&g.getNotifications({tag:"gc-"+room}).then(n=>n.forEach(x=>x.close()))).catch(()=>{});
+  $("#ringName").textContent=R.from;const ph=$("#ringPh");ph.style.backgroundImage="";
+  const pp=S.people.find(x=>x.name===R.from);ph.textContent=pp&&pp.photo?"":(R.from.trim()[0]||"?").toUpperCase();if(pp&&pp.photo&&/^data:image\/jpeg;base64,/.test(pp.photo))ph.style.backgroundImage=`url(${pp.photo})`;
+  $("#ovRing").classList.add("on");try{if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}catch(e){}
+  const tick=async()=>{
+    if(R.dead)return;
+    try{const r=await api("poll",{fc:S.fc,dev:S.dev,room,after:0},8000);
+      if(r.status==="ended"||r.signals.some(s=>s.kind==="bye"))return closeRing("Chiamata persa da "+R.from);
+      if(r.status==="answered")return closeRing("Ha già risposto un altro telefono.")}
+    catch(e){if(e.status===404)return closeRing("La chiamata non c'è più.")}
+    if(R.dead)return;
+    if(Date.now()-R.t0>55000)return closeRing("Chiamata persa da "+R.from);
+    R.timer=setTimeout(tick,1800)};
+  tick();
+  $("#ringYes").onclick=()=>answerCall(R);
+  $("#ringNo").onclick=()=>{api("send",{fc:S.fc,dev:S.dev,room,kind:"decline"}).catch(()=>{});closeRing()}}
+async function answerCall(R){
+  const room=R.room,from=R.from;closeRing();
+  const c=CALL={out:false,opt:{name:from},room,dead:false,after:0};
+  const pp=S.people.find(x=>x.name===from);
+  showVid(from,pp&&pp.photo,"Preparo la videocamera…");
+  try{c.stream=await getMedia()}catch(e){api("send",{fc:S.fc,dev:S.dev,room,kind:"decline"}).catch(()=>{});return endCall(c,camMsg,{noSig:true})}
+  if(c.dead)return;
+  setLocal(c);setStatus("Collego…");
+  try{
+    const cfg=await api("config",{});let offer=null;
+    for(let i=0;i<12&&!offer&&!c.dead;i++){
+      const r=await api("poll",{fc:S.fc,dev:S.dev,room,after:c.after},8000);
+      for(const s of r.signals){c.after=Math.max(c.after,s.seq);if(s.kind==="offer")offer=s;if(s.kind==="bye")return endCall(c,"Chiamata annullata.",{noSig:true})}
+      if(!offer)await new Promise(r=>setTimeout(r,800))}
+    if(c.dead)return;
+    if(!offer)return endCall(c,"La chiamata non c'è più.",{noSig:true});
+    const pc=c.pc=newPC(c,cfg.ice);c.stream.getTracks().forEach(t=>pc.addTrack(t,c.stream));
+    await pc.setRemoteDescription(JSON.parse(offer.payload));
+    await pc.setLocalDescription(await pc.createAnswer());await iceDone(pc,3500);
+    await api("send",{fc:S.fc,dev:S.dev,room,kind:"answer",payload:JSON.stringify(pc.localDescription)});
+    c.answered=true;pollLoop(c)
+  }catch(e){if(!c.dead)endCall(c,"Non riesco a collegarmi. Riprova.",{noSig:true})}}
+async function checkIncoming(){
+  if(!S.role||!S.fc||!S.dev||CALL||RING||document.visibilityState!=="visible")return;
+  try{const r=await api("incoming",{fc:S.fc,dev:S.dev},6000);const c=r.calls&&r.calls[0];if(c)showRing(c.room,c.from_label)}catch(e){}}
+let incT=null;
+function startIncoming(){clearInterval(incT);if(!S.role)return;incT=setInterval(checkIncoming,5000);checkIncoming()}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkIncoming()});
+window.addEventListener("online",()=>{if(S.role)joinServer()});
+$("#vend").onclick=()=>{if(CALL)endCall(CALL,"");else hideVid()};
+$("#vmute").onclick=()=>{if(!CALL||!CALL.stream)return;const t=CALL.stream.getAudioTracks()[0];if(!t)return;t.enabled=!t.enabled;$("#vmute").classList.toggle("on",!t.enabled);$("#vmute").setAttribute("aria-label",t.enabled?"Spegni il microfono":"Riaccendi il microfono")};
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",e=>{const d=e.data||{};if(d.t==="ring"&&/^[0-9a-f]{32}$/.test(d.room||""))showRing(d.room,d.from)});
+window.addEventListener("hashchange",()=>{if(/^#c=/.test(location.hash))checkImport()});
+renderHome();
+if(!checkImport()&&!S.setup&&!S.people.length)openWizard();
+{const q=new URLSearchParams(location.search),ring=q.get("ring");
+ if(ring&&/^[0-9a-f]{32}$/.test(ring)){history.replaceState(null,"",location.pathname);if(S.role&&S.setup)showRing(ring,(q.get("from")||"").replace(/[<>]/g,"").slice(0,40))}}
+if(S.role&&S.setup){joinServer();startIncoming()}
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
