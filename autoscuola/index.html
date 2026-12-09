@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Autoscuola Valenti · Marsala · La tua strada parte da qui</title>
+<meta name="description" content="Autoscuola Valenti a Marsala: patente AM, B, guida accompagnata, patenti professionali, corso CQC, rinnovo patente e quiz. Con DriveDar, l'app dell'autoscuola.">
+<meta name="theme-color" content="#0A2463">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:title" content="Autoscuola Valenti · Marsala">
+<meta property="og:description" content="La tua strada parte da qui. Dal primo quiz all'ultima guida.">
+<meta property="og:image" content="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A2463;--blue:#1767D9;--cel:#5EC8FF;--yel:#FFC21A;--ink:#0A2463;--mut:#4d5d82;--bg:#F4F8FD;--card:#fff;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:17px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 36px);margin-inline:auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.025em;font-weight:900}
+h2{font-size:clamp(30px,5.6vw,46px)}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.lead{font-size:clamp(17px,2.4vw,20px);color:var(--mut);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--yel);color:var(--navy);box-shadow:0 10px 24px -10px rgba(255,194,26,.9)}
+.btn.blue{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px rgba(23,103,217,.8)}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+.btn.line.dk{color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.btn.wa{background:#1FA855;color:#fff}
+header{position:sticky;top:0;z-index:20;background:rgba(10,36,99,.96);backdrop-filter:blur(10px);color:#fff}
+.bar{display:flex;align-items:center;gap:12px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;line-height:1.05}
+.brand img{width:42px;height:42px;border-radius:11px}
+.brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cel);font-weight:700}
+nav{margin-left:auto;display:none;gap:24px;font-weight:700;font-size:15px}
+nav a{text-decoration:none;color:#C9D8F5}nav a:hover{color:#fff}
+.bar .btn{min-height:44px;padding:0 18px;font-size:15px;margin-left:auto}
+@media(min-width:860px){nav{display:flex}.bar .btn{margin-left:8px}}
+
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#1d4fb0 0,transparent 60%),linear-gradient(160deg,#0A2463,#0e3a8f 70%,#1767D9);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:30px;padding:54px 0 96px;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.15fr .85fr;padding:76px 0 118px}}
+.hero h1{font-size:clamp(40px,8.4vw,76px)}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero .lead{color:#D5E3FF;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.road{position:absolute;left:0;right:0;bottom:0;height:34px;background:#0a1d52}
+.road::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;background:repeating-linear-gradient(90deg,var(--yel) 0 46px,transparent 46px 92px);opacity:.95}
+.mascot{background:#fff;border-radius:30px;padding:10px;box-shadow:0 28px 60px -26px rgba(0,0,0,.7);transform:rotate(1.5deg)}
+.mascot img{border-radius:22px;width:100%}
+.stats{margin-top:-46px;position:relative;z-index:2}
+.stats ul{list-style:none;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.stats li{background:#fff;border-radius:var(--r);padding:18px 22px;box-shadow:0 14px 34px -20px rgba(10,36,99,.55)}
+.stats b{display:block;font-size:28px;color:var(--blue);line-height:1.1;font-weight:900}
+.stats span{font-size:14px;color:var(--mut);font-weight:600}
+section{padding:78px 0}
+.head{display:grid;gap:10px;margin-bottom:34px}
+
+.story{display:grid;gap:26px;align-items:center}
+@media(min-width:860px){.story{grid-template-columns:1fr 1fr}}
+.story p{color:var(--mut);margin-top:12px}
+.tiles{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.tile{border-radius:var(--r);padding:22px;min-height:150px;display:flex;align-items:flex-end;font-weight:900;font-size:20px;line-height:1.15}
+.tile.y{background:var(--yel);color:var(--navy)}
+.tile.c{background:var(--cel);color:var(--navy)}
+.tile.n{background:var(--navy);color:#fff;grid-column:1/-1;min-height:120px}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:0 14px 34px -26px rgba(10,36,99,.6)}
+.card .tag{display:inline-block;background:var(--yel);font-weight:900;border-radius:12px;padding:4px 12px;font-size:20px;margin-bottom:12px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:16px}
+.card.hl{background:var(--navy);color:#fff}
+.card.hl p{color:#C9D8F5}
+.card.hl .tag{background:var(--cel)}
+.card a.in{display:inline-block;margin-top:10px;font-weight:800;color:var(--yel);text-underline-offset:3px}
+
+.steps{counter-reset:s;display:grid;gap:12px;list-style:none;max-width:760px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;background:#fff;border-radius:var(--r);padding:18px 20px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--blue);color:#fff;font-size:24px;font-weight:900}
+.steps li.app::before{background:var(--yel);color:var(--navy)}
+.steps h3{font-size:19px;margin-bottom:2px}
+.steps p{color:var(--mut);font-size:16px}
+
+.dd{background:linear-gradient(160deg,#0A2463,#1767D9);color:#fff}
+.dd .eyebrow{color:var(--yel)}
+.dd .lead{color:#D5E3FF}
+.dd .top{display:grid;gap:30px;align-items:center}
+@media(min-width:860px){.dd .top{grid-template-columns:1.2fr .8fr}}
+.ddlogo{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.ddlogo img{width:64px;height:64px;border-radius:17px;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+.ddlogo b{font-size:30px;letter-spacing:-.02em;font-weight:900}
+.feat{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:34px}
+.feat div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:var(--r);padding:20px}
+.feat h3{font-size:18px;margin:6px 0 4px}
+.feat p{font-size:15.5px;color:#D5E3FF}
+.feat i{font-style:normal;font-size:28px}
+.qr{background:#fff;color:var(--navy);border-radius:26px;padding:22px;text-align:center;max-width:300px;margin-inline:auto;box-shadow:0 24px 50px -22px rgba(0,0,0,.6)}
+.qr img{width:100%;max-width:210px;margin:0 auto 10px;image-rendering:pixelated}
+.qr b{display:block;font-size:18px;font-weight:900}
+.qr span{font-size:14px;color:var(--mut)}
+details{margin-top:26px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:var(--r);padding:6px 20px;max-width:760px}
+summary{cursor:pointer;font-weight:800;padding:14px 0;font-size:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details ol{padding:0 0 16px 22px;color:#D5E3FF}details li{margin-bottom:6px}details b{color:#fff}
+
+.faq{background:var(--yel);color:var(--navy)}
+.faq .box{display:grid;gap:26px}
+@media(min-width:860px){.faq .box{grid-template-columns:.9fr 1.1fr;align-items:start}}
+.faq .lead{color:#5b4a08}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips button{font:800 15px Inter,system-ui,sans-serif;border:0;border-radius:999px;padding:11px 16px;background:#fff;color:var(--navy);cursor:pointer}
+.chips button:hover{background:var(--navy);color:#fff}
+.chat{background:#fff;border-radius:26px;padding:18px;min-height:260px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 44px -26px rgba(10,36,99,.6)}
+.chat .m{max-width:86%;padding:12px 15px;border-radius:18px;font-weight:600;font-size:16px;line-height:1.4}
+.chat .q{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.chat .a{align-self:flex-start;background:#EAF2FF;border-bottom-left-radius:4px}
+.chat .hint{color:var(--mut);font-weight:600;font-size:15px;margin:auto 0}
+
+.renew{background:var(--navy);color:#fff;border-radius:30px;padding:34px;display:grid;gap:18px}
+@media(min-width:860px){.renew{grid-template-columns:1fr 1fr;padding:44px}}
+.renew .eyebrow{color:var(--yel)}
+.renew p{color:#C9D8F5}
+.renew ul{list-style:none;display:grid;gap:12px}
+.renew li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.renew li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--yel);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:14px;margin-top:1px}
+
+.contact{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.contact .card h3{margin-bottom:4px}
+.contact .card p{color:var(--mut)}
+.contact .card p b{color:var(--navy)}
+.contact .btn{margin-top:14px;width:100%}
+.closed{margin-top:16px;background:#FFF1C4;border-radius:16px;padding:14px 18px;font-weight:700;font-size:15.5px}
+footer{background:#06163F;color:#9FB2DD;padding:34px 0 46px;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer b{color:#fff}
+.dock{position:fixed;inset:auto 0 0 0;z-index:30;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,36,99,.97);backdrop-filter:blur(10px)}
+.dock .btn{flex:1;min-height:50px;padding:0 10px;font-size:16px}
+@media(min-width:860px){.dock{display:none}}
+@media(max-width:859px){body{padding-bottom:80px}}
+:focus-visible{outline:3px solid var(--cel);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="logo.png" alt="" width="42" height="42"><span>Autoscuola Valenti<small>Marsala</small></span></a>
+    <nav>
+      <a href="#storia">Chi siamo</a>
+      <a href="#servizi">Servizi</a>
+      <a href="#come">Come funziona</a>
+      <a href="#drivedar">DriveDar</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+    <a class="btn main" href="tel:+393276943462">Chiama</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:var(--cel)">Autoscuola a Marsala</div>
+      <h1>La tua strada <em>parte da qui.</em></h1>
+      <p class="lead">Una gestione familiare, che ti segue dal primo quiz all'ultima guida. Da quasi 20 anni a Marsala, con istruttori che hanno fino a 30 anni di esperienza al volante.</p>
+      <div class="cta">
+        <a class="btn main" href="https://wa.me/393276943462?text=Ciao%2C%20vorrei%20informazioni%20per%20prendere%20la%20patente" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+        <a class="btn line" href="https://hujjnbffkjiiknbbbnmnb.github.io/lemo-opuscar/drivedar/?quiz" target="_blank" rel="noopener">Prova un quiz gratis</a>
+      </div>
+    </div>
+    <div class="mascot"><img src="mascotte.webp" width="900" height="600" alt="La mascotte di Autoscuola Valenti con il pollice alzato e una patente in mano"></div>
+  </div>
+  <div class="road" aria-hidden="true"></div>
+</section>
+
+<div class="wrap stats">
+  <ul>
+    <li><b>Dal 2007</b><span>a Marsala</span></li>
+    <li><b>Fino a 30 anni</b><span>di esperienza al volante</span></li>
+    <li><b>Una famiglia</b><span>che ti segue passo passo</span></li>
+  </ul>
+</div>
+
+<section id="storia">
+  <div class="wrap story">
+    <div>
+      <div class="eyebrow">Chi siamo</div>
+      <h2 style="margin-top:8px">Una gestione familiare.</h2>
+      <p>L'Autoscuola Valenti è gestita da Giacomo Glen Valenti insieme alla sua famiglia. In segreteria e a lezione trovi Rosalinda. Qui non sei un numero: ti conosciamo per nome e ti seguiamo dal primo quiz all'ultima guida.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile y">Reception gialla e celeste</div>
+      <div class="tile c">Aula informatizzata</div>
+      <div class="tile n">Tutto in un solo posto, a Marsala</div>
+    </div>
+  </div>
+</section>
+
+<section id="servizi" style="padding-top:10px">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">I nostri servizi</div>
+      <h2>Tutto ciò che serve per guidare</h2>
+      <p class="lead">Scegli la tua patente e passa in segreteria: ti diciamo subito cosa serve e quanto costa.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><span class="tag">B</span><h3>Patente B</h3><p>La patente per guidare l'auto: lezioni in aula, guide e preparazione all'esame.</p></article>
+      <article class="card"><span class="tag">AM</span><h3>Patente AM</h3><p>Dai 14 anni: ciclomotori e microcar.</p></article>
+      <article class="card"><span class="tag">17</span><h3>Guida accompagnata</h3><p>Dai 17 anni, con un accompagnatore.</p></article>
+      <article class="card"><span class="tag">A</span><h3>Patente A</h3><p>Per chi vuole guidare la moto. Ti seguiamo passo passo.</p></article>
+      <article class="card"><span class="tag">C · D</span><h3>Patenti professionali</h3><p>C, C1, CE, D e DE, per chi fa dei mezzi pesanti il proprio lavoro.</p></article>
+      <article class="card"><span class="tag">CQC</span><h3>Corso CQC</h3><p>Conseguimento e rinnovo del corso per chi guida per lavoro.</p></article>
+      <article class="card"><span class="tag">↻</span><h3>Rinnovo patente</h3><p>Con il medico in sede. <a href="#rinnovo" style="color:var(--blue);font-weight:800">Come funziona</a></p></article>
+      <article class="card hl"><span class="tag">Quiz</span><h3>Quiz su PC e sul telefono</h3><p>Esercitazioni sui quiz ministeriali, in aula e ora anche con la nostra app DriveDar.</p><a class="in" href="#drivedar">Scopri DriveDar →</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="come" style="background:#fff">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">La patente B, in breve</div>
+      <h2>Come si prende la patente</h2>
+      <p class="lead">Un percorso semplice. Non devi sapere niente prima: ci pensiamo noi a guidarti.</p>
+    </div>
+    <ol class="steps">
+      <li><div><h3>Passi in segreteria</h3><p>Ti iscrivi e ti diciamo quali documenti portare. Niente moduli difficili.</p></div></li>
+      <li class="app"><div><h3>Studi la teoria</h3><p>Con le lezioni in aula e con i quiz di DriveDar sul telefono, quando vuoi, anche sul divano.</p></div></li>
+      <li><div><h3>Fai l'esame di teoria</h3><p>Ti prepariamo noi: arrivi all'esame sapendo già come sono fatte le domande.</p></div></li>
+      <li><div><h3>Impari a guidare</h3><p>Le guide con i nostri istruttori, con almeno 6 ore di guida obbligatorie. Le trovi nell'app.</p></div></li>
+      <li><div><h3>Esame di guida e patente in tasca</h3><p>L'istruttore ti accompagna fino alla fine. Poi la strada è tua.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="drivedar" class="dd">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="ddlogo"><img src="logo.png" alt="" width="64" height="64"><b>DriveDar</b></div>
+        <div class="eyebrow">La nostra app</div>
+        <h2 style="margin:8px 0 14px">La tua patente, prima di tutto.</h2>
+        <p class="lead">DriveDar è l'app di Autoscuola Valenti: ti ricorda le guide, ti fa studiare con i quiz e ti mette in contatto con la segreteria. Si apre dal telefono, senza scaricare niente dallo store.</p>
+        <div class="cta">
+          <a class="btn main" href="https://hujjnbffkjiiknbbbnmnb.github.io/lemo-opuscar/drivedar/?quiz" target="_blank" rel="noopener">Fai il quiz adesso</a>
+          <a class="btn line" href="https://hujjnbffkjiiknbbbnmnb.github.io/lemo-opuscar/drivedar/" target="_blank" rel="noopener">Apri DriveDar</a>
+        </div>
+      </div>
+      <div class="qr">
+        <img src="qr-quiz.svg" alt="Codice QR che apre il quiz di DriveDar" width="210" height="210">
+        <b>Inquadra e prova il quiz</b>
+        <span>Dal telefono, in pochi secondi</span>
+      </div>
+    </div>
+    <div class="feat">
+      <div><i>📝</i><h3>Quiz patente</h3><p>Allenati quando vuoi con le domande del quiz ufficiale: patente B, AM e corso CQC.</p></div>
+      <div><i>🚗</i><h3>Guide e promemoria</h3><p>Trovi le tue guide e i promemoria nell'app, così non te ne dimentichi.</p></div>
+      <div><i>🏆</i><h3>Sfide e classifica</h3><p>Sfida gli amici e guarda i primi 5 in classifica. Se preferisci, puoi non comparire.</p></div>
+      <div><i>💬</i><h3>Segreteria e offerte</h3><p>Scrivi alla segreteria e trovi le comunicazioni e le offerte dell'autoscuola.</p></div>
+    </div>
+    <details>
+      <summary>Come la metto sul telefono</summary>
+      <ol>
+        <li>Apri DriveDar dal telefono: <b>Safari</b> su iPhone, <b>Chrome</b> su Android.</li>
+        <li>Tocca <b>Condividi</b> (iPhone) o i <b>tre puntini</b> (Android).</li>
+        <li>Scegli <b>«Aggiungi alla schermata Home»</b>.</li>
+        <li>Da ora la trovi con il nostro stemma, come una vera app.</li>
+      </ol>
+    </details>
+  </div>
+</section>
+
+<section id="domande" class="faq">
+  <div class="wrap box">
+    <div>
+      <div class="eyebrow" style="color:var(--navy)">Domande veloci</div>
+      <h2 style="margin-top:8px">Hai un dubbio? Tocca e leggi.</h2>
+      <p class="lead" style="margin-top:12px">Le risposte alle domande che ci fanno più spesso. Per tutto il resto scrivici o passa in segreteria.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="chat" id="chat" aria-live="polite"><p class="hint">Scegli una domanda qui sopra.</p></div>
+  </div>
+</section>
+
+<section id="rinnovo">
+  <div class="wrap">
+    <div class="renew">
+      <div>
+        <div class="eyebrow">Hai già la patente?</div>
+        <h2 style="margin:8px 0 12px;color:#fff">Rinnovo patente, senza giri.</h2>
+        <p>Il medico viene da noi: non devi cercare studi in giro per la città.</p>
+      </div>
+      <ul>
+        <li>Il medico è in sede una volta a settimana</li>
+        <li>La visita si prenota in segreteria, passando da noi</li>
+        <li>La patente nuova te la porta a casa il postino</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contatti" style="padding-top:10px">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Contatti</div>
+      <h2>Vieni a trovarci a Marsala</h2>
+    </div>
+    <div class="contact">
+      <div class="card">
+        <h3>Segreteria</h3>
+        <p><b>327 694 3462</b><br>Lunedì–giovedì, 16:30–20:30</p>
+        <a class="btn blue" href="tel:+393276943462">Chiama la segreteria</a>
+      </div>
+      <div class="card">
+        <h3>WhatsApp</h3>
+        <p>Scrivici per informazioni o per iscriverti. Rispondiamo appena possibile.</p>
+        <a class="btn wa" href="https://wa.me/393276943462?text=Ciao%2C%20vorrei%20informazioni%20per%20prendere%20la%20patente" target="_blank" rel="noopener">Apri WhatsApp</a>
+      </div>
+      <div class="card">
+        <h3>Guide</h3>
+        <p><b>349 398 7563</b><br>Le guide si concordano con l'istruttore.</p>
+        <a class="btn blue" href="tel:+393493987563">Chiama per le guide</a>
+      </div>
+      <div class="card">
+        <h3>La sede</h3>
+        <p>Contrada Berbaro 204, 91025 Marsala (TP)</p>
+        <a class="btn blue" href="https://www.google.com/maps/search/?api=1&query=Autoscuola+Valenti+Contrada+Berbaro+204+Marsala" target="_blank" rel="noopener">Vedi sulla mappa</a>
+      </div>
+    </div>
+    <p class="closed">L'autoscuola è chiusa nei giorni festivi e nei ponti.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Autoscuola Valenti</b> · Marsala</div>
+    <div>La tua patente, prima di tutto.</div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn main" href="https://wa.me/393276943462?text=Ciao%2C%20vorrei%20informazioni%20per%20prendere%20la%20patente" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn blue" href="https://hujjnbffkjiiknbbbnmnb.github.io/lemo-opuscar/drivedar/?quiz" target="_blank" rel="noopener">Fai il quiz</a>
+</div>
+
+<script>
+(function(){
+  var QA=[
+    ["Quando si fa il rinnovo?","Il medico è in sede una volta a settimana. La visita si prenota in segreteria, passando da noi. La patente nuova te la porta a casa il postino."],
+    ["Da che età posso iniziare?","La patente AM, per ciclomotori e microcar, si fa dai 14 anni. La guida accompagnata parte dai 17 anni, con un accompagnatore."],
+    ["Come si prende la patente B?","Passi in segreteria e ti iscrivi. Poi studi la teoria, fai l'esame di teoria, impari a guidare con i nostri istruttori e fai l'esame di guida."],
+    ["Posso studiare dal telefono?","Sì: con DriveDar fai i quiz quando vuoi, anche da casa. Si apre dal telefono, senza scaricare niente dallo store."],
+    ["Quando è aperta la segreteria?","Da lunedì a giovedì, dalle 16:30 alle 20:30. L'autoscuola è chiusa nei giorni festivi e nei ponti."],
+    ["Quanto costa?","Dipende dalla patente. Passa in segreteria o scrivici su WhatsApp: ti diciamo subito il prezzo, senza impegno."]
+  ];
+  var chips=document.getElementById("chips"),chat=document.getElementById("chat");
+  QA.forEach(function(x){
+    var b=document.createElement("button");b.type="button";b.textContent=x[0];
+    b.onclick=function(){
+      var h=chat.querySelector(".hint");if(h)h.remove();
+      var q=document.createElement("div");q.className="m q";q.textContent=x[0];
+      var a=document.createElement("div");a.className="m a";a.textContent=x[1];
+      chat.appendChild(q);chat.appendChild(a);
+      chat.scrollTop=chat.scrollHeight;
+    };
+    chips.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
