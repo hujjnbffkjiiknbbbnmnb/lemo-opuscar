@@ -375,6 +375,36 @@ button.link:hover{color:#fff}
 .rv.in{opacity:1;transform:none}
 #faq,#recensioni,#assistente,#contatti{content-visibility:auto;contain-intrinsic-size:auto 800px}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.blobs i{animation:none}}
+
+/* scheda Eolo con carosello */
+.spons{max-width:760px;padding:34px 20px 30px;text-align:left}
+.spons .eh{display:flex;align-items:center;gap:14px;margin-top:6px}
+.spons .elogo{width:72px;height:72px;border-radius:50%;border:4px solid #fff;margin:0;box-shadow:0 10px 22px -12px rgba(16,22,36,.5);flex:none}
+.spons .eh h3{font-size:clamp(26px,6vw,38px);margin:4px 0 0}
+.spons .sp{color:#3C4658;margin:14px 0 18px;font-size:17px;max-width:none}
+.cz{position:relative;border-radius:30px;overflow:hidden;box-shadow:0 22px 44px -26px rgba(16,22,36,.6);border:4px solid #fff}
+.cz-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cz-t::-webkit-scrollbar{display:none}
+.cz figure{flex:none;width:100%;aspect-ratio:4/3;position:relative;scroll-snap-align:start;margin:0}
+.cz figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0;border:0;box-shadow:none}
+.cz figcaption{position:absolute;left:12px;bottom:46px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);font:700 13px "Plus Jakarta Sans",sans-serif}
+.cz-b{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:700 26px/1 sans-serif;cursor:pointer;color:var(--ink)}
+.cz-b.prev{left:10px}.cz-b.next{right:10px}
+.cz-d{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:7px}
+.cz-d i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.65);transition:all .25s}
+.cz-d i.on{width:22px;border-radius:6px;background:#fff}
+@media(min-width:760px){.cz figure{aspect-ratio:16/10}}
+.einfo{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+@media(min-width:600px){.einfo{grid-template-columns:repeat(6,1fr)}}
+.einfo li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 6px;border-radius:20px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85)}
+.einfo b{font:800 17px/1.1 Syne,sans-serif;min-height:24px;white-space:nowrap}
+.einfo span{font-size:12.5px;color:var(--mut);line-height:1.2}
+.spons p.eopen{max-width:none;text-align:left;margin:14px 0 0;padding:12px 16px;border-radius:18px;background:rgba(247,196,9,.35);font-weight:700;font-size:15px}
+.econt{margin:20px 0 22px;padding:18px;border-radius:26px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85)}
+.econt .mono{display:block;color:var(--mut);font-size:11.5px;margin-bottom:12px}
+.econt .er{display:flex;flex-wrap:wrap;gap:10px}
+.econt .ea{margin-top:14px;font-size:15.5px;line-height:1.7}
+.econt .ea a{font-weight:600;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -488,13 +518,44 @@ button.link:hover{color:#fff}
       <article class="ph d"><img src="img/foto-aula.jpg" alt="Le postazioni PC dell'aula informatizzata" loading="lazy"><div class="cap"><span class="tg" data-i="t_aul">Aula didattica</span><h3 data-i="c3h">L'aula informatizzata</h3><p data-i="c3p">Postazioni PC individuali con i quiz ministeriali: ti eserciti finché non li sbagli più.</p></div></article>
     </div>
 
-    <div class="spons">
+    <div class="spons" id="eolocard">
       <div class="st"><svg><use href="#i-spark"/></svg><span data-i="spons">Sponsor ufficiale</span></div>
-      <img src="img/eolo.jpg" alt="Logo Le Stanze di Eolo" width="190" height="190" loading="lazy">
-      <div class="mono"><span data-i="holi">Case vacanze · Mediterranean Holydays</span></div>
-      <h3>Le Stanze di Eolo</h3>
-      <p data-i="spons_p">Il nostro sponsor ufficiale. Vieni a Marsala per la patente? Soggiorna nel cuore della città, a due passi dal mare e dalle Saline.</p>
-      <button class="btn dk" type="button" data-open="eolo"><span data-i="spons_b">Visita il sito ufficiale</span> ↗</button>
+      <div class="eh"><img class="elogo" src="img/eolo.jpg" alt="Logo Le Stanze di Eolo" width="72" height="72" loading="lazy"><div><span class="mono" data-i="holi">Case vacanze · Mediterranean Holydays</span><h3>Le Stanze di Eolo</h3></div></div>
+      <p class="sp" data-i="spons_p">Il nostro sponsor ufficiale. Vieni a Marsala per la patente? Soggiorna a circa 500 metri dal mare, vicino al Lido Signorino.</p>
+
+      <div class="cz" id="cz" role="region" aria-roledescription="carosello" aria-label="Foto di Le Stanze di Eolo">
+        <div class="cz-t" id="czt">
+          <figure><img src="img/eolo-giardino-giochi.webp" alt="Il giardino con l'area giochi" width="960" height="720" loading="lazy"><figcaption data-i="z1">Giardino con area giochi</figcaption></figure>
+          <figure><img src="img/eolo-camera-1.webp" alt="Camera matrimoniale con letto blu" width="960" height="720" loading="lazy"><figcaption data-i="z2">Camera matrimoniale</figcaption></figure>
+          <figure><img src="img/eolo-camera-2.webp" alt="Camera matrimoniale con asciugamani" width="960" height="720" loading="lazy"><figcaption data-i="z3">Camera con armadio e comodini</figcaption></figure>
+          <figure><img src="img/eolo-camera-3.webp" alt="Camera con due letti singoli" width="720" height="960" loading="lazy"><figcaption data-i="z4">Camera con letti singoli</figcaption></figure>
+          <figure><img src="img/eolo-cucina.webp" alt="Angolo cottura" width="960" height="720" loading="lazy"><figcaption data-i="z5">Angolo cottura</figcaption></figure>
+          <figure><img src="img/eolo-giardino-relax.webp" alt="Il giardino con zona relax" width="960" height="720" loading="lazy"><figcaption data-i="z6">Giardino con zona relax</figcaption></figure>
+        </div>
+        <button class="cz-b prev" type="button" aria-label="Foto precedente">‹</button>
+        <button class="cz-b next" type="button" aria-label="Foto successiva">›</button>
+        <div class="cz-d" id="czd" aria-hidden="true"></div>
+      </div>
+
+      <ul class="einfo">
+        <li><b>5</b><span data-i="i1">stanze</span></li>
+        <li><b>500 m</b><span data-i="i2">dal mare</span></li>
+        <li><b>A/C</b><span data-i="i3">aria condizionata</span></li>
+        <li><b>🍳</b><span data-i="i4">angolo cottura</span></li>
+        <li><b>🛝</b><span data-i="i5">parco giochi</span></li>
+        <li><b>🅿️</b><span data-i="i6">parcheggio privato</span></li>
+      </ul>
+      <p class="eopen" data-i="eop">Si prenota da gennaio · si arriva da marzo</p>
+
+      <div class="econt">
+        <span class="mono" data-i="ec">Contatti Eolo</span>
+        <div class="er">
+          <a class="btn gr sm" href="https://wa.me/393522771353?text=Ciao%2C%20vorrei%20informazioni%20su%20Le%20Stanze%20di%20Eolo" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+          <a class="btn dk sm" href="tel:+393522771353"><svg><use href="#i-phone"/></svg>352 277 1353</a>
+        </div>
+        <p class="ea"><a href="mailto:lestanzedieolo@gmail.com">lestanzedieolo@gmail.com</a><br><a href="https://www.google.com/maps/search/?api=1&query=Le+Stanze+di+Eolo+Contrada+Fossarunza+274+Marsala" target="_blank" rel="noopener">Contrada Fossarunza 274, Marsala ↗</a></p>
+      </div>
+      <button class="btn ol" type="button" data-open="eolo"><span data-i="spons_b">Visita il sito ufficiale</span> ↗</button>
     </div>
   </div>
 </section>
@@ -695,7 +756,7 @@ l2:"02 — Inside Valenti",d_h:"Welcome home to Valenti",d_p:"Three rooms, one p
 t_rec:"Reception",c1h:"The yellow and light-blue welcome",c1p:"Our front desk: this is where paperwork is done, renewals are booked and there is always a smile (and the eye-test chart).",
 t_flo:"The fleet",c2h:"Your first time, in safe hands",c2p:"The school car that will go with you on your first lessons: small, quiet, and with the lettering you will soon know very well.",
 t_aul:"Classroom",c3h:"The computer classroom",c3p:"Individual PC stations with the official quizzes: you practise until you stop getting them wrong.",
-spons:"Official sponsor",holi:"Holiday homes · Mediterranean Holydays",spons_p:"Our official sponsor. Coming to Marsala for your licence? Stay in the heart of the city, a short walk from the sea and the salt pans.",spons_b:"Visit the official site",
+spons:"Official sponsor",holi:"Holiday homes · Mediterranean Holydays",spons_p:"Our official sponsor. Coming to Marsala for your licence? Stay about 500 metres from the sea, near Lido Signorino.",spons_b:"Visit the official site",
 l3:"03 — Services",v_h:"Everything you need to drive",v_p:"From your first motorbike to a professional licence: whatever the goal, we start together.",
 v1t:"Most popular",v1h:"Licence B (car)",v1p:"Theory in the computer classroom and road lessons with our instructors, in a dual-control car.",
 v2t:"Motorbike",v2h:"Licence A1 / A2 / A",v2p:"Dedicated courses for two wheels of every engine size, from your first scooter to a full-size bike.",
@@ -726,6 +787,8 @@ l8:"08 — Contact",k_h:"Come and see us (or write)",k_p:"Front desk open Monday
 k1l:"Front desk & information",k2l:"Lessons & owner",k_call:"Call",k_call2:"Call",k_ad:"Address",k_map:"Open in Google Maps ↗",k_or:"Front desk hours",k_orv:"Monday – Thursday: 5:00 – 8:00 pm",k_rn:"Licence renewal",k_rnv:"Once a week, with a doctor on site",
 k_ch:"The school is closed on public holidays and bridge days.",
 f_t:"Your road starts here!",f_nav:"Navigate",f_sp:"Official sponsor: Le Stanze di Eolo",f_c:"© 2026 Autoscuola Valenti — Marsala (TP). All rights reserved.",
+z1:"Garden with play area",z2:"Double room",z3:"Room with wardrobe and bedside tables",z4:"Room with twin beds",z5:"Kitchenette",z6:"Garden with relaxing area",
+i1:"rooms",i2:"from the sea",i3:"air conditioning",i4:"kitchenette",i5:"playground",i6:"private parking",eop:"Bookings from January · guests from March",ec:"Contact Eolo",
 qa_l:"What do you want to do?",qa1:"Get a licence",qa1s:"See the courses: car, motorbike, AM and more",qa2:"Take the quiz",qa2s:"Opens on your phone, right away",qa3:"Renew my licence",qa3s:"Once a week, with a doctor on site",qa4:"Talk to us",qa4s:"Message Rosalinda on WhatsApp",
 d1:"Courses",d2:"Quiz",d3:"Hours",
 e_k:"Official sponsor",e_p:"Holiday home in Marsala, about 500 metres from Lido Signorino. Choose where to go:",e_g1:"Eolo's sites",e_g2:"Find Eolo here too",
@@ -801,6 +864,18 @@ $("#revform").onsubmit=function(e){
   window.open("https://wa.me/393276943462?text="+encodeURIComponent(msg),"_blank");
 };
 
+
+/* carosello Eolo */
+(function(){
+  var t=$("#czt"),d=$("#czd");if(!t)return;
+  var n=t.children.length,i;for(i=0;i<n;i++){d.appendChild(document.createElement("i"))}
+  function cur(){return Math.round(t.scrollLeft/t.clientWidth)}
+  function mark(){var c=cur();$$("i",d).forEach(function(x,k){x.classList.toggle("on",k===c)})}
+  function go(k){k=(k+n)%n;t.scrollTo({left:k*t.clientWidth,behavior:"smooth"})}
+  t.addEventListener("scroll",function(){clearTimeout(t._r);t._r=setTimeout(mark,60)},{passive:true});
+  $(".cz-b.prev").onclick=function(){go(cur()-1)};$(".cz-b.next").onclick=function(){go(cur()+1)};
+  mark();
+})();
 /* finestra siti Eolo */
 var dlg=$("#eolo");
 $$("[data-open=eolo]").forEach(function(b){b.onclick=function(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")}});
