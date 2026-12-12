@@ -1,5 +1,5 @@
 /* ===== DriveDar · Giochi — "Segnali al volo": scorri a destra = VERO, a sinistra = FALSO.
-   Modulo a sé: usa la banca dati dei quiz (../q/q.json) e salva gli errori in "I miei errori". ===== */
+   Modulo a sé: usa la banca dati dei quiz (../q/q-uff.json) e salva gli errori in "I miei errori". ===== */
 (()=>{
 const K=typeof KEY!=="undefined"?KEY:"dd",RK=K+"_giochi",MK=K+"_d14_mem";
 const get=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
@@ -81,7 +81,7 @@ function intro(){
   const b=root.querySelector(".gv-go");
   b.onclick=()=>{
     b.textContent="Carico…";b.disabled=true;
-    (D?Promise.resolve(D):fetch("../q/q.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>D=j)).then(()=>{if(root)play()})
+    (D?Promise.resolve(D):fetch("../q/q-uff.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>D=j)).then(()=>{if(root)play()})
       .catch(()=>{b.textContent="Non riesco a caricare. Riprova";b.disabled=false});
   };
 }
@@ -162,16 +162,5 @@ window.addEventListener("popstate",e=>{if(!root)return;e.stopImmediatePropagatio
 /* tastiera (computer) */
 window.addEventListener("keydown",e=>{if(!G)return;if(e.key==="ArrowRight")answer(1);if(e.key==="ArrowLeft")answer(0)});
 
-/* la scheda del gioco in cima alla home dei quiz, prima della simulazione d'esame */
-const addCard=()=>{
-  const ref=document.querySelector('[data-a="exam"]');
-  if(!ref||ref.parentNode.querySelector("#gv-open"))return;
-  const b=document.createElement("button");
-  b.id="gv-open";b.className="glass card c14 big";
-  b.style.cssText="margin-top:12px;background:linear-gradient(135deg,#12397c,#0a1f4d);color:#fff;border:2px solid #ffc800";
-  b.innerHTML='<b style="color:#ffc800">🎮 Gioco: Segnali al volo</b><small style="color:#dbe7ff">Scorri Vero o Falso contro il tempo. Batti il tuo record.</small>';
-  b.onclick=intro;ref.parentNode.insertBefore(b,ref);
-};
-new MutationObserver(addCard).observe(document.body,{childList:true,subtree:true});
 window.ddGioco=intro;
 })();
