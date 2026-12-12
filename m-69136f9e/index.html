@@ -891,6 +891,56 @@ div#d14 .avc{display:flex;align-items:center;gap:14px}
 #d14 .avc-n.y{background:rgba(255,200,0,.2);color:#B38900;border-color:rgba(255,200,0,.6)}#d14 .avc-n.r{background:rgba(255,122,107,.2);color:#E5484D;border-color:rgba(255,122,107,.6)}
 html[data-theme=dark] div#d14 .avc-n{color:#7FD3F7}html[data-theme=dark] div#d14 .avc-n.y{color:#FFD84D}
 #d14 .avc small u{text-decoration:none;font-weight:800;color:#B38900}html[data-theme=dark] div#d14 .avc small u{color:#FFD84D}
+/* ===== icone al posto delle emoji ===== */
+svg.ic{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;flex:none;margin:0 .12em}
+[style*="font-size:64px"] svg.ic{stroke-width:1.3;color:#2F6BFF;margin:0}
+/* ===== schermata iniziale semplice ===== */
+.vy.vz{background:#fff;color:#12294F;min-height:100vh;min-height:100dvh}
+.vz-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(28px + env(safe-area-inset-top)) 26px 12px}
+.vz-top .stm{--w:min(46vw,170px)}
+.vz-top h1{font-size:30px;line-height:1.15;font-weight:800;margin:22px 0 10px;color:#12294F;letter-spacing:-.3px}
+.vz-top p{font-size:20px;line-height:1.45;color:#3B4A66;margin:0;max-width:330px}
+.vz-sheet{padding:10px 22px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.vz-b{height:66px;border-radius:18px;font-size:21px;font-weight:800;width:100%;border:2px solid transparent;font-family:inherit}
+.vz-b:active{transform:scale(.98)}
+.vz-b.a{background:#12294F;color:#fff}
+.vz-b.b{background:#FFC800;color:#12294F}
+.vz-b.c{background:#fff;color:#12294F;border-color:#12294F}
+.vz-l{background:none;border:0;font-size:19px;font-weight:700;color:#1457B8;text-decoration:underline;padding:10px;font-family:inherit}
+.vz-kn{height:auto;padding:16px;border-radius:18px;background:#EAF3FC;border:2px solid #BBD7F2;color:#12294F;font-size:19px;font-family:inherit;width:100%}
+html[data-theme=dark] .vy.vz{background:#06112A;color:#fff}
+html[data-theme=dark] .vz-top h1{color:#fff}html[data-theme=dark] .vz-top p{color:#C9D6F0}
+html[data-theme=dark] .vz-b.a{background:#2F6BFF;color:#fff}
+html[data-theme=dark] .vz-b.c{background:transparent;color:#fff;border-color:#5B9BFF}
+html[data-theme=dark] .vz-l{color:#8FBBFF}
+html[data-theme=dark] .vz-kn{background:rgba(91,155,255,.14);border-color:rgba(91,155,255,.4);color:#fff}
+#d14 #vsn{display:flex;align-items:center;justify-content:center;gap:8px}
+/* ===== gioco degli incroci ===== */
+#d14 .inc-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+#d14 .inc-hd small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+#d14 .inc-hd b{font-size:19px;line-height:1.2}
+#d14 .inc-lv{display:flex;gap:3px;flex:none}
+#d14 .inc-w{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(10,25,50,.28);line-height:0;touch-action:manipulation;border:1px solid rgba(18,41,79,.15)}
+#d14 .inc-w svg{width:100%;height:auto;display:block;-webkit-tap-highlight-color:transparent}
+#d14 .icar{cursor:pointer;outline:none}
+#d14 .icar:focus-visible .cb{stroke:#FFC800;stroke-width:3}
+#d14 .icar:active .cx{filter:brightness(1.12)}
+@keyframes incblk{0%,49%{opacity:1}50%,100%{opacity:.1}}
+#d14 .blk{animation:incblk .8s infinite}
+@keyframes incsir{0%,49%{opacity:1}50%,100%{opacity:.15}}
+#d14 .sir.a{animation:incsir .5s infinite}#d14 .sir.b{animation:incsir .5s .25s infinite}
+@keyframes incbst{0%{transform:scale(.2);opacity:1}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:.95}}
+#d14 .bst{transform-box:fill-box;transform-origin:center;animation:incbst .35s ease-out both}
+@keyframes incsmk{0%{transform:translateY(0) scale(.6);opacity:.9}100%{transform:translateY(-26px) scale(1.6);opacity:0}}
+#d14 .smk{animation:incsmk 1.4s ease-out infinite}#d14 .smk.s2{animation-delay:.3s}#d14 .smk.s3{animation-delay:.6s}
+@keyframes incshk{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-2px)}}
+#d14 .inc-w.shk{animation:incshk .45s}
+#d14 .inc-bn{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:9px 20px;border-radius:99px;font:800 19px/1 Inter,system-ui,sans-serif;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap}
+#d14 .inc-bn.ok{background:#2FB45A}#d14 .inc-bn.bad{background:#E5484D}
+#d14 .inc-sit{font-size:16px;line-height:1.4;margin:12px 2px 4px;font-weight:700;text-align:center}
+#d14 .inc-ex small{font-size:15px;line-height:1.45}
+div#d14 .incb{display:flex;align-items:center;gap:14px}
+#d14 .incb-i{flex:none;width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#FFC800;color:#12294F}
 </style>
 </head>
 <body>
@@ -2579,7 +2629,7 @@ const T0=Date.now();
 
 /* ---------- tema chiaro / scuro / automatico ---------- */
 const TM_KEY="dd_theme",mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
-function themePref(){try{return localStorage.getItem(TM_KEY)||"dark"}catch(e){return "dark"}}
+function themePref(){try{return localStorage.getItem(TM_KEY)||"light"}catch(e){return "light"}}
 function applyTheme(){const p=themePref();const d=p==="dark"||(p==="auto"&&mq&&mq.matches);document.documentElement.dataset.theme=d?"dark":"light";const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?"#0F1114":"#FFD60A"}
 try{mq&&mq.addEventListener("change",()=>{applyTheme()})}catch(e){}
 applyTheme();
@@ -6634,5 +6684,103 @@ window.sgExtra=u=>{let m=null;try{m=me()}catch(e){}return m&&canManage(m)&&u&&u.
 
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<script id="dd-icons">(function(){
+const S={
+car:'<path d="M5 17h14M6 17v2M18 17v2M4 13l2-5a2 2 0 0 1 2-1.3h8a2 2 0 0 1 2 1.3l2 5v4H4z"/><path d="M7.5 14h.01M16.5 14h.01"/>',
+star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.5 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"/>',
+flame:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',
+tag:'<path d="M3 12V4h8l10 10-8 8z"/><path d="M7.5 8.5h.01"/>',
+school:'<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+book:'<path d="M5 4h13v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11"/>',
+doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+warn:'<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>',
+repeat:'<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',
+camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M10 18h4"/>',
+hour:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+noentry:'<circle cx="12" cy="12" r="9"/><path d="M7 12h10"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+phoneoff:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2zM3 3l18 18"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+euro:'<path d="M18 6.5A7 7 0 1 0 18 17.5M4 10h9M4 14h9"/>',
+id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M14 10h4M14 14h4"/>',
+okc:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+pin:'<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+xc:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/>',
+muted:'<path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6"/>',
+vol:'<path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12h.01"/>',
+bolt:'<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/>',
+pen:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+medal:'<circle cx="12" cy="15" r="5"/><path d="M8.5 10.5L6 3h4l2 4 2-4h4l-2.5 7.5"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+game:'<rect x="2" y="8" width="20" height="10" rx="5"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14h.01"/>',
+gift:'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9c-2-5-6-4-5 0M12 9c2-5 6-4 5 0"/>',
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+steth:'<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-1"/><circle cx="18" cy="13" r="2"/>'
+};
+const M={"🚗":"car","🎉":"star","✓":"check","✔":"check","🔥":"flame","🏷":"tag","🏫":"school","💬":"chat","📚":"book","📄":"doc","⚠":"warn","🔁":"repeat","📷":"camera","📸":"camera","👥":"users","🏆":"trophy","⏳":"hour","⛔":"noentry","🔎":"search","🕵":"search","📵":"phoneoff","👁":"eye","💶":"euro","🪪":"id","✅":"okc","👤":"user","📍":"pin","🗓":"cal","📅":"cal","📞":"phone","🔔":"bell","🔒":"lock","❌":"xc","📩":"mail","✉":"mail","🔇":"muted","🔊":"vol","🎯":"target","⚡":"bolt","📝":"pen","✍":"pen","🤖":"spark","✨":"spark","⚑":"flag","🏁":"flag","🏅":"medal","🧭":"compass","⭐":"star","🎮":"game","🎁":"gift","💡":"bulb","🩺":"steth"};
+const DROP={"👋":1,"🙈":1,"🚀":1,"💯":1,"😊":1,"🤝":1};
+const SQ={"🟦":"#3FB8EC","🟨":"#FFC800","🟩":"#2FB45A","🟥":"#E5484D"};
+const MED={"🥇":["1","#F5B800"],"🥈":["2","#9AA5B8"],"🥉":["3","#C27A3E"]};
+const RX=/(?:[\u{1F300}-\u{1FAFF}]|[☀-➿]|⭐|[⏩-⏿]|✓)️?/gu;
+const SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,TITLE:1,NOSCRIPT:1};
+function svg(ch){
+  const k=ch.replace(/️/g,"");
+  if(SQ[k])return '<svg class="ic ic-sq" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="'+SQ[k]+'" stroke="none"/></svg>';
+  if(MED[k])return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="'+MED[k][1]+'" stroke="none"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" stroke="none" font-family="inherit">'+MED[k][0]+'</text></svg>';
+  const n=M[k];if(!n)return null;
+  return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+S[n]+'</svg>';
+}
+function fix(t){
+  const v=t.nodeValue;if(!v||!RX.test(v)){RX.lastIndex=0;return}RX.lastIndex=0;
+  const p=t.parentNode;if(!p)return;
+  const strip=SKIP[p.nodeName]||(p.nodeType===1&&p.closest&&p.closest("svg"));
+  if(strip){t.nodeValue=v.replace(RX,m=>(M[m.replace(/️/g,"")]||SQ[m]||MED[m])?"":(m.codePointAt(0)>=0x1F300?"":m));return}
+  const fr=document.createDocumentFragment();let last=0,m;
+  while((m=RX.exec(v))){
+    if(m.index>last)fr.appendChild(document.createTextNode(v.slice(last,m.index)));
+    const h=svg(m[0]);
+    if(h){const d=document.createElement("span");d.innerHTML=h;fr.appendChild(d.firstChild)}
+    else if(!(m[0].codePointAt(0)>=0x1F300)&&!DROP[m[0]])fr.appendChild(document.createTextNode(m[0]));
+    last=m.index+m[0].length;
+  }
+  RX.lastIndex=0;
+  if(last<v.length)fr.appendChild(document.createTextNode(v.slice(last)));
+  p.replaceChild(fr,t);
+}
+function scan(root){
+  if(!root)return;
+  if(root.nodeType===3){fix(root);return}
+  if(root.nodeType!==1||SKIP[root.nodeName])return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];let n;
+  while((n=w.nextNode()))a.push(n);
+  a.forEach(fix);
+}
+let q=[],sch=0;
+function flush(){sch=0;const l=q;q=[];l.forEach(scan)}
+const mo=new MutationObserver(ms=>{
+  for(const m of ms){
+    if(m.type==="characterData")q.push(m.target);
+    else m.addedNodes.forEach(x=>q.push(x));
+  }
+  if(!sch){sch=1;(window.requestAnimationFrame||setTimeout)(flush)}
+});
+function go(){scan(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
+window.ddIcons=scan;
+})();
+</script>
 </body>
 </html>

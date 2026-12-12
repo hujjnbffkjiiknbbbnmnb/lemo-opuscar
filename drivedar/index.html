@@ -912,6 +912,32 @@ html[data-theme=dark] .vz-b.c{background:transparent;color:#fff;border-color:#5B
 html[data-theme=dark] .vz-l{color:#8FBBFF}
 html[data-theme=dark] .vz-kn{background:rgba(91,155,255,.14);border-color:rgba(91,155,255,.4);color:#fff}
 #d14 #vsn{display:flex;align-items:center;justify-content:center;gap:8px}
+/* ===== gioco degli incroci ===== */
+#d14 .inc-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+#d14 .inc-hd small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+#d14 .inc-hd b{font-size:19px;line-height:1.2}
+#d14 .inc-lv{display:flex;gap:3px;flex:none}
+#d14 .inc-w{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(10,25,50,.28);line-height:0;touch-action:manipulation;border:1px solid rgba(18,41,79,.15)}
+#d14 .inc-w svg{width:100%;height:auto;display:block;-webkit-tap-highlight-color:transparent}
+#d14 .icar{cursor:pointer;outline:none}
+#d14 .icar:focus-visible .cb{stroke:#FFC800;stroke-width:3}
+#d14 .icar:active .cx{filter:brightness(1.12)}
+@keyframes incblk{0%,49%{opacity:1}50%,100%{opacity:.1}}
+#d14 .blk{animation:incblk .8s infinite}
+@keyframes incsir{0%,49%{opacity:1}50%,100%{opacity:.15}}
+#d14 .sir.a{animation:incsir .5s infinite}#d14 .sir.b{animation:incsir .5s .25s infinite}
+@keyframes incbst{0%{transform:scale(.2);opacity:1}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:.95}}
+#d14 .bst{transform-box:fill-box;transform-origin:center;animation:incbst .35s ease-out both}
+@keyframes incsmk{0%{transform:translateY(0) scale(.6);opacity:.9}100%{transform:translateY(-26px) scale(1.6);opacity:0}}
+#d14 .smk{animation:incsmk 1.4s ease-out infinite}#d14 .smk.s2{animation-delay:.3s}#d14 .smk.s3{animation-delay:.6s}
+@keyframes incshk{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-2px)}}
+#d14 .inc-w.shk{animation:incshk .45s}
+#d14 .inc-bn{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:9px 20px;border-radius:99px;font:800 19px/1 Inter,system-ui,sans-serif;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap}
+#d14 .inc-bn.ok{background:#2FB45A}#d14 .inc-bn.bad{background:#E5484D}
+#d14 .inc-sit{font-size:16px;line-height:1.4;margin:12px 2px 4px;font-weight:700;text-align:center}
+#d14 .inc-ex small{font-size:15px;line-height:1.45}
+div#d14 .incb{display:flex;align-items:center;gap:14px}
+#d14 .incb-i{flex:none;width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#FFC800;color:#12294F}
 </style>
 </head>
 <body>
@@ -5840,6 +5866,233 @@ function avgView(){
   });
 }
 
+/* ---------- gioco degli incroci: tocca le auto nell'ordine in cui passano; se sbagli, incidente ---------- */
+const INC_COL=[["blu","#2F6BFF"],["gialla","#FFC800"],["rossa","#E5484D"],["verde","#2FB45A"],["bianca","#EEF2F8"],["celeste","#3FB8EC"],["arancione","#FF8A3D"]];
+const INC_LV={1:"Precedenza a destra",2:"Strada con precedenza e STOP",3:"Svolte a sinistra",4:"Anche l'ambulanza"};
+const INC_PLAN=[1,1,1,2,2,2,3,3,4,4];
+const INC_V=200,INC_VC=170;
+const incRot=(p,i)=>{let x=p[0],y=p[1];for(let k=0;k<i;k++){const t=x;x=-y;y=t}return[x,y]};
+const incPick=a=>a[Math.floor(Math.random()*a.length)];
+const incShuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function incLocal(mv){
+  const P=[];
+  const seg=(a,b)=>{const n=Math.max(2,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/4));for(let k=0;k<n;k++)P.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])};
+  const arc=(c,r,a0,a1)=>{const n=Math.max(8,Math.round(Math.abs(a1-a0)*r/4));for(let k=0;k<n;k++){const a=a0+(a1-a0)*k/n;P.push([c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)])}};
+  if(mv==="S"){seg([28,95],[28,-215]);P.push([28,-215])}
+  else if(mv==="R"){seg([28,95],[28,56]);arc([56,56],28,Math.PI,1.5*Math.PI);seg([56,28],[215,28]);P.push([215,28])}
+  else{seg([28,95],[28,28]);arc([-28,28],56,0,-Math.PI/2);seg([-28,-28],[-215,-28]);P.push([-215,-28])}
+  return P;
+}
+function incPath(ap,mv){
+  const pts=incLocal(mv).map(p=>{const r=incRot(p,ap);return[180+r[0],180+r[1]]});
+  const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  let sIn=-1,sOut=cum[cum.length-1];
+  for(let i=0;i<pts.length;i++){const d=Math.max(Math.abs(pts[i][0]-180),Math.abs(pts[i][1]-180));if(sIn<0&&d<=60)sIn=cum[i];if(sIn>=0&&d>66){sOut=cum[i];break}}
+  return{pts,cum,len:cum[cum.length-1],sOut};
+}
+function incAt(P,s){
+  const pts=P.pts,cum=P.cum;s=Math.max(0,Math.min(P.len,s));
+  let lo=0,hi=cum.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(cum[m]<=s)lo=m;else hi=m}
+  const a=pts[lo],b=pts[hi],d=cum[hi]-cum[lo]||1,t=(s-cum[lo])/d;
+  const b2=pts[Math.min(pts.length-1,hi+1)],a2=pts[Math.max(0,lo-1)];
+  return{x:a[0]+(b[0]-a[0])*t,y:a[1]+(b[1]-a[1])*t,a:Math.atan2(b2[0]-a2[0],-(b2[1]-a2[1]))*180/Math.PI};
+}
+const incCells=(ap,mv)=>mv==="S"?[ap,(ap+3)%4]:mv==="R"?[ap]:[ap,(ap+3)%4,(ap+2)%4];
+/* A deve aspettare B? (solo se i loro percorsi si incrociano) */
+function incYield(A,B,sc){
+  if(A.ap===B.ap||!A.cells.some(c=>B.cells.includes(c)))return false;
+  if(A.em&&!B.em)return false;if(B.em&&!A.em)return true;
+  if((A.ap+2)%4===B.ap)return A.mv==="L"&&B.mv!=="L";
+  if(sc.signs){const am=A.ap%2===sc.major,bm=B.ap%2===sc.major;return !am&&bm}
+  return B.ap===(A.ap+3)%4;
+}
+const incNm=c=>c.em?"l'ambulanza":"l'auto "+c.cn;
+function incWhy(A,B,sc){
+  if(B.em)return"L'ambulanza con la sirena accesa ha sempre la precedenza.";
+  if((A.ap+2)%4===B.ap)return"Chi gira a sinistra aspetta chi arriva dalla parte opposta.";
+  if(sc.signs)return sc.minor==="stop"?"Chi ha lo STOP si ferma e lascia passare la strada con precedenza.":"Chi ha «Dare precedenza» lascia passare la strada con precedenza.";
+  return"Senza segnali vale la precedenza a destra: "+incNm(B)+" arriva dalla destra.";
+}
+function incGen(level){
+  for(let t=0;t<400;t++){
+    const n=level===1?(Math.random()<.35?2:3):level===2?(Math.random()<.5?3:4):level===3?(Math.random()<.5?3:4):4;
+    const aps=incShuffle([0,1,2,3]).slice(0,n);
+    const cols=incShuffle(INC_COL);
+    const sc={level,signs:level===1?false:level===2?true:Math.random()<.55,major:Math.random()<.5?0:1,minor:Math.random()<.5?"stop":"yield"};
+    const cars=aps.map((ap,i)=>{
+      const r=Math.random();
+      const mv=level<=2?(r<(level===1?.65:.55)?"S":"R"):(r<.4?"S":r<.7?"R":"L");
+      return{id:i,ap,mv,cn:cols[i][0],col:cols[i][1],em:false,passed:false};
+    });
+    if(level===4&&Math.random()<.75){const e=incPick(cars);e.em=true;e.cn="ambulanza";e.col="#FFFFFF"}
+    if(level===3&&!cars.some(c=>c.mv==="L"))continue;
+    if(level===4&&!cars.some(c=>c.em)&&!cars.some(c=>c.mv==="L"))continue;
+    cars.forEach(c=>{c.cells=incCells(c.ap,c.mv);c.path=incPath(c.ap,c.mv)});
+    let bad=false,rel=0;
+    for(const A of cars)for(const B of cars){
+      if(A===B)continue;
+      if(A.ap+2===B.ap||B.ap+2===A.ap){if(A.mv==="L"&&B.mv==="L"&&A.cells.some(c=>B.cells.includes(c)))bad=true}
+      if(incYield(A,B,sc))rel++;
+    }
+    if(bad||rel<(level===1?1:2))continue;
+    /* niente giri di precedenza: ci dev'essere sempre un ordine possibile */
+    const left=cars.slice();let prog=true;
+    while(left.length&&prog){prog=false;for(let i=0;i<left.length;i++){const c=left[i];if(left.every(B=>B===c||!incYield(c,B,sc))){left.splice(i,1);prog=true;break}}}
+    if(left.length)continue;
+    return{sc,cars};
+  }
+  return null;
+}
+/* disegno */
+const incArrow=mv=>mv==="S"?'<path d="M0 6V-6M-4 -2L0 -6L4 -2" />':mv==="R"?'<path d="M-4 6V0Q-4 -4 0 -4H5M2 -7L5.5 -4L2 -1"/>':'<path d="M4 6V0Q4 -4 0 -4H-5M-2 -7L-5.5 -4L-2 -1"/>';
+function incCar(c){
+  const col=c.col,lt=c.em?"#FFFFFF":"rgba(255,255,255,.35)";
+  const bl=c.mv==="L"?-14:c.mv==="R"?14:0;
+  const blk=bl?`<circle class="blk" cx="${bl}" cy="-22" r="3.2" fill="#FFB000"/><circle class="blk" cx="${bl}" cy="22" r="3.2" fill="#FFB000"/>`:"";
+  const em=c.em?`<rect x="-14" y="-3" width="28" height="6" fill="#E5484D" opacity=".95"/><rect x="-2.2" y="-9" width="4.4" height="18" fill="#E5484D"/><circle class="sir a" cx="-7" cy="-14" r="4" fill="#3F8CFF"/><circle class="sir b" cx="7" cy="-14" r="4" fill="#3F8CFF"/>`:"";
+  return`<g id="ic${c.id}" class="icar" role="button" tabindex="0" aria-label="${incNm(c)}, ${c.mv==="S"?"va dritto":c.mv==="R"?"gira a destra":"gira a sinistra"}">
+    <g class="cx" transform="scale(1.2)"><ellipse cx="2" cy="3" rx="16" ry="26" fill="rgba(0,0,0,.2)"/>
+    <rect class="cb" x="-14" y="-24" width="28" height="48" rx="9" fill="${col}" stroke="rgba(15,25,45,.45)" stroke-width="1.6"/>
+    <rect x="-10.5" y="-14" width="21" height="9" rx="3" fill="#1B2842" opacity=".88"/>
+    <rect x="-10.5" y="10" width="21" height="7" rx="3" fill="#1B2842" opacity=".75"/>
+    <rect x="-9.5" y="-4" width="19" height="13" rx="4" fill="${lt}"/>
+    ${em}
+    <rect x="-12" y="-24.5" width="7" height="3.2" rx="1.6" fill="#FFF6C2"/><rect x="5" y="-24.5" width="7" height="3.2" rx="1.6" fill="#FFF6C2"/>
+    <rect x="-12" y="21.3" width="7" height="3" rx="1.5" fill="#FF4A4A"/><rect x="5" y="21.3" width="7" height="3" rx="1.5" fill="#FF4A4A"/>
+    ${blk}
+    <g transform="translate(0 2)"><circle r="8.5" fill="#12294F"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="scale(.82)">${incArrow(c.mv)}</g></g></g>
+    <rect x="-30" y="-42" width="60" height="84" fill="transparent"/></g>`;
+}
+function incSign(type,x,y){
+  const sh='<ellipse cx="2" cy="19" rx="12" ry="3" fill="rgba(0,0,0,.22)"/>';
+  if(type==="stop"){const p=[];for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4;p.push((16*Math.cos(a)).toFixed(1)+","+(16*Math.sin(a)).toFixed(1))}return`<g transform="translate(${x} ${y})">${sh}<polygon points="${p.join(" ")}" fill="#D62828" stroke="#fff" stroke-width="2.5"/><text y="3.4" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff" font-family="Inter,system-ui,sans-serif">STOP</text></g>`}
+  if(type==="yield")return`<g transform="translate(${x} ${y})">${sh}<polygon points="-17,-14 17,-14 0,16" fill="#D62828"/><polygon points="-10.5,-9.5 10.5,-9.5 0,9" fill="#fff"/></g>`;
+  return`<g transform="translate(${x} ${y})">${sh}<polygon points="0,-18 18,0 0,18 -18,0" fill="#fff" stroke="#1A1F2B" stroke-width="1.2"/><polygon points="0,-13 13,0 0,13 -13,0" fill="#FFC800" stroke="#1A1F2B" stroke-width="1"/></g>`;
+}
+function incScene(sc){
+  let s=`<defs><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFF3F9"/><stop offset="1" stop-color="#DDE6F2"/></linearGradient></defs><rect width="360" height="360" fill="url(#ig)"/>`;
+  [[0,0],[236,0],[0,236],[236,236]].forEach(([x,y],k)=>{
+    s+=`<rect x="${x}" y="${y}" width="124" height="124" fill="#E6E1D6"/>`;
+    s+=`<rect x="${x+(x?14:18)}" y="${y+(y?14:18)}" width="92" height="92" rx="10" fill="${k%2?"#C3D0E4":"#CBD6E8"}"/><rect x="${x+(x?14:18)}" y="${y+(y?14:18)}" width="92" height="92" rx="10" fill="none" stroke="rgba(18,41,79,.18)" stroke-width="1.5"/>`;
+    s+=`<circle cx="${x+(x?30:94)}" cy="${y+(y?30:94)}" r="9" fill="#7DBE86"/><circle cx="${x+(x?30:94)}" cy="${y+(y?30:94)}" r="5" fill="#5FA96B"/>`;
+  });
+  s+=`<rect x="124" y="0" width="112" height="360" fill="#39404F"/><rect x="0" y="124" width="360" height="112" fill="#39404F"/>`;
+  s+=`<rect x="124" y="124" width="112" height="112" fill="#39404F"/>`;
+  for(let i=0;i<4;i++){
+    s+=`<g transform="rotate(${90*i} 180 180)">`;
+    s+=`<line x1="180" y1="236" x2="180" y2="360" stroke="#fff" stroke-width="3" stroke-dasharray="16 11" opacity=".85"/>`;
+    s+=`<line x1="125.5" y1="236" x2="125.5" y2="360" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/><line x1="234.5" y1="236" x2="234.5" y2="360" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>`;
+    for(let k=0;k<7;k++)s+=`<rect x="${130+k*14.5}" y="241" width="8" height="13" rx="1.5" fill="#fff" opacity=".9"/>`;
+    s+=`<line x1="180" y1="236" x2="236" y2="236" stroke="#fff" stroke-width="3" opacity=".9"/>`;
+    s+=`</g>`;
+  }
+  if(sc.signs)for(let ap=0;ap<4;ap++){const p=incRot([74,88],ap);s+=incSign(ap%2===sc.major?"pri":sc.minor,180+p[0],180+p[1])}
+  return s;
+}
+const incHeart=on=>`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" fill="${on?"#E5484D":"rgba(120,130,150,.35)"}"/></svg>`;
+function incSit(sc,cars){
+  const a=[];
+  if(!sc.signs)a.push("Incrocio senza segnali.");
+  else a.push((sc.major===0?"Strada verticale":"Strada orizzontale")+" con precedenza (rombo giallo). Sull'altra strada c'è "+(sc.minor==="stop"?"lo STOP":"il «Dare precedenza»")+".");
+  if(cars.some(c=>c.em))a.push("Arriva un'ambulanza con la sirena.");
+  return a.join(" ");
+}
+function incIntro(){
+  const m=mem(),b=(m.inc&&m.inc.best)||0,pl=(m.inc&&m.inc.played)||0;
+  open("Gioco degli incroci",`<div class="glass card c14"><b>Chi passa per primo?</b><small>Ti mostro un incrocio con alcune auto ferme. Tocca le auto nell'ordine in cui devono passare. Se tocchi quella sbagliata, le auto si scontrano. Hai 3 vite per 10 incroci.</small></div>
+    <div class="glass card c14"><b>Le frecce sulle auto</b><small>La freccia dice dove va l'auto: dritto, a destra o a sinistra. Lampeggia anche l'indicatore.</small></div>
+    ${pl?`<p class="note" style="text-align:center">Il tuo record: ${b} incroci su 10 · partite giocate: ${pl}</p>`:""}
+    <button class="bt" id="go">Comincia</button><button class="bt g" id="bk">Indietro</button>`,x=>{
+    x.querySelector("#go").onclick=()=>incNext({n:0,lives:3,ok:0});
+    x.querySelector("#bk").onclick=home;
+  });
+}
+function incNext(G){
+  if(G.n>=INC_PLAN.length||G.lives<=0)return incEnd(G);
+  const level=INC_PLAN[G.n],S=incGen(level);
+  if(!S){G.n++;return incNext(G)}
+  const{sc,cars}=S;
+  const lvChange=G.n===0||INC_PLAN[G.n-1]!==level;
+  open("Gioco degli incroci",`<div class="inc-hd"><div><small>Livello ${level} · Incrocio ${G.n+1} di ${INC_PLAN.length}</small><b>${INC_LV[level]}</b></div><div class="inc-lv" aria-label="Vite rimaste: ${G.lives}">${[0,1,2].map(i=>incHeart(i<G.lives)).join("")}</div></div>
+    <div class="inc-w" id="iw"><svg id="inc" viewBox="0 0 360 360" role="img" aria-label="Incrocio visto dall'alto">${incScene(sc)}<g id="icars">${cars.map(incCar).join("")}</g><g id="ifx"></g></svg><div class="inc-bn" id="bn" hidden></div></div>
+    <p class="inc-sit">${incSit(sc,cars)}</p>
+    <p class="note" style="text-align:center;margin:4px 0 10px">Tocca le auto nell'ordine in cui passano.</p>
+    <div id="pn"></div><button class="bt g" id="bk">Esci dal gioco</button>`,b=>{
+    b.querySelector("#bk").onclick=home;
+    const svg=b.querySelector("#inc"),pn=b.querySelector("#pn"),bn=b.querySelector("#bn"),fx=b.querySelector("#ifx"),wrap=b.querySelector("#iw");
+    let lock=false;
+    cars.forEach(c=>{c.el=svg.querySelector("#ic"+c.id);const p=incAt(c.path,0);c.el.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.a.toFixed(1)})`)});
+    const place=(c,s)=>{const p=incAt(c.path,s);c.el.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.a.toFixed(1)})`);return p};
+    const ready=c=>cars.every(B=>B===c||B.passed||!incYield(c,B,sc));
+    const alive=()=>document.body.contains(svg)&&ov&&ov.contains(svg);
+    const banner=(t,cls)=>{bn.hidden=false;bn.className="inc-bn "+cls;bn.textContent=t};
+    const nextBtn=(txt)=>{pn.innerHTML=`<button class="bt" id="nx">${txt}</button>`;pn.querySelector("#nx").onclick=()=>{G.n++;incNext(G)}};
+    function pass(c){
+      lock=true;c.passed=true;snd("ok");
+      const t0=performance.now();let freed=false;
+      const step=now=>{
+        if(!alive())return;
+        const s=Math.min(c.path.len,(now-t0)/1000*INC_V);place(c,s);
+        if(!freed&&s>=c.path.sOut){freed=true;lock=false;if(cars.every(x=>x.passed))win()}
+        if(s<c.path.len)requestAnimationFrame(step);else c.el.style.display="none";
+      };
+      requestAnimationFrame(step);
+    }
+    function win(){
+      G.ok++;snd("win");banner("Giusto!","ok");
+      setTimeout(()=>{if(alive()){G.n++;incNext(G)}},1300);
+    }
+    function crash(A){
+      lock=true;G.lives--;
+      const B=cars.find(x=>x!==A&&!x.passed&&incYield(A,x,sc));
+      /* punto in cui i due percorsi si toccano per primi */
+      let best=null;
+      for(let i=0;i<A.path.pts.length;i++)for(let j=0;j<B.path.pts.length;j++){
+        const d=Math.hypot(A.path.pts[i][0]-B.path.pts[j][0],A.path.pts[i][1]-B.path.pts[j][1]);
+        if(d<27){const k=Math.max(A.path.cum[i],B.path.cum[j]);if(!best||k<best.k)best={k,sa:A.path.cum[i],sb:B.path.cum[j]}}
+      }
+      if(!best){let md=1e9;for(let i=0;i<A.path.pts.length;i++)for(let j=0;j<B.path.pts.length;j++){const d=Math.hypot(A.path.pts[i][0]-B.path.pts[j][0],A.path.pts[i][1]-B.path.pts[j][1]);if(d<md){md=d;best={k:0,sa:A.path.cum[i],sb:B.path.cum[j]}}}}
+      const tA=best.sa/INC_VC,tB=best.sb/INC_VC,T=Math.max(tA,tB),dA=T-tA,dB=T-tB;
+      const t0=performance.now();let hit=false;
+      const step=now=>{
+        if(!alive())return;
+        const t=(now-t0)/1000;
+        const sa=Math.max(0,Math.min(best.sa,(t-dA)*INC_VC)),sb=Math.max(0,Math.min(best.sb,(t-dB)*INC_VC));
+        const pa=place(A,sa),pb=place(B,sb);
+        if(t>=T&&!hit){
+          hit=true;
+          const mx=(pa.x+pb.x)/2,my=(pa.y+pb.y)/2;
+          A.el.setAttribute("transform",`translate(${pa.x.toFixed(1)} ${pa.y.toFixed(1)}) rotate(${(pa.a+9).toFixed(1)})`);
+          B.el.setAttribute("transform",`translate(${pb.x.toFixed(1)} ${pb.y.toFixed(1)}) rotate(${(pb.a-11).toFixed(1)})`);
+          fx.innerHTML=`<g transform="translate(${mx.toFixed(1)} ${my.toFixed(1)})"><g class="bst"><polygon points="0,-30 7,-11 27,-15 14,0 27,15 7,11 0,30 -7,11 -27,15 -14,0 -27,-15 -7,-11" fill="#FFC800" stroke="#E5484D" stroke-width="3"/></g><circle class="smk" cx="-10" cy="-6" r="9" fill="#6B7280"/><circle class="smk s2" cx="12" cy="-10" r="7" fill="#8A93A3"/><circle class="smk s3" cx="2" cy="10" r="8" fill="#6B7280"/></g>`;
+          wrap.classList.add("shk");snd("no");tone(95,0,.4,"sawtooth",.28);tone(60,.04,.5,"square",.22);try{navigator.vibrate&&navigator.vibrate([220])}catch(e){}
+          banner("Incidente!","bad");
+          b.querySelector(".inc-lv").innerHTML=[0,1,2].map(i=>incHeart(i<G.lives)).join("");
+          pn.innerHTML=`<div class="glass card c14 inc-ex"><b>Hai toccato l'auto sbagliata</b><small>${incNm(A).replace(/^./,x=>x.toUpperCase())} doveva aspettare ${incNm(B)}. ${incWhy(A,B,sc)}</small></div><button class="bt" id="nx">${G.lives>0&&G.n<INC_PLAN.length-1?"Prossimo incrocio":"Vedi il risultato"}</button>`;
+          pn.querySelector("#nx").onclick=()=>{G.n++;incNext(G)};
+          setTimeout(()=>{try{pn.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}},200);
+          return;
+        }
+        if(t<T+.1)requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    cars.forEach(c=>{
+      const tap=()=>{if(lock||c.passed)return;if(ready(c))pass(c);else crash(c)};
+      c.el.onclick=tap;c.el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap()}};
+    });
+  });
+}
+function incEnd(G){
+  const m=mem();m.inc=m.inc||{best:0,played:0};m.inc.played++;if(G.ok>m.inc.best)m.inc.best=G.ok;memW(m);
+  const txt=G.ok>=9?"Sei un maestro degli incroci.":G.ok>=6?"Ottimo: le precedenze le conosci.":G.ok>=3?"Buon inizio. Riprova: si migliora in fretta.":"Riguarda le precedenze e riprova.";
+  snd(G.ok>=6?"win":"lose");
+  open("Gioco degli incroci",`<div class="glass card c14 big" style="text-align:center"><div class="res" style="color:${G.ok>=6?"#2FB45A":"#E5484D"}">${G.ok} su ${INC_PLAN.length}</div><p style="margin:6px 0 0">${txt}</p><p class="note">Record: ${m.inc.best}</p></div>
+    <button class="bt" id="ag">Gioca ancora</button><button class="bt g" id="bk">Torna ai quiz</button>`,b=>{
+    b.querySelector("#ag").onclick=()=>incNext({n:0,lives:3,ok:0});b.querySelector("#bk").onclick=home;
+  });
+}
+
 function home(){
   if(!mem().tour){const mm=mem();mm.tour=1;memW(mm)}
   const m=mem(),E=m.errs[LIC],ne=Object.keys(E).length,ex=m.ex.filter(x=>(x.l||"B")===LIC),pas=ex.filter(x=>x.e<=PASSL()).length;
@@ -5851,6 +6104,7 @@ function home(){
     <div class="stk"><div><b>${Math.max(streakL(m),PF&&PF.streak||0)}</b><small>🔥 giorni di fila</small></div><div><b>${pdStreak(m)}</b><small>✨ senza errori</small></div><div><b>${used()}/${DAILY}</b><small>📝 schede oggi</small></div></div>
     ${pdStreak(m)>0?`<p class="pdl">Sei a ${pdStreak(m)} ${pdStreak(m)===1?"giorno":"giorni"} di fila senza errori!</p>`:`<p class="pdl g">Chiudi una scheda da 10 domande senza errori e parte la tua serie “senza errori”.</p>`}
     ${(()=>{const d=avgData(m);return `<button class="glass card c14 avc" data-a="avg"><div class="avc-n ${d.g?d.g.c:"n"}">${d.avg===null?"–":nf1(d.avg)}</div><div class="grow"><b>La tua media</b><small>${d.avg===null?"Fai una simulazione d'esame per vedere media, giudizio e grafico.":`Errori medi nelle ultime ${d.sims.length} simulazioni · <u>${d.g.t}</u>`}</small></div><span class="qk-g" style="color:var(--muted)">›</span></button>`})()}
+    <button class="glass card c14 incb" data-a="inc"><span class="incb-i"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="currentColor" stroke="none"/><path d="M12 4.5v3M12 16.5v3M4.5 12h3M16.5 12h3" stroke="#FFC800" stroke-width="1.6"/></svg></span><div class="grow"><b>Gioco degli incroci</b><small>Decidi chi passa per primo. Se sbagli, è un incidente.</small></div><span class="qk-g" style="color:var(--muted)">›</span></button>
     <button class="glass card c14" data-a="prof">${PF?`<div class="lvb"><div class="lv">${lv.n}</div><div style="flex:1;min-width:0"><b style="display:flex;gap:7px;align-items:center">${esc(PF.nick)} ${CHK(PF.st==="ok")}</b><small>${lv.name} · ${px} punti${PF.streak>1?` · 🔥 ${PF.streak} giorni di fila`:""}</small></div></div><div class="bar"><i style="width:${lv.pct}%"></i></div><small>${lv.nx?`Ti mancano ${lv.nx-px} punti al livello ${lv.n+1}: ${LVN[lv.n]}.`:"Livello massimo: sei una leggenda."}${PF.st==="ok"?"":" "+stTxt(PF)+"."}</small>`:`<b>Crea il tuo profilo (senza e-mail)</b><small>Ogni scheda ti dà punti: sali di livello ed entri in classifica, anche senza sfidare nessuno. I quiz li fai anche senza profilo.</small>`}</button>
     <div class="seg">${Object.keys(LICS).map(k=>`<button data-l="${k}" class="${k===LIC?"on":""}">${LICS[k].s}</button>`).join("")}</div>
     <button class="glass card c14 big" data-a="exam" style="margin-top:12px"><b>Simulazione d'esame</b><small>${EN()} domande nuove · ${examT()/60} minuti · si passa con al massimo ${PASSL()} errori${ex.length?` · promosso ${pas} volte su ${ex.length}`:""}</small></button>
@@ -5874,7 +6128,7 @@ function home(){
     ${SPB()}
     ${DEMO?`<p class="note"><b>Versione di prova.</b> Classifica, sfide e segreteria usano ragazzi di esempio: i dati restano solo su questo telefono.</p>`:""}<p class="note">Banca dati ministeriale ${Q.v} (${Q.d.length.toLocaleString("it-IT")} domande vero/falso, fonte ${lic().src}). Potrebbe non coincidere con quella in vigore oggi: per l'esame fidati della tua autoscuola.</p>`,b=>{
     b.querySelectorAll("[data-l]").forEach(el=>el.onclick=()=>{const m=mem();m.lic=LIC=el.dataset.l;memW(m);need(home)});
-    b.querySelectorAll("[data-a]").forEach(el=>{if(el.dataset.a!=="spon")el.onclick=()=>({avg:avgView,quick:startQuick,snd:()=>{try{localStorage.setItem(SNDK,sndOn()?"0":"1")}catch(e){}snd("ok");home()},exam:startExam,mine:startMine,topics,errs,chal:()=>sfide(),board:()=>board(),prof:()=>profilo(home),claim,codes,scuola,fb:()=>feedback(home),pat:()=>patente(home),prog:()=>progress(home),tour:()=>tour(0),auto:()=>{const m=mem();m.auto=!m.auto;memW(m);if(m.auto)say("Audio acceso");home()}})[el.dataset.a]()});
+    b.querySelectorAll("[data-a]").forEach(el=>{if(el.dataset.a!=="spon")el.onclick=()=>({avg:avgView,inc:incIntro,quick:startQuick,snd:()=>{try{localStorage.setItem(SNDK,sndOn()?"0":"1")}catch(e){}snd("ok");home()},exam:startExam,mine:startMine,topics,errs,chal:()=>sfide(),board:()=>board(),prof:()=>profilo(home),claim,codes,scuola,fb:()=>feedback(home),pat:()=>patente(home),prog:()=>progress(home),tour:()=>tour(0),auto:()=>{const m=mem();m.auto=!m.auto;memW(m);if(m.auto)say("Audio acceso");home()}})[el.dataset.a]()});
     spBanner(b);strip();SCR="home";
     /* punti aggiornati dal server (se arrivo da un altro telefono o dopo una sfida) */
     if(PF&&online()&&TK()&&!home._r){home._r=1;T(sb().rpc("qp_me",{p_tok:TK()}),5000).then(r=>{home._r=0;if(r&&r.data&&ov&&ov.querySelector('[data-a="prof"]')&&(r.data.xp!==PF.xp||r.data.week!==PF.week||r.data.streak!==PF.streak)){PF=r.data;home()}},()=>{home._r=0})}
