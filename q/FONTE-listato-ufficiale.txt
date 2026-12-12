@@ -1,0 +1,1 @@
+q-uff.json e le figure i/m*.png: listato ufficiale "Patente AB" del Ministero delle Infrastrutture e dei Trasporti (Portale dell'Automobilista), CC BY 3.0 IT. File 210926, PDF del 17/09/2026. Estrazione presa da github.com/matteotarantino-algor/simulatore-quiz-patente e confrontata con github.com/jmorgadov/patente-pronta.
