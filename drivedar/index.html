@@ -888,6 +888,30 @@ div#d14 .avc{display:flex;align-items:center;gap:14px}
 #d14 .avc-n.y{background:rgba(255,200,0,.2);color:#B38900;border-color:rgba(255,200,0,.6)}#d14 .avc-n.r{background:rgba(255,122,107,.2);color:#E5484D;border-color:rgba(255,122,107,.6)}
 html[data-theme=dark] div#d14 .avc-n{color:#7FD3F7}html[data-theme=dark] div#d14 .avc-n.y{color:#FFD84D}
 #d14 .avc small u{text-decoration:none;font-weight:800;color:#B38900}html[data-theme=dark] div#d14 .avc small u{color:#FFD84D}
+/* ===== icone al posto delle emoji ===== */
+svg.ic{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;flex:none;margin:0 .12em}
+[style*="font-size:64px"] svg.ic{stroke-width:1.3;color:#2F6BFF;margin:0}
+/* ===== schermata iniziale semplice ===== */
+.vy.vz{background:#fff;color:#12294F;min-height:100vh;min-height:100dvh}
+.vz-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(28px + env(safe-area-inset-top)) 26px 12px}
+.vz-top .stm{--w:min(46vw,170px)}
+.vz-top h1{font-size:30px;line-height:1.15;font-weight:800;margin:22px 0 10px;color:#12294F;letter-spacing:-.3px}
+.vz-top p{font-size:20px;line-height:1.45;color:#3B4A66;margin:0;max-width:330px}
+.vz-sheet{padding:10px 22px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.vz-b{height:66px;border-radius:18px;font-size:21px;font-weight:800;width:100%;border:2px solid transparent;font-family:inherit}
+.vz-b:active{transform:scale(.98)}
+.vz-b.a{background:#12294F;color:#fff}
+.vz-b.b{background:#FFC800;color:#12294F}
+.vz-b.c{background:#fff;color:#12294F;border-color:#12294F}
+.vz-l{background:none;border:0;font-size:19px;font-weight:700;color:#1457B8;text-decoration:underline;padding:10px;font-family:inherit}
+.vz-kn{height:auto;padding:16px;border-radius:18px;background:#EAF3FC;border:2px solid #BBD7F2;color:#12294F;font-size:19px;font-family:inherit;width:100%}
+html[data-theme=dark] .vy.vz{background:#06112A;color:#fff}
+html[data-theme=dark] .vz-top h1{color:#fff}html[data-theme=dark] .vz-top p{color:#C9D6F0}
+html[data-theme=dark] .vz-b.a{background:#2F6BFF;color:#fff}
+html[data-theme=dark] .vz-b.c{background:transparent;color:#fff;border-color:#5B9BFF}
+html[data-theme=dark] .vz-l{color:#8FBBFF}
+html[data-theme=dark] .vz-kn{background:rgba(91,155,255,.14);border-color:rgba(91,155,255,.4);color:#fff}
+#d14 #vsn{display:flex;align-items:center;justify-content:center;gap:8px}
 </style>
 </head>
 <body>
@@ -2576,8 +2600,8 @@ const T0=Date.now();
 
 /* ---------- tema chiaro / scuro / automatico ---------- */
 const TM_KEY="dd_theme",mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
-function themePref(){try{return localStorage.getItem(TM_KEY)||"dark"}catch(e){return "dark"}}
-function applyTheme(){const p=themePref();const d=p==="dark"||(p==="auto"&&mq&&mq.matches);document.documentElement.dataset.theme=d?"dark":"light";const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?"#06112A":"#FFD60A"}
+function themePref(){try{return localStorage.getItem(TM_KEY)||"light"}catch(e){return "light"}}
+function applyTheme(){const p=themePref();const d=p==="dark"||(p==="auto"&&mq&&mq.matches);document.documentElement.dataset.theme=d?"dark":"light";const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?"#06112A":"#FFFFFF"}
 try{mq&&mq.addEventListener("change",()=>{applyTheme()})}catch(e){}
 applyTheme();
 function setTheme(p){try{localStorage.setItem(TM_KEY,p)}catch(e){}applyTheme();render()}
@@ -4038,9 +4062,8 @@ function welcomeView(){
       <div class="vw-mid">${["📅 Agenda e guide","👥 Allievi","💶 Conti"].map(x=>`<span>${x}</span>`).join("")}</div>
       <div class="vw-bot">${kn.length?`<div class="vw-kn"><button data-k="${esc(kn[0].k)}">Continua come <b>${esc(kn[0].n)}</b></button></div>`:""}<button class="vw-b y" id="log">Accedi</button><button class="vw-b g" id="reg">Crea un account</button><div class="vw-f">${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div></div></div>`;
   }else{
-    $("#app").innerHTML=`<div class="vy"><div class="vy-top">${stemma(true)}<div class="vy-app">DriveDar</div><p>La tua patente, prima di tutto</p>
-      <div class="vy-chips">${["🚗 Guide e promemoria","💬 Chat con la segreteria","🏷️ Offerte"].map(x=>`<span>${x}</span>`).join("")}</div></div>
-      <div class="vy-sheet">${knh}<button class="vy-b q" id="qk"><span style="display:flex;align-items:center;gap:7px"><svg width="20" height="20" viewBox="0 0 24 24" fill="#12294F" aria-hidden="true"><path d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6z"/></svg>Quiz veloce</span><small>10 domande, senza account</small></button><button class="vy-b a" id="log">Accedi</button><button class="vy-b b" id="reg">Crea un account</button><button class="vy-l" id="look">Guarda l'autoscuola senza account</button><div class="vy-f">${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div></div></div>`;
+    $("#app").innerHTML=`<div class="vy vz"><div class="vz-top">${stemma(true)}<h1>Benvenuto in DriveDar</h1><p>L'app di ${esc(SINGLE.name)}, a ${esc(SINGLE.city)}: guide, messaggi con la segreteria e quiz per la patente.</p></div>
+      <div class="vz-sheet">${kn.length?`<button class="vz-kn" data-k="${esc(kn[0].k)}">Continua come <b>${esc(kn[0].n)}</b></button>`:""}<button class="vz-b a" id="log">Accedi</button><button class="vz-b b" id="reg">Crea il tuo account</button><button class="vz-b c" id="qk">Prova un quiz, senza account</button><button class="vz-l" id="look">Guarda l'autoscuola</button></div></div>`;
   }
   $("#reg").onclick=()=>{R={step:"role"};authView()};$("#log").onclick=()=>{R={step:"login"};authView()};
   const lk=$("#look");if(lk)lk.onclick=()=>{R={step:"lobby"};authView()};
@@ -5323,6 +5346,13 @@ function say(t){
   if(!TTS)return;
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";const v=speechSynthesis.getVoices().find(x=>/^it/i.test(x.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){}
 }
+/* voce della pubblicità: si può spegnere, la scelta resta salvata */
+const ADVK=()=>(typeof NS!=="undefined"?NS:"dd_")+"advoice";
+const advOn=()=>{try{return localStorage.getItem(ADVK())!=="0"}catch(e){return true}};
+function advSay(t){
+  if(!TTS||!advOn())return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";const vs=speechSynthesis.getVoices().filter(x=>/^it/i.test(x.lang));const v=vs.find(x=>/luca|cosimo|diego|giorgio|male|uomo/i.test(x.name))||vs[0];if(v)u.voice=v;u.rate=.93;u.pitch=.85;speechSynthesis.speak(u)}catch(e){}
+}
 const SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
 const CHK=y=>`<svg width="17" height="17" viewBox="0 0 24 24" aria-label="${y?"Allievo dell'autoscuola":"Altra scuola o non iscritto"}" style="flex:none"><circle cx="12" cy="12" r="11" fill="${y?"#FFC800":"#9AA1AD"}"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="${y?"#12294F":"#fff"}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -5449,8 +5479,10 @@ document.head.appendChild(st);
 let ov=null,tmr=0,SCR="",HP=false,SKIPPOP=false;
 const stop=()=>{clearInterval(tmr);tmr=0};
 /* indietro di UN passo (non tutto il giro): vale per la × in alto e per il tasto/gesto indietro del telefono */
+let ADLOCK=false;
 function goBack(){
   if(!ov)return;
+  if(ADLOCK)return false;
   if(SCR==="home")return close();
   if(SCR==="run"){if(!confirm("Esci dalla scheda? Le risposte di questa scheda si perdono."))return false;stop();hush();return home()}
   const b=ov.querySelector("#bk")||ov.querySelector("#hm");
@@ -5469,7 +5501,7 @@ window.addEventListener("popstate",()=>{
   try{history.pushState({d14:1},"");HP=true}catch(e){}   /* resto dentro: la prossima volta torno ancora di un passo */
   goBack();
 });
-function close(){rmStrip();if(HP){HP=false;SKIPPOP=true;setTimeout(()=>{SKIPPOP=false},600);try{history.back()}catch(e){SKIPPOP=false}}stop();hush();try{clearInterval(adT);adT=0;clearInterval(phT);phT=0}catch(e){}if(ov){ov.remove();ov=null}try{if(/[?&](sfida|quiz)=?/.test(location.search))history.replaceState(null,"",location.pathname)}catch(e){}}
+function close(){ADLOCK=false;rmStrip();if(HP){HP=false;SKIPPOP=true;setTimeout(()=>{SKIPPOP=false},600);try{history.back()}catch(e){SKIPPOP=false}}stop();hush();try{clearInterval(adT);adT=0;clearInterval(phT);phT=0}catch(e){}if(ov){ov.remove();ov=null}try{if(/[?&](sfida|quiz)=?/.test(location.search))history.replaceState(null,"",location.pathname)}catch(e){}}
 const need=fn=>{
   open("Quiz patente",`<div class="glass card c14"><b>Carico le domande…</b></div>`);
   if(!LICS[LIC])LIC="B";
@@ -5520,7 +5552,7 @@ function startMine(){
 
 /* ---------- home del quiz ---------- */
 const stTxt=p=>p.banned?"Sospeso per qualche giorno: niente classifica e sfide":p.st==="ok"?"Allievo confermato dalla segreteria":p.st==="pending"?"In attesa: la segreteria deve confermare che sei allievo":p.st==="no"?"La segreteria non ti ha riconosciuto come allievo":"Profilo senza spunta gialla";
-const MAS=()=>`<img class="masw" src="${BASE}mascotte.webp" alt="Mascotte di Autoscuola Valenti con il pollice alzato">`;
+const MAS=()=>"";
 /* ---------- livelli, sponsor, feedback, pagina dell'autoscuola ---------- */
 const LVN=["Pedone","Monopattino","Bici","Motorino","Scooter","Auto","Rally","Pilota","Campione","Leggenda"],LVT=[0,100,250,500,900,1500,2400,3800,6000,9500];
 const lvOf=x=>{let n=0;LVT.forEach((t,k)=>{if(x>=t)n=k});const nx=n+1<LVT.length?LVT[n+1]:null;return{n:n+1,name:LVN[n],nx,pct:nx==null?100:Math.round((x-LVT[n])/(nx-LVT[n])*100)}};
@@ -5605,17 +5637,23 @@ function adBreak(fn){
   if(!SPON_ON()||a.n<3||a.c>=3||Date.now()-(a.t||0)<8*60e3){memW(m);return fn()}
   a.n=0;a.t=Date.now();a.c++;a.k=(a.k||0)+1;const VIDEO=a.k%2===0;memW(m);adLog("break");
   let s=15;
-  open("Sponsor",`<div class="pst">${VIDEO?`<div class="vd"><span class="tag">Sponsor principale</span><video id="vv" src="${BASE}eolo-spot.mp4" poster="${BASE}eolo-spot.jpg" muted playsinline autoplay preload="auto"></video><button class="snd" id="sn">🔇 Audio</button></div><div class="bd"><h2>${SPON.name}</h2><div class="fl">Prenotazioni aperte · soggiorni da marzo</div></div>`:`${HERO()}<div class="bd"><h2>${SPON.name}</h2><div class="fl" id="fl">${FEAT[0][1]}</div></div>`}</div>
+  open("Sponsor",`<div class="pst">${VIDEO?`<div class="vd"><span class="tag">Sponsor principale</span><video id="vv" src="${BASE}eolo-spot.mp4" poster="${BASE}eolo-spot.jpg" muted playsinline autoplay preload="auto"></video></div><div class="bd"><h2>${SPON.name}</h2><div class="fl">Prenotazioni aperte · soggiorni da marzo</div></div>`:`${HERO()}<div class="bd"><h2>${SPON.name}</h2><div class="fl" id="fl">${FEAT[0][1]}</div></div>`}</div>
     <div class="bar" style="margin-top:22px"><i id="ab" style="width:0"></i></div>
-    <button class="bt g" id="mo">Scopri di più</button><button class="bt" id="cn" disabled>Continua tra 15 s</button><button class="bt g" id="sk" style="display:none">Salta</button>
+    ${TTS?`<button class="bt g" id="vsn" aria-pressed="${advOn()}"></button>`:""}<button class="bt g" id="mo">Scopri di più</button><button class="bt" id="cn" disabled>Continua tra 15 s</button><button class="bt g" id="sk" style="display:none">Salta</button>
     <p class="note" style="text-align:center">Pubblicità. Succede ogni tanto, non a ogni scheda.</p>`,b=>{
     clearInterval(adT);const vv=b.querySelector("#vv");
     if(vv){const p=vv.play();if(p&&p.catch)p.catch(()=>{});
       vv.onerror=()=>{const w=b.querySelector(".vd");if(w){w.outerHTML=HERO();phStart(b,2800)}};
-      const sn=b.querySelector("#sn");if(sn)sn.onclick=()=>{vv.muted=!vv.muted;sn.textContent=vv.muted?"🔇 Audio":"🔊 Audio";if(vv.paused)vv.play().catch(()=>{})}}
+}
     else phStart(b,2800);
-    const go_=why=>{clearInterval(adT);adT=0;clearInterval(phT);phT=0;if(vv)try{vv.pause()}catch(e){}if(why)adLog(why);fn()};
-    b.querySelector("#mo").onclick=()=>{clearInterval(adT);adT=0;clearInterval(phT);phT=0;if(vv)try{vv.pause()}catch(e){}adLog("open");sponsor(fn)};
+    ADLOCK=true;const ox=ov&&ov.querySelector(".tp .x");if(ox)ox.style.display="none";
+    const VT="Casa vacanze Le Stanze di Eolo, a cinquecento metri dal mare, a Marsala. Cinque stanze, aria condizionata e parcheggio privato incluso. Prenotazioni aperte, soggiorni da marzo.";
+    const vb=b.querySelector("#vsn");
+    const vl=()=>{if(vb){const on=advOn();vb.setAttribute("aria-pressed",on);vb.innerHTML=(on?SPK:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>')+' '+(on?"Voce accesa · tocca per spegnere":"Voce spenta · tocca per accenderla")}};
+    vl();if(vb)vb.onclick=()=>{const on=!advOn();try{localStorage.setItem(ADVK(),on?"1":"0")}catch(e){}vl();if(on)advSay(VT);else hush()};
+    setTimeout(()=>{if(ADLOCK)advSay(VT)},400);
+    const go_=why=>{ADLOCK=false;hush();clearInterval(adT);adT=0;clearInterval(phT);phT=0;if(vv)try{vv.pause()}catch(e){}if(why)adLog(why);fn()};
+    b.querySelector("#mo").onclick=()=>{ADLOCK=false;hush();clearInterval(adT);adT=0;clearInterval(phT);phT=0;if(vv)try{vv.pause()}catch(e){}adLog("open");sponsor(fn)};
     b.querySelector("#cn").onclick=()=>go_();
     b.querySelector("#sk").onclick=()=>go_("skip");
     adT=setInterval(()=>{
@@ -5726,7 +5764,7 @@ function tour(i){
    {e:"🏆",t:"Classifica e premio",x:["In classifica si vedono solo i primi 5 della settimana.","Chi chiude la settimana in testa e ha la spunta gialla (allievo dell'autoscuola) può ricevere un premio.","Le sfide con gli amici sono solo un gioco: niente premi, ma sono divertenti."]},
    {e:"🪪",t:"E c'è anche questo",x:["Con l'audio ti leggo le domande ad alta voce.","Puoi creare la tua patente in 3D con nome e foto, per vedere come sarà: è solo una simulazione.","Nel tuo profilo scegli se comparire in classifica."]}
   ],c=S[i],last=i===S.length-1;
-  open("Come funziona",`<div style="text-align:center">${i===0?`<img src="${BASE}mascotte.webp" alt="La mascotte di ${esc(SINGLE.name)}" style="width:170px;max-width:55%;display:block;margin:4px auto 0">`:`<div style="font-size:64px;line-height:1.15;margin-top:10px" aria-hidden="true">${c.e}</div>`}</div>
+  open("Come funziona",`<div style="text-align:center">${i===0?`<div style="font-size:64px;line-height:1.15;margin-top:10px" aria-hidden="true">${c.e}</div>`:`<div style="font-size:64px;line-height:1.15;margin-top:10px" aria-hidden="true">${c.e}</div>`}</div>
     <div class="glass card c14 big" style="margin-top:12px"><b style="font-size:20px">${c.t}</b>${c.x.map(t=>`<p style="margin:10px 0 0;line-height:1.45">${t}</p>`).join("")}</div>
     <div style="text-align:center;margin:12px 0 4px" aria-hidden="true">${S.map((_,j)=>`<span style="display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px;background:${j===i?"#FFC400":"rgba(127,127,127,.35)"}"></span>`).join("")}</div>
     <button class="bt" id="nx">${last?"Iniziamo":"Avanti"}</button><button class="bt g" id="bk">${last?"Chiudi":"Salta"}</button>`,b=>{
@@ -5754,11 +5792,11 @@ window.dd14q=()=>start(startQuick);
 /* prontezza: simulazioni d'esame superate tra le ultime 5 */
 const ready=(ex)=>{const L=ex.slice(-5),p=L.filter(x=>x.e<=PASSL()).length;return{n:L.length,p}};
 
-/* ---------- La tua media: errori medi delle ultime 7 simulazioni, giudizio, grafico ---------- */
+/* ---------- La tua media: errori medi delle ultime 15 simulazioni d'esame, giudizio, grafico ---------- */
 const fd=t=>new Date(t).toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit"});
 const nf1=v=>(Math.round(v*10)/10).toLocaleString("it-IT",{minimumFractionDigits:1,maximumFractionDigits:1});
 function avgData(m){
-  const sims=m.ex.filter(x=>(x.l||"B")===LIC).slice(-7),L=PASSL();
+  const sims=m.ex.filter(x=>(x.l||"B")===LIC).slice(-15),L=PASSL();
   const avg=sims.length?sims.reduce((a,x)=>a+x.e,0)/sims.length:null;
   let g=null;
   if(avg!==null)g=sims.length<3?{t:"Servono 3 simulazioni",c:"n"}:avg<=L/3?{t:"Ottimo",c:"g"}:avg<=L*2/3?{t:"Idoneo",c:"g"}:avg<=L?{t:"Quasi pronto",c:"y"}:{t:"Non ancora idoneo",c:"r"};
@@ -5773,10 +5811,10 @@ function gaugeSvg(avg,L){
     <text x="150" y="128" text-anchor="middle" class="gn">${nf1(avg)}</text><text x="150" y="152" text-anchor="middle" class="gl">errori in media</text></svg>`;
 }
 function barsSvg(sims,L){
-  const W=300,H=130,pb=22,pt=18,n=sims.length,mx=Math.max(L+1,...sims.map(x=>x.e)),bw=Math.min(30,(W-20)/n-8),gap=(W-n*bw)/(n+1),Y=v=>H-pb-(H-pb-pt)*v/mx;
+  const W=300,H=130,pb=22,pt=18,n=sims.length,mx=Math.max(L+1,...sims.map(x=>x.e)),bw=Math.min(30,(W-20)/n-(n>8?3:8)),gap=(W-n*bw)/(n+1),Y=v=>H-pb-(H-pb-pt)*v/mx;
   const ly=Y(L);
   return `<svg class="avB" viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="0" x2="${W}" y1="${ly}" y2="${ly}" stroke="#FFC800" stroke-width="1.5" stroke-dasharray="5 5"/><text x="${W-2}" y="${ly-5}" text-anchor="end" class="avBl">limite ${L}</text>
-  ${sims.map((x,i)=>{const h=Math.max(3,H-pb-Y(x.e)),bx=gap+i*(bw+gap);return `<g><rect class="avBr ${x.e<=L?"ok":"ko"}" style="animation-delay:${i*70}ms" x="${bx.toFixed(1)}" y="${(H-pb-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="6"/><text x="${(bx+bw/2).toFixed(1)}" y="${(H-pb-h-5).toFixed(1)}" text-anchor="middle" class="avBv">${x.e}</text><text x="${(bx+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" class="avBd">${fd(x.t)}</text></g>`}).join("")}</svg>`;
+  ${sims.map((x,i)=>{const h=Math.max(3,H-pb-Y(x.e)),bx=gap+i*(bw+gap);return `<g><rect class="avBr ${x.e<=L?"ok":"ko"}" style="animation-delay:${i*70}ms" x="${bx.toFixed(1)}" y="${(H-pb-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="6"/><text x="${(bx+bw/2).toFixed(1)}" y="${(H-pb-h-5).toFixed(1)}" text-anchor="middle" class="avBv">${x.e}</text><text x="${(bx+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" class="avBd">${(n<=8||i%4===0||i===n-1)?fd(x.t):""}</text></g>`}).join("")}</svg>`;
 }
 function avgView(){
   const m=mem(),{sims,avg,g,L}=avgData(m),cs=m.cs[LIC]||{};
@@ -5785,7 +5823,7 @@ function avgView(){
   const weak=Object.keys(cs).map(Number).filter(c=>cs[c][0]>=5&&Q.c[c]).sort((a,b)=>cs[b][1]/cs[b][0]-cs[a][1]/cs[a][0]).slice(0,4);
   const allEx=m.ex.filter(x=>(x.l||"B")===LIC);
   open("La tua media",`
-  <div class="avh"><div class="avh-s">Ultime ${Math.min(7,sims.length)||7} simulazioni d'esame</div>
+  <div class="avh"><div class="avh-s">Ultime ${Math.min(15,sims.length)||15} simulazioni d'esame</div>
   ${avg===null?`<div class="avh-e"><div class="avh-n">–</div><b>Ancora nessuna simulazione</b><small>Fai una simulazione d'esame: qui vedi la tua media, il giudizio e il grafico.</small></div>`
   :`${gaugeSvg(avg,L)}<div class="avh-c ${g.c}">${g.t}</div><small class="avh-x">${sims.length<3?"Con almeno 3 simulazioni ti do un giudizio.":avg<=L*2/3?"Sei dentro: continua a tenerti sotto "+L+" errori anche nei giorni no.":avg<=L?"Sei vicino: pochi errori in più e rischi la bocciatura.":"Ripassa gli errori prima di rifare la simulazione."}</small>`}</div>
   ${sims.length?`<div class="glass card c14"><b>Errori per simulazione</b><small>La linea gialla è il limite: oltre ${L} errori si viene bocciati.</small>${barsSvg(sims,L)}</div>`:""}
@@ -5794,7 +5832,7 @@ function avgView(){
   <div class="av3"><div><b>${allEx.length}</b><small>simulazioni fatte</small></div><div><b>${ne}</b><small>errori da ripassare</small></div><div><b>${seen.toLocaleString("it-IT")}</b><small>domande viste su ${Q.d.length.toLocaleString("it-IT")}</small></div></div>
   ${weak.length?`<div class="glass card c14"><b>Dove sbagli di più</b>${weak.map(c=>{const p=Math.round(cs[c][1]/cs[c][0]*100);return `<div class="avw"><span>${esc(Q.c[c])}</span><div class="rt2 s"><i style="width:${Math.max(4,p)}%"></i></div><em>${p}%</em></div>`}).join("")}<button class="bt g" id="wkb">Allenati sui punti deboli</button></div>`:""}
   ${allEx.length?`<div class="glass card c14"><b>Storico simulazioni</b>${allEx.slice(-8).reverse().map(x=>`<div class="rl2"><span>${fd(x.t)}</span><b>${x.e} ${x.e===1?"errore":"errori"}</b><em class="${x.e<=L?"p":"f"}">${x.e<=L?"Promosso":"Bocciato"}</em></div>`).join("")}</div>`:""}
-  <p class="note">Il giudizio (Ottimo, Idoneo, Quasi pronto) lo calcoliamo noi sulla media degli errori delle ultime 7 simulazioni: non è un voto del Ministero e non garantisce l'esame. Dati solo su questo telefono.</p>
+  <p class="note">Il giudizio (Ottimo, Idoneo, Quasi pronto) lo calcoliamo noi sulla media degli errori delle ultime 15 simulazioni d'esame (come per l'esame vero): non è un voto del Ministero e non garantisce l'esame. Dati solo su questo telefono.</p>
   <button class="bt" id="avs">Fai una simulazione</button><button class="bt g" id="bk">Indietro</button>`,b=>{
     b.querySelector("#bk").onclick=home;b.querySelector("#avs").onclick=startExam;
     const w=b.querySelector("#wkb");if(w)w.onclick=startMine;
@@ -5808,7 +5846,7 @@ function home(){
   const z=Math.min(m.z||0,5),claimOk=PF&&PF.st==="ok"&&!PF.banned,left=DAILY-used();
   const px=PF?(PF.xp||0):0,lv=PF?lvOf(px):null;
   open("Quiz patente",`
-    <div class="mas"><img src="${BASE}mascotte.webp" alt="Mascotte di Autoscuola Valenti"><div><b>Allenati con noi</b><small>Schede nuove ogni volta, firmate Autoscuola Valenti.</small></div></div>
+    <div class="mas"><div><b>Allenati con noi</b><small>Schede nuove ogni volta, firmate Autoscuola Valenti.</small></div></div>
     <button class="qk" data-a="quick"><span class="qk-i"><svg width="28" height="28" viewBox="0 0 24 24" fill="#12294F" aria-hidden="true"><path d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6z"/></svg></span><div><b>Quiz veloce</b><small>10 domande, parti subito. Un solo tocco.</small></div><span class="qk-g">›</span></button>
     <div class="stk"><div><b>${Math.max(streakL(m),PF&&PF.streak||0)}</b><small>🔥 giorni di fila</small></div><div><b>${pdStreak(m)}</b><small>✨ senza errori</small></div><div><b>${used()}/${DAILY}</b><small>📝 schede oggi</small></div></div>
     ${pdStreak(m)>0?`<p class="pdl">Sei a ${pdStreak(m)} ${pdStreak(m)===1?"giorno":"giorni"} di fila senza errori!</p>`:`<p class="pdl g">Chiudi una scheda da 10 domande senza errori e parte la tua serie “senza errori”.</p>`}
@@ -5831,7 +5869,7 @@ function home(){
     <div class="sec">Altro</div>
     <div class="g2" style="margin-top:8px"><button class="glass card c14" data-a="scuola"><b>${esc(SINGLE.name)}</b><small>Telefono, WhatsApp, sito</small></button>
     <button class="glass card c14" data-a="fb"><b>Il tuo parere</b><small>Idee o problemi: arrivano a me</small></button></div>
-    <button class="glass card c14" data-a="tour" style="margin-top:10px"><b>Come funziona</b><small>Il giro veloce con la mascotte: cosa puoi fare qui dentro</small></button>
+    <button class="glass card c14" data-a="tour" style="margin-top:10px"><b>Come funziona</b><small>Il giro veloce: cosa puoi fare qui dentro</small></button>
     <button class="glass card c14" data-a="pat" style="margin-top:10px"><b>🪪 La tua patente, in 3D</b><small>Mettici nome e foto e girala: vedi come starà</small></button>
     ${SPB()}
     ${DEMO?`<p class="note"><b>Versione di prova.</b> Classifica, sfide e segreteria usano ragazzi di esempio: i dati restano solo su questo telefono.</p>`:""}<p class="note">Banca dati ministeriale ${Q.v} (${Q.d.length.toLocaleString("it-IT")} domande vero/falso, fonte ${lic().src}). Potrebbe non coincidere con quella in vigore oggi: per l'esame fidati della tua autoscuola.</p>`,b=>{
@@ -6702,5 +6740,103 @@ window.sgExtra=u=>{let m=null;try{m=me()}catch(e){}return m&&canManage(m)&&u&&u.
 
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<script id="dd-icons">(function(){
+const S={
+car:'<path d="M5 17h14M6 17v2M18 17v2M4 13l2-5a2 2 0 0 1 2-1.3h8a2 2 0 0 1 2 1.3l2 5v4H4z"/><path d="M7.5 14h.01M16.5 14h.01"/>',
+star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.5 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z"/>',
+flame:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',
+tag:'<path d="M3 12V4h8l10 10-8 8z"/><path d="M7.5 8.5h.01"/>',
+school:'<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+book:'<path d="M5 4h13v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11"/>',
+doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+warn:'<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>',
+repeat:'<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/>',
+camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8M10 18h4"/>',
+hour:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+noentry:'<circle cx="12" cy="12" r="9"/><path d="M7 12h10"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+phoneoff:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2zM3 3l18 18"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+euro:'<path d="M18 6.5A7 7 0 1 0 18 17.5M4 10h9M4 14h9"/>',
+id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0M14 10h4M14 14h4"/>',
+okc:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+pin:'<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+xc:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/>',
+muted:'<path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6"/>',
+vol:'<path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12h.01"/>',
+bolt:'<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/>',
+pen:'<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+medal:'<circle cx="12" cy="15" r="5"/><path d="M8.5 10.5L6 3h4l2 4 2-4h4l-2.5 7.5"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+game:'<rect x="2" y="8" width="20" height="10" rx="5"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14h.01"/>',
+gift:'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9c-2-5-6-4-5 0M12 9c2-5 6-4 5 0"/>',
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+steth:'<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-1"/><circle cx="18" cy="13" r="2"/>'
+};
+const M={"🚗":"car","🎉":"star","✓":"check","✔":"check","🔥":"flame","🏷":"tag","🏫":"school","💬":"chat","📚":"book","📄":"doc","⚠":"warn","🔁":"repeat","📷":"camera","📸":"camera","👥":"users","🏆":"trophy","⏳":"hour","⛔":"noentry","🔎":"search","🕵":"search","📵":"phoneoff","👁":"eye","💶":"euro","🪪":"id","✅":"okc","👤":"user","📍":"pin","🗓":"cal","📅":"cal","📞":"phone","🔔":"bell","🔒":"lock","❌":"xc","📩":"mail","✉":"mail","🔇":"muted","🔊":"vol","🎯":"target","⚡":"bolt","📝":"pen","✍":"pen","🤖":"spark","✨":"spark","⚑":"flag","🏁":"flag","🏅":"medal","🧭":"compass","⭐":"star","🎮":"game","🎁":"gift","💡":"bulb","🩺":"steth"};
+const DROP={"👋":1,"🙈":1,"🚀":1,"💯":1,"😊":1,"🤝":1};
+const SQ={"🟦":"#3FB8EC","🟨":"#FFC800","🟩":"#2FB45A","🟥":"#E5484D"};
+const MED={"🥇":["1","#F5B800"],"🥈":["2","#9AA5B8"],"🥉":["3","#C27A3E"]};
+const RX=/(?:[\u{1F300}-\u{1FAFF}]|[☀-➿]|⭐|[⏩-⏿]|✓)️?/gu;
+const SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,TITLE:1,NOSCRIPT:1};
+function svg(ch){
+  const k=ch.replace(/️/g,"");
+  if(SQ[k])return '<svg class="ic ic-sq" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="'+SQ[k]+'" stroke="none"/></svg>';
+  if(MED[k])return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="'+MED[k][1]+'" stroke="none"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" stroke="none" font-family="inherit">'+MED[k][0]+'</text></svg>';
+  const n=M[k];if(!n)return null;
+  return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+S[n]+'</svg>';
+}
+function fix(t){
+  const v=t.nodeValue;if(!v||!RX.test(v)){RX.lastIndex=0;return}RX.lastIndex=0;
+  const p=t.parentNode;if(!p)return;
+  const strip=SKIP[p.nodeName]||(p.nodeType===1&&p.closest&&p.closest("svg"));
+  if(strip){t.nodeValue=v.replace(RX,m=>(M[m.replace(/️/g,"")]||SQ[m]||MED[m])?"":(m.codePointAt(0)>=0x1F300?"":m));return}
+  const fr=document.createDocumentFragment();let last=0,m;
+  while((m=RX.exec(v))){
+    if(m.index>last)fr.appendChild(document.createTextNode(v.slice(last,m.index)));
+    const h=svg(m[0]);
+    if(h){const d=document.createElement("span");d.innerHTML=h;fr.appendChild(d.firstChild)}
+    else if(!(m[0].codePointAt(0)>=0x1F300)&&!DROP[m[0]])fr.appendChild(document.createTextNode(m[0]));
+    last=m.index+m[0].length;
+  }
+  RX.lastIndex=0;
+  if(last<v.length)fr.appendChild(document.createTextNode(v.slice(last)));
+  p.replaceChild(fr,t);
+}
+function scan(root){
+  if(!root)return;
+  if(root.nodeType===3){fix(root);return}
+  if(root.nodeType!==1||SKIP[root.nodeName])return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];let n;
+  while((n=w.nextNode()))a.push(n);
+  a.forEach(fix);
+}
+let q=[],sch=0;
+function flush(){sch=0;const l=q;q=[];l.forEach(scan)}
+const mo=new MutationObserver(ms=>{
+  for(const m of ms){
+    if(m.type==="characterData")q.push(m.target);
+    else m.addedNodes.forEach(x=>q.push(x));
+  }
+  if(!sch){sch=1;(window.requestAnimationFrame||setTimeout)(flush)}
+});
+function go(){scan(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
+window.ddIcons=scan;
+})();
+</script>
 </body>
 </html>
