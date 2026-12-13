@@ -5991,23 +5991,18 @@ studentHome=function(){
     bindPosts();
     const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
     f("#hc",()=>GO("chat"));f("#hq",()=>window.dd14q());f("#hn",()=>nx&&lessonSheet(nx));
-    f("#ht1",()=>window.dd14());f("#ht2",()=>window.ddGames?window.ddGames():window.dd14g());f("#ht3",()=>stepSheet());f("#ht4",()=>window.ddBoards?window.ddBoards():GO("community"));
+    f("#ht1",()=>window.dd14());f("#ht2",()=>window.ddDrive?window.ddDrive():window.dd14g());f("#ht3",()=>stepSheet());f("#ht4",()=>window.ddBoards?window.ddBoards():GO("community"));
     f("#hall",()=>{HOLD=true;render();window.scrollTo(0,0)});
   });
   const T=(id,bg,fg,ic,t,sub)=>`<button class="glass card hmt" id="${id}"><span class="hmt-i" style="background:${bg};color:${fg}">${ic}</span><b>${t}</b><small>${sub}</small></button>`;
   const sv=(d)=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   return `<div class="bar"><div class="word">${logo(32)} DriveDar</div><h1 class="dt">Ciao ${esc(u.first)}</h1><button class="ib g" id="hc" aria-label="Chat">${IC.chat}${un?`<span class="pip" style="top:-4px;left:auto;right:-4px">${un}</span>`:""}</button></div>
-  <div class="wrap hm">
+  <div class="wrap hm hm2">
     <button class="hmq" id="hq"><span class="hmq-i"><svg width="30" height="30" viewBox="0 0 24 24" fill="#12294F" aria-hidden="true"><path d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6z"/></svg></span><div><b>Allenati ora</b><small>${st>0?`Sei a ${st} ${st===1?"giorno":"giorni"} di fila. Non fermarti!`:"10 domande, un solo tocco"}</small></div><span class="hmq-g">›</span></button>
     <div class="hmn" id="hn"><div><small>${nx?(nx.type==="teoria"?"Prossima teoria":"Prossima guida"):"Prossima guida"}</small><b>${nx?esc(rel(nx)):"Nessuna in programma"}</b></div><span>${nx?`${nx.time}–${endTime(nx)}`:""}</span></div>
-    <div class="hmg">
-      ${T("ht1","#FFC800","#12294F",sv('<path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h3"/>'),"Quiz",(()=>{try{const a=avgData(mem());return a.avg===null?"Esame, errori, media":"Media: "+nf1(a.avg)+" errori"}catch(e){return "Esame, errori, media"}})())}
-      ${T("ht2","#2F6BFF","#fff",'<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="currentColor"/></svg>',"Giochi",(()=>{try{const q=window.ddDriveStats(),x=Object.values(q.xp).reduce((a,b)=>a+b,0);return x?x+" punti nel garage":"Guida e incroci"}catch(e){return "Guida e incroci"}})())}
-      ${T("ht3","#3FB8EC","#06112A",sv('<circle cx="12" cy="12" r="8"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>'),"La mia patente",esc(STEPS[u.step]||""))}
-      ${T("ht4","#27D17A","#06231A",sv('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.6-6 6-6s6 2.5 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.3c2 .6 3.5 2.5 3.5 5.7"/>'),"Classifiche",PF&&PF.st==="ok"?"Autoscuola, Italia, sfide":"Italia e sfide 1 contro 1")}
-    </div>
+    <div class="hpl"><button class="g" id="ht2"><b>Guida a Marsala</b><small>${(()=>{try{const x=window.ddDriveStats(),t=Object.values(x.xp).reduce((a,b)=>a+b,0);return t?t+" punti. Sblocca nuove auto":"Il gioco di guida sulle strade vere"}catch(e){return "Il gioco di guida sulle strade vere"}})()}</small></button><button class="glass c" id="ht4"><b>Classifiche</b><small>${(()=>{try{const a=avgData(mem());return a.avg===null?"Scuola, Italia, sfide":"Tua media: "+nf1(a.avg)+" errori"}catch(e){return "Scuola, Italia, sfide"}})()}</small></button></div>
+    <button class="glass hpat" id="ht3"><div class="grow"><small>La mia patente</small><b>${esc(STEPS[u.step]||"")}</b></div><span style="color:#6B83A8;font-size:22px">›</span></button>
     ${ps.length?`<div class="sec">Dalla tua autoscuola</div>${ps.map(postCard).join("")}`:""}
-    <button class="hmall" id="hall">Tutte le informazioni ›</button>
   </div>`;
 };
 /* il primo disegno dell'app avviene prima di questo punto: se ha già mostrato la vecchia Home, la ridisegno */
@@ -8375,6 +8370,79 @@ if(typeof DD_GEST==="undefined"){
       <p class="nt">Se spegni una cosa, sparisce dalla Home degli allievi. I loro dati non vengono cancellati.</p></div>`;
   }
 }
+})();
+</script>
+<style id="dd-nav-css">
+.hub [data-d14="e"],.hub [data-d14="q"],.hub [data-d13="shr"]{display:none!important}
+.gmv{padding-bottom:110px}
+.gmv .gh{display:block;width:100%;text-align:left;border:0;font:inherit;cursor:pointer;border-radius:28px;padding:20px 20px 18px;margin-bottom:12px;position:relative;overflow:hidden;color:#12294F}
+.gmv .gh.y{background:linear-gradient(160deg,#FFE766,#FFC800 70%);box-shadow:0 14px 32px rgba(255,190,0,.38),inset 0 1px 0 rgba(255,255,255,.8)}
+.gmv .gh.b{background:linear-gradient(160deg,#4C86FF,#2F6BFF 70%);color:#fff;box-shadow:0 14px 32px rgba(47,107,255,.32),inset 0 1px 0 rgba(255,255,255,.4)}
+.gmv .gh b{display:block;font-size:24px;font-weight:900;letter-spacing:-.5px}
+.gmv .gh small{display:block;margin-top:4px;font-size:15px;line-height:1.35;opacity:.85;max-width:72%}
+.gmv .gh svg.bg{position:absolute;right:-6px;bottom:-6px;width:150px;height:110px;opacity:.9}
+.gmv .gh .pt{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.55);font-size:13px;font-weight:800}
+.gmv .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.gmv .gs{display:block;text-align:left;border-radius:24px;padding:16px;font:inherit;cursor:pointer;color:#12294F}
+.gmv .gs i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;margin-bottom:10px}
+.gmv .gs b{display:block;font-size:17px;font-weight:800}
+.gmv .gs small{display:block;margin-top:2px;font-size:13.5px;color:#52688C;line-height:1.3}
+.gmv .gr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:24px;padding:15px 16px;margin-bottom:12px;font:inherit;cursor:pointer;color:#12294F}
+.gmv .gr i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#27D17A;color:#06231A}
+.gmv .gr b{display:block;font-size:17px;font-weight:800}.gmv .gr small{display:block;font-size:14px;color:#52688C;margin-top:2px}
+.gmv .gr .ch{margin-left:auto;font-size:22px;color:#6B83A8}
+.hm2 .hmq{margin-bottom:12px}
+.hm2 .hpl{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin:12px 0}
+.hm2 .hpl button{display:block;text-align:left;border:0;font:inherit;cursor:pointer;border-radius:24px;padding:16px;color:#12294F;position:relative;overflow:hidden;min-height:112px}
+.hm2 .hpl b{display:block;font-size:18px;font-weight:850}.hm2 .hpl small{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;opacity:.85}
+.hm2 .hpl .g{background:linear-gradient(160deg,#FFE766,#FFC800 70%);box-shadow:0 12px 28px rgba(255,190,0,.35),inset 0 1px 0 rgba(255,255,255,.8)}
+.hm2 .hpl .c{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85)}
+.hm2 .hpat{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:20px;padding:12px 14px;margin-bottom:6px;font:inherit;cursor:pointer;color:#12294F}
+.hm2 .hpat small{display:block;font-size:12.5px;color:#52688C;font-weight:700;text-transform:uppercase;letter-spacing:.4px}.hm2 .hpat b{font-size:16px}
+</style>
+<script id="dd-nav">
+(()=>{
+if(typeof DD_GEST!=="undefined")return;
+const SVG=(d,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IGAME=SVG('<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="16" cy="11.5" r=".7"/><circle cx="18" cy="13.5" r=".7"/>');
+const cfgOf=()=>{try{return ddCfg(mySchool(me()))}catch(e){return{quiz:true,incroci:true,guida:true,compagni:true}}};
+const pts=()=>{try{const q=window.ddDriveStats();return Object.values(q.xp||{}).reduce((a,b)=>a+b,0)}catch(e){return 0}};
+const _tf=tabsFor;
+tabsFor=function(u){
+  if(!u||u.role!=="allievo")return _tf(u);
+  const un=unreadCount(u);
+  if(isGuest(u))return[["community","Giochi",IGAME],["scopri","La scuola",IC.compass],["chat","Chat",IC.chat,un],["me","Profilo",IC.user]];
+  return[["home","Home",IC.home],["community","Giochi",IGAME],["agenda","Agenda",IC.cal],["chat","Chat",IC.chat,un],["scopri","La scuola",IC.compass]];
+};
+ACT2.amici="scopri";ACT2.user="scopri";
+const _co=community;
+function gamesView(){
+  const c=cfgOf(),p=pts();
+  then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+    f("#gm1",()=>window.ddDrive&&window.ddDrive());f("#gm2",()=>window.dd14g());f("#gm3",()=>window.dd14q());f("#gm4",()=>window.dd14());f("#gm5",()=>window.ddBoards&&window.ddBoards())});
+  const road='<svg class="bg" viewBox="0 0 150 110" aria-hidden="true"><path d="M-10 100C30 60 70 95 110 45S150 10 170 0" fill="none" stroke="#12294F" stroke-opacity=".18" stroke-width="30" stroke-linecap="round"/><path d="M-10 100C30 60 70 95 110 45S150 10 170 0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round"/><rect x="82" y="40" width="26" height="14" rx="5" fill="#12294F" transform="rotate(-38 95 47)"/></svg>';
+  const cross='<svg class="bg" viewBox="0 0 150 110" aria-hidden="true"><path d="M0 55h150M75 0v110" stroke="#fff" stroke-opacity=".35" stroke-width="30"/><rect x="28" y="48" width="24" height="13" rx="5" fill="#fff"/><rect x="68" y="12" width="13" height="24" rx="5" fill="#FFC800"/></svg>';
+  return `<div class="bar"><h1 class="dt">Giochi</h1></div><div class="wrap gmv">
+    ${c.guida!==false?`<button class="gh y" id="gm1"><b>Guida a Marsala</b><small>Guida per le strade vere. Più punti fai, più auto sblocchi.</small>${p?`<span class="pt">${p} punti</span>`:""}${road}</button>`:""}
+    ${c.incroci!==false?`<button class="gh b" id="gm2"><b>Incroci</b><small>Chi passa per primo? Tocca le auto nell'ordine giusto.</small>${cross}</button>`:""}
+    ${c.quiz!==false?`<div class="g2"><button class="glass gs" id="gm3"><i style="background:#FFC800">${SVG('<path d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6z"/>')}</i><b>Allenati ora</b><small>10 domande, un solo tocco</small></button>
+      <button class="glass gs" id="gm4"><i style="background:#3FB8EC">${SVG('<path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h3"/>')}</i><b>Quiz patente</b><small>Esame, argomenti, errori</small></button></div>`:""}
+    ${c.compagni!==false?`<button class="glass gr" id="gm5"><i>${SVG('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/>')}</i><div><b>Classifiche e sfide</b><small>La tua scuola, tutta Italia, 1 contro 1</small></div><span class="ch">›</span></button>`:""}
+  </div>`;
+}
+community=function(){const u=me();return u&&u.role==="allievo"?gamesView():_co()};
+/* La scuola: tolgo i doppioni dei quiz, aggiungo Amici */
+const _sv=scopriView;
+scopriView=function(){
+  let h=_sv();const u=me();if(!u||u.role!=="allievo")return h;
+  h=h.replace(/<button[^>]*data-d1[34][^>]*>[\s\S]*?<\/button>/g,"");
+  if(!isGuest(u)&&db.app&&db.app.feat&&db.app.feat.friends!==false){
+    const n=db.friends.filter(x=>x.b===u.id&&x.status==="pending").length;
+    h=h.replace(/(<div class="sec">Cosa facciamo<\/div>)/,`<button class="glass card hubask" id="nvf"><span class="hubic" style="background:#27D17A;color:#06231A">${IC.users}</span><div class="grow" style="text-align:left"><b>Amici${n?` · ${n} ${n===1?"richiesta":"richieste"}`:""}</b><div class="note">Compagni di corso, richieste e messaggi</div></div>${IC.right}</button>$1`);
+    then(()=>{const e=$("#nvf");if(e)e.onclick=()=>go("amici")});
+  }
+  return h;
+};
 })();
 </script>
 <style id="dd-glass">/* ===== LIQUID GLASS · un solo tema: giallo → azzurro, vetro ===== */
