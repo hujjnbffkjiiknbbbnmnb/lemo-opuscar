@@ -8341,6 +8341,66 @@ scopriView=function(){
 };
 })();
 </script>
+<style id="dd-push-css">
+#dd-pb{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px 16px;border-radius:22px;background:linear-gradient(160deg,#FFE766,#FFC800 75%);color:#12294F;box-shadow:0 10px 26px rgba(255,190,0,.32),inset 0 1px 0 rgba(255,255,255,.8)}
+#dd-pb svg{flex:none;width:26px;height:26px}
+#dd-pb .t{flex:1;min-width:0}#dd-pb b{display:block;font-size:16px;font-weight:850}#dd-pb small{display:block;font-size:13.5px;line-height:1.3;margin-top:2px}
+#dd-pb button{flex:none;border:0;border-radius:14px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;background:#12294F;color:#fff}
+#dd-pb button.l{background:transparent;color:#12294F;padding:10px 6px;font-weight:700;text-decoration:underline}
+</style>
+<script id="dd-push">
+(()=>{
+const KEY="BBzHg84OPMI_T1bAPZlCR8r3Xg24IQw_UJz19oK6PI8GczGbqrDP2aoRMg-R4Ak1MJOS5M9GEqUZd45qhyD78ss";
+const GEST=typeof DD_GEST!=="undefined";
+const b64=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");const r=atob(s+"=".repeat((4-s.length%4)%4));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const ok=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const standalone=()=>navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let done=false,busy=false;
+async function sync(ask){
+  try{
+    if(!ok()||typeof SB==="undefined"||!SB||!(SBX&&SBX.user))return false;
+    if(Notification.permission==="default"&&ask){const p=await Notification.requestPermission();if(p!=="granted")return false}
+    if(Notification.permission!=="granted")return false;
+    const reg=await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(KEY)});
+    const j=sub.toJSON();
+    const {error}=await SB.rpc("dd_wp_save",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_app:GEST?"gestione":"allievo"});
+    if(!error){done=true;LS("dd_push_ok","1")}
+    return !error;
+  }catch(e){return false}
+}
+window.ddPushEnable=()=>sync(true);
+const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+function banner(){
+  try{
+    if(document.getElementById("dd-pb"))return;
+    if(typeof SBX==="undefined"||!SBX.user)return;
+    const w=document.querySelector("#app .wrap");if(!w)return;
+    const u=me();if(!u)return;
+    if(!GEST&&V.tab!=="home")return;
+    if(GEST&&V.tab!=="home")return;
+    if(ok()&&Notification.permission==="granted"){if(!done&&!busy){busy=true;sync(false).then(()=>{busy=false})}return}
+    if(ok()&&Notification.permission==="denied")return;
+    const dis=+LS("dd_push_no")||0;if(Date.now()-dis<3*864e5)return;
+    const need=ios&&!standalone();
+    const el=document.createElement("div");el.id="dd-pb";
+    el.innerHTML=BELL+`<div class="t"><b>Attiva le notifiche</b><small>${need?"Su iPhone: tocca Condividi e poi “Aggiungi a Home”, poi riapri l'app da lì.":GEST?"Ti avvisiamo di nuovi messaggi e richieste degli allievi.":"Ti avvisiamo delle guide, dei messaggi e delle novità della scuola."}</small></div>${need||!ok()?"":`<button id="dd-pby">Attiva</button>`}<button class="l" id="dd-pbn">Dopo</button>`;
+    w.insertBefore(el,w.firstChild);
+    const y=el.querySelector("#dd-pby");if(y)y.onclick=async()=>{const r=await sync(true);el.remove();if(typeof toast==="function")toast(r?"Notifiche attive":"Non sono riuscito ad attivarle")};
+    el.querySelector("#dd-pbn").onclick=()=>{LS("dd_push_no",String(Date.now()));el.remove()};
+  }catch(e){}
+}
+const _r=render;render=function(){const x=_r.apply(this,arguments);setTimeout(banner,60);return x};
+/* aprire la schermata giusta quando si tocca una notifica */
+let go1=false;
+setTimeout(function chk(){try{if(go1)return;const m=/[?&]go=(\w+)/.exec(location.search);if(!m){go1=true;return}
+  if(typeof SBX!=="undefined"&&SBX.user&&me()){go1=true;let t=m[1];if(GEST&&t==="agenda")t="home";history.replaceState(null,"",location.pathname);go(t);return}}catch(e){}
+  setTimeout(chk,700)},1500);
+})();
+</script>
 <style id="dd-glass">/* ===== LIQUID GLASS · un solo tema: giallo → azzurro, vetro ===== */
 html{color-scheme:light;background:#DDEFFB}
 html body,html[data-theme] body{background:transparent!important;color:#12294F}
