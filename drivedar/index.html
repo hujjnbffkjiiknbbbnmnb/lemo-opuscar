@@ -1447,11 +1447,11 @@ function studentHome(){
   const unpaid=db.lessons.filter(l=>l.student===u.id&&l.type==="guida"&&owed(l)).length;
   const ps=schoolPosts(s.id);const un=unreadCount(u);
   then(()=>{bindPosts();
-    $("#st").onclick=()=>stepSheet();
+    const st0=$("#st");if(st0)st0.onclick=()=>stepSheet();
     const nl=$("#nl");if(nl)nl.onclick=()=>lessonSheet(nx);
-    $("#hc").onclick=()=>go("chat");
+    const hc=$("#hc");if(hc)hc.onclick=()=>go("chat");
   });
-  return `<div class="bar"><div class="word">${logo(32)} DriveDar</div><h1 class="dt">Ciao ${esc(u.first)}</h1><button class="ib g" id="hc" aria-label="Chat">${IC.chat}${un?`<span class="pip" style="top:-4px;left:auto;right:-4px">${un}</span>`:""}</button></div>
+  return `<div class="bar"><div class="word">${logo(32)} DriveDar</div><h1 class="dt">Ciao ${esc(u.first)}</h1></div>
   <div class="wrap">
     ${storiesRow(s)}
     ${nx?`<div class="next" id="nl" style="cursor:pointer">${lane}
@@ -4141,9 +4141,9 @@ function welcomeView(){
       <div class="vw-bot">${kn.length?`<div class="vw-kn"><button data-k="${esc(kn[0].k)}">Continua come <b>${esc(kn[0].n)}</b></button></div>`:""}<button class="vw-b y" id="log">Accedi</button><button class="vw-b g" id="reg">Crea un account</button><div class="vw-f">${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div></div></div>`;
   }else{
     const k0=kn.length?kn[0]:null;
-    $("#app").innerHTML=`<div class="vy vz vq">${WROAD}<div class="vq-top"><div class="vq-sc"><img src="valenti.png" alt="" width="30" height="30"><span>${esc(SINGLE.name)}</span></div>${stemma(true)}<h1>La tua patente,<br><em>un passo alla volta</em></h1><p>Quiz per l'esame, guide e messaggi con la scuola. Tutto in un'app.</p></div>
-      <div class="vq-bot">${k0?`<button class="vq-b y" data-k="${esc(k0.k)}">Continua come ${esc(k0.n)}</button><button class="vq-b o" id="qk">Prova un quiz</button>`:`<button class="vq-b y" id="reg">Sono un allievo della scuola</button><small class="vq-sm">Guide, chat, promemoria e classifica dell'autoscuola</small><button class="vq-b o" id="qk">Voglio solo allenarmi</button><small class="vq-sm">Quiz e giochi gratis, classifica di tutta Italia</small>`}
-      <div class="vq-lk">${k0?`<button id="log">Accedi con un altro account</button><button id="reg">Crea il tuo account</button>`:`<button id="log">Ho già un account</button>`}<button id="look">Guarda l'autoscuola</button></div></div></div>`;
+    $("#app").innerHTML=`<div class="vy vz vq">${WROAD}<div class="vq-top">${stemma(true)}<h1>La tua patente,<br><em>un passo alla volta</em></h1><p>Quiz per l'esame, guide e messaggi con la scuola. Tutto in un'app.</p></div>
+      <div class="vq-bot">${k0?`<button class="vq-b y" data-k="${esc(k0.k)}">Continua come ${esc(k0.n)}</button>`:`<button class="vq-b y" id="reg">Sono un allievo della scuola</button><small class="vq-sm">Guide, chat, promemoria e classifica dell'autoscuola</small><button class="vq-b o" id="qk">Voglio solo allenarmi</button><small class="vq-sm">Quiz e giochi gratis, classifica di tutta Italia</small>`}
+      <div class="vq-lk">${k0?`<button id="log">Usa un altro account</button><button id="reg" style="display:none"></button>`:`<button id="log">Ho già un account</button>`}</div></div></div>`;
   }
   $("#reg").onclick=()=>{R={step:"role"};authView()};$("#log").onclick=()=>{R={step:"login"};authView()};
   const lk=$("#look");if(lk)lk.onclick=()=>{R={step:"lobby"};authView()};
@@ -5431,7 +5431,7 @@ const ADVK=()=>(typeof NS!=="undefined"?NS:"dd_")+"advoice";
 const advOn=()=>{try{return localStorage.getItem(ADVK())!=="0"}catch(e){return true}};
 function advSay(t){
   if(!TTS||!advOn())return;
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";const vs=speechSynthesis.getVoices().filter(x=>/^it/i.test(x.lang));const v=vs.find(x=>/luca|cosimo|diego|giorgio|male|uomo/i.test(x.name))||vs[0];if(v)u.voice=v;u.rate=.93;u.pitch=.85;speechSynthesis.speak(u)}catch(e){}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";const vs=speechSynthesis.getVoices().filter(x=>/^it/i.test(x.lang));const v=vs.find(x=>/alice|federica|elsa|paola|isabella|bianca|carla|emma|female|donna/i.test(x.name))||vs.find(x=>/google/i.test(x.name))||vs[0];if(v)u.voice=v;u.rate=.86;u.pitch=1.12;u.volume=.9;speechSynthesis.speak(u)}catch(e){}
 }
 const SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
 const CHK=y=>`<svg width="17" height="17" viewBox="0 0 24 24" aria-label="${y?"Allievo dell'autoscuola":"Altra scuola o non iscritto"}" style="flex:none"><circle cx="12" cy="12" r="11" fill="${y?"#FFC800":"#9AA1AD"}"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="${y?"#12294F":"#fff"}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -5727,7 +5727,7 @@ function adBreak(fn){
 }
     else phStart(b,2800);
     ADLOCK=true;const ox=ov&&ov.querySelector(".tp .x");if(ox)ox.style.display="none";
-    const VT="Casa vacanze Le Stanze di Eolo, a cinquecento metri dal mare, a Marsala. Cinque stanze, aria condizionata e parcheggio privato incluso. Prenotazioni aperte, soggiorni da marzo.";
+    const VT="Le Stanze di Eolo... la tua casa vacanze a Marsala, a cinquecento metri dal mare. Cinque stanze accoglienti, aria condizionata e parcheggio privato. Ti aspettiamo da marzo.";
     const vb=b.querySelector("#vsn");
     const vl=()=>{if(vb){const on=advOn();vb.setAttribute("aria-pressed",on);vb.innerHTML=(on?SPK:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>')+' '+(on?"Voce accesa · tocca per spegnere":"Voce spenta · tocca per accenderla")}};
     vl();if(vb)vb.onclick=()=>{const on=!advOn();try{localStorage.setItem(ADVK(),on?"1":"0")}catch(e){}vl();if(on)advSay(VT);else hush()};
@@ -5894,11 +5894,9 @@ studentHome=function(){
   const sv=(d)=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   return `<div class="bar"><div class="word">${logo(32)} DriveDar</div><h1 class="dt">Ciao ${esc(u.first)}</h1><button class="ib g" id="hc" aria-label="Chat">${IC.chat}${un?`<span class="pip" style="top:-4px;left:auto;right:-4px">${un}</span>`:""}</button></div>
   <div class="wrap hm hm2">
-    <button class="hmq" id="hq"><span class="hmq-i"><svg width="30" height="30" viewBox="0 0 24 24" fill="#12294F" aria-hidden="true"><path d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6z"/></svg></span><div><b>Allenati ora</b><small>${st>0?`Sei a ${st} ${st===1?"giorno":"giorni"} di fila. Non fermarti!`:"10 domande, un solo tocco"}</small></div><span class="hmq-g">›</span></button>
     <div class="hmn" id="hn"><div><small>${nx?(nx.type==="teoria"?"Prossima teoria":"Prossima guida"):"Prossima guida"}</small><b>${nx?esc(rel(nx)):"Nessuna in programma"}</b></div><span>${nx?`${nx.time}–${endTime(nx)}`:""}</span></div>
-    <div class="hpl"><button class="g" id="ht2"><b>Guida a Marsala</b><small>${(()=>{try{const x=window.ddDriveStats(),t=Object.values(x.xp).reduce((a,b)=>a+b,0);return t?t+" punti. Sblocca nuove auto":"Il gioco di guida sulle strade vere"}catch(e){return "Il gioco di guida sulle strade vere"}})()}</small></button><button class="glass c" id="ht4"><b>Classifiche</b><small>${(()=>{try{const a=avgData(mem());return a.avg===null?"Scuola, Italia, sfide":"Tua media: "+nf1(a.avg)+" errori"}catch(e){return "Scuola, Italia, sfide"}})()}</small></button></div>
-    <button class="glass hpat" id="ht3"><div class="grow"><small>A che punto sei con la patente</small><b>${esc(STEPS[u.step]||"")}</b></div><span style="color:#6B83A8;font-size:22px">›</span></button>
-    ${ps.length?`<div class="sec">Dalla tua autoscuola</div>${ps.map(postCard).join("")}`:""}
+    <button class="hmq" id="hq"><span class="hmq-i"><svg width="30" height="30" viewBox="0 0 24 24" fill="#12294F" aria-hidden="true"><path d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6z"/></svg></span><div><b>Allenati ora</b><small>${st>0?`Sei a ${st} ${st===1?"giorno":"giorni"} di fila. Non fermarti!`:"10 domande, un solo tocco"}</small></div><span class="hmq-g">›</span></button>
+        ${ps.length?`<div class="sec">Dalla tua autoscuola</div>${ps.map(postCard).join("")}`:""}
   </div>`;
 };
 /* il primo disegno dell'app avviene prima di questo punto: se ha già mostrato la vecchia Home, la ridisegno */
@@ -8350,6 +8348,7 @@ if(typeof DD_GEST==="undefined"){
 .gmv .gr i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#27D17A;color:#06231A}
 .gmv .gr b{display:block;font-size:17px;font-weight:800}.gmv .gr small{display:block;font-size:14px;color:#52688C;margin-top:2px}
 .gmv .gr .ch{margin-left:auto;font-size:22px;color:#6B83A8}
+.hm2 .hmn{padding:18px 18px;border-radius:24px;margin-bottom:12px}.hm2 .hmn b{font-size:21px}.hm2 .hmn small{font-size:13px;text-transform:uppercase;letter-spacing:.4px}
 .hm2 .hmq{margin-bottom:12px}
 .hm2 .hpl{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin:12px 0}
 .hm2 .hpl button{display:block;text-align:left;border:0;font:inherit;cursor:pointer;border-radius:24px;padding:16px;color:#12294F;position:relative;overflow:hidden;min-height:112px}
@@ -8435,7 +8434,7 @@ scopriView=function(){
 };
 })();
 </script>
-<script id="dd-ver">window.DD_VER="13 dicembre · 17:30";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="13 dicembre · 18:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-glass">/* ===== LIQUID GLASS · un solo tema: giallo → azzurro, vetro ===== */
 html{color-scheme:light;background:#DDEFFB}
 html body,html[data-theme] body{background:transparent!important;color:#12294F}
