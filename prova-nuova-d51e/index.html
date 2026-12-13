@@ -7392,6 +7392,78 @@ setTimeout(()=>{try{if(typeof me==="function"&&me()&&!document.querySelector("#d
 })();
 </script>
 
+<style id="dd-cfg-css">
+html[data-nq] #ht1,html[data-nq] #hq{display:none!important}
+html[data-ni] #ht2,html[data-ni] [data-a="inc"]{display:none!important}
+html[data-nc] #ht4{display:none!important}
+.alt h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 4px 2px}
+.alt .sub{margin:0 4px 14px;color:#41587F;font-size:15px}
+.alt .it{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border-radius:22px;font:inherit;color:#12294F;cursor:pointer}
+.alt .it .ic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(180deg,#FFE766,#FFC800);color:#12294F}
+.alt .it .ic svg{width:24px;height:24px}
+.alt .it b{display:block;font-size:17px;font-weight:800}
+.alt .it small{display:block;margin-top:2px;font-size:14px;line-height:1.3;color:#52688C}
+.alt .it .ch{margin-left:auto;color:#6B83A8;font-size:22px}
+.alt .bk{display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.6);border-radius:99px;padding:9px 14px;font:inherit;font-weight:800;color:#12294F;margin:2px 0 10px;cursor:pointer}
+.alt .tg{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:10px;border-radius:22px}
+.alt .tg .grow{flex:1}
+.alt .tg b{display:block;font-size:17px;font-weight:800}
+.alt .tg small{display:block;margin-top:2px;font-size:14px;color:#52688C;line-height:1.3}
+.alt .tg .sw{flex:none}
+.alt .nt{margin:4px 6px 14px;font-size:14px;color:#41587F;line-height:1.4}
+</style>
+<script id="dd-cfg">
+(()=>{
+const CFGD={quiz:true,incroci:true,compagni:true};
+window.ddCfg=s=>Object.assign({},CFGD,(s&&s.cfg)||{});
+const setAttrs=()=>{try{const u=me();const s=u&&mySchool(u);const c=ddCfg(s);const h=document.documentElement;
+  h.toggleAttribute("data-nq",u&&u.role==="allievo"&&!c.quiz);h.toggleAttribute("data-ni",u&&u.role==="allievo"&&!c.incroci);h.toggleAttribute("data-nc",u&&u.role==="allievo"&&!c.compagni)}catch(e){}};
+const _r=render;render=function(){setAttrs();return _r.apply(this,arguments)};
+const _tf=tabsFor;
+if(typeof DD_GEST==="undefined"){
+  tabsFor=function(u){let t=_tf(u);try{if(u&&u.role==="allievo"){const s=mySchool(u);if(s&&!ddCfg(s).compagni)t=t.filter(x=>x[0]!=="community"&&x[0]!=="amici")}}catch(e){}return t};
+}else{
+  const SVG=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I={more:SVG('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),
+    cfg:SVG('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
+    user:SVG('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>')};
+  tabsFor=function(u){
+    const t=_tf(u);if(!isStaff(u)||isGuest(u))return t;
+    const g=k=>t.find(x=>x[0]===k);
+    return [g("home"),g("people"),["feed","Annunci",IC.board],g("chat"),["scopri","Altro",I.more]].filter(Boolean);
+  };
+  ACT2.community=ACT2.ai=ACT2.school="scopri";
+  const _sv=scopriView;
+  scopriView=function(){
+    const u=me();if(!u||!isStaff(u)||isGuest(u))return _sv();
+    const s=mySchool(u),mg=canManage(u);
+    if(V.sub==="imp"&&mg&&s)return impView(s);
+    const it=(id,ic,t,sub)=>`<button class="glass it" id="${id}"><span class="ic">${ic}</span><div><b>${t}</b><small>${sub}</small></div><span class="ch">›</span></button>`;
+    then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+      f("#a1",()=>go("community"));f("#a2",()=>go("ai"));f("#a3",()=>go("school"));f("#a4",()=>go({tab:"scopri",sub:"imp"}));f("#a5",()=>go("me"));f("#a6",()=>{if(confirm("Vuoi uscire?"))logout()})});
+    return `<div class="bar"><h1 class="dt">Altro</h1></div><div class="wrap alt">
+      <p class="sub">Tutto il resto, in un posto solo.</p>
+      ${it("a1",IC.euro,"Conti","Quanto devono pagare gli allievi e cosa hanno già pagato")}
+      ${it("a2",SV('<path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9z"/>'),"Assistente","Ti aiuta a scrivere messaggi e a organizzare il lavoro")}
+      ${it("a3",IC.school,"La mia autoscuola","Nome, logo, descrizione e orari che vedono gli allievi")}
+      ${mg?it("a4",I.cfg,"Impostazioni dell'app","Scegli cosa vedono gli allievi nella loro app"):""}
+      ${it("a5",I.user,"Il mio profilo","I tuoi dati e le notifiche")}
+      ${it("a6",SV('<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>'),"Esci","Esci da questo account")}
+    </div>`;
+  };
+  function impView(s){
+    const c=ddCfg(s);
+    const L=[["quiz","Quiz patente","Quiz, simulazioni d'esame e i propri errori"],["incroci","Gioco degli incroci","Il gioco per imparare le precedenze"],["compagni","Compagni e classifica","La classifica dei ragazzi e le sfide tra amici"]];
+    then(()=>{$("#bk").onclick=()=>go("scopri");
+      $$("[data-cf]").forEach(b=>b.onclick=()=>{s.cfg=Object.assign({},ddCfg(s),{[b.dataset.cf]:!ddCfg(s)[b.dataset.cf]});save();go({tab:"scopri",sub:"imp"});toast("Fatto: gli allievi lo vedranno nella loro app")})});
+    return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Impostazioni dell'app</h2>
+      <p class="sub">Qui scegli cosa vedono gli allievi di ${esc(s.name)} nella loro app. Puoi cambiare idea quando vuoi.</p>
+      ${L.map(([k,t,d])=>`<div class="glass tg"><div class="grow"><b>${t}</b><small>${d}</small></div><button class="sw ${c[k]?"on":""}" data-cf="${k}" aria-label="${t}"></button></div>`).join("")}
+      <p class="nt">Se spegni una cosa, sparisce dalla Home degli allievi. I loro dati non vengono cancellati.</p></div>`;
+  }
+}
+})();
+</script>
 <style id="dd-glass">
 /* ===== LIQUID GLASS · un solo tema: giallo → azzurro, vetro ===== */
 html{color-scheme:light;background:#DDEFFB}
