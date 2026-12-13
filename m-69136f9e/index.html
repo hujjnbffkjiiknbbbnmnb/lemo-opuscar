@@ -2629,7 +2629,7 @@ const T0=Date.now();
 
 /* ---------- tema chiaro / scuro / automatico ---------- */
 const TM_KEY="dd_theme",mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
-function themePref(){try{return localStorage.getItem(TM_KEY)||"light"}catch(e){return "light"}}
+function themePref(){return "light"}
 function applyTheme(){const p=themePref();const d=p==="dark"||(p==="auto"&&mq&&mq.matches);document.documentElement.dataset.theme=d?"dark":"light";const m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?"#0F1114":"#FFD60A"}
 try{mq&&mq.addEventListener("change",()=>{applyTheme()})}catch(e){}
 applyTheme();
@@ -2863,7 +2863,7 @@ const _pv4=profileView;
 profileView=function(){
   const u=me();let h=_pv4();
   const tp=themePref();
-  const look=`<div class="sec">Aspetto</div><div class="glass card"><div class="themepick">${[["light","Chiaro",["#F3F1EA","#FFD60A"]],["dark","Scuro",["#0F1114","#2E333B"]],["auto","Automatico",["#F3F1EA","#0F1114"]]].map(([k,t,c])=>`<button class="${tp===k?"on":""}" data-tm="${k}"><span class="sw2"><i style="background:${c[0]}"></i><i style="background:${c[1]}"></i></span>${t}</button>`).join("")}</div><div class="note" style="margin-top:8px">Automatico segue il tema del telefono o del computer.</div></div>`;
+  const look="";
   const inst=INST==="available"?`<div class="installcard">${logo(52)}<div class="grow"><b>DriveDar sul computer</b><span>Installala come app, con la sua icona e le notifiche.</span></div><button class="btn y sm" id="inst">Installa</button></div>`:"";
   const dn=DESK&&DESK.notification?`<button class="btn g full" id="dnt" style="margin-top:10px">${IC.bell} Attiva le notifiche del computer</button>`:"";
   h=h.replace('<div class="sec">Notifiche</div>',inst+look+'<div class="sec">Notifiche</div>');
@@ -6819,6 +6819,37 @@ setTimeout(()=>{try{if(typeof me==="function"&&me()&&!document.querySelector("#d
 })();
 </script>
 
+<style id="dd-glass">
+/* ===== LIQUID GLASS · un solo tema: giallo → azzurro, vetro ===== */
+html{color-scheme:light;background:#DDEFFB}
+html body,html[data-theme] body{background:transparent!important;color:#12294F}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(70% 38% at 8% 2%,#FFE35A 0%,rgba(255,227,90,0) 70%),radial-gradient(60% 34% at 100% 28%,rgba(88,170,240,.55) 0%,rgba(88,170,240,0) 72%),radial-gradient(70% 40% at 0% 78%,rgba(255,214,10,.30) 0%,rgba(255,214,10,0) 70%),linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%)}
+body::after{content:"";position:fixed;right:-90px;top:26%;width:240px;height:240px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),rgba(255,255,255,.08) 60%,rgba(120,190,245,.25) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.glass,.card,.li,.stk,.tile,.tiles>*,.rows>*,.pcd,.ann-card{background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.72);box-shadow:0 8px 28px rgba(40,90,150,.12),inset 0 1px 0 rgba(255,255,255,.95)}
+html h1,html h2,html h3,html .t{color:#12294F}
+/* barra in basso: pillola di vetro */
+nav.tabs{background:rgba(236,246,255,.5)!important;border:1px solid rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(26px) saturate(220%)!important;backdrop-filter:blur(26px) saturate(220%)!important;box-shadow:0 14px 36px rgba(30,70,130,.22),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.4)!important}
+nav.tabs button{color:#4D6285!important}
+nav.tabs button.on{color:#12294F!important;background:linear-gradient(180deg,rgba(255,236,120,.85),rgba(255,214,10,.55))!important;box-shadow:0 4px 14px rgba(255,190,0,.35),inset 0 1px 0 rgba(255,255,255,.85)!important}
+nav.tabs button.on svg{color:#9A6B00!important}
+/* quiz a tutto schermo */
+div#d14{background:transparent!important;color:#12294F}
+div#d14::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 38% at 8% 2%,#FFE35A 0%,rgba(255,227,90,0) 70%),radial-gradient(60% 34% at 100% 28%,rgba(88,170,240,.55) 0%,rgba(88,170,240,0) 72%),linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%)}
+div#d14 .glass,div#d14 .c14,div#d14 .tiles>*,div#d14 .rows>*,div#d14 .stk2>*{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);color:#12294F}
+/* schermata iniziale */
+.vy.vz.vq,.vy.vz{background:transparent!important;color:#12294F}
+.vq h1{color:#12294F}.vq h1 em{color:#E5A800}
+.vq p{color:#41587F}
+.vq-sc{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.85);color:#12294F;box-shadow:0 6px 20px rgba(40,90,150,.12)}
+.vq .stm,.vq .stm-new{box-shadow:0 18px 40px rgba(40,90,150,.28),0 0 0 1px rgba(255,255,255,.7)}
+.vq-b.o{background:rgba(255,255,255,.55);color:#12294F;border-color:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 8px 24px rgba(40,90,150,.14)}
+.vq-b.y{background:linear-gradient(180deg,#FFE04D,#FFC800);color:#12294F;box-shadow:0 10px 26px rgba(255,190,0,.4),inset 0 1px 0 rgba(255,255,255,.7)}
+.vq-lk button{color:#1F4FA8}
+.vq .vw-road{display:none}
+#splash.vsplash{background:radial-gradient(70% 38% at 8% 2%,#FFE35A 0%,rgba(255,227,90,0) 70%),linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 20%,#E4F3FC 60%,#BFE2F8 100%);color:#12294F}
+#splash.vsplash *{color:#12294F}
+</style>
 <script id="dd-icons">(function(){
 const S={
 car:'<path d="M5 17h14M6 17v2M18 17v2M4 13l2-5a2 2 0 0 1 2-1.3h8a2 2 0 0 1 2 1.3l2 5v4H4z"/><path d="M7.5 14h.01M16.5 14h.01"/>',
