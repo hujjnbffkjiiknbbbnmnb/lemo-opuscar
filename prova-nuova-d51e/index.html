@@ -946,6 +946,7 @@ svg.ic{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;flex
 #d14 .card.big small,#d14 .card small{color:#41587F!important}
 #d14 .c14 .bar,#d14 .glass .bar{display:block!important;height:8px!important;min-height:0!important;padding:0!important;border-radius:99px;background:rgba(18,41,79,.12)!important;overflow:hidden;margin:10px 0 6px;position:static!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#d14 .c14 .bar i,#d14 .glass .bar i{display:block;height:100%;background:linear-gradient(90deg,#FFC800,#3FB8EC);border-radius:99px}
 .ddplay{display:block;width:100%;font-size:20px!important;font-weight:900!important;padding:18px!important;border-radius:20px!important;background:linear-gradient(180deg,#FFE04D,#FFC800)!important;color:#12294F!important;box-shadow:0 12px 28px rgba(255,190,0,.42),inset 0 1px 0 rgba(255,255,255,.8)!important;margin:0 0 12px!important;border:0!important}
+.adch{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}.adch span{font-size:12.5px;font-weight:800;color:#12294F;background:rgba(255,200,0,.35);padding:4px 10px;border-radius:99px}#d14 .bt.adv{font-size:13.5px!important;padding:9px!important;min-height:0!important;background:transparent!important;box-shadow:none!important;border:0!important;color:#41587F!important}
 .adbar{height:8px;border-radius:99px;background:rgba(18,41,79,.12);overflow:hidden;margin:20px 0 12px}.adbar i{display:block;height:100%;background:linear-gradient(90deg,#FFC800,#3FB8EC);border-radius:99px;transition:width 1s linear}
 .vq-sm{display:block;text-align:center;color:#41587F;font-size:14px;font-weight:600;margin:-6px 0 4px;line-height:1.3}
 .vq-lk{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;margin-top:2px}
@@ -5823,10 +5824,10 @@ function adBreak(fn){
   a.n++;
   if(!SPON_ON()||a.n<3||a.c>=3||Date.now()-(a.t||0)<8*60e3){memW(m);return fn()}
   a.n=0;a.t=Date.now();a.c++;a.k=(a.k||0)+1;const VIDEO=false;memW(m);adLog("break");
-  let s=15;
-  open("Sponsor",`<div class="pst">${VIDEO?`<div class="vd"><span class="tag">Sponsor principale</span><video id="vv" src="${BASE}eolo-spot.mp4" poster="${BASE}eolo-spot.jpg" muted playsinline autoplay preload="auto"></video></div><div class="bd"><h2>${SPON.name}</h2><div class="fl">Prenotazioni aperte · soggiorni da marzo</div></div>`:`${HERO()}<div class="bd"><h2>${SPON.name}</h2><div class="fl" id="fl">${FEAT[0][1]}</div></div>`}</div>
+  let s=8;
+  open("Sponsor",`<div class="pst">${VIDEO?`<div class="vd"><span class="tag">Sponsor principale</span><video id="vv" src="${BASE}eolo-spot.mp4" poster="${BASE}eolo-spot.jpg" muted playsinline autoplay preload="auto"></video></div><div class="bd"><h2>${SPON.name}</h2><div class="fl">Prenotazioni aperte · soggiorni da marzo</div></div>`:`${HERO()}<div class="bd"><h2>${SPON.name}</h2><div class="adch"><span>Marsala</span><span>500 m dal mare</span><span>5 stanze</span></div><div class="fl" id="fl">${FEAT[0][1]}</div></div>`}</div>
     <div class="adbar"><i id="ab" style="width:0"></i></div>
-    ${TTS?`<button class="bt g" id="vsn" aria-pressed="${advOn()}"></button>`:""}<button class="bt g" id="mo">Scopri di più</button><button class="bt" id="cn" disabled>Continua tra 15 s</button><button class="bt g" id="sk" style="display:none">Salta</button>
+    <button class="bt" id="mo">Scopri di più</button><button class="bt g" id="cn" disabled>Continua tra 8 s</button>${TTS?`<button class="bt g adv" id="vsn" aria-pressed="${advOn()}"></button>`:""}<button class="bt g" id="sk" style="display:none">Salta</button>
     <p class="note" style="text-align:center">Pubblicità. Succede ogni tanto, non a ogni scheda.</p>`,b=>{
     clearInterval(adT);const vv=b.querySelector("#vv");
     if(vv){const p=vv.play();if(p&&p.catch)p.catch(()=>{});
@@ -5845,9 +5846,9 @@ function adBreak(fn){
     b.querySelector("#sk").onclick=()=>go_("skip");
     adT=setInterval(()=>{
       const cn=document.getElementById("cn");if(!cn){clearInterval(adT);adT=0;return}
-      s--;const bar=document.getElementById("ab");if(bar)bar.style.width=((15-s)/15*100)+"%";const fl=document.getElementById("fl");if(fl)fl.textContent=FEAT[Math.min(FEAT.length-1,Math.floor((15-s)/(15/FEAT.length)))][1];
+      s--;const bar=document.getElementById("ab");if(bar)bar.style.width=((8-s)/8*100)+"%";const fl=document.getElementById("fl");if(fl)fl.textContent=FEAT[Math.min(FEAT.length-1,Math.floor((8-s)/(8/FEAT.length)))][1];
       if(s<=0){cn.disabled=false;cn.textContent="Continua";clearInterval(adT);adT=0;const sk=document.getElementById("sk");if(sk)sk.style.display="none"}
-      else{cn.textContent="Continua tra "+s+" s";if(s<=9){const sk=document.getElementById("sk");if(sk)sk.style.display="block"}}
+      else{cn.textContent="Continua tra "+s+" s";if(s<0){const sk=document.getElementById("sk");if(sk)sk.style.display="block"}}
     },1000);
   });
 }
@@ -7606,6 +7607,8 @@ if(typeof DD_GEST==="undefined"){
 </script>
 <style id="dd-nav-css">
 .hub [data-d14="e"],.hub [data-d14="q"],.hub [data-d13="shr"]{display:none!important}
+#app .why{display:none!important}
+#app .bar #hc{display:none!important}
 .gmv{padding-bottom:110px}
 .gmv .gh{display:block;width:100%;text-align:left;border:0;font:inherit;cursor:pointer;border-radius:28px;padding:20px 20px 18px;margin-bottom:12px;position:relative;overflow:hidden;color:#12294F}
 .gmv .gh.y{background:linear-gradient(160deg,#FFE766,#FFC800 70%);box-shadow:0 14px 32px rgba(255,190,0,.38),inset 0 1px 0 rgba(255,255,255,.8)}
@@ -7669,6 +7672,9 @@ function gamesView(){
   </div>`;
 }
 community=function(){return gamesView()};
+/* Profilo: niente voci da social */
+{const _r2=render;render=function(){const x=_r2.apply(this,arguments);try{if(V.tab==="me")document.querySelectorAll("#app .li").forEach(e=>{if(/^Come funziona il feed/.test(e.textContent.trim()))e.remove()})}catch(e){}return x}}
+
 /* Amici: invito con un link, funziona anche con chi non è della tua scuola */
 const invUrl=u=>location.origin+location.pathname+"?amico="+encodeURIComponent(u.id);
 const _fv=friendsView;
@@ -7712,7 +7718,7 @@ scopriView=function(){
 };
 })();
 </script>
-<script id="dd-ver">window.DD_VER="13 dicembre · 19:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="13 dicembre · 21:30";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-drive-css">
 #ddg{position:fixed;inset:0;z-index:420;background:linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%);color:#12294F;font-family:inherit;-webkit-user-select:none;user-select:none;touch-action:none;overflow:hidden}
 #ddg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
