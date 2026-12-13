@@ -4782,7 +4782,7 @@ document.addEventListener("click",e=>{
 function stepNote(u){
   const k=NS+"step_"+u.id,seen=LS(k),n=+u.step||0;LW(k,n);
   if(seen==null||n<=seen)return;
-  if(n===7){setTimeout(()=>{okMark("Patentato!","Complimenti "+u.first+": hai la patente.","Esame superato");confetti(80)},450);setTimeout(()=>wrapped(u),3300)}
+  if(n===7){setTimeout(()=>{okMark("Patentato!","Complimenti "+u.first+": hai la patente.","Esame superato");confetti(80)},450);0}
   else if(n===3)setTimeout(()=>okMark("Teoria superata","Ora si va verso il foglio rosa.","Teoria superata"),450);
 }
 function celebrate(u){stepNote(u);
@@ -6684,6 +6684,141 @@ window.sgExtra=u=>{let m=null;try{m=me()}catch(e){}return m&&canManage(m)&&u&&u.
 
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<script id="dd-ann">
+/* ===== Annunci: destinatari, categoria e scheda prezzi gialla · Logo Valenti · niente Wrapped ===== */
+(function(){
+try{
+const LICA=["AM","A","B","C","D","CQC"];
+const IK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const IX='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const num=v=>{const r=Math.round(v*100)/100;return String(r).replace(".",",")};
+const list=t=>String(t||"").split(/[,\n;]+/).map(x=>x.trim()).filter(Boolean).slice(0,12);
+/* chi può vedere un annuncio */
+function annOk(p,u){
+  if(!p||!u)return true;
+  if(u.role!=="allievo"&&u.role!=="ospite")return true;
+  const aud=p.aud||"tutti",lic=p.lic||[];
+  const mine=typeof mySchool==="function"?mySchool(u):null;
+  if(aud==="allievi"&&!(u.role==="allievo"&&(!mine||!p.school||mine.id===p.school)))return false;
+  if(lic.length&&!(u.role==="allievo"&&lic.includes(u.lic)))return false;
+  return true;
+}
+window.annOk=annOk;
+const audTxt=p=>{const a=(p.aud||"tutti")==="allievi"?"Solo i tuoi allievi":"Tutti",l=(p.lic||[]).length?" · patente "+p.lic.join(", "):(p.aud==="allievi"?" · tutte le patenti":"");return a+l};
+/* scheda gialla (prezzi, promozioni, offerte) */
+function promoCard(p,member){
+  const inc=p.inc||[],exc=p.exc||[],R=p.rate&&+p.rate.n>0&&+p.rate.tot>0?p.rate:null;
+  const tag=(p.tag||"Offerta").toUpperCase();
+  return `<div class="pcd"><div class="pcd-tag">${esc(tag)}</div>
+    <h3 class="pcd-t">${esc(p.title||"Titolo")}</h3>${p.sub?`<p class="pcd-s">${esc(p.sub)}</p>`:""}
+    ${p.price?`<div class="pcd-p">${esc(p.price)}</div>`:""}
+    ${inc.length||exc.length?`<div class="pcd-c">${inc.map(x=>`<span class="y">${IK}${esc(x)}</span>`).join("")}${exc.map(x=>`<span class="n">${IX}${esc(x)}</span>`).join("")}</div>`:""}
+    ${p.text?`<p class="pcd-x">${esc(p.text)}</p>`:""}
+    ${member?"":`<button class="pcd-b" data-lead="${esc(p.school||"")}">${esc(p.cta||"Chiedi info")}</button>`}
+    ${R?`<div class="pcd-r"><p>${esc(p.rateTxt||"Il resto")}: <b>${num(+R.tot)}€</b>. In ${+R.n} rate</p><div class="pcd-rr">${Array.from({length:+R.n},(_,i)=>`<span>${i+1}ª rata<b>${num(+R.tot/+R.n)}€</b></span>`).join("")}</div></div>`:""}
+    ${p.until?`<div class="pcd-u">Valida fino al ${esc(typeof shortDate==="function"?shortDate(p.until):p.until)}</div>`:""}</div>`;
+}
+window.promoCard=promoCard;
+/* ---- filtri: nessuno vede ciò che non è per lui ---- */
+const _sp=schoolPosts;schoolPosts=function(sid){const u=me();return _sp(sid).filter(p=>annOk(p,u))};
+if(typeof activePromos==="function"){const _ap=activePromos;activePromos=function(sid){const u=me();return _ap(sid).filter(p=>annOk(p,u))}}
+if(typeof scorePost==="function"){const _sc=scorePost;scorePost=function(p,u){return annOk(p,u)?_sc(p,u):null}}
+const _pcA=postCard;
+postCard=function(p,why){
+  const u=me();
+  if(!annOk(p,u))return "";
+  const staff=u&&u.role!=="allievo"&&u.role!=="ospite";
+  const tagA=staff&&((p.aud&&p.aud!=="tutti")||(p.lic&&p.lic.length))?`<div class="aud">${esc(audTxt(p))}</div>`:"";
+  if(p.kind!=="promo"){
+    const h=_pcA(p,why);return tagA&&h.includes('<div class="acts">')?h.replace('<div class="acts">',tagA+'<div class="acts">'):h;
+  }
+  const h=_pcA(Object.assign({},p,{kind:"foto",text:"",img:""}),why);
+  const mine=mySchool(u),member=!!(mine&&mine.id===p.school)&&u.role!=="allievo"&&u.role!=="ospite";
+  then(()=>$$("[data-lead]").forEach(b=>b.onclick=()=>leadSheet(b.dataset.lead)));
+  const box=promoCard(p,member)+tagA;
+  return h.includes('<div class="acts">')?h.replace('<div class="acts">',box+'<div class="acts">'):h+box;
+};
+/* ---- nuovo annuncio ---- */
+const KINDS=[["foto","Post",null],["avviso","Avviso",null],["promo","Promozione","Promozione"],["promo","Offerta","Offerta"],["promo","Prezzi","Prezzi"]];
+postForm=function(withPhoto){
+  const u=me(),s=mySchool(u);let img="";const F={kind:"foto",tag:"Offerta",aud:null,lic:[],n:"3"};
+  const keep=()=>["pt","pti","psb","ppr","pin","pex","pun","prt","pcta"].forEach(k=>{const e=$("#"+k);if(e)F[k]=e.value});
+  const aud=()=>F.aud||(F.kind==="avviso"?"allievi":"tutti");
+  const cur=()=>{keep();return{id:"x",school:s.id,kind:"promo",tag:F.tag,title:F.pti||"Titolo dell'annuncio",sub:F.psb,price:F.ppr,inc:list(F.pin),exc:list(F.pex),text:F.pt,until:F.pun,cta:F.pcta,rate:F.prt&&+F.n>0?{tot:+String(F.prt).replace(",","."),n:+F.n}:null}};
+  const draw=()=>{
+    const pr=F.kind==="promo";
+    sheet("Nuovo annuncio",`<div class="row" style="margin-bottom:12px">${av(s,42)}<div><b>${esc(s.name)}</b><div class="note">Scegli cosa pubblicare e chi lo vede</div></div></div>
+    <div class="seg ann-k" id="pk2">${KINDS.map(([k,t,tg])=>`<button class="${F.kind===k&&(k!=="promo"||F.tag===tg)?"on":""}" data-k="${k}" data-tg="${tg||""}">${t}</button>`).join("")}</div>
+    ${pr?`<div id="ppv" class="ann-pv"></div>
+      <div class="field"><label>Titolo</label><input id="pti" value="${esc(F.pti||"")}" placeholder="Es. Solo iscrizione"></div>
+      <div class="field"><label>Frase sotto il titolo (se vuoi)</label><input id="psb" value="${esc(F.psb||"")}" placeholder="Es. Blocca il posto, salda quando vuoi"></div>
+      <div class="two"><div class="field"><label>Prezzo</label><input id="ppr" value="${esc(F.ppr||"")}" placeholder="Es. 149€"></div><div class="field"><label>Valida fino al</label><input id="pun" type="date" value="${esc(F.pun||"")}"></div></div>
+      <div class="field"><label>Cosa è incluso (separa con la virgola)</label><input id="pin" value="${esc(F.pin||"")}" placeholder="Teoria, Bollettini, Visita medica"></div>
+      <div class="field"><label>Cosa non è incluso (se vuoi)</label><input id="pex" value="${esc(F.pex||"")}" placeholder="Esami, Foglio rosa"></div>
+      <div class="two"><div class="field"><label>Resto da pagare in rate (€)</label><input id="prt" inputmode="decimal" value="${esc(F.prt||"")}" placeholder="Es. 800"></div><div class="field"><label>In quante rate</label><select id="prn">${[0,2,3,4,6,10,12].map(n=>`<option value="${n}" ${String(F.n)===String(n)?"selected":""}>${n?n+" rate":"nessuna"}</option>`).join("")}</select></div></div>
+      <div class="field"><label>Scritta del bottone</label><input id="pcta" value="${esc(F.pcta||"")}" placeholder="Chiedi info"></div>`:""}
+    ${img&&!pr?`<div class="preview"><img src="${img}" alt=""><button class="x" id="rmimg">×</button></div>`:""}
+    <div class="field"><textarea id="pt" placeholder="${pr?"Una riga in più, se serve (facoltativa)…":img?"Scrivi una didascalia…":F.kind==="avviso"?"Scrivi l'avviso…":"Racconta qualcosa: un nuovo patentato, un esame, una novità…"}">${esc(F.pt||"")}</textarea></div>
+    ${pr?"":`<div class="row" style="margin-bottom:14px"><button class="btn g sm" id="addimg">${IC.photo} ${img?"Cambia foto":"Aggiungi foto"}</button></div>`}
+    <div class="ann-who"><b>Chi lo vede</b>
+      <div class="seg" id="paud"><button class="${aud()==="tutti"?"on":""}" data-a="tutti">Tutti</button><button class="${aud()==="allievi"?"on":""}" data-a="allievi">Solo i miei allievi</button></div>
+      <div class="note" style="margin:6px 0 8px">${aud()==="tutti"?"Allievi e chi sta guardando l'app (anche chi non è ancora iscritto).":"Solo chi è iscritto e ha fatto l'accesso come allievo."}</div>
+      <b>Per quale patente</b>
+      <div class="chips" id="plic"><button class="chip ${F.lic.length?"":"on"}" data-l="">Tutte</button>${(s.lic&&s.lic.length?s.lic:LICA).map(l=>`<button class="chip ${F.lic.includes(l)?"on":""}" data-l="${l}">${l}</button>`).join("")}</div>
+      ${F.lic.length?`<div class="note" style="margin-top:6px">Lo vedono solo gli allievi con patente ${F.lic.join(", ")}.</div>`:""}
+    </div>
+    <button class="btn y full" id="pub" style="margin-top:14px">Pubblica</button>`,()=>{
+      $$("#pk2 button").forEach(b=>b.onclick=()=>{keep();F.kind=b.dataset.k;if(b.dataset.tg)F.tag=b.dataset.tg;F.aud=F.aud;draw()});
+      $$("#paud button").forEach(b=>b.onclick=()=>{keep();F.aud=b.dataset.a;draw()});
+      $$("#plic .chip").forEach(b=>b.onclick=()=>{keep();const l=b.dataset.l;if(!l)F.lic=[];else F.lic=F.lic.includes(l)?F.lic.filter(x=>x!==l):F.lic.concat(l);draw()});
+      const ad=$("#addimg");if(ad)ad.onclick=()=>{keep();pickImage(d=>{img=d;draw()})};
+      const r=$("#rmimg");if(r)r.onclick=()=>{keep();img="";draw()};
+      const pv=$("#ppv"),upd=()=>{if(pv)pv.innerHTML=promoCard(cur(),true)};
+      if(pv){upd();$$("#ppv ~ .field input,#ppv ~ .two input,#ppv ~ .two select,#pt").forEach(e=>{e.oninput=upd;e.onchange=upd});const sn=$("#prn");if(sn)sn.onchange=()=>{F.n=sn.value;upd()}}
+      $("#pub").onclick=()=>{keep();const t=(F.pt||"").trim(),pr2=F.kind==="promo";
+        if(pr2&&!(F.pti||"").trim())return toast("Scrivi il titolo");
+        if(!pr2&&!t&&!img)return toast("Scrivi qualcosa o aggiungi una foto");
+        const p={id:uid(),school:s.id,by:u.id,kind:F.kind,text:t,img:pr2?"":img,ts:Date.now(),bips:[],comments:[],aud:aud(),lic:F.lic.slice()};
+        if(pr2){const c=cur();Object.assign(p,{tag:F.tag,title:c.title.trim(),sub:(F.psb||"").trim(),price:(F.ppr||"").trim(),inc:c.inc,exc:c.exc,until:F.pun||"",cta:(F.pcta||"").trim(),rate:c.rate&&c.rate.tot>0&&c.rate.n>0?c.rate:null})}
+        db.posts.push(p);if(!save()){db.posts.pop();return}closeSheet();go(u.role==="allievo"?"home":"feed");toast(pr2?"Pubblicato: "+(F.tag||"annuncio").toLowerCase():"Pubblicato")};
+    });
+  };
+  draw();if(withPhoto)pickImage(d=>{img=d;draw()});
+};
+/* ---- logo Valenti come immagine dell'autoscuola ---- */
+const _av=av;av=function(x,s){if(x&&x.owner&&!x.logo&&/valenti/i.test(x.name||""))x=Object.assign({},x,{logo:"valenti.png"});return _av(x,s)};
+/* ---- niente Wrapped ---- */
+try{wrCardHtml=function(){return ""}}catch(e){}
+try{wrapped=function(){};window.wrapped=wrapped}catch(e){}
+}catch(e){try{console.error("dd-ann",e)}catch(x){}}
+const st=document.createElement("style");st.textContent=`
+.pcd{margin:10px 12px 4px;padding:20px 18px;border-radius:24px;background:linear-gradient(160deg,#FFD83A 0%,#FFC800 70%);color:#12294F;box-shadow:0 10px 26px rgba(255,200,0,.28);text-align:left}
+.pcd-tag{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.9px;padding:5px 11px;border-radius:99px;background:#12294F;color:#FFC800}
+.pcd-t{font-size:27px;line-height:1.12;font-weight:900;margin:12px 0 0;letter-spacing:-.4px;color:#12294F}
+.pcd-s{font-size:16px;margin:6px 0 0;color:#12294F;opacity:.85}
+.pcd-p{font-size:52px;line-height:1;font-weight:900;letter-spacing:-1.5px;margin:14px 0 4px;color:#12294F}
+.pcd-c{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.pcd-c span{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:99px;font-size:14.5px;font-weight:800;background:rgba(255,255,255,.92);color:#12294F}
+.pcd-c span.n{background:rgba(255,255,255,.45);color:rgba(18,41,79,.6)}
+.pcd-x{font-size:14.5px;margin:12px 0 0;color:#12294F;opacity:.9;white-space:pre-wrap}
+.pcd-b{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:99px;font:inherit;font-size:17px;font-weight:900;background:#12294F;color:#FFC800;cursor:pointer}
+.pcd-r{margin-top:16px;padding-top:14px;border-top:1.5px solid rgba(18,41,79,.2)}
+.pcd-r p{margin:0 0 10px;font-size:15px;color:#12294F}
+.pcd-rr{display:flex;border-radius:16px;background:rgba(255,255,255,.55);overflow:hidden}
+.pcd-rr span{flex:1;text-align:center;padding:10px 4px;font-size:13px;font-weight:600;border-left:1.5px solid rgba(18,41,79,.15)}.pcd-rr span:first-child{border-left:0}
+.pcd-rr b{display:block;font-size:16px;font-weight:900}
+.pcd-u{margin-top:12px;font-size:12.5px;font-weight:800;opacity:.75}
+.aud{margin:8px 14px 0;font-size:12px;font-weight:800;color:#8A6A00;background:rgba(255,200,0,.2);display:inline-block;padding:4px 10px;border-radius:99px}
+html[data-theme=dark] .aud{color:#FFD84D}
+.ann-pv{margin-bottom:12px}.ann-pv .pcd{margin:0}
+.ann-who{margin-top:4px;padding:14px;border-radius:18px;background:rgba(127,127,127,.1)}
+.ann-who>b{display:block;font-size:14px;margin-bottom:6px}.ann-who .chips{display:flex;flex-wrap:wrap;gap:8px}
+.ann-k{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.ann-k button{padding:9px 2px;font-size:12.5px}
+`;document.head.appendChild(st);
+setTimeout(()=>{try{if(typeof me==="function"&&me()&&!document.querySelector("#d14"))render()}catch(e){}},50);
+})();
+</script>
+
 <script id="dd-icons">(function(){
 const S={
 car:'<path d="M5 17h14M6 17v2M18 17v2M4 13l2-5a2 2 0 0 1 2-1.3h8a2 2 0 0 1 2 1.3l2 5v4H4z"/><path d="M7.5 14h.01M16.5 14h.01"/>',

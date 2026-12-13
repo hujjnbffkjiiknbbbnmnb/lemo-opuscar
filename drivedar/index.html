@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>DriveDar</title>
 <meta name="theme-color" content="#FFC800">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DriveDar"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{
   --y:#FFD60A;--y2:#FFE766;--y3:#FFF6C7;--asph:#12294F;--asph2:#1B3A6B;--ink:#111418;--ink2:#3D434C;--muted:#737A85;
@@ -21,6 +22,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe U
 body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
   background:radial-gradient(38% 30% at 12% 8%,rgba(255,214,10,.55),transparent 70%),radial-gradient(30% 26% at 92% 18%,rgba(77,178,230,.28),transparent 70%),radial-gradient(40% 34% at 80% 92%,rgba(255,214,10,.35),transparent 70%),radial-gradient(34% 30% at 6% 86%,rgba(77,178,230,.25),transparent 70%)}
 button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+html{overscroll-behavior-y:none;-webkit-text-size-adjust:100%}button,[data-go],.tl,.hmt,.rw{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}img{-webkit-user-drag:none}
 input,select,textarea{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -4805,7 +4807,7 @@ document.addEventListener("click",e=>{
 function stepNote(u){
   const k=NS+"step_"+u.id,seen=LS(k),n=+u.step||0;LW(k,n);
   if(seen==null||n<=seen)return;
-  if(n===7){setTimeout(()=>{okMark("Patentato!","Complimenti "+u.first+": hai la patente.","Esame superato");confetti(80)},450);setTimeout(()=>wrapped(u),3300)}
+  if(n===7){setTimeout(()=>{okMark("Patentato!","Complimenti "+u.first+": hai la patente.","Esame superato");confetti(80)},450);0}
   else if(n===3)setTimeout(()=>okMark("Teoria superata","Ora si va verso il foglio rosa.","Teoria superata"),450);
 }
 function celebrate(u){stepNote(u);
@@ -5979,7 +5981,8 @@ function incYield(A,B,sc){
   if(sc.signs){const am=A.ap%2===sc.major,bm=B.ap%2===sc.major;return !am&&bm}
   return B.ap===(A.ap+3)%4;
 }
-const incNm=c=>c.em?"l'ambulanza":"l'auto "+c.cn;
+const INC_M={blu:"blu",gialla:"giallo",rossa:"rosso",verde:"verde",bianca:"bianco",celeste:"celeste",arancione:"arancione"};
+const incNm=c=>{if(c.em)return"l'ambulanza";const m=c.m,fem=m.ar!=="il ";return m.ar+m.n+" "+(fem?c.cn:INC_M[c.cn]||c.cn)};
 function incWhy(A,B,sc){
   if(B.em)return"L'ambulanza con la sirena accesa ha sempre la precedenza.";
   if((A.ap+2)%4===B.ap)return"Chi gira a sinistra aspetta chi arriva dalla parte opposta.";
@@ -6018,48 +6021,95 @@ function incGen(level){
 }
 /* disegno */
 const incArrow=mv=>mv==="S"?'<path d="M0 6V-6M-4 -2L0 -6L4 -2" />':mv==="R"?'<path d="M-4 6V0Q-4 -4 0 -4H5M2 -7L5.5 -4L2 -1"/>':'<path d="M4 6V0Q4 -4 0 -4H-5M-2 -7L-5.5 -4L-2 -1"/>';
-const INC_MODELS=[{k:"city",w:30,l:50},{k:"hatch",w:32,l:56},{k:"sedan",w:33,l:64},{k:"suv",w:35,l:60},{k:"van",w:34,l:64}];
-const INC_AMB={k:"amb",w:35,l:68};
-const INC_SH={city:{ws:[-.42,-.16],rf:[-.16,.36],rw:[.36,.58]},hatch:{ws:[-.44,-.16],rf:[-.16,.40],rw:[.40,.62]},sedan:{ws:[-.40,-.14],rf:[-.14,.28],rw:[.28,.48]},suv:{ws:[-.42,-.14],rf:[-.14,.52],rw:[.52,.68]},van:{ws:[-.50,-.24],rf:[-.24,.92],rw:null},amb:{ws:[-.54,-.30],rf:[-.30,.92],rw:null}};
+const INC_MODELS=[
+ {k:"panda",n:"Panda",ar:"la ",w:31,l:50},
+ {k:"f500",n:"500",ar:"la ",w:29,l:44},
+ {k:"golf",n:"Golf",ar:"la ",w:32,l:58},
+ {k:"sandero",n:"Sandero",ar:"la ",w:32,l:56},
+ {k:"omoda",n:"Omoda",ar:"l'",w:35,l:62},
+ {k:"reneg",n:"Renegade",ar:"la ",w:35,l:56},
+ {k:"ducato",n:"Ducato",ar:"il ",w:35,l:66}];
+const INC_AMB={k:"amb",n:"ambulanza",ar:"l'",w:35,l:68};
+/* disegno dall'alto: davanti = su. Ogni modello ha la sua sagoma, i suoi fari e il suo tetto, senza marchi */
 function incCar(c){
-  const m=c.m,hw=m.w/2,hl=m.l/2,col=c.col,sh=INC_SH[m.k],f=n=>n.toFixed(1);
-  const Y=v=>f(v*hl);
-  const outline=`M${f(-hw*.8)} ${f(-hl*.88)}Q${f(-hw*.8)} ${f(-hl)} 0 ${f(-hl)}Q${f(hw*.8)} ${f(-hl)} ${f(hw*.8)} ${f(-hl*.88)}L${f(hw)} ${f(-hl*.55)}L${f(hw)} ${f(hl*.8)}Q${f(hw)} ${f(hl)} ${f(hw*.76)} ${f(hl)}L${f(-hw*.76)} ${f(hl)}Q${f(-hw)} ${f(hl)} ${f(-hw)} ${f(hl*.8)}L${f(-hw)} ${f(-hl*.55)}Z`;
-  const trap=(a,b,wa,wb,fill,op)=>`<path d="M${f(-hw*wa)} ${Y(a)}L${f(hw*wa)} ${Y(a)}L${f(hw*wb)} ${Y(b)}L${f(-hw*wb)} ${Y(b)}Z" fill="${fill}" opacity="${op||1}"/>`;
-  const glass="url(#igl)";
+  const m=c.m,hw=m.w/2,hl=m.l/2,col=c.col,f=n=>(+n).toFixed(1),X=v=>f(v*hw),Y=v=>f(v*hl),k=m.k;
+  const P={ /* nose, raggio-davanti, raggio-dietro, parabrezza [y0,y1,larg-dav,larg-dietro], tetto [y0,y1], lunotto [y0,y1,larg-dav,larg-dietro] */
+    panda:{no:.92,rf:7,rr:5,ws:[-.40,-.12,.80,.74],rf_:[-.12,.40],rw:[.40,.60,.74,.78]},
+    f500:{no:.80,rf:11,rr:9,ws:[-.36,-.10,.76,.68],rf_:[-.10,.30],rw:[.30,.52,.68,.62]},
+    golf:{no:.80,rf:8,rr:5,ws:[-.42,-.14,.80,.72],rf_:[-.14,.34],rw:[.34,.58,.72,.76]},
+    sandero:{no:.86,rf:8,rr:5,ws:[-.38,-.12,.80,.74],rf_:[-.12,.40],rw:[.40,.60,.74,.78]},
+    omoda:{no:.70,rf:10,rr:8,ws:[-.34,-.10,.80,.72],rf_:[-.10,.36],rw:[.36,.68,.60,.40]},
+    reneg:{no:.92,rf:6,rr:4,ws:[-.40,-.12,.82,.80],rf_:[-.12,.42],rw:[.42,.60,.80,.80]},
+    ducato:{no:.88,rf:7,rr:4,ws:[-.64,-.42,.82,.78],rf_:[-.42,.97],rw:null},
+    amb:{no:.88,rf:7,rr:4,ws:[-.64,-.42,.82,.78],rf_:[-.42,.97],rw:null}}[k];
+  const rf=P.rf,rr=P.rr,nz=hw*P.no;
+  const outline=`M${f(-nz+rf*.4)} ${f(-hl)}L${f(nz-rf*.4)} ${f(-hl)}Q${f(nz)} ${f(-hl)} ${f(hw*.985)} ${f(-hl*.74)}L${f(hw)} ${f(hl-rr)}Q${f(hw)} ${f(hl)} ${f(hw-rr)} ${f(hl)}L${f(-hw+rr)} ${f(hl)}Q${f(-hw)} ${f(hl)} ${f(-hw)} ${f(hl-rr)}L${f(-hw*.985)} ${f(-hl*.74)}Q${f(-nz)} ${f(-hl)} ${f(-nz+rf*.4)} ${f(-hl)}Z`;
+  const trap=(y0,y1,w0,w1,fill)=>`<path d="M${X(-w0)} ${Y(y0)}L${X(w0)} ${Y(y0)}L${X(w1)} ${Y(y1)}L${X(-w1)} ${Y(y1)}Z" fill="${fill}" stroke="rgba(0,0,0,.35)" stroke-width=".8" stroke-linejoin="round"/>`;
+  const rect=(x0,y0,x1,y1,fill,r,ex)=>`<rect x="${X(x0)}" y="${Y(y0)}" width="${f((x1-x0)*hw)}" height="${f((y1-y0)*hl)}" rx="${r||1}" fill="${fill}" ${ex||""}/>`;
+  const glass="url(#igl)",dark="#0F1A30";
   let g="";
-  /* ruote */
-  [-1,1].forEach(sx=>[-.56,.56].forEach(sy=>{g+=`<rect x="${f(sx>0?hw-1.5:-hw-2.5)}" y="${f(sy*hl-5.5)}" width="4" height="11" rx="1.6" fill="#0E1117"/>`}));
-  g+=`<path d="${outline}" fill="${col}" stroke="rgba(10,18,34,.55)" stroke-width="1.3" stroke-linejoin="round"/>`;
+  [-1,1].forEach(sx=>[-.58,.58].forEach(sy=>{g+=`<rect x="${f(sx>0?hw-1.6:-hw-2.4)}" y="${f(sy*hl-5.5)}" width="4" height="11" rx="1.6" fill="#0E1117"/>`}));
+  g+=`<path d="${outline}" fill="${col}" stroke="rgba(10,18,34,.6)" stroke-width="1.3" stroke-linejoin="round"/>`;
   g+=`<path d="${outline}" fill="url(#ish)"/>`;
-  /* cofano e linee */
-  if(m.k!=="van"&&m.k!=="amb")g+=`<path d="M${f(-hw*.5)} ${f(-hl*.9)}Q0 ${f(-hl*.97)} ${f(hw*.5)} ${f(-hl*.9)}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-linecap="round"/>`;
-  /* vetri */
-  g+=trap(sh.ws[0],sh.ws[1],.8,.72,glass);
-  g+=`<rect x="${f(-hw*.78)}" y="${Y(sh.rf[0])}" width="${f(hw*1.56)}" height="${f((sh.rf[1]-sh.rf[0])*hl)}" rx="2.2" fill="${m.k==="van"||m.k==="amb"?col:"#0F1A30"}" opacity="${m.k==="van"||m.k==="amb"?1:.9}"/>`;
-  if(m.k!=="van"&&m.k!=="amb"){
-    g+=`<rect x="${f(-hw*.6)}" y="${f(sh.rf[0]*hl+1.6)}" width="${f(hw*1.2)}" height="${f((sh.rf[1]-sh.rf[0])*hl-3.2)}" rx="2.4" fill="${col}"/><rect x="${f(-hw*.6)}" y="${f(sh.rf[0]*hl+1.6)}" width="${f(hw*1.2)}" height="${f((sh.rf[1]-sh.rf[0])*hl-3.2)}" rx="2.4" fill="rgba(255,255,255,.16)"/>`;
-    if(m.k==="suv")g+=`<path d="M${f(-hw*.5)} ${Y(sh.rf[0])}V${Y(sh.rf[1])}M${f(hw*.5)} ${Y(sh.rf[0])}V${Y(sh.rf[1])}" stroke="rgba(0,0,0,.35)" stroke-width="1.6" stroke-linecap="round"/>`;
-    g+=trap(sh.rw[0],sh.rw[1],.72,.8,glass);
+  /* cofano: due nervature */
+  if(!(k==="ducato"||k==="amb"))g+=`<path d="M${X(-.42)} ${Y(-.9)}L${X(-.34)} ${Y(P.ws[0]+.04)}M${X(.42)} ${Y(-.9)}L${X(.34)} ${Y(P.ws[0]+.04)}" stroke="rgba(0,0,0,.16)" stroke-width="1" stroke-linecap="round" fill="none"/>`;
+  /* vetri e tetto */
+  g+=trap(P.ws[0],P.ws[1],P.ws[2],P.ws[3],glass);
+  const rt=P.rf_;
+  if(k==="omoda"){
+    g+=rect(-.86,rt[0],.86,rt[1],"#0B1222",3);
+    g+=`<path d="M${X(-.7)} ${Y(rt[0]+.06)}L${X(-.2)} ${Y(rt[0]+.06)}" stroke="rgba(160,200,255,.35)" stroke-width="1.6" stroke-linecap="round"/>`;
+  }else if(k==="ducato"||k==="amb"){
+    g+=rect(-.82,rt[0],.82,rt[1],col,2.5);
+    g+=`<path d="M${X(-.8)} ${Y(-.12)}H${X(.8)}M${X(-.8)} ${Y(.38)}H${X(.8)}M${X(-.8)} ${Y(.8)}H${X(.8)}" stroke="rgba(0,0,0,.16)" stroke-width="1"/>`;
+  }else{
+    const rw=k==="f500"?.58:.74;
+    g+=rect(-rw,rt[0],rw,rt[1],col,k==="f500"?5:3.2);
+    g+=rect(-rw,rt[0],rw,rt[1],"rgba(255,255,255,.18)",k==="f500"?5:3.2);
+    if(k==="panda")g+=`<path d="M${X(-.5)} ${Y(rt[0]+.05)}V${Y(rt[1]-.05)}M${X(.5)} ${Y(rt[0]+.05)}V${Y(rt[1]-.05)}" stroke="rgba(0,0,0,.14)" stroke-width="1"/>`;
+    if(k==="sandero"||k==="reneg")g+=`<path d="M${X(-.62)} ${Y(rt[0]+.03)}V${Y(rt[1]-.03)}M${X(.62)} ${Y(rt[0]+.03)}V${Y(rt[1]-.03)}" stroke="${k==="reneg"?"#0B1222":"rgba(0,0,0,.55)"}" stroke-width="${k==="reneg"?2.2:1.6}" stroke-linecap="round"/>`;
   }
-  if(m.k==="van")g+=`<path d="M${f(-hw*.8)} ${Y(.2)}H${f(hw*.8)}M${f(-hw*.8)} ${Y(.62)}H${f(hw*.8)}" stroke="rgba(0,0,0,.14)" stroke-width="1"/>`;
-  if(m.k==="amb"){
-    g+=`<rect x="${f(-hw)}" y="${f(-hl*.18)}" width="${f(m.w)}" height="2.6" fill="#E5484D" opacity=".95"/>`;
-    g+=`<path d="M-2.4 ${f(hl*.38)}h4.8v-4.8h4.8v-4.8h-4.8v-4.8h-4.8v4.8h-4.8v4.8h4.8z" fill="#E5484D"/>`;
-    g+=`<rect x="${f(-hw*.7)}" y="${Y(-.34)}" width="${f(hw*1.4)}" height="4" rx="2" fill="#16203A"/><circle class="sir a" cx="${f(-hw*.42)}" cy="${Y(-.34)}" r="3" fill="#3F8CFF"/><circle class="sir b" cx="${f(hw*.42)}" cy="${Y(-.34)}" r="3" fill="#3F8CFF"/>`;
+  if(P.rw)g+=trap(P.rw[0],P.rw[1],P.rw[2],P.rw[3],glass);
+  /* fari davanti e fanali dietro, diversi per modello */
+  const hlY=-hl;
+  if(k==="panda"){
+    [-1,1].forEach(s=>{g+=`<rect x="${f(s>0?hw*.46:-hw*.92)}" y="${f(hlY+1.2)}" width="${f(hw*.46)}" height="4.4" rx="1.6" fill="#FFF6C8" stroke="rgba(0,0,0,.35)" stroke-width=".6"/><rect x="${f(s>0?hw*.56:-hw*.82)}" y="${f(hlY+2.6)}" width="${f(hw*.26)}" height="1.2" fill="#fff"/>`});
+    g+=`<rect x="${X(-.3)}" y="${f(hlY+.6)}" width="${f(hw*.6)}" height="1.8" rx=".9" fill="rgba(0,0,0,.45)"/>`;
+    [-1,1].forEach(s=>{g+=`<rect x="${f(s>0?hw*.78:-hw*.98)}" y="${f(hl-6.4)}" width="${f(hw*.2)}" height="5.6" rx="1" fill="#FF3B3B"/>`});
+  }else if(k==="f500"){
+    [-1,1].forEach(s=>{g+=`<circle cx="${f(s*hw*.6)}" cy="${f(hlY+4.4)}" r="3.5" fill="#FFF6C8" stroke="#D5DBE6" stroke-width="1.1"/><circle cx="${f(s*hw*.6)}" cy="${f(hlY+4.4)}" r="1.3" fill="#fff"/><circle cx="${f(s*hw*.66)}" cy="${f(hl-3.4)}" r="2.2" fill="#FF3B3B"/>`});
+  }else if(k==="golf"){
+    [-1,1].forEach(s=>{g+=`<path d="M${f(s*hw*.88)} ${f(hlY+1.4)}L${f(s*hw*.28)} ${f(hlY+.8)}L${f(s*hw*.3)} ${f(hlY+3.3)}L${f(s*hw*.84)} ${f(hlY+4.8)}Z" fill="#FFF6C8" stroke="rgba(0,0,0,.35)" stroke-width=".6"/><path d="M${f(s*hw*.8)} ${f(hlY+3.1)}L${f(s*hw*.34)} ${f(hlY+2.3)}" stroke="#fff" stroke-width="1"/><path d="M${f(s*hw*.92)} ${f(hl-5.6)}L${f(s*hw*.46)} ${f(hl-4)}L${f(s*hw*.46)} ${f(hl-.9)}L${f(s*hw*.92)} ${f(hl-.9)}Z" fill="#FF3B3B"/>`});
+  }else if(k==="sandero"){
+    [-1,1].forEach(s=>{g+=`<path d="M${f(s*hw*.9)} ${f(hlY+1.4)}L${f(s*hw*.4)} ${f(hlY+1)}L${f(s*hw*.4)} ${f(hlY+4.2)}L${f(s*hw*.86)} ${f(hlY+4.8)}Z" fill="#FFF6C8" stroke="rgba(0,0,0,.35)" stroke-width=".6"/><path d="M${f(s*hw*.8)} ${f(hlY+3)}L${f(s*hw*.5)} ${f(hlY+2.2)}" stroke="#fff" stroke-width="1.1"/><rect x="${f(s>0?hw*.5:-hw*.94)}" y="${f(hl-5.4)}" width="${f(hw*.44)}" height="4.6" rx="1" fill="#FF3B3B"/>`});
+  }else if(k==="omoda"){
+    g+=`<rect x="${X(-.9)}" y="${f(hlY+2.2)}" width="${f(hw*1.8)}" height="1.7" rx=".85" fill="#EAF7FF"/>`;
+    [-1,1].forEach(s=>{g+=`<path d="M${f(s*hw*.92)} ${f(hlY+1.6)}L${f(s*hw*.5)} ${f(hlY+1.9)}L${f(s*hw*.5)} ${f(hlY+4.4)}L${f(s*hw*.88)} ${f(hlY+5.2)}Z" fill="#101A2E" stroke="rgba(180,220,255,.7)" stroke-width=".7"/>`});
+    g+=`<rect x="${X(-.9)}" y="${f(hl-3.4)}" width="${f(hw*1.8)}" height="2.2" rx="1.1" fill="#FF3B3B"/>`;
+    [-1,1].forEach(s=>{[[-.66,-.34],[.34,.66]].forEach(([a,b])=>{g+=`<rect x="${f(s>0?hw-2.2:-hw+.2)}" y="${Y(a)}" width="2" height="${f((b-a)*hl)}" rx="1" fill="#0B1222"/>`})});
+  }else if(k==="reneg"){
+    [-1,1].forEach(s=>{g+=`<circle cx="${f(s*hw*.62)}" cy="${f(hlY+4.8)}" r="3.8" fill="#0B1222"/><circle cx="${f(s*hw*.62)}" cy="${f(hlY+4.8)}" r="2.3" fill="#FFF6C8"/>`});
+    for(let i=-3;i<=3;i++)g+=`<rect x="${f(i*hw*.11-.5)}" y="${f(hlY+1)}" width="1" height="4.4" rx=".5" fill="#0B1222"/>`;
+    [-1,1].forEach(s=>{g+=`<rect x="${f(s>0?hw*.62:-hw*.96)}" y="${f(hl-5.6)}" width="${f(hw*.34)}" height="4.8" rx="1" fill="#FF3B3B"/><path d="M${f(s*hw*.79-1.2)} ${f(hl-4.9)}l2.4 3.4M${f(s*hw*.79+1.2)} ${f(hl-4.9)}l-2.4 3.4" stroke="#7A1010" stroke-width=".7"/>`});
+  }else if(k==="ducato"||k==="amb"){
+    [-1,1].forEach(s=>{g+=`<rect x="${f(s>0?hw*.34:-hw*.92)}" y="${f(hlY+1.2)}" width="${f(hw*.58)}" height="4.2" rx="1.2" fill="#FFF6C8" stroke="rgba(0,0,0,.35)" stroke-width=".6"/><rect x="${f(s>0?hw*.76:-hw*.96)}" y="${f(hl-6.8)}" width="${f(hw*.2)}" height="6" rx="1" fill="#FF3B3B"/>`});
+    g+=`<rect x="${X(-.24)}" y="${f(hlY+.5)}" width="${f(hw*.48)}" height="2" rx="1" fill="rgba(0,0,0,.5)"/>`;
   }
-  /* fari, fanali, specchietti */
-  g+=`<path d="M${f(-hw*.86)} ${f(-hl*.97)}l5.6 0.4l0.8 2.6l-5.4 -.4z M${f(hw*.86)} ${f(-hl*.97)}l-5.6 0.4l-0.8 2.6l5.4 -.4z" fill="#FFF6C8"/>`;
-  g+=`<rect x="${f(-hw*.9)}" y="${f(hl-3.2)}" width="6.5" height="3" rx="1.4" fill="#FF4A4A"/><rect x="${f(hw*.9-6.5)}" y="${f(hl-3.2)}" width="6.5" height="3" rx="1.4" fill="#FF4A4A"/>`;
-  [-1,1].forEach(sx=>{g+=`<rect x="${f(sx>0?hw-.5:-hw-3.5)}" y="${Y(-.3)}" width="4" height="6" rx="2" fill="${col}" stroke="rgba(10,18,34,.55)" stroke-width="1"/>`});
+  if(k==="amb"){
+    g+=`<rect x="${X(-1)}" y="${Y(.04)}" width="${f(m.w)}" height="2.8" fill="#E5484D" opacity=".95"/>`;
+    g+=`<path d="M-2.4 ${Y(.62)}h4.8v-4.8h4.8v-4.8h-4.8v-4.8h-4.8v4.8h-4.8v4.8h4.8z" fill="#E5484D"/>`;
+    g+=`<rect x="${X(-.7)}" y="${Y(-.37)}" width="${f(hw*1.4)}" height="4" rx="2" fill="#16203A"/><circle class="sir a" cx="${X(-.42)}" cy="${Y(-.37)+2}" r="3" fill="#3F8CFF"/><circle class="sir b" cx="${X(.42)}" cy="${Y(-.37)+2}" r="3" fill="#3F8CFF"/>`;
+  }
+  /* specchietti */
+  [-1,1].forEach(s=>{g+=`<rect x="${f(s>0?hw-.4:-hw-3.2)}" y="${Y(P.ws[0]+.06)}" width="3.6" height="5.6" rx="1.8" fill="${k==="omoda"?"#0B1222":col}" stroke="rgba(10,18,34,.6)" stroke-width="1"/>`});
   /* frecce */
   const bl=c.mv==="L"?-1:c.mv==="R"?1:0;
-  if(bl)g+=`<circle class="blk" cx="${f(bl*hw*.92)}" cy="${f(-hl*.9)}" r="3" fill="#FFB000"/><circle class="blk" cx="${f(bl*hw*.92)}" cy="${f(hl*.9)}" r="3" fill="#FFB000"/>`;
+  if(bl)g+=`<circle class="blk" cx="${f(bl*hw*.94)}" cy="${f(-hl*.86)}" r="2.8" fill="#FFB000"/><circle class="blk" cx="${f(bl*hw*.94)}" cy="${f(hl*.9)}" r="2.8" fill="#FFB000"/>`;
   /* freccia sul tetto */
-  const ay=m.k==="van"?hl*.3:m.k==="amb"?hl*.12:(sh.rf[0]+sh.rf[1])/2*hl;
+  const ay=(k==="ducato"||k==="amb")?hl*.12+(k==="amb"?hl*.1:0):(rt[0]+rt[1])/2*hl;
   g+=`<g transform="translate(0 ${f(ay)})"><circle r="7.6" fill="#12294F" stroke="#fff" stroke-width="1.2"/><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="scale(.74)">${incArrow(c.mv)}</g></g>`;
-  const rolePrefix=incNm(c),mvTxt=c.mv==="S"?"va dritto":c.mv==="R"?"gira a destra":"gira a sinistra";
-  return`<g id="ic${c.id}" class="icar" role="button" tabindex="0" aria-label="${rolePrefix}, ${mvTxt}"><g class="cx"><ellipse cx="2.5" cy="3.5" rx="${f(hw+2)}" ry="${f(hl+1)}" fill="rgba(0,0,0,.22)"/>${g}</g><rect x="-30" y="${f(-hl-8)}" width="60" height="${f(m.l+16)}" fill="transparent"/></g>`;
+  const mvTxt=c.mv==="S"?"va dritto":c.mv==="R"?"gira a destra":"gira a sinistra";
+  return`<g id="ic${c.id}" class="icar" role="button" tabindex="0" aria-label="${incNm(c)}, ${mvTxt}"><g class="cx"><ellipse cx="2.5" cy="3.5" rx="${f(hw+2)}" ry="${f(hl+1)}" fill="rgba(0,0,0,.22)"/>${g}</g><rect x="-30" y="${f(-hl-8)}" width="60" height="${f(m.l+16)}" fill="transparent"/></g>`;
 }
 
 function incSign(type,x,y){
@@ -7087,6 +7137,141 @@ window.sgExtra=u=>{let m=null;try{m=me()}catch(e){}return m&&canManage(m)&&u&&u.
 
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<script id="dd-ann">
+/* ===== Annunci: destinatari, categoria e scheda prezzi gialla · Logo Valenti · niente Wrapped ===== */
+(function(){
+try{
+const LICA=["AM","A","B","C","D","CQC"];
+const IK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const IX='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const num=v=>{const r=Math.round(v*100)/100;return String(r).replace(".",",")};
+const list=t=>String(t||"").split(/[,\n;]+/).map(x=>x.trim()).filter(Boolean).slice(0,12);
+/* chi può vedere un annuncio */
+function annOk(p,u){
+  if(!p||!u)return true;
+  if(u.role!=="allievo"&&u.role!=="ospite")return true;
+  const aud=p.aud||"tutti",lic=p.lic||[];
+  const mine=typeof mySchool==="function"?mySchool(u):null;
+  if(aud==="allievi"&&!(u.role==="allievo"&&(!mine||!p.school||mine.id===p.school)))return false;
+  if(lic.length&&!(u.role==="allievo"&&lic.includes(u.lic)))return false;
+  return true;
+}
+window.annOk=annOk;
+const audTxt=p=>{const a=(p.aud||"tutti")==="allievi"?"Solo i tuoi allievi":"Tutti",l=(p.lic||[]).length?" · patente "+p.lic.join(", "):(p.aud==="allievi"?" · tutte le patenti":"");return a+l};
+/* scheda gialla (prezzi, promozioni, offerte) */
+function promoCard(p,member){
+  const inc=p.inc||[],exc=p.exc||[],R=p.rate&&+p.rate.n>0&&+p.rate.tot>0?p.rate:null;
+  const tag=(p.tag||"Offerta").toUpperCase();
+  return `<div class="pcd"><div class="pcd-tag">${esc(tag)}</div>
+    <h3 class="pcd-t">${esc(p.title||"Titolo")}</h3>${p.sub?`<p class="pcd-s">${esc(p.sub)}</p>`:""}
+    ${p.price?`<div class="pcd-p">${esc(p.price)}</div>`:""}
+    ${inc.length||exc.length?`<div class="pcd-c">${inc.map(x=>`<span class="y">${IK}${esc(x)}</span>`).join("")}${exc.map(x=>`<span class="n">${IX}${esc(x)}</span>`).join("")}</div>`:""}
+    ${p.text?`<p class="pcd-x">${esc(p.text)}</p>`:""}
+    ${member?"":`<button class="pcd-b" data-lead="${esc(p.school||"")}">${esc(p.cta||"Chiedi info")}</button>`}
+    ${R?`<div class="pcd-r"><p>${esc(p.rateTxt||"Il resto")}: <b>${num(+R.tot)}€</b>. In ${+R.n} rate</p><div class="pcd-rr">${Array.from({length:+R.n},(_,i)=>`<span>${i+1}ª rata<b>${num(+R.tot/+R.n)}€</b></span>`).join("")}</div></div>`:""}
+    ${p.until?`<div class="pcd-u">Valida fino al ${esc(typeof shortDate==="function"?shortDate(p.until):p.until)}</div>`:""}</div>`;
+}
+window.promoCard=promoCard;
+/* ---- filtri: nessuno vede ciò che non è per lui ---- */
+const _sp=schoolPosts;schoolPosts=function(sid){const u=me();return _sp(sid).filter(p=>annOk(p,u))};
+if(typeof activePromos==="function"){const _ap=activePromos;activePromos=function(sid){const u=me();return _ap(sid).filter(p=>annOk(p,u))}}
+if(typeof scorePost==="function"){const _sc=scorePost;scorePost=function(p,u){return annOk(p,u)?_sc(p,u):null}}
+const _pcA=postCard;
+postCard=function(p,why){
+  const u=me();
+  if(!annOk(p,u))return "";
+  const staff=u&&u.role!=="allievo"&&u.role!=="ospite";
+  const tagA=staff&&((p.aud&&p.aud!=="tutti")||(p.lic&&p.lic.length))?`<div class="aud">${esc(audTxt(p))}</div>`:"";
+  if(p.kind!=="promo"){
+    const h=_pcA(p,why);return tagA&&h.includes('<div class="acts">')?h.replace('<div class="acts">',tagA+'<div class="acts">'):h;
+  }
+  const h=_pcA(Object.assign({},p,{kind:"foto",text:"",img:""}),why);
+  const mine=mySchool(u),member=!!(mine&&mine.id===p.school)&&u.role!=="allievo"&&u.role!=="ospite";
+  then(()=>$$("[data-lead]").forEach(b=>b.onclick=()=>leadSheet(b.dataset.lead)));
+  const box=promoCard(p,member)+tagA;
+  return h.includes('<div class="acts">')?h.replace('<div class="acts">',box+'<div class="acts">'):h+box;
+};
+/* ---- nuovo annuncio ---- */
+const KINDS=[["foto","Post",null],["avviso","Avviso",null],["promo","Promozione","Promozione"],["promo","Offerta","Offerta"],["promo","Prezzi","Prezzi"]];
+postForm=function(withPhoto){
+  const u=me(),s=mySchool(u);let img="";const F={kind:"foto",tag:"Offerta",aud:null,lic:[],n:"3"};
+  const keep=()=>["pt","pti","psb","ppr","pin","pex","pun","prt","pcta"].forEach(k=>{const e=$("#"+k);if(e)F[k]=e.value});
+  const aud=()=>F.aud||(F.kind==="avviso"?"allievi":"tutti");
+  const cur=()=>{keep();return{id:"x",school:s.id,kind:"promo",tag:F.tag,title:F.pti||"Titolo dell'annuncio",sub:F.psb,price:F.ppr,inc:list(F.pin),exc:list(F.pex),text:F.pt,until:F.pun,cta:F.pcta,rate:F.prt&&+F.n>0?{tot:+String(F.prt).replace(",","."),n:+F.n}:null}};
+  const draw=()=>{
+    const pr=F.kind==="promo";
+    sheet("Nuovo annuncio",`<div class="row" style="margin-bottom:12px">${av(s,42)}<div><b>${esc(s.name)}</b><div class="note">Scegli cosa pubblicare e chi lo vede</div></div></div>
+    <div class="seg ann-k" id="pk2">${KINDS.map(([k,t,tg])=>`<button class="${F.kind===k&&(k!=="promo"||F.tag===tg)?"on":""}" data-k="${k}" data-tg="${tg||""}">${t}</button>`).join("")}</div>
+    ${pr?`<div id="ppv" class="ann-pv"></div>
+      <div class="field"><label>Titolo</label><input id="pti" value="${esc(F.pti||"")}" placeholder="Es. Solo iscrizione"></div>
+      <div class="field"><label>Frase sotto il titolo (se vuoi)</label><input id="psb" value="${esc(F.psb||"")}" placeholder="Es. Blocca il posto, salda quando vuoi"></div>
+      <div class="two"><div class="field"><label>Prezzo</label><input id="ppr" value="${esc(F.ppr||"")}" placeholder="Es. 149€"></div><div class="field"><label>Valida fino al</label><input id="pun" type="date" value="${esc(F.pun||"")}"></div></div>
+      <div class="field"><label>Cosa è incluso (separa con la virgola)</label><input id="pin" value="${esc(F.pin||"")}" placeholder="Teoria, Bollettini, Visita medica"></div>
+      <div class="field"><label>Cosa non è incluso (se vuoi)</label><input id="pex" value="${esc(F.pex||"")}" placeholder="Esami, Foglio rosa"></div>
+      <div class="two"><div class="field"><label>Resto da pagare in rate (€)</label><input id="prt" inputmode="decimal" value="${esc(F.prt||"")}" placeholder="Es. 800"></div><div class="field"><label>In quante rate</label><select id="prn">${[0,2,3,4,6,10,12].map(n=>`<option value="${n}" ${String(F.n)===String(n)?"selected":""}>${n?n+" rate":"nessuna"}</option>`).join("")}</select></div></div>
+      <div class="field"><label>Scritta del bottone</label><input id="pcta" value="${esc(F.pcta||"")}" placeholder="Chiedi info"></div>`:""}
+    ${img&&!pr?`<div class="preview"><img src="${img}" alt=""><button class="x" id="rmimg">×</button></div>`:""}
+    <div class="field"><textarea id="pt" placeholder="${pr?"Una riga in più, se serve (facoltativa)…":img?"Scrivi una didascalia…":F.kind==="avviso"?"Scrivi l'avviso…":"Racconta qualcosa: un nuovo patentato, un esame, una novità…"}">${esc(F.pt||"")}</textarea></div>
+    ${pr?"":`<div class="row" style="margin-bottom:14px"><button class="btn g sm" id="addimg">${IC.photo} ${img?"Cambia foto":"Aggiungi foto"}</button></div>`}
+    <div class="ann-who"><b>Chi lo vede</b>
+      <div class="seg" id="paud"><button class="${aud()==="tutti"?"on":""}" data-a="tutti">Tutti</button><button class="${aud()==="allievi"?"on":""}" data-a="allievi">Solo i miei allievi</button></div>
+      <div class="note" style="margin:6px 0 8px">${aud()==="tutti"?"Allievi e chi sta guardando l'app (anche chi non è ancora iscritto).":"Solo chi è iscritto e ha fatto l'accesso come allievo."}</div>
+      <b>Per quale patente</b>
+      <div class="chips" id="plic"><button class="chip ${F.lic.length?"":"on"}" data-l="">Tutte</button>${(s.lic&&s.lic.length?s.lic:LICA).map(l=>`<button class="chip ${F.lic.includes(l)?"on":""}" data-l="${l}">${l}</button>`).join("")}</div>
+      ${F.lic.length?`<div class="note" style="margin-top:6px">Lo vedono solo gli allievi con patente ${F.lic.join(", ")}.</div>`:""}
+    </div>
+    <button class="btn y full" id="pub" style="margin-top:14px">Pubblica</button>`,()=>{
+      $$("#pk2 button").forEach(b=>b.onclick=()=>{keep();F.kind=b.dataset.k;if(b.dataset.tg)F.tag=b.dataset.tg;F.aud=F.aud;draw()});
+      $$("#paud button").forEach(b=>b.onclick=()=>{keep();F.aud=b.dataset.a;draw()});
+      $$("#plic .chip").forEach(b=>b.onclick=()=>{keep();const l=b.dataset.l;if(!l)F.lic=[];else F.lic=F.lic.includes(l)?F.lic.filter(x=>x!==l):F.lic.concat(l);draw()});
+      const ad=$("#addimg");if(ad)ad.onclick=()=>{keep();pickImage(d=>{img=d;draw()})};
+      const r=$("#rmimg");if(r)r.onclick=()=>{keep();img="";draw()};
+      const pv=$("#ppv"),upd=()=>{if(pv)pv.innerHTML=promoCard(cur(),true)};
+      if(pv){upd();$$("#ppv ~ .field input,#ppv ~ .two input,#ppv ~ .two select,#pt").forEach(e=>{e.oninput=upd;e.onchange=upd});const sn=$("#prn");if(sn)sn.onchange=()=>{F.n=sn.value;upd()}}
+      $("#pub").onclick=()=>{keep();const t=(F.pt||"").trim(),pr2=F.kind==="promo";
+        if(pr2&&!(F.pti||"").trim())return toast("Scrivi il titolo");
+        if(!pr2&&!t&&!img)return toast("Scrivi qualcosa o aggiungi una foto");
+        const p={id:uid(),school:s.id,by:u.id,kind:F.kind,text:t,img:pr2?"":img,ts:Date.now(),bips:[],comments:[],aud:aud(),lic:F.lic.slice()};
+        if(pr2){const c=cur();Object.assign(p,{tag:F.tag,title:c.title.trim(),sub:(F.psb||"").trim(),price:(F.ppr||"").trim(),inc:c.inc,exc:c.exc,until:F.pun||"",cta:(F.pcta||"").trim(),rate:c.rate&&c.rate.tot>0&&c.rate.n>0?c.rate:null})}
+        db.posts.push(p);if(!save()){db.posts.pop();return}closeSheet();go(u.role==="allievo"?"home":"feed");toast(pr2?"Pubblicato: "+(F.tag||"annuncio").toLowerCase():"Pubblicato")};
+    });
+  };
+  draw();if(withPhoto)pickImage(d=>{img=d;draw()});
+};
+/* ---- logo Valenti come immagine dell'autoscuola ---- */
+const _av=av;av=function(x,s){if(x&&x.owner&&!x.logo&&/valenti/i.test(x.name||""))x=Object.assign({},x,{logo:"valenti.png"});return _av(x,s)};
+/* ---- niente Wrapped ---- */
+try{wrCardHtml=function(){return ""}}catch(e){}
+try{wrapped=function(){};window.wrapped=wrapped}catch(e){}
+}catch(e){try{console.error("dd-ann",e)}catch(x){}}
+const st=document.createElement("style");st.textContent=`
+.pcd{margin:10px 12px 4px;padding:20px 18px;border-radius:24px;background:linear-gradient(160deg,#FFD83A 0%,#FFC800 70%);color:#12294F;box-shadow:0 10px 26px rgba(255,200,0,.28);text-align:left}
+.pcd-tag{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.9px;padding:5px 11px;border-radius:99px;background:#12294F;color:#FFC800}
+.pcd-t{font-size:27px;line-height:1.12;font-weight:900;margin:12px 0 0;letter-spacing:-.4px;color:#12294F}
+.pcd-s{font-size:16px;margin:6px 0 0;color:#12294F;opacity:.85}
+.pcd-p{font-size:52px;line-height:1;font-weight:900;letter-spacing:-1.5px;margin:14px 0 4px;color:#12294F}
+.pcd-c{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.pcd-c span{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:99px;font-size:14.5px;font-weight:800;background:rgba(255,255,255,.92);color:#12294F}
+.pcd-c span.n{background:rgba(255,255,255,.45);color:rgba(18,41,79,.6)}
+.pcd-x{font-size:14.5px;margin:12px 0 0;color:#12294F;opacity:.9;white-space:pre-wrap}
+.pcd-b{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:99px;font:inherit;font-size:17px;font-weight:900;background:#12294F;color:#FFC800;cursor:pointer}
+.pcd-r{margin-top:16px;padding-top:14px;border-top:1.5px solid rgba(18,41,79,.2)}
+.pcd-r p{margin:0 0 10px;font-size:15px;color:#12294F}
+.pcd-rr{display:flex;border-radius:16px;background:rgba(255,255,255,.55);overflow:hidden}
+.pcd-rr span{flex:1;text-align:center;padding:10px 4px;font-size:13px;font-weight:600;border-left:1.5px solid rgba(18,41,79,.15)}.pcd-rr span:first-child{border-left:0}
+.pcd-rr b{display:block;font-size:16px;font-weight:900}
+.pcd-u{margin-top:12px;font-size:12.5px;font-weight:800;opacity:.75}
+.aud{margin:8px 14px 0;font-size:12px;font-weight:800;color:#8A6A00;background:rgba(255,200,0,.2);display:inline-block;padding:4px 10px;border-radius:99px}
+html[data-theme=dark] .aud{color:#FFD84D}
+.ann-pv{margin-bottom:12px}.ann-pv .pcd{margin:0}
+.ann-who{margin-top:4px;padding:14px;border-radius:18px;background:rgba(127,127,127,.1)}
+.ann-who>b{display:block;font-size:14px;margin-bottom:6px}.ann-who .chips{display:flex;flex-wrap:wrap;gap:8px}
+.ann-k{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.ann-k button{padding:9px 2px;font-size:12.5px}
+`;document.head.appendChild(st);
+setTimeout(()=>{try{if(typeof me==="function"&&me()&&!document.querySelector("#d14"))render()}catch(e){}},50);
+})();
+</script>
+
 <script id="dd-icons">(function(){
 const S={
 car:'<path d="M5 17h14M6 17v2M18 17v2M4 13l2-5a2 2 0 0 1 2-1.3h8a2 2 0 0 1 2 1.3l2 5v4H4z"/><path d="M7.5 14h.01M16.5 14h.01"/>',
