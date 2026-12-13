@@ -6109,6 +6109,7 @@ function incWhy(A,B,sc){
   if(sc.signs)return sc.minor==="stop"?"Chi ha lo STOP si ferma e lascia passare la strada con precedenza.":"Chi ha «Dare precedenza» lascia passare la strada con precedenza.";
   return"Senza segnali vale la precedenza a destra: "+incNm(B)+" arriva dalla destra.";
 }
+const INC_STREETS=["Via XI Maggio","Via Garibaldi","Via Roma","Via Mazzini","Via Trapani","Via Mazara","Via Dante Alighieri","Lungomare Boeo"];
 function incGen(level){
   for(let t=0;t<400;t++){
     const n=level===1?(Math.random()<.35?2:3):level===2?(Math.random()<.5?3:4):level===3?(Math.random()<.5?3:4):4;
@@ -6135,6 +6136,7 @@ function incGen(level){
     const left=cars.slice();let prog=true;
     while(left.length&&prog){prog=false;for(let i=0;i<left.length;i++){const c=left[i];if(left.every(B=>B===c||!incYield(c,B,sc))){left.splice(i,1);prog=true;break}}}
     if(left.length)continue;
+    sc.place=incPick(INC_STREETS);
     return{sc,cars};
   }
   return null;
@@ -6151,6 +6153,7 @@ const INC_MODELS=[
  {k:"ducato",n:"Ducato",ar:"il ",w:35,l:66}];
 const INC_AMB={k:"amb",n:"ambulanza",ar:"l'",w:35,l:68};
 /* disegno dall'alto: davanti = su. Ogni modello ha la sua sagoma, i suoi fari e il suo tetto, senza marchi */
+const incMix=(h,t)=>{h=String(h).replace("#","");if(h.length===3)h=h.split("").map(x=>x+x).join("");const n=parseInt(h,16),r=n>>16&255,g=n>>8&255,b=n&255;const m=t<1?(v=>Math.round(v*t)):(v=>Math.round(v+(255-v)*(t-1)));return"#"+[m(r),m(g),m(b)].map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,"0")).join("")};
 function incCar(c){
   const m=c.m,hw=m.w/2,hl=m.l/2,col=c.col,f=n=>(+n).toFixed(1),X=v=>f(v*hw),Y=v=>f(v*hl),k=m.k;
   const P={ /* nose, raggio-davanti, raggio-dietro, parabrezza [y0,y1,larg-dav,larg-dietro], tetto [y0,y1], lunotto [y0,y1,larg-dav,larg-dietro] */
@@ -6169,7 +6172,8 @@ function incCar(c){
   const glass="url(#igl)",dark="#0F1A30";
   let g="";
   [-1,1].forEach(sx=>[-.58,.58].forEach(sy=>{g+=`<rect x="${f(sx>0?hw-1.6:-hw-2.4)}" y="${f(sy*hl-5.5)}" width="4" height="11" rx="1.6" fill="#0E1117"/>`}));
-  g+=`<path d="${outline}" fill="${col}" stroke="rgba(10,18,34,.6)" stroke-width="1.3" stroke-linejoin="round"/>`;
+  g+=`<defs><linearGradient id="bg${c.id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${incMix(col,.62)}"/><stop offset=".22" stop-color="${incMix(col,.92)}"/><stop offset=".5" stop-color="${incMix(col,1.18)}"/><stop offset=".78" stop-color="${incMix(col,.9)}"/><stop offset="1" stop-color="${incMix(col,.58)}"/></linearGradient></defs>`;
+  g+=`<path d="${outline}" fill="url(#bg${c.id})" stroke="rgba(10,18,34,.65)" stroke-width="1.3" stroke-linejoin="round"/>`;
   g+=`<path d="${outline}" fill="url(#ish)"/>`;
   /* cofano: due nervature */
   if(!(k==="ducato"||k==="amb"))g+=`<path d="M${X(-.42)} ${Y(-.9)}L${X(-.34)} ${Y(P.ws[0]+.04)}M${X(.42)} ${Y(-.9)}L${X(.34)} ${Y(P.ws[0]+.04)}" stroke="rgba(0,0,0,.16)" stroke-width="1" stroke-linecap="round" fill="none"/>`;
@@ -6180,11 +6184,11 @@ function incCar(c){
     g+=rect(-.86,rt[0],.86,rt[1],"#0B1222",3);
     g+=`<path d="M${X(-.7)} ${Y(rt[0]+.06)}L${X(-.2)} ${Y(rt[0]+.06)}" stroke="rgba(160,200,255,.35)" stroke-width="1.6" stroke-linecap="round"/>`;
   }else if(k==="ducato"||k==="amb"){
-    g+=rect(-.82,rt[0],.82,rt[1],col,2.5);
+    g+=rect(-.82,rt[0],.82,rt[1],`url(#bg${c.id})`,2.5);
     g+=`<path d="M${X(-.8)} ${Y(-.12)}H${X(.8)}M${X(-.8)} ${Y(.38)}H${X(.8)}M${X(-.8)} ${Y(.8)}H${X(.8)}" stroke="rgba(0,0,0,.16)" stroke-width="1"/>`;
   }else{
     const rw=k==="f500"?.58:.74;
-    g+=rect(-rw,rt[0],rw,rt[1],col,k==="f500"?5:3.2);
+    g+=rect(-rw,rt[0],rw,rt[1],`url(#bg${c.id})`,k==="f500"?5:3.2);
     g+=rect(-rw,rt[0],rw,rt[1],"rgba(255,255,255,.18)",k==="f500"?5:3.2);
     if(k==="panda")g+=`<path d="M${X(-.5)} ${Y(rt[0]+.05)}V${Y(rt[1]-.05)}M${X(.5)} ${Y(rt[0]+.05)}V${Y(rt[1]-.05)}" stroke="rgba(0,0,0,.14)" stroke-width="1"/>`;
     if(k==="sandero"||k==="reneg")g+=`<path d="M${X(-.62)} ${Y(rt[0]+.03)}V${Y(rt[1]-.03)}M${X(.62)} ${Y(rt[0]+.03)}V${Y(rt[1]-.03)}" stroke="${k==="reneg"?"#0B1222":"rgba(0,0,0,.55)"}" stroke-width="${k==="reneg"?2.2:1.6}" stroke-linecap="round"/>`;
@@ -6220,6 +6224,16 @@ function incCar(c){
     g+=`<path d="M-2.4 ${Y(.62)}h4.8v-4.8h4.8v-4.8h-4.8v-4.8h-4.8v4.8h-4.8v4.8h4.8z" fill="#E5484D"/>`;
     g+=`<rect x="${X(-.7)}" y="${Y(-.37)}" width="${f(hw*1.4)}" height="4" rx="2" fill="#16203A"/><circle class="sir a" cx="${X(-.42)}" cy="${Y(-.37)+2}" r="3" fill="#3F8CFF"/><circle class="sir b" cx="${X(.42)}" cy="${Y(-.37)+2}" r="3" fill="#3F8CFF"/>`;
   }
+  /* riflessi: luce dall'alto a sinistra */
+  {const wsx=P.ws[2]*hw*.78,wy0=Y(P.ws[0]),wy1=Y(P.ws[1]);
+   g+=`<path d="M${f(-wsx)} ${wy0}L${f(-wsx*.35)} ${wy0}L${f(wsx*.15)} ${wy1}L${f(-wsx*.62)} ${wy1}Z" fill="rgba(255,255,255,.30)"/>`;
+   if(!(k==="ducato"||k==="amb"))g+=`<ellipse cx="${f(-hw*.22)}" cy="${Y(-.66)}" rx="${f(hw*.2)}" ry="${f(hl*.13)}" fill="rgba(255,255,255,.28)"/>`;
+   g+=`<ellipse cx="${f(-hw*.3)}" cy="${Y((rt[0]+rt[1])/2-.1)}" rx="${f(hw*.16)}" ry="${f(hl*.12)}" fill="rgba(255,255,255,.20)"/>`;
+   g+=`<path d="M${X(-.95)} ${Y(-.5)}Q${X(-.99)} ${Y(0)} ${X(-.95)} ${Y(.55)}" stroke="rgba(255,255,255,.35)" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+   /* targa */
+   g+=`<rect x="${f(-hw*.26)}" y="${f(hl-3.3)}" width="${f(hw*.52)}" height="2.6" rx=".6" fill="#F4F6FA" stroke="rgba(0,0,0,.4)" stroke-width=".4"/>`;
+   /* luce dei fari davanti */
+   g+=`<path d="M${f(-hw*.75)} ${f(-hl)}L${f(-hw*1.5)} ${f(-hl-22)}L${f(-hw*.1)} ${f(-hl-22)}Z M${f(hw*.75)} ${f(-hl)}L${f(hw*1.5)} ${f(-hl-22)}L${f(hw*.1)} ${f(-hl-22)}Z" fill="url(#ibm)" opacity=".55"/>`}
   /* specchietti */
   [-1,1].forEach(s=>{g+=`<rect x="${f(s>0?hw-.4:-hw-3.2)}" y="${Y(P.ws[0]+.06)}" width="3.6" height="5.6" rx="1.8" fill="${k==="omoda"?"#0B1222":col}" stroke="rgba(10,18,34,.6)" stroke-width="1"/>`});
   /* frecce */
@@ -6229,7 +6243,7 @@ function incCar(c){
   const ay=(k==="ducato"||k==="amb")?hl*.12+(k==="amb"?hl*.1:0):(rt[0]+rt[1])/2*hl;
   g+=`<g transform="translate(0 ${f(ay)})"><circle r="7.6" fill="#12294F" stroke="#fff" stroke-width="1.2"/><g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="scale(.74)">${incArrow(c.mv)}</g></g>`;
   const mvTxt=c.mv==="S"?"va dritto":c.mv==="R"?"gira a destra":"gira a sinistra";
-  return`<g id="ic${c.id}" class="icar" role="button" tabindex="0" aria-label="${incNm(c)}, ${mvTxt}"><g class="cx"><ellipse cx="2.5" cy="3.5" rx="${f(hw+2)}" ry="${f(hl+1)}" fill="rgba(0,0,0,.22)"/>${g}</g><rect x="-30" y="${f(-hl-8)}" width="60" height="${f(m.l+16)}" fill="transparent"/></g>`;
+  return`<g id="ic${c.id}" class="icar" role="button" tabindex="0" aria-label="${incNm(c)}, ${mvTxt}"><g class="cx"><ellipse cx="3" cy="4.5" rx="${f(hw+5)}" ry="${f(hl+4)}" fill="url(#isd)"/>${g}</g><rect x="-30" y="${f(-hl-8)}" width="60" height="${f(m.l+16)}" fill="transparent"/></g>`;
 }
 
 function incSign(type,x,y){
@@ -6239,7 +6253,7 @@ function incSign(type,x,y){
   return`<g transform="translate(${x} ${y})">${sh}<polygon points="0,-18 18,0 0,18 -18,0" fill="#fff" stroke="#1A1F2B" stroke-width="1.2"/><polygon points="0,-13 13,0 0,13 -13,0" fill="#FFC800" stroke="#1A1F2B" stroke-width="1"/></g>`;
 }
 function incScene(sc){
-  let s=`<defs><linearGradient id="igl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34466E"/><stop offset=".55" stop-color="#16213B"/><stop offset="1" stop-color="#0E1628"/></linearGradient><linearGradient id="ish" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFF3F9"/><stop offset="1" stop-color="#DDE6F2"/></linearGradient></defs><rect width="360" height="360" fill="url(#ig)"/>`;
+  let s=`<defs><linearGradient id="igl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34466E"/><stop offset=".55" stop-color="#16213B"/><stop offset="1" stop-color="#0E1628"/></linearGradient><linearGradient id="ish" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient><radialGradient id="isd" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#0A1424" stop-opacity=".42"/><stop offset="1" stop-color="#0A1424" stop-opacity="0"/></radialGradient><linearGradient id="ibm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFF3B0" stop-opacity=".9"/><stop offset="1" stop-color="#FFF3B0" stop-opacity="0"/></linearGradient><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFF3F9"/><stop offset="1" stop-color="#DDE6F2"/></linearGradient></defs><rect width="360" height="360" fill="url(#ig)"/>`;
   [[0,0],[236,0],[0,236],[236,236]].forEach(([x,y],k)=>{
     s+=`<rect x="${x}" y="${y}" width="124" height="124" fill="#E6E1D6"/>`;
     s+=`<rect x="${x+(x?14:18)}" y="${y+(y?14:18)}" width="92" height="92" rx="10" fill="${k%2?"#C3D0E4":"#CBD6E8"}"/><rect x="${x+(x?14:18)}" y="${y+(y?14:18)}" width="92" height="92" rx="10" fill="none" stroke="rgba(18,41,79,.18)" stroke-width="1.5"/>`;
@@ -6282,7 +6296,7 @@ function incNext(G){
   if(!S){G.n++;return incNext(G)}
   const{sc,cars}=S;
   const lvChange=G.n===0||INC_PLAN[G.n-1]!==level;
-  open("Gioco degli incroci",`<div class="inc-hd"><div><small>Livello ${level} · Incrocio ${G.n+1} di ${INC_PLAN.length}</small><b>${INC_LV[level]}</b></div><div class="inc-lv" aria-label="Vite rimaste: ${G.lives}">${[0,1,2].map(i=>incHeart(i<G.lives)).join("")}</div></div>
+  open("Gioco degli incroci",`<div class="inc-hd"><div><small>Livello ${level} · Incrocio ${G.n+1} di ${INC_PLAN.length} · Come a Marsala: ${esc(sc.place||"")}</small><b>${INC_LV[level]}</b></div><div class="inc-lv" aria-label="Vite rimaste: ${G.lives}">${[0,1,2].map(i=>incHeart(i<G.lives)).join("")}</div></div>
     <div class="inc-w" id="iw"><svg id="inc" viewBox="0 0 360 360" role="img" aria-label="Incrocio visto dall'alto">${incScene(sc)}<g id="icars">${cars.map(incCar).join("")}</g><g id="ifx"></g></svg><div class="inc-bn" id="bn" hidden></div></div>
     <p class="inc-sit">${incSit(sc,cars)}</p>
     <p class="note" style="text-align:center;margin:4px 0 10px">Tocca le auto nell'ordine in cui passano.</p>
