@@ -4010,9 +4010,9 @@ authView=function(){
     const st=R.role==="allievo",staff=!["allievo","ospite"].includes(R.role);
     const f=$("#li");if(f){f.type="email";f.inputMode="email";f.autocapitalize="off";f.placeholder="nome@email.it";const lb=f.closest(".field").querySelector("label");if(lb)lb.textContent="Email";
       f.closest(".field").insertAdjacentHTML("afterend",`<div class="field"><label>Telefono ${staff?"":"(facoltativo: lo vede solo la tua autoscuola)"}</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" value="${esc(R.ph||"")}" placeholder="333 123 4567"></div>`)}
-    const pw=$("#pw");if(pw)pw.placeholder="Almeno 6 caratteri";
+    const pw=$("#pw");if(pw){pw.placeholder="Almeno 6 caratteri";if(R._pw)pw.value=R._pw}{const a=$("#ag");if(a&&R._ag)a.checked=true;const q=$("#par");if(q&&R._par)q.checked=true}
     const note=$(".panel .note:last-child");if(note&&/facoltativa/.test(note.textContent))note.innerHTML="La foto profilo è facoltativa. I tuoi dati restano sul server di DriveDar: li vedono solo le persone giuste.";
-    const keep=()=>{R.fn=$("#fn").value;R.ln=$("#ln").value;R.li=$("#li").value;R.ph=$("#ph").value};
+    const keep=()=>{R.fn=$("#fn").value;R.ln=$("#ln").value;R.li=$("#li").value;R.ph=$("#ph").value;const _p=$("#pw");if(_p)R._pw=_p.value;const _a=$("#ag");if(_a)R._ag=_a.checked;const _q=$("#par");if(_q)R._par=_q.checked};
     $$("#lc .chip").forEach(b=>b.onclick=()=>{keep();R.lic=b.dataset.l;authView()});
     $$("#ag2 .chip").forEach(b=>b.onclick=()=>{keep();R.age=b.dataset.a;authView()});
     $("#nx").onclick=async()=>{
@@ -4249,7 +4249,7 @@ function welcomeView(){
       <div class="vq-bot">${k0?`<button class="vq-b y" data-k="${esc(k0.k)}">Continua come ${esc(k0.n)}</button>`:`<button class="vq-b y" id="reg">Sono un allievo della scuola</button><small class="vq-sm">Guide, chat, promemoria e classifica dell'autoscuola</small><button class="vq-b o" id="qk">Voglio solo allenarmi</button><small class="vq-sm">Quiz e giochi gratis, classifica di tutta Italia</small>`}
       <div class="vq-lk">${k0?`<button id="log">Usa un altro account</button><button id="reg" style="display:none"></button>`:`<button id="log">Ho già un account</button>`}</div></div></div>`;
   }
-  $("#reg").onclick=()=>{R={step:"role"};authView()};$("#log").onclick=()=>{R={step:"login"};authView()};
+  $("#reg").onclick=()=>{R=GEST?{step:"role"}:{step:"account",role:"allievo"};authView()};$("#log").onclick=()=>{R={step:"login"};authView()};
   const lk=$("#look");if(lk)lk.onclick=()=>{R={step:"lobby"};authView()};
   const qk=$("#qk");if(qk)qk.onclick=()=>{if(window.dd14q)window.dd14q()};
   $$("[data-k]").forEach(b=>b.onclick=()=>{R={step:"login",pre:b.dataset.k};authView()});
@@ -8475,9 +8475,9 @@ const _tf=tabsFor;
 tabsFor=function(u){
   if(u&&!isGuest(u)&&u.role!=="allievo"){const un=unreadCount(u);const t=_tf(u),g=k=>t.find(x=>x[0]===k);
     return[g("home")||["home","Agenda",IC.cal],g("people")||["people","Allievi",IC.users],["community","Giochi",IGAME],["chat","Chat",IC.chat,un],g("feed")||["feed","Bacheca",IC.board]].filter(Boolean)}
+  if(u&&isGuest(u)){const un=unreadCount(u);return[["community","Giochi",IGAME],["amici","Amici",IC.users],["scopri","La scuola",IC.compass],["chat","Chat",IC.chat,un],["me","Profilo",IC.user]]}
   if(!u||u.role!=="allievo")return _tf(u);
   const un=unreadCount(u);
-  if(isGuest(u))return[["community","Giochi",IGAME],["scopri","La scuola",IC.compass],["chat","Chat",IC.chat,un],["me","Profilo",IC.user]];
   return[["home","Home",IC.home],["community","Giochi",IGAME],["agenda","Agenda",IC.cal],["chat","Chat",IC.chat,un],["scopri","La scuola",IC.compass]];
 };
 ACT2.amici="scopri";ACT2.user="scopri";
@@ -8540,7 +8540,7 @@ scopriView=function(){
 };
 })();
 </script>
-<script id="dd-ver">window.DD_VER="13 dicembre · 18:15";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="13 dicembre · 18:30";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-glass">/* ===== LIQUID GLASS · un solo tema: giallo → azzurro, vetro ===== */
 html{color-scheme:light;background:#DDEFFB}
 html body,html[data-theme] body{background:transparent!important;color:#12294F}
