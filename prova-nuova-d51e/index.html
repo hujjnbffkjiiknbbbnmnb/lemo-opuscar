@@ -928,6 +928,23 @@ div#d14 .rw:first-child{border-top:0}
 svg.ic{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;flex:none;margin:0 .12em}
 [style*="font-size:64px"] svg.ic{stroke-width:1.3;color:#2F6BFF;margin:0}
 /* ===== schermata iniziale semplice ===== */
+/* ===== schermata iniziale: blu Valenti, un solo pulsante grande ===== */
+.vy.vz.vq{position:relative;overflow:hidden;background:radial-gradient(120% 55% at 50% -8%,#2A6BC9 0%,#123A7C 38%,#06112A 78%);color:#fff;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.vq .vw-road{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;opacity:.5;pointer-events:none}
+.vq-top{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(22px + env(safe-area-inset-top)) 26px 10px}
+.vq-sc{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:15px;font-weight:800;margin-bottom:26px}
+.vq-sc img{border-radius:50%;background:#fff;object-fit:cover}
+.vq .stm,.vq .stm-new{width:min(36vw,132px);height:auto;border-radius:24%;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 60px rgba(47,107,255,.5)}
+.vq h1{font-size:34px;line-height:1.12;font-weight:900;letter-spacing:-.6px;margin:26px 0 12px;color:#fff}
+.vq h1 em{font-style:normal;color:#FFC800}
+.vq p{font-size:19px;line-height:1.45;color:#C9D6F0;margin:0;max-width:320px}
+.vq-bot{position:relative;padding:8px 22px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.vq-b{height:68px;border-radius:20px;font-size:21px;font-weight:900;width:100%;border:2px solid transparent;font-family:inherit;cursor:pointer}
+.vq-b:active{transform:scale(.98)}
+.vq-b.y{background:#FFC800;color:#12294F;box-shadow:0 10px 28px rgba(255,200,0,.35)}
+.vq-b.o{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.45)}
+.vq-lk{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;margin-top:2px}
+.vq-lk button{background:none;border:0;color:#BBD3FF;font:inherit;font-size:17px;font-weight:700;padding:10px 4px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .vy.vz{background:#fff;color:#12294F;min-height:100vh;min-height:100dvh}
 .vz-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(28px + env(safe-area-inset-top)) 26px 12px}
 .vz-top .stm{--w:min(46vw,170px)}
@@ -4204,12 +4221,9 @@ authFrame=function(inner){_af(inner);
 };
 splash=function(){
   const el=document.createElement("div");el.id="splash";
-  if(GEST){el.className="vsplash";
-    el.innerHTML=`<div class="vs-glow"></div><div class="vs-logo">${logo(118)}</div><div class="vs-word">DriveDar <span>Gestione</span></div><div class="vs-road"><i></i></div><div class="vs-sl">${esc(SINGLE.name)}</div><div class="vs-foot">${esc(SINGLE.city)}</div>`;
+  {el.className="vsplash";
+    el.innerHTML=`<div class="vs-glow"></div><div class="vs-logo">${logo(118)}</div><div class="vs-word">DriveDar${GEST?" <span>Gestione</span>":""}</div><div class="vs-road"><i></i></div><div class="vs-sl">${esc(SINGLE.name)}</div><div class="vs-foot">${esc(SINGLE.city)}</div>`;
     document.body.appendChild(el);setTimeout(()=>el.classList.add("out"),1500);setTimeout(()=>el.remove(),2100);return}
-  el.className="vsplash vy-splash";
-  el.innerHTML=`<div class="vy-s2">${stemma(true)}</div><div class="vy-s3">DriveDar</div><div class="vs-foot dark">${esc(SINGLE.city)}</div>`;
-  document.body.appendChild(el);setTimeout(()=>el.classList.add("out"),2900);setTimeout(()=>el.remove(),3250);
 };
 const MAPS_LINK=`https://www.google.com/maps/search/?api=1&query=${SINGLE.lat},${SINGLE.lng}&query_place_id=${SINGLE.pid}`;
 const MAPS_EMB=`https://www.google.com/maps?q=${SINGLE.lat},${SINGLE.lng}&z=16&output=embed`;
@@ -4226,8 +4240,10 @@ function welcomeView(){
       <div class="vw-mid">${["📅 Agenda e guide","👥 Allievi","💶 Conti"].map(x=>`<span>${x}</span>`).join("")}</div>
       <div class="vw-bot">${kn.length?`<div class="vw-kn"><button data-k="${esc(kn[0].k)}">Continua come <b>${esc(kn[0].n)}</b></button></div>`:""}<button class="vw-b y" id="log">Accedi</button><button class="vw-b g" id="reg">Crea un account</button><div class="vw-f">${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div></div></div>`;
   }else{
-    $("#app").innerHTML=`<div class="vy vz"><div class="vz-top">${stemma(true)}<h1>Benvenuto in DriveDar</h1><p>L'app di ${esc(SINGLE.name)}, a ${esc(SINGLE.city)}: guide, messaggi con la segreteria e quiz per la patente.</p></div>
-      <div class="vz-sheet">${kn.length?`<button class="vz-kn" data-k="${esc(kn[0].k)}">Continua come <b>${esc(kn[0].n)}</b></button>`:""}<button class="vz-b a" id="log">Accedi</button><button class="vz-b b" id="reg">Crea il tuo account</button><button class="vz-b c" id="qk">Prova un quiz, senza account</button><button class="vz-l" id="look">Guarda l'autoscuola</button></div></div>`;
+    const k0=kn.length?kn[0]:null;
+    $("#app").innerHTML=`<div class="vy vz vq">${WROAD}<div class="vq-top"><div class="vq-sc"><img src="valenti.png" alt="" width="30" height="30"><span>${esc(SINGLE.name)}</span></div>${stemma(true)}<h1>La tua patente,<br><em>un passo alla volta</em></h1><p>Quiz per l'esame, guide e messaggi con la scuola. Tutto in un'app.</p></div>
+      <div class="vq-bot">${k0?`<button class="vq-b y" data-k="${esc(k0.k)}">Continua come ${esc(k0.n)}</button><button class="vq-b o" id="qk">Prova un quiz</button>`:`<button class="vq-b y" id="qk">Prova un quiz gratis</button><button class="vq-b o" id="log">Accedi</button>`}
+      <div class="vq-lk">${k0?`<button id="log">Accedi con un altro account</button>`:""}<button id="reg">Crea il tuo account</button><button id="look">Guarda l'autoscuola</button></div></div></div>`;
   }
   $("#reg").onclick=()=>{R={step:"role"};authView()};$("#log").onclick=()=>{R={step:"login"};authView()};
   const lk=$("#look");if(lk)lk.onclick=()=>{R={step:"lobby"};authView()};
@@ -5221,16 +5237,6 @@ function demoIn(){
   if(!u)return false;db.session=u.id;if(!db.accounts.includes(u.id))db.accounts.push(u.id);save();return true;
 }
 try{if(demoIn()){R={};V={tab:"home"};setTimeout(()=>{try{render()}catch(e){}},0)}else if(/[?&]benvenuto/.test(location.search)){setTimeout(()=>{try{R={};render()}catch(e){}},0)}}catch(e){}
-if(typeof DD_DEMO!=="undefined"){const _lo=logout;logout=function(){if(typeof toast==="function")toast("Nella versione di prova non serve uscire");};window.__lo=_lo}
-
-
-/* ---------- versione di prova: entra sempre da sola, senza schermate di accesso ---------- */
-function demoIn(){
-  if(typeof DD_DEMO==="undefined"||me())return false;
-  const g=typeof DD_GEST!=="undefined"&&DD_GEST,u=db.users.find(x=>g?x.role==="titolare":(x.role==="allievo"&&x.first==="Luca"))||db.users.find(x=>x.role===(g?"titolare":"allievo"));
-  if(!u)return false;db.session=u.id;if(!db.accounts.includes(u.id))db.accounts.push(u.id);save();return true;
-}
-try{if(demoIn()){R={};V={tab:"home"};setTimeout(()=>{try{render()}catch(e){}},0)}}catch(e){}
 if(typeof DD_DEMO!=="undefined"){const _lo=logout;logout=function(){if(typeof toast==="function")toast("Nella versione di prova non serve uscire");};window.__lo=_lo}
 
 
