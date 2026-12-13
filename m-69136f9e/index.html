@@ -6821,7 +6821,7 @@ setTimeout(()=>{try{if(typeof me==="function"&&me()&&!document.querySelector("#d
 
 <style id="dd-cfg-css">
 html[data-nq] #ht1,html[data-nq] #hq{display:none!important}
-html[data-ni] #ht2,html[data-ni] [data-a="inc"]{display:none!important}
+html[data-ni][data-nd] #ht2,html[data-ni] [data-a="inc"]{display:none!important}
 html[data-nc] #ht4{display:none!important}
 .alt h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 4px 2px}
 .alt .sub{margin:0 4px 14px;color:#41587F;font-size:15px}
@@ -6841,14 +6841,14 @@ html[data-nc] #ht4{display:none!important}
 </style>
 <script id="dd-cfg">
 (()=>{
-const CFGD={quiz:true,incroci:true,compagni:true};
+const CFGD={quiz:true,incroci:true,guida:true,compagni:true};
 window.ddCfg=s=>Object.assign({},CFGD,(s&&s.cfg)||{});
 const setAttrs=()=>{try{const u=me();const s=u&&mySchool(u);const c=ddCfg(s);const h=document.documentElement;
-  h.toggleAttribute("data-nq",u&&u.role==="allievo"&&!c.quiz);h.toggleAttribute("data-ni",u&&u.role==="allievo"&&!c.incroci);h.toggleAttribute("data-nc",u&&u.role==="allievo"&&!c.compagni)}catch(e){}};
+  h.toggleAttribute("data-nq",u&&u.role==="allievo"&&!c.quiz);h.toggleAttribute("data-ni",u&&u.role==="allievo"&&!c.incroci);h.toggleAttribute("data-nd",u&&u.role==="allievo"&&!c.guida);h.toggleAttribute("data-nc",u&&u.role==="allievo"&&!c.compagni)}catch(e){}};
 const _r=render;render=function(){setAttrs();return _r.apply(this,arguments)};
 const _tf=tabsFor;
 if(typeof DD_GEST==="undefined"){
-  tabsFor=function(u){let t=_tf(u);try{if(u&&u.role==="allievo"){const s=mySchool(u);if(s&&!ddCfg(s).compagni)t=t.filter(x=>x[0]!=="community"&&x[0]!=="amici")}}catch(e){}return t};
+  tabsFor=function(u){let t=_tf(u);try{if(u&&u.role==="allievo"){const s=mySchool(u);if(s&&!ddCfg(s).compagni)t=t.filter(x=>x[0]!=="community")}}catch(e){}return t};
 }else{
   const SVG=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const I={more:SVG('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),
@@ -6881,7 +6881,7 @@ if(typeof DD_GEST==="undefined"){
   };
   function impView(s){
     const c=ddCfg(s);
-    const L=[["quiz","Quiz patente","Quiz, simulazioni d'esame e i propri errori"],["incroci","Gioco degli incroci","Il gioco per imparare le precedenze"],["compagni","Compagni e classifica","La classifica dei ragazzi e le sfide tra amici"]];
+    const L=[["quiz","Quiz patente","Quiz, simulazioni d'esame e i propri errori"],["incroci","Gioco degli incroci","Il gioco per imparare le precedenze"],["guida","Guida a Marsala","Il gioco di guida con i segnali stradali"],["compagni","Compagni e classifica","La classifica dei ragazzi e le sfide tra amici"]];
     then(()=>{$("#bk").onclick=()=>go("scopri");
       $$("[data-cf]").forEach(b=>b.onclick=()=>{s.cfg=Object.assign({},ddCfg(s),{[b.dataset.cf]:!ddCfg(s)[b.dataset.cf]});save();go({tab:"scopri",sub:"imp"});toast("Fatto: gli allievi lo vedranno nella loro app")})});
     return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Impostazioni dell'app</h2>
