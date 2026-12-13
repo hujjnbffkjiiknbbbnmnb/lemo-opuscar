@@ -7491,6 +7491,228 @@ setTimeout(function chk(){try{if(go1)return;const m=/[?&]go=(\w+)/.exec(location
   setTimeout(chk,700)},1500);
 })();
 </script>
+<style id="dd-cfg-css">
+html[data-nq] #ht1,html[data-nq] #hq{display:none!important}
+html[data-ni][data-nd] #ht2,html[data-ni] [data-a="inc"]{display:none!important}
+html[data-nc] #ht4{display:none!important}
+.alt h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 4px 2px}
+.alt .sub{margin:0 4px 14px;color:#41587F;font-size:15px}
+.alt .it{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border-radius:22px;font:inherit;color:#12294F;cursor:pointer}
+.alt .it .ic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(180deg,#FFE766,#FFC800);color:#12294F}
+.alt .it .ic svg{width:24px;height:24px}
+.alt .it b{display:block;font-size:17px;font-weight:800}
+.alt .it small{display:block;margin-top:2px;font-size:14px;line-height:1.3;color:#52688C}
+.alt .it .ch{margin-left:auto;color:#6B83A8;font-size:22px}
+.alt .bk{display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.6);border-radius:99px;padding:9px 14px;font:inherit;font-weight:800;color:#12294F;margin:2px 0 10px;cursor:pointer}
+.alt .tg{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:10px;border-radius:22px}
+.alt .tg .grow{flex:1}
+.alt .tg b{display:block;font-size:17px;font-weight:800}
+.alt .tg small{display:block;margin-top:2px;font-size:14px;color:#52688C;line-height:1.3}
+.alt .tg .sw{flex:none}
+.alt .vh{width:100%;text-align:left;font:inherit;color:#12294F;cursor:pointer}
+.alt .vb{flex:none;max-width:42%;text-align:right;font-size:13px;font-weight:800;line-height:1.2;padding:7px 10px;border-radius:12px}
+.alt .vb.ok{background:rgba(39,209,122,.18);color:#0E6B3F}.alt .vb.wa{background:rgba(255,200,0,.3);color:#7A5300}.alt .vb.ko{background:rgba(255,90,70,.2);color:#A3271A}
+.vl{display:block;font-size:14px;font-weight:700;color:#41587F;margin-top:10px}.vl .inp{display:block;width:100%;margin-top:4px}
+.alt .nt{margin:4px 6px 14px;font-size:14px;color:#41587F;line-height:1.4}
+</style>
+<script id="dd-cfg">
+(()=>{
+const CFGD={quiz:true,incroci:true,guida:true,compagni:true};
+window.ddCfg=s=>Object.assign({},CFGD,(s&&s.cfg)||{});
+const setAttrs=()=>{try{const u=me();const s=u&&mySchool(u);const c=ddCfg(s);const h=document.documentElement;
+  h.toggleAttribute("data-nq",u&&u.role==="allievo"&&!c.quiz);h.toggleAttribute("data-ni",u&&u.role==="allievo"&&!c.incroci);h.toggleAttribute("data-nd",u&&u.role==="allievo"&&!c.guida);h.toggleAttribute("data-nc",u&&u.role==="allievo"&&!c.compagni)}catch(e){}};
+const _r=render;render=function(){setAttrs();return _r.apply(this,arguments)};
+const _tf=tabsFor;
+if(typeof DD_GEST==="undefined"){
+  tabsFor=function(u){let t=_tf(u);try{if(u&&u.role==="allievo"){const s=mySchool(u);if(s&&!ddCfg(s).compagni)t=t.filter(x=>x[0]!=="community")}}catch(e){}return t};
+}else{
+  const SVG=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I={more:SVG('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),
+    cfg:SVG('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
+    user:SVG('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'),
+    car:SVG('<path d="M5 16V11l2-4.5h10L19 11v5"/><path d="M3 16h18v2.5H3z"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.5" cy="14" r=".6"/>')};
+  tabsFor=function(u){
+    const t=_tf(u);if(!isStaff(u)||isGuest(u))return t;
+    const g=k=>t.find(x=>x[0]===k);
+    return [g("home"),g("people"),["feed","Annunci",IC.board],g("chat"),["scopri","Altro",I.more]].filter(Boolean);
+  };
+  logo=function(s=40){return `<img src="mark.png?v=5" width="${s}" height="${s}" alt="DriveDar Gestione" style="flex:none;display:block;border-radius:21%;object-fit:cover">`};
+  ACT2.community=ACT2.ai=ACT2.school="scopri";
+  const _sv=scopriView;
+  scopriView=function(){
+    const u=me();if(!u||!isStaff(u)||isGuest(u))return _sv();
+    const s=mySchool(u),mg=canManage(u);
+    if(V.sub==="imp"&&mg&&s)return impView(s);
+    if(V.sub==="veh"&&s)return vehView(s,mg);
+    const it=(id,ic,t,sub)=>`<button class="glass it" id="${id}"><span class="ic">${ic}</span><div><b>${t}</b><small>${sub}</small></div><span class="ch">›</span></button>`;
+    then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+      f("#a1",()=>go("community"));f("#a2",()=>go("ai"));f("#a3",()=>go("school"));f("#a4",()=>go({tab:"scopri",sub:"imp"}));f("#a7",()=>go({tab:"scopri",sub:"veh"}));f("#a8",()=>{if(typeof gestione==="function")gestione()});f("#a5",()=>go("me"));f("#a6",()=>sheet("Vuoi uscire?",`<p class="note" style="margin:0 0 14px">Dovrai rientrare con la tua password.</p><button class="btn y full" id="xo">Sì, esci</button><button class="btn g full" id="xn" style="margin-top:8px">Resta</button>`,()=>{$("#xn").onclick=closeSheet;$("#xo").onclick=()=>{closeSheet();logout()}}))});
+    return `<div class="bar"><h1 class="dt">Altro</h1></div><div class="wrap alt">
+      
+      ${it("a1",IC.euro,"Conti","Chi deve pagare e cosa ha già pagato")}
+      ${mg?it("a8",SVG('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/>'),"Quiz, rinnovi e premi","Ragazzi da confermare, classifica, patenti in scadenza"):""}
+      ${it("a3",IC.school,"La mia autoscuola","Nome, logo, orari che vedono gli allievi")}
+      ${it("a7",I.car,"Veicoli",vehSub(s))}
+      ${mg?it("a4",I.cfg,"Impostazioni dell'app","Scegli cosa vedono gli allievi nella loro app"):""}
+      ${it("a2",SV('<path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9z"/>'),"Assistente","Ti aiuta a scrivere messaggi")}
+      ${it("a5",I.user,"Il mio profilo","I tuoi dati, notifiche, esci")}
+    </div>`;
+  };
+
+  const VK={auto:"Auto",moto:"Moto o scooter",camion:"Camion",bus:"Autobus"};
+  const VD=[["rev","Revisione"],["ass","Assicurazione"],["bol","Bollo"]];
+  const dl=d=>d?Math.ceil((new Date(d+"T12:00:00")-Date.now())/864e5):null;
+  const vst=v=>{let w=null;VD.forEach(([k])=>{const n=dl(v[k]);if(n!==null&&(w===null||n<w))w=n});return w};
+  const vtxt=n=>n===null?"Nessuna scadenza":n<0?`Scaduta da ${-n} ${-n===1?"giorno":"giorni"}`:n===0?"Scade oggi":`Scade tra ${n} ${n===1?"giorno":"giorni"}`;
+  const vcl=n=>n===null?"ok":n<0?"ko":n<=30?"wa":"ok";
+  function vehSub(s){const L=(s&&s.veh)||[];if(!L.length)return "Auto, moto e camion della scuola con le scadenze";const bad=L.filter(v=>{const n=vst(v);return n!==null&&n<=30}).length;return bad?`${bad} ${bad===1?"scadenza":"scadenze"} da controllare`:`${L.length} ${L.length===1?"veicolo":"veicoli"}, tutto in regola`}
+  function vehView(s,mg){
+    const L=(s.veh||[]).slice().sort((a,b)=>{const x=vst(a),y=vst(b);return (x===null?9e9:x)-(y===null?9e9:y)});
+    then(()=>{$("#bk").onclick=()=>go("scopri");const ad=$("#vadd");if(ad)ad.onclick=()=>vehEdit(s,null);
+      $$("[data-vid]").forEach(b=>b.onclick=()=>mg&&vehEdit(s,b.dataset.vid))});
+    return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Veicoli</h2>
+      <p class="sub">I veicoli di ${esc(s.name)} e le loro scadenze. Ti segnalo quelle entro 30 giorni.</p>
+      ${L.length?L.map(v=>{const n=vst(v);return `<button class="glass tg vh" data-vid="${esc(v.id)}"><div class="grow"><b>${esc(v.name||"Veicolo")}${v.plate?` · ${esc(v.plate)}`:""}</b><small>${esc(VK[v.kind]||"")}${v.note?" · "+esc(v.note):""}</small></div><span class="vb ${vcl(n)}">${vtxt(n)}</span></button>`}).join(""):`<div class="glass tg"><div class="grow"><b>Ancora nessun veicolo</b><small>Aggiungi il primo: nome, targa e le scadenze di revisione, assicurazione e bollo.</small></div></div>`}
+      ${mg?`<button class="btn y full" id="vadd" style="margin-top:6px">Aggiungi un veicolo</button>`:`<p class="nt">Solo il titolare e la segreteria possono cambiare i veicoli.</p>`}</div>`;
+  }
+  function vehEdit(s,id){
+    const v=id?(s.veh||[]).find(x=>x.id===id):{id:"v"+Date.now().toString(36),kind:"auto"},isNew=!id;if(!v)return;
+    sheet(isNew?"Nuovo veicolo":"Veicolo",`
+      <label class="vl">Nome<input class="inp" id="vn" placeholder="Per esempio: Fiat Panda" value="${esc(v.name||"")}"></label>
+      <label class="vl">Targa<input class="inp" id="vp" placeholder="AB123CD" value="${esc(v.plate||"")}" autocapitalize="characters"></label>
+      <label class="vl">Tipo<select class="inp" id="vk">${Object.keys(VK).map(k=>`<option value="${k}" ${v.kind===k?"selected":""}>${VK[k]}</option>`).join("")}</select></label>
+      ${VD.map(([k,t])=>`<label class="vl">${t}, scade il<input class="inp" type="date" id="v_${k}" value="${esc(v[k]||"")}"></label>`).join("")}
+      <label class="vl">Nota<input class="inp" id="vt" placeholder="Facoltativa" value="${esc(v.note||"")}"></label>
+      <button class="btn y full" id="vs" style="margin-top:10px">Salva</button>
+      ${isNew?"":`<button class="btn g full" id="vd" style="margin-top:8px;color:#C0392B">Elimina il veicolo</button>`}`,()=>{
+      $("#vs").onclick=()=>{const n=$("#vn").value.trim();if(!n)return toast("Scrivi il nome del veicolo");
+        const o=Object.assign({},v,{name:n,plate:$("#vp").value.trim().toUpperCase(),kind:$("#vk").value,note:$("#vt").value.trim()});VD.forEach(([k])=>{o[k]=$("#v_"+k).value||""});
+        const L=(s.veh||[]).filter(x=>x.id!==o.id);L.push(o);s.veh=L;save();closeSheet();go({tab:"scopri",sub:"veh"});toast("Salvato")};
+      const d=$("#vd");if(d)d.onclick=()=>{if(d.dataset.c){s.veh=(s.veh||[]).filter(x=>x.id!==v.id);save();closeSheet();go({tab:"scopri",sub:"veh"});toast("Eliminato")}else{d.dataset.c=1;d.textContent="Tocca di nuovo per eliminare"}}});
+  }
+  function impView(s){
+    const c=ddCfg(s);
+    const L=[["quiz","Quiz patente","Quiz, simulazioni d'esame e i propri errori"],["incroci","Gioco degli incroci","Il gioco per imparare le precedenze"],["guida","Guida a Marsala","Il gioco di guida con i segnali stradali"],["compagni","Compagni e classifica","La classifica dei ragazzi e le sfide tra amici"]];
+    then(()=>{$("#bk").onclick=()=>go("scopri");
+      $$("[data-cf]").forEach(b=>b.onclick=()=>{s.cfg=Object.assign({},ddCfg(s),{[b.dataset.cf]:!ddCfg(s)[b.dataset.cf]});save();go({tab:"scopri",sub:"imp"});toast("Fatto: gli allievi lo vedranno nella loro app")})});
+    return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Impostazioni dell'app</h2>
+      <p class="sub">Qui scegli cosa vedono gli allievi di ${esc(s.name)} nella loro app. Puoi cambiare idea quando vuoi.</p>
+      ${L.map(([k,t,d])=>`<div class="glass tg"><div class="grow"><b>${t}</b><small>${d}</small></div><button class="sw ${c[k]?"on":""}" data-cf="${k}" aria-label="${t}"></button></div>`).join("")}
+      <p class="nt">Se spegni una cosa, sparisce dalla Home degli allievi. I loro dati non vengono cancellati.</p></div>`;
+  }
+}
+})();
+</script>
+<style id="dd-nav-css">
+.hub [data-d14="e"],.hub [data-d14="q"],.hub [data-d13="shr"]{display:none!important}
+.gmv{padding-bottom:110px}
+.gmv .gh{display:block;width:100%;text-align:left;border:0;font:inherit;cursor:pointer;border-radius:28px;padding:20px 20px 18px;margin-bottom:12px;position:relative;overflow:hidden;color:#12294F}
+.gmv .gh.y{background:linear-gradient(160deg,#FFE766,#FFC800 70%);box-shadow:0 14px 32px rgba(255,190,0,.38),inset 0 1px 0 rgba(255,255,255,.8)}
+.gmv .gh.t{background:linear-gradient(160deg,#1A3F7A,#12294F 70%);color:#fff;box-shadow:0 14px 32px rgba(18,41,79,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.gmv .gh.b{background:linear-gradient(160deg,#4C86FF,#2F6BFF 70%);color:#fff;box-shadow:0 14px 32px rgba(47,107,255,.32),inset 0 1px 0 rgba(255,255,255,.4)}
+.gmv .gh b{display:block;font-size:24px;font-weight:900;letter-spacing:-.5px}
+.gmv .gh small{display:block;margin-top:4px;font-size:15px;line-height:1.35;opacity:.9;max-width:62%;position:relative;z-index:1}
+.gmv .gh b{position:relative;z-index:1}
+.gmv .gh svg.bg{position:absolute;right:-10px;bottom:-10px;width:120px;height:90px;opacity:.75}
+.gmv .gh .pt{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.55);font-size:13px;font-weight:800}
+.gmv .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.gmv .gs{display:block;text-align:left;border-radius:24px;padding:16px;font:inherit;cursor:pointer;color:#12294F}
+.gmv .gs i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;margin-bottom:10px}
+.gmv .gs b{display:block;font-size:17px;font-weight:800}
+.gmv .gs small{display:block;margin-top:2px;font-size:13.5px;color:#52688C;line-height:1.3}
+.gmv .gr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:24px;padding:15px 16px;margin-bottom:12px;font:inherit;cursor:pointer;color:#12294F}
+.gmv .gr i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#27D17A;color:#06231A}
+.gmv .gr b{display:block;font-size:17px;font-weight:800}.gmv .gr small{display:block;font-size:14px;color:#52688C;margin-top:2px}
+.gmv .gr .ch{margin-left:auto;font-size:22px;color:#6B83A8}
+.hm2 .hmn{padding:18px 18px;border-radius:24px;margin-bottom:12px}.hm2 .hmn b{font-size:21px}.hm2 .hmn small{font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+.hm2 .hmq{margin-bottom:12px}
+.hm2 .hpl{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin:12px 0}
+.hm2 .hpl button{display:block;text-align:left;border:0;font:inherit;cursor:pointer;border-radius:24px;padding:16px;color:#12294F;position:relative;overflow:hidden;min-height:112px}
+.hm2 .hpl b{display:block;font-size:18px;font-weight:850}.hm2 .hpl small{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;opacity:.85}
+.hm2 .hpl .g{background:linear-gradient(160deg,#FFE766,#FFC800 70%);box-shadow:0 12px 28px rgba(255,190,0,.35),inset 0 1px 0 rgba(255,255,255,.8)}
+.hm2 .hpl .c{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85)}
+.hm2 .hpat{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:20px;padding:12px 14px;margin-bottom:6px;font:inherit;cursor:pointer;color:#12294F}
+.hm2 .hpat small{display:block;font-size:12.5px;color:#52688C;font-weight:700;text-transform:uppercase;letter-spacing:.4px}.hm2 .hpat b{font-size:16px}
+</style>
+<script id="dd-nav">
+(()=>{
+if(typeof DD_GEST!=="undefined")return;
+const SVG=(d,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IGAME=SVG('<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="16" cy="11.5" r=".7"/><circle cx="18" cy="13.5" r=".7"/>');
+const cfgOf=()=>{try{return ddCfg(mySchool(me()))}catch(e){return{quiz:true,incroci:true,guida:true,compagni:true}}};
+const pts=()=>{try{const q=window.ddDriveStats();return Object.values(q.xp||{}).reduce((a,b)=>a+b,0)}catch(e){return 0}};
+const _tf=tabsFor;
+tabsFor=function(u){
+  if(u&&!isGuest(u)&&u.role!=="allievo"){const un=unreadCount(u);const t=_tf(u),g=k=>t.find(x=>x[0]===k);
+    return[g("home")||["home","Agenda",IC.cal],g("people")||["people","Allievi",IC.users],["community","Giochi",IGAME],["chat","Chat",IC.chat,un],g("feed")||["feed","Bacheca",IC.board]].filter(Boolean)}
+  if(u&&isGuest(u)){const un=unreadCount(u);return[["community","Giochi",IGAME],["amici","Amici",IC.users],["scopri","La scuola",IC.compass],["chat","Chat",IC.chat,un],["me","Profilo",IC.user]]}
+  if(!u||u.role!=="allievo")return _tf(u);
+  const un=unreadCount(u);
+  return[["home","Home",IC.home],["community","Giochi",IGAME],["agenda","Agenda",IC.cal],["chat","Chat",IC.chat,un],["scopri","La scuola",IC.compass]];
+};
+ACT2.amici="scopri";ACT2.user="scopri";
+const _co=community;
+function gamesView(){
+  const c=cfgOf(),p=pts();
+  then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+    f("#gm1",()=>window.ddDrive&&window.ddDrive());f("#gm2",()=>window.dd14g());f("#gm3",()=>window.dd14q());f("#gm4",()=>window.dd14());f("#gm5",()=>window.ddBoards&&window.ddBoards());f("#gm6",()=>window.ddTrasporti&&window.ddTrasporti())});
+  const road='<svg class="bg" viewBox="0 0 150 110" aria-hidden="true"><path d="M-10 100C30 60 70 95 110 45S150 10 170 0" fill="none" stroke="#12294F" stroke-opacity=".18" stroke-width="30" stroke-linecap="round"/><path d="M-10 100C30 60 70 95 110 45S150 10 170 0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round"/><rect x="82" y="40" width="26" height="14" rx="5" fill="#12294F" transform="rotate(-38 95 47)"/></svg>';
+  const cross='<svg class="bg" viewBox="0 0 150 110" aria-hidden="true"><path d="M0 55h150M75 0v110" stroke="#fff" stroke-opacity=".35" stroke-width="30"/><rect x="28" y="48" width="24" height="13" rx="5" fill="#fff"/><rect x="68" y="12" width="13" height="24" rx="5" fill="#FFC800"/></svg>';
+  const truck='<svg class="bg" viewBox="0 0 150 110" aria-hidden="true"><rect x="20" y="38" width="72" height="40" rx="6" fill="#fff" fill-opacity=".9"/><path d="M92 50h22l14 14v14H92z" fill="#FFC800"/><circle cx="42" cy="82" r="9" fill="#12294F"/><circle cx="112" cy="82" r="9" fill="#12294F"/></svg>';
+  return `<div class="bar"><h1>Giochi</h1></div><div class="wrap gmv">
+    ${c.guida!==false?`<button class="gh y" id="gm1"><b>Guida a Marsala</b><small>Guida per le strade vere. Più punti fai, più auto sblocchi.</small>${p?`<span class="pt">${p} punti</span>`:""}${road}</button>`:""}
+    ${c.guida!==false?`<button class="gh t" id="gm6"><b>Valenti Trasporti</b><small>La tua ditta di camion a Marsala: consegne, multe vere e camion da comprare.</small>${truck}</button>`:""}
+    ${c.incroci!==false?`<button class="gh b" id="gm2"><b>Incroci</b><small>Chi passa per primo? Tocca le auto nell'ordine giusto.</small>${cross}</button>`:""}
+    ${c.quiz!==false?`<div class="g2"><button class="glass gs" id="gm3"><i style="background:#FFC800">${SVG('<path d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6z"/>')}</i><b>Allenati ora</b><small>10 domande, un solo tocco</small></button>
+      <button class="glass gs" id="gm4"><i style="background:#3FB8EC">${SVG('<path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h3"/>')}</i><b>Quiz patente</b><small>Esame, argomenti, errori</small></button></div>`:""}
+    ${c.compagni!==false?`<button class="glass gr" id="gm5"><i>${SVG('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/>')}</i><div><b>Classifiche e sfide</b><small>La tua scuola, tutta Italia, 1 contro 1</small></div><span class="ch">›</span></button>`:""}
+  </div>`;
+}
+community=function(){return gamesView()};
+/* Amici: invito con un link, funziona anche con chi non è della tua scuola */
+const invUrl=u=>location.origin+location.pathname+"?amico="+encodeURIComponent(u.id);
+const _fv=friendsView;
+friendsView=function(){
+  let h=_fv();const u=me();if(!u)return h;
+  const card=`<div class="glass card" id="nvi" style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span class="hubic" style="background:#27D17A;color:#06231A;flex:none">${IC.users}</span><div class="grow"><b style="display:block">Invita un amico</b><div class="note">Gli mandi il link: quando entra, siete amici. Funziona anche se va in un'altra autoscuola.</div></div><button class="btn y sm" id="nvis">Invita</button></div>`;
+  h=h.replace(/(<div class="wrap[^"]*">)/,"$1"+card);
+  then(()=>{const b=$("#nvis");if(!b)return;b.onclick=()=>{const url=invUrl(u),tx=(u.first||"Un amico")+" ti invita su DriveDar: quiz patente, giochi e sfide.";
+    if(navigator.share)navigator.share({text:tx,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(tx+" "+url).then(()=>toast("Link copiato: mandalo su WhatsApp"),()=>toast(url));else toast(url)}});
+  return h;
+};
+(function(){
+  const m=/[?&]amico=([0-9a-zA-Z-]{6,40})/.exec(location.search);
+  if(m){try{localStorage.setItem("dd_inv",m[1])}catch(e){}history.replaceState(null,"",location.pathname)}
+  let tries=0;
+  (function chk(){try{
+    const id=localStorage.getItem("dd_inv");if(!id||tries++>200)return;
+    const u=me();
+    if(u&&typeof SB!=="undefined"&&SB&&SBX&&SBX.user){
+      if(id===u.id){localStorage.removeItem("dd_inv");return}
+      SB.rpc("dd_friend_invite",{p_to:id}).then(({data,error})=>{localStorage.removeItem("dd_inv");
+        if(error)return toast("Non riesco a mandare la richiesta d'amicizia");
+        toast(data==="ok"?"Richiesta d'amicizia inviata":data==="exists"?"Siete già amici, o la richiesta è già partita":"Link non valido");
+        try{if(typeof pull==="function")pull(false)}catch(e){}});
+      return}
+    if(u&&(typeof SB==="undefined"||!SB)){localStorage.removeItem("dd_inv");return}
+  }catch(e){}setTimeout(chk,1500)})();
+})();
+
+/* La scuola: tolgo i doppioni dei quiz, aggiungo Amici */
+const _sv=scopriView;
+scopriView=function(){
+  let h=_sv();const u=me();if(!u||u.role!=="allievo")return h;
+  h=h.replace(/<button[^>]*data-d1[34][^>]*>[\s\S]*?<\/button>/g,"");
+  if(!isGuest(u)&&db.app&&db.app.feat&&db.app.feat.friends!==false){
+    const n=db.friends.filter(x=>x.b===u.id&&x.status==="pending").length;
+    h=h.replace(/(<div class="sec">Cosa facciamo<\/div>)/,`<button class="glass card hubask" id="nvf"><span class="hubic" style="background:#27D17A;color:#06231A">${IC.users}</span><div class="grow" style="text-align:left"><b>Amici${n?` · ${n} ${n===1?"richiesta":"richieste"}`:""}</b><div class="note">Compagni di corso, richieste e messaggi</div></div>${IC.right}</button>$1`);
+    then(()=>{const e=$("#nvf");if(e)e.onclick=()=>go("amici")});
+  }
+  return h;
+};
+})();
+</script>
+<script id="dd-ver">window.DD_VER="13 dicembre · 18:45";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-drive-css">
 #ddg{position:fixed;inset:0;z-index:420;background:linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%);color:#12294F;font-family:inherit;-webkit-user-select:none;user-select:none;touch-action:none;overflow:hidden}
 #ddg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -7591,6 +7813,22 @@ setTimeout(function chk(){try{if(go1)return;const m=/[?&]go=(\w+)/.exec(location
 #ddg .bar u{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#FFC800,#FFE066)}
 #ddg .stats{display:flex;gap:6px;margin-top:4px}
 #ddg .stats span{white-space:nowrap;font-size:12px;font-weight:800;padding:2px 8px;border-radius:9px;background:rgba(18,41,79,.08)}
+#ddg .trc h2{margin:2px 0}
+#ddg .trh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#ddg .trh small{display:block;font-size:11.5px;font-weight:800;color:#6B83A8;text-transform:uppercase;letter-spacing:.4px}
+#ddg .trr{display:inline-block;margin-top:4px;padding:4px 10px;border-radius:99px;background:#12294F;color:#FFD60A;font-size:12px;font-weight:800}
+#ddg .trk{text-align:right;background:linear-gradient(180deg,#FFE766,#FFC800);border-radius:16px;padding:8px 12px;color:#12294F}
+#ddg .trk b{display:block;font-size:20px;font-weight:900}
+#ddg .trp{font-size:14px;line-height:1.4;color:#41587F;margin:10px 0}
+#ddg .trs{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#6B83A8;margin:14px 0 6px}
+#ddg .tri{flex:none;width:34px;height:34px;border-radius:11px;background:#12294F;color:#FFD60A;display:grid;place-items:center;font-weight:900}
+#ddg .trpay{flex:none;font-weight:900;color:#0E6B3F;font-size:15px}
+#ddg .trst{display:flex;gap:8px;justify-content:space-between;margin:12px 0;font-size:12.5px;color:#41587F}
+#ddg .trst b{display:block;font-size:16px;color:#12294F}
+#ddg .trbill{background:rgba(255,255,255,.7);border-radius:16px;padding:10px 14px;margin:10px 0}
+#ddg .trbill div{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+#ddg .trbill .tot{border-top:2px dashed rgba(18,41,79,.2);margin-top:4px;padding-top:9px;font-size:17px}
+#ddg .row2{display:flex;gap:8px}#ddg .row2 .btn{flex:1}
 </style>
 <script id="dd-drive">
 (()=>{
@@ -7901,7 +8139,7 @@ function begin(L,vo){
    <div class="mm gl"><canvas id="gmm" width="170" height="170"></canvas><small id="gst">${esc2(Z.rows[0])}</small></div>
    <div class="pdl"><button class="br" id="pb"><i></i><i></i><i></i><b>FRENA</b></button><button class="ga" id="pg"><i></i><i></i><i></i><i></i><i></i><b>ACCELERA</b></button></div>
   </div>`;
-  $("#gx").onclick=()=>{stop();menu()};
+  $("#gx").onclick=()=>{stop();const tr=G&&G.tr;if(tr){G=null;trHome()}else menu()};
   const hold=(id,k)=>{const b=$(id),on=e=>{e.preventDefault();FLAGS[k]=1;b.classList.add("dn");try{b.setPointerCapture(e.pointerId)}catch(x){}},off=e=>{FLAGS[k]=0;b.classList.remove("dn")};b.addEventListener("pointerdown",on);["pointerup","pointercancel","lostpointercapture"].forEach(t=>b.addEventListener(t,off))};
   hold("#pg","gas");hold("#pb","brk");
   $("#sL").onpointerdown=e=>{e.preventDefault();sig(-1)};$("#sR").onpointerdown=e=>{e.preventDefault();sig(1)};
@@ -8302,6 +8540,7 @@ function end(ok){
     sw(S);
     try{window.ddOnDriveEnd&&window.ddOnDriveEnd({lic,level:L.id,score:g.score,bonus:g.bonus,total,vehicle:g.c.id||g.c.k,best:S.best[L.id].total,xp:S.xp[lic]})}catch(e){}
   }
+  if(g.tr)return trEnd(ok,g);
   const lv=lvOf(lic),idx=lv.findIndex(q=>q.id===L.id),nxtL=ok&&idx<lv.length-1?lv[idx+1]:null;
   const vl=g.vio.length?`<h2 style="font-size:18px;margin:10px 0 8px">Cosa migliorare</h2>`+g.vio.slice(0,6).map(v=>`<div class="vio"><span style="font-weight:900;color:#D62828">!</span><div><b>${esc2(v.t)} (−${v.p})</b>${esc2(v.w)}</div></div>`).join(""):`<p style="text-align:center;font-weight:800">Nessun errore. Guida perfetta!</p>`;
   const unl=unlocked.map(v=>`<div class="veh sel" style="cursor:default"><img src="${vehImg(v).im.src}" alt=""><div><b>Nuovo veicolo sbloccato!</b><small>${esc2(v.n)} · vai nel Garage per usarlo</small></div></div>`).join("");
@@ -8310,6 +8549,77 @@ function end(ok){
   $("#er").onclick=()=>begin(L);$("#em").onclick=menu;if($("#en"))$("#en").onclick=()=>intro(nxtL.id);
   window.removeEventListener("keydown",kd);window.removeEventListener("keyup",ku);
 }
+/* ---------- VALENTI TRASPORTI: azienda finta di camion a Marsala ---------- */
+const TRK="dd_trasporti_v1";
+const TRUCKS=[["van",0],["truck",1500],["truck2",4000],["artic",8000]];
+const ORD=[
+ {g:"Sale dello Stagnone",to:"Contrada Terrenove",zone:"terrenove",t:1,need:0,pay:300,lim:30},
+ {g:"Cartelli stradali",to:"Autoscuola Valenti",zone:"terrenove",t:2,need:0,pay:380,lim:50},
+ {g:"Vino di Marsala",to:"Porto di Marsala",zone:"lido",t:2,need:0,pay:350,lim:50},
+ {g:"Pane fresco",to:"Centro storico",zone:"centro",t:3,need:0,pay:420,lim:50},
+ {g:"Uva per la vendemmia",to:"Contrada Berbaro",zone:"berbaro",t:2,need:1,pay:650,lim:50},
+ {g:"Pesce del porto",to:"Piazza della Repubblica",zone:"centro",t:4,need:1,pay:760,lim:50},
+ {g:"Materiale per un cantiere",to:"Porta Nuova",zone:"centro",t:4,need:2,pay:1150,lim:50},
+ {g:"Container dal porto",to:"Contrada Fossarunza",zone:"berbaro",t:3,need:3,pay:1900,lim:50}];
+const RANKS=[[0,"Piccola ditta"],[5,"Ditta di quartiere"],[12,"Azienda di Marsala"],[25,"La più grande di Marsala"]];
+function trS(){let s=null;try{s=JSON.parse(localStorage.getItem(TRK))}catch(e){}s=s||{};
+  return Object.assign({cash:500,day:1,own:["van"],cur:"van",done:0,fines:0,earn:0,ords:null},s)}
+const trW=s=>{try{localStorage.setItem(TRK,JSON.stringify(s))}catch(e){}};
+const eur=n=>"€ "+Math.round(n).toLocaleString("it-IT");
+const tIdx=k=>TRUCKS.findIndex(x=>x[0]===k);
+function trOrders(s){
+  if(s.ords&&s.ords.length)return s.ords;
+  const lvl=Math.max(...s.own.map(tIdx));
+  const ok=ORD.map((o,i)=>i).filter(i=>ORD[i].need<=lvl+1);
+  const pick=[];while(pick.length<3&&ok.length){const j=ok.splice(Math.floor(Math.random()*ok.length),1)[0];pick.push(j)}
+  s.ords=pick.sort((a,b)=>ORD[a].need-ORD[b].need);trW(s);return s.ords;
+}
+function trHome(){
+  stop();G=null;const s=trS(),os=trOrders(s),ci=tIdx(s.cur),v=Object.assign({id:s.cur},VEH[s.cur]),vi=vehImg(v);
+  const rank=[...RANKS].reverse().find(r=>s.done>=r[0])[1];
+  const nextT=TRUCKS.find(t=>!s.own.includes(t[0]));
+  U().innerHTML=`<div class="card gl trc">
+   <div class="trh"><div><small>Azienda finta · gioco</small><h2>Valenti Trasporti</h2><span class="trr">${rank}</span></div><div class="trk"><small>Cassa</small><b>${eur(s.cash)}</b><small>Giorno ${s.day}</small></div></div>
+   <p class="trp">Sei il titolare di una ditta di camion a Marsala. Scegli un ordine e consegnalo guidando tu. Ogni infrazione è una <b>multa vera</b>: ti costa soldi e ti spiego la regola.</p>
+   <button class="veh" id="tgar"><img src="${vi.im.src}" alt=""><div style="flex:1"><b>${esc2(v.n)}</b><small>Il tuo mezzo · consegne fino a livello ${ci+1}</small>${nextT?`<small>Prossimo: ${esc2(VEH[nextT[0]].n)} a ${eur(nextT[1])}</small>`:`<small>Hai tutta la flotta!</small>`}</div><span class="st" style="font-size:13px;font-weight:800;color:#1F4FA8">Garage ›</span></button>
+   <h3 class="trs">Ordini di oggi</h3>
+   ${os.map(i=>{const o=ORD[i],lock=o.need>ci,pay=Math.round(o.pay*(1+ci*.15));return `<button class="lv trd" data-o="${i}" ${lock?"disabled":""}><div class="tri">${["▲","■","◆","●"][o.need]}</div><div style="flex:1"><b>${esc2(o.g)}</b><small>Consegna a ${esc2(o.to)} · limite ${o.lim}</small><small>${lock?"Serve: "+esc2(VEH[TRUCKS[o.need][0]].n):"Difficoltà "+"★".repeat(o.t)+"☆".repeat(4-o.t)}</small></div><span class="trpay">${eur(pay)}</span></button>`}).join("")}
+   <div class="trst"><span><b>${s.done}</b> consegne</span><span><b>${eur(s.earn)}</b> guadagnati</span><span><b>${eur(s.fines)}</b> di multe</span></div>
+   <button class="btn g" id="tx">Chiudi</button>
+   <p style="font-size:12px;margin:8px 0 0;color:#6B83A8">Valenti Trasporti è un'azienda inventata per il gioco. I luoghi sono di Marsala, i percorsi sono semplificati, le regole sono quelle vere del Codice della Strada.</p></div>`;
+  $("#tx").onclick=close;$("#tgar").onclick=trGarage;
+  $$("#ddg .trd").forEach(b=>b.onclick=()=>trGo(+b.dataset.o));
+}
+function trGarage(){
+  const s=trS();
+  U().innerHTML=`<div class="card gl trc"><h2>Garage dell'azienda</h2><p class="trp">Con i soldi delle consegne compri camion più grandi: portano carichi più pesanti e gli ordini pagano di più. Ma sono più lunghi: frena prima e allarga le curve.</p>
+   ${TRUCKS.map(([k,p])=>{const v=Object.assign({id:k},VEH[k]),own=s.own.includes(k),cur=s.cur===k;
+     return `<button class="veh ${cur?"sel":""}" data-k="${k}"><img src="${vehImg(v).im.src}" alt=""><div style="flex:1"><b>${esc2(v.n)}</b><small>${esc2(v.d)}</small>${vstat(v)}</div><span class="trpay">${cur?"In uso":own?"Usa":eur(p)}</span></button>`}).join("")}
+   <button class="btn g" id="tb">Indietro</button></div>`;
+  $("#tb").onclick=trHome;
+  $$("#ddg .veh[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,s=trS(),p=TRUCKS[tIdx(k)][1];
+    if(s.own.includes(k)){s.cur=k;trW(s);return trGarage()}
+    if(s.cash<p){b.querySelector(".trpay").textContent="Mancano "+eur(p-s.cash);return}
+    s.cash-=p;s.own.push(k);s.cur=k;s.ords=null;trW(s);trGarage()});
+}
+function trGo(i){
+  const s=trS(),o=ORD[i],v=Object.assign({id:s.cur},VEH[s.cur]);
+  const L=mk(900+i,"C",o.zone,o.t,o.lim,o.g+" → "+o.to,"Consegna "+o.g.toLowerCase()+" a "+o.to+".");
+  begin(L,v);if(G)G.tr={i,pay:Math.round(o.pay*(1+tIdx(s.cur)*.15))};
+}
+function trEnd(ok,g){
+  const s=trS(),o=ORD[g.tr.i],fine=g.vio.reduce((a,v)=>a+v.p*12,0),gain=ok?g.tr.pay:0,net=gain-fine;
+  s.cash=Math.max(0,s.cash+net);s.fines+=fine;if(ok){s.done++;s.earn+=gain}s.day++;s.ords=null;trW(s);
+  const vl=g.vio.length?g.vio.slice(0,6).map(v=>`<div class="vio"><span style="font-weight:900;color:#D62828">€</span><div><b>${esc2(v.t)} · multa ${eur(v.p*12)}</b>${esc2(v.w)}</div></div>`).join(""):`<p style="text-align:center;font-weight:800">Nessuna multa. Consegna perfetta!</p>`;
+  U().innerHTML=`<div class="card gl trc"><h2 style="text-align:center">${ok?"Consegna fatta!":"Consegna non riuscita"}</h2>
+   <p class="trp" style="text-align:center">${esc2(o.g)} · ${esc2(o.to)}</p>
+   <div class="trbill"><div><span>Pagamento</span><b>${eur(gain)}</b></div><div><span>Multe</span><b style="color:#C0392B">− ${eur(fine)}</b></div><div class="tot"><span>Guadagno</span><b style="color:${net>=0?"#0E6B3F":"#C0392B"}">${net>=0?"":"− "}${eur(Math.abs(net))}</b></div></div>
+   ${vl}<div class="row2"><button class="btn" id="tn">Prossimo giorno</button><button class="btn g" id="tr">Riprova</button></div></div>`;
+  $("#tn").onclick=trHome;$("#tr").onclick=()=>trGo(g.tr.i);
+  window.removeEventListener("keydown",kd);window.removeEventListener("keyup",ku);
+}
+window.ddTrasporti=()=>{open("C");trHome()};
+
 window.ddDrive=open;
 window.ddDriveStats=()=>{const S=sv();return{xp:S.xp,best:S.best,lic:S.lic,unl:S.unl}};
 window.ddGames=function(){
@@ -8322,225 +8632,6 @@ window.ddGames=function(){
 window.__ddg={get G(){return G},FLAGS,LEVELS,VEH,vehImg,vehOf,buildRoute,at,begin,KMH,sig,intro,menu,garage,sv,sw,vehOf,steer};
 })();
 </script>
-<style id="dd-cfg-css">
-html[data-nq] #ht1,html[data-nq] #hq{display:none!important}
-html[data-ni][data-nd] #ht2,html[data-ni] [data-a="inc"]{display:none!important}
-html[data-nc] #ht4{display:none!important}
-.alt h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 4px 2px}
-.alt .sub{margin:0 4px 14px;color:#41587F;font-size:15px}
-.alt .it{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border-radius:22px;font:inherit;color:#12294F;cursor:pointer}
-.alt .it .ic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(180deg,#FFE766,#FFC800);color:#12294F}
-.alt .it .ic svg{width:24px;height:24px}
-.alt .it b{display:block;font-size:17px;font-weight:800}
-.alt .it small{display:block;margin-top:2px;font-size:14px;line-height:1.3;color:#52688C}
-.alt .it .ch{margin-left:auto;color:#6B83A8;font-size:22px}
-.alt .bk{display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.6);border-radius:99px;padding:9px 14px;font:inherit;font-weight:800;color:#12294F;margin:2px 0 10px;cursor:pointer}
-.alt .tg{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:10px;border-radius:22px}
-.alt .tg .grow{flex:1}
-.alt .tg b{display:block;font-size:17px;font-weight:800}
-.alt .tg small{display:block;margin-top:2px;font-size:14px;color:#52688C;line-height:1.3}
-.alt .tg .sw{flex:none}
-.alt .vh{width:100%;text-align:left;font:inherit;color:#12294F;cursor:pointer}
-.alt .vb{flex:none;max-width:42%;text-align:right;font-size:13px;font-weight:800;line-height:1.2;padding:7px 10px;border-radius:12px}
-.alt .vb.ok{background:rgba(39,209,122,.18);color:#0E6B3F}.alt .vb.wa{background:rgba(255,200,0,.3);color:#7A5300}.alt .vb.ko{background:rgba(255,90,70,.2);color:#A3271A}
-.vl{display:block;font-size:14px;font-weight:700;color:#41587F;margin-top:10px}.vl .inp{display:block;width:100%;margin-top:4px}
-.alt .nt{margin:4px 6px 14px;font-size:14px;color:#41587F;line-height:1.4}
-</style>
-<script id="dd-cfg">
-(()=>{
-const CFGD={quiz:true,incroci:true,guida:true,compagni:true};
-window.ddCfg=s=>Object.assign({},CFGD,(s&&s.cfg)||{});
-const setAttrs=()=>{try{const u=me();const s=u&&mySchool(u);const c=ddCfg(s);const h=document.documentElement;
-  h.toggleAttribute("data-nq",u&&u.role==="allievo"&&!c.quiz);h.toggleAttribute("data-ni",u&&u.role==="allievo"&&!c.incroci);h.toggleAttribute("data-nd",u&&u.role==="allievo"&&!c.guida);h.toggleAttribute("data-nc",u&&u.role==="allievo"&&!c.compagni)}catch(e){}};
-const _r=render;render=function(){setAttrs();return _r.apply(this,arguments)};
-const _tf=tabsFor;
-if(typeof DD_GEST==="undefined"){
-  tabsFor=function(u){let t=_tf(u);try{if(u&&u.role==="allievo"){const s=mySchool(u);if(s&&!ddCfg(s).compagni)t=t.filter(x=>x[0]!=="community")}}catch(e){}return t};
-}else{
-  const SVG=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const I={more:SVG('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),
-    cfg:SVG('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
-    user:SVG('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'),
-    car:SVG('<path d="M5 16V11l2-4.5h10L19 11v5"/><path d="M3 16h18v2.5H3z"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.5" cy="14" r=".6"/>')};
-  tabsFor=function(u){
-    const t=_tf(u);if(!isStaff(u)||isGuest(u))return t;
-    const g=k=>t.find(x=>x[0]===k);
-    return [g("home"),g("people"),["feed","Annunci",IC.board],g("chat"),["scopri","Altro",I.more]].filter(Boolean);
-  };
-  logo=function(s=40){return `<img src="mark.png?v=5" width="${s}" height="${s}" alt="DriveDar Gestione" style="flex:none;display:block;border-radius:21%;object-fit:cover">`};
-  ACT2.community=ACT2.ai=ACT2.school="scopri";
-  const _sv=scopriView;
-  scopriView=function(){
-    const u=me();if(!u||!isStaff(u)||isGuest(u))return _sv();
-    const s=mySchool(u),mg=canManage(u);
-    if(V.sub==="imp"&&mg&&s)return impView(s);
-    if(V.sub==="veh"&&s)return vehView(s,mg);
-    const it=(id,ic,t,sub)=>`<button class="glass it" id="${id}"><span class="ic">${ic}</span><div><b>${t}</b><small>${sub}</small></div><span class="ch">›</span></button>`;
-    then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
-      f("#a1",()=>go("community"));f("#a2",()=>go("ai"));f("#a3",()=>go("school"));f("#a4",()=>go({tab:"scopri",sub:"imp"}));f("#a7",()=>go({tab:"scopri",sub:"veh"}));f("#a8",()=>{if(typeof gestione==="function")gestione()});f("#a5",()=>go("me"));f("#a6",()=>sheet("Vuoi uscire?",`<p class="note" style="margin:0 0 14px">Dovrai rientrare con la tua password.</p><button class="btn y full" id="xo">Sì, esci</button><button class="btn g full" id="xn" style="margin-top:8px">Resta</button>`,()=>{$("#xn").onclick=closeSheet;$("#xo").onclick=()=>{closeSheet();logout()}}))});
-    return `<div class="bar"><h1 class="dt">Altro</h1></div><div class="wrap alt">
-      
-      ${it("a1",IC.euro,"Conti","Chi deve pagare e cosa ha già pagato")}
-      ${mg?it("a8",SVG('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/>'),"Quiz, rinnovi e premi","Ragazzi da confermare, classifica, patenti in scadenza"):""}
-      ${it("a3",IC.school,"La mia autoscuola","Nome, logo, orari che vedono gli allievi")}
-      ${it("a7",I.car,"Veicoli",vehSub(s))}
-      ${mg?it("a4",I.cfg,"Impostazioni dell'app","Scegli cosa vedono gli allievi nella loro app"):""}
-      ${it("a2",SV('<path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9z"/>'),"Assistente","Ti aiuta a scrivere messaggi")}
-      ${it("a5",I.user,"Il mio profilo","I tuoi dati, notifiche, esci")}
-    </div>`;
-  };
-
-  const VK={auto:"Auto",moto:"Moto o scooter",camion:"Camion",bus:"Autobus"};
-  const VD=[["rev","Revisione"],["ass","Assicurazione"],["bol","Bollo"]];
-  const dl=d=>d?Math.ceil((new Date(d+"T12:00:00")-Date.now())/864e5):null;
-  const vst=v=>{let w=null;VD.forEach(([k])=>{const n=dl(v[k]);if(n!==null&&(w===null||n<w))w=n});return w};
-  const vtxt=n=>n===null?"Nessuna scadenza":n<0?`Scaduta da ${-n} ${-n===1?"giorno":"giorni"}`:n===0?"Scade oggi":`Scade tra ${n} ${n===1?"giorno":"giorni"}`;
-  const vcl=n=>n===null?"ok":n<0?"ko":n<=30?"wa":"ok";
-  function vehSub(s){const L=(s&&s.veh)||[];if(!L.length)return "Auto, moto e camion della scuola con le scadenze";const bad=L.filter(v=>{const n=vst(v);return n!==null&&n<=30}).length;return bad?`${bad} ${bad===1?"scadenza":"scadenze"} da controllare`:`${L.length} ${L.length===1?"veicolo":"veicoli"}, tutto in regola`}
-  function vehView(s,mg){
-    const L=(s.veh||[]).slice().sort((a,b)=>{const x=vst(a),y=vst(b);return (x===null?9e9:x)-(y===null?9e9:y)});
-    then(()=>{$("#bk").onclick=()=>go("scopri");const ad=$("#vadd");if(ad)ad.onclick=()=>vehEdit(s,null);
-      $$("[data-vid]").forEach(b=>b.onclick=()=>mg&&vehEdit(s,b.dataset.vid))});
-    return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Veicoli</h2>
-      <p class="sub">I veicoli di ${esc(s.name)} e le loro scadenze. Ti segnalo quelle entro 30 giorni.</p>
-      ${L.length?L.map(v=>{const n=vst(v);return `<button class="glass tg vh" data-vid="${esc(v.id)}"><div class="grow"><b>${esc(v.name||"Veicolo")}${v.plate?` · ${esc(v.plate)}`:""}</b><small>${esc(VK[v.kind]||"")}${v.note?" · "+esc(v.note):""}</small></div><span class="vb ${vcl(n)}">${vtxt(n)}</span></button>`}).join(""):`<div class="glass tg"><div class="grow"><b>Ancora nessun veicolo</b><small>Aggiungi il primo: nome, targa e le scadenze di revisione, assicurazione e bollo.</small></div></div>`}
-      ${mg?`<button class="btn y full" id="vadd" style="margin-top:6px">Aggiungi un veicolo</button>`:`<p class="nt">Solo il titolare e la segreteria possono cambiare i veicoli.</p>`}</div>`;
-  }
-  function vehEdit(s,id){
-    const v=id?(s.veh||[]).find(x=>x.id===id):{id:"v"+Date.now().toString(36),kind:"auto"},isNew=!id;if(!v)return;
-    sheet(isNew?"Nuovo veicolo":"Veicolo",`
-      <label class="vl">Nome<input class="inp" id="vn" placeholder="Per esempio: Fiat Panda" value="${esc(v.name||"")}"></label>
-      <label class="vl">Targa<input class="inp" id="vp" placeholder="AB123CD" value="${esc(v.plate||"")}" autocapitalize="characters"></label>
-      <label class="vl">Tipo<select class="inp" id="vk">${Object.keys(VK).map(k=>`<option value="${k}" ${v.kind===k?"selected":""}>${VK[k]}</option>`).join("")}</select></label>
-      ${VD.map(([k,t])=>`<label class="vl">${t}, scade il<input class="inp" type="date" id="v_${k}" value="${esc(v[k]||"")}"></label>`).join("")}
-      <label class="vl">Nota<input class="inp" id="vt" placeholder="Facoltativa" value="${esc(v.note||"")}"></label>
-      <button class="btn y full" id="vs" style="margin-top:10px">Salva</button>
-      ${isNew?"":`<button class="btn g full" id="vd" style="margin-top:8px;color:#C0392B">Elimina il veicolo</button>`}`,()=>{
-      $("#vs").onclick=()=>{const n=$("#vn").value.trim();if(!n)return toast("Scrivi il nome del veicolo");
-        const o=Object.assign({},v,{name:n,plate:$("#vp").value.trim().toUpperCase(),kind:$("#vk").value,note:$("#vt").value.trim()});VD.forEach(([k])=>{o[k]=$("#v_"+k).value||""});
-        const L=(s.veh||[]).filter(x=>x.id!==o.id);L.push(o);s.veh=L;save();closeSheet();go({tab:"scopri",sub:"veh"});toast("Salvato")};
-      const d=$("#vd");if(d)d.onclick=()=>{if(d.dataset.c){s.veh=(s.veh||[]).filter(x=>x.id!==v.id);save();closeSheet();go({tab:"scopri",sub:"veh"});toast("Eliminato")}else{d.dataset.c=1;d.textContent="Tocca di nuovo per eliminare"}}});
-  }
-  function impView(s){
-    const c=ddCfg(s);
-    const L=[["quiz","Quiz patente","Quiz, simulazioni d'esame e i propri errori"],["incroci","Gioco degli incroci","Il gioco per imparare le precedenze"],["guida","Guida a Marsala","Il gioco di guida con i segnali stradali"],["compagni","Compagni e classifica","La classifica dei ragazzi e le sfide tra amici"]];
-    then(()=>{$("#bk").onclick=()=>go("scopri");
-      $$("[data-cf]").forEach(b=>b.onclick=()=>{s.cfg=Object.assign({},ddCfg(s),{[b.dataset.cf]:!ddCfg(s)[b.dataset.cf]});save();go({tab:"scopri",sub:"imp"});toast("Fatto: gli allievi lo vedranno nella loro app")})});
-    return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Impostazioni dell'app</h2>
-      <p class="sub">Qui scegli cosa vedono gli allievi di ${esc(s.name)} nella loro app. Puoi cambiare idea quando vuoi.</p>
-      ${L.map(([k,t,d])=>`<div class="glass tg"><div class="grow"><b>${t}</b><small>${d}</small></div><button class="sw ${c[k]?"on":""}" data-cf="${k}" aria-label="${t}"></button></div>`).join("")}
-      <p class="nt">Se spegni una cosa, sparisce dalla Home degli allievi. I loro dati non vengono cancellati.</p></div>`;
-  }
-}
-})();
-</script>
-<style id="dd-nav-css">
-.hub [data-d14="e"],.hub [data-d14="q"],.hub [data-d13="shr"]{display:none!important}
-.gmv{padding-bottom:110px}
-.gmv .gh{display:block;width:100%;text-align:left;border:0;font:inherit;cursor:pointer;border-radius:28px;padding:20px 20px 18px;margin-bottom:12px;position:relative;overflow:hidden;color:#12294F}
-.gmv .gh.y{background:linear-gradient(160deg,#FFE766,#FFC800 70%);box-shadow:0 14px 32px rgba(255,190,0,.38),inset 0 1px 0 rgba(255,255,255,.8)}
-.gmv .gh.b{background:linear-gradient(160deg,#4C86FF,#2F6BFF 70%);color:#fff;box-shadow:0 14px 32px rgba(47,107,255,.32),inset 0 1px 0 rgba(255,255,255,.4)}
-.gmv .gh b{display:block;font-size:24px;font-weight:900;letter-spacing:-.5px}
-.gmv .gh small{display:block;margin-top:4px;font-size:15px;line-height:1.35;opacity:.9;max-width:62%;position:relative;z-index:1}
-.gmv .gh b{position:relative;z-index:1}
-.gmv .gh svg.bg{position:absolute;right:-10px;bottom:-10px;width:120px;height:90px;opacity:.75}
-.gmv .gh .pt{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.55);font-size:13px;font-weight:800}
-.gmv .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.gmv .gs{display:block;text-align:left;border-radius:24px;padding:16px;font:inherit;cursor:pointer;color:#12294F}
-.gmv .gs i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;margin-bottom:10px}
-.gmv .gs b{display:block;font-size:17px;font-weight:800}
-.gmv .gs small{display:block;margin-top:2px;font-size:13.5px;color:#52688C;line-height:1.3}
-.gmv .gr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:24px;padding:15px 16px;margin-bottom:12px;font:inherit;cursor:pointer;color:#12294F}
-.gmv .gr i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:#27D17A;color:#06231A}
-.gmv .gr b{display:block;font-size:17px;font-weight:800}.gmv .gr small{display:block;font-size:14px;color:#52688C;margin-top:2px}
-.gmv .gr .ch{margin-left:auto;font-size:22px;color:#6B83A8}
-.hm2 .hmn{padding:18px 18px;border-radius:24px;margin-bottom:12px}.hm2 .hmn b{font-size:21px}.hm2 .hmn small{font-size:13px;text-transform:uppercase;letter-spacing:.4px}
-.hm2 .hmq{margin-bottom:12px}
-.hm2 .hpl{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin:12px 0}
-.hm2 .hpl button{display:block;text-align:left;border:0;font:inherit;cursor:pointer;border-radius:24px;padding:16px;color:#12294F;position:relative;overflow:hidden;min-height:112px}
-.hm2 .hpl b{display:block;font-size:18px;font-weight:850}.hm2 .hpl small{display:block;margin-top:3px;font-size:13.5px;line-height:1.3;opacity:.85}
-.hm2 .hpl .g{background:linear-gradient(160deg,#FFE766,#FFC800 70%);box-shadow:0 12px 28px rgba(255,190,0,.35),inset 0 1px 0 rgba(255,255,255,.8)}
-.hm2 .hpl .c{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.85)}
-.hm2 .hpat{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:20px;padding:12px 14px;margin-bottom:6px;font:inherit;cursor:pointer;color:#12294F}
-.hm2 .hpat small{display:block;font-size:12.5px;color:#52688C;font-weight:700;text-transform:uppercase;letter-spacing:.4px}.hm2 .hpat b{font-size:16px}
-</style>
-<script id="dd-nav">
-(()=>{
-if(typeof DD_GEST!=="undefined")return;
-const SVG=(d,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const IGAME=SVG('<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="16" cy="11.5" r=".7"/><circle cx="18" cy="13.5" r=".7"/>');
-const cfgOf=()=>{try{return ddCfg(mySchool(me()))}catch(e){return{quiz:true,incroci:true,guida:true,compagni:true}}};
-const pts=()=>{try{const q=window.ddDriveStats();return Object.values(q.xp||{}).reduce((a,b)=>a+b,0)}catch(e){return 0}};
-const _tf=tabsFor;
-tabsFor=function(u){
-  if(u&&!isGuest(u)&&u.role!=="allievo"){const un=unreadCount(u);const t=_tf(u),g=k=>t.find(x=>x[0]===k);
-    return[g("home")||["home","Agenda",IC.cal],g("people")||["people","Allievi",IC.users],["community","Giochi",IGAME],["chat","Chat",IC.chat,un],g("feed")||["feed","Bacheca",IC.board]].filter(Boolean)}
-  if(u&&isGuest(u)){const un=unreadCount(u);return[["community","Giochi",IGAME],["amici","Amici",IC.users],["scopri","La scuola",IC.compass],["chat","Chat",IC.chat,un],["me","Profilo",IC.user]]}
-  if(!u||u.role!=="allievo")return _tf(u);
-  const un=unreadCount(u);
-  return[["home","Home",IC.home],["community","Giochi",IGAME],["agenda","Agenda",IC.cal],["chat","Chat",IC.chat,un],["scopri","La scuola",IC.compass]];
-};
-ACT2.amici="scopri";ACT2.user="scopri";
-const _co=community;
-function gamesView(){
-  const c=cfgOf(),p=pts();
-  then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
-    f("#gm1",()=>window.ddDrive&&window.ddDrive());f("#gm2",()=>window.dd14g());f("#gm3",()=>window.dd14q());f("#gm4",()=>window.dd14());f("#gm5",()=>window.ddBoards&&window.ddBoards())});
-  const road='<svg class="bg" viewBox="0 0 150 110" aria-hidden="true"><path d="M-10 100C30 60 70 95 110 45S150 10 170 0" fill="none" stroke="#12294F" stroke-opacity=".18" stroke-width="30" stroke-linecap="round"/><path d="M-10 100C30 60 70 95 110 45S150 10 170 0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round"/><rect x="82" y="40" width="26" height="14" rx="5" fill="#12294F" transform="rotate(-38 95 47)"/></svg>';
-  const cross='<svg class="bg" viewBox="0 0 150 110" aria-hidden="true"><path d="M0 55h150M75 0v110" stroke="#fff" stroke-opacity=".35" stroke-width="30"/><rect x="28" y="48" width="24" height="13" rx="5" fill="#fff"/><rect x="68" y="12" width="13" height="24" rx="5" fill="#FFC800"/></svg>';
-  return `<div class="bar"><h1>Giochi</h1></div><div class="wrap gmv">
-    ${c.guida!==false?`<button class="gh y" id="gm1"><b>Guida a Marsala</b><small>Guida per le strade vere. Più punti fai, più auto sblocchi.</small>${p?`<span class="pt">${p} punti</span>`:""}${road}</button>`:""}
-    ${c.incroci!==false?`<button class="gh b" id="gm2"><b>Incroci</b><small>Chi passa per primo? Tocca le auto nell'ordine giusto.</small>${cross}</button>`:""}
-    ${c.quiz!==false?`<div class="g2"><button class="glass gs" id="gm3"><i style="background:#FFC800">${SVG('<path d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6z"/>')}</i><b>Allenati ora</b><small>10 domande, un solo tocco</small></button>
-      <button class="glass gs" id="gm4"><i style="background:#3FB8EC">${SVG('<path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h3"/>')}</i><b>Quiz patente</b><small>Esame, argomenti, errori</small></button></div>`:""}
-    ${c.compagni!==false?`<button class="glass gr" id="gm5"><i>${SVG('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/>')}</i><div><b>Classifiche e sfide</b><small>La tua scuola, tutta Italia, 1 contro 1</small></div><span class="ch">›</span></button>`:""}
-  </div>`;
-}
-community=function(){return gamesView()};
-/* Amici: invito con un link, funziona anche con chi non è della tua scuola */
-const invUrl=u=>location.origin+location.pathname+"?amico="+encodeURIComponent(u.id);
-const _fv=friendsView;
-friendsView=function(){
-  let h=_fv();const u=me();if(!u)return h;
-  const card=`<div class="glass card" id="nvi" style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><span class="hubic" style="background:#27D17A;color:#06231A;flex:none">${IC.users}</span><div class="grow"><b style="display:block">Invita un amico</b><div class="note">Gli mandi il link: quando entra, siete amici. Funziona anche se va in un'altra autoscuola.</div></div><button class="btn y sm" id="nvis">Invita</button></div>`;
-  h=h.replace(/(<div class="wrap[^"]*">)/,"$1"+card);
-  then(()=>{const b=$("#nvis");if(!b)return;b.onclick=()=>{const url=invUrl(u),tx=(u.first||"Un amico")+" ti invita su DriveDar: quiz patente, giochi e sfide.";
-    if(navigator.share)navigator.share({text:tx,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(tx+" "+url).then(()=>toast("Link copiato: mandalo su WhatsApp"),()=>toast(url));else toast(url)}});
-  return h;
-};
-(function(){
-  const m=/[?&]amico=([0-9a-zA-Z-]{6,40})/.exec(location.search);
-  if(m){try{localStorage.setItem("dd_inv",m[1])}catch(e){}history.replaceState(null,"",location.pathname)}
-  let tries=0;
-  (function chk(){try{
-    const id=localStorage.getItem("dd_inv");if(!id||tries++>200)return;
-    const u=me();
-    if(u&&typeof SB!=="undefined"&&SB&&SBX&&SBX.user){
-      if(id===u.id){localStorage.removeItem("dd_inv");return}
-      SB.rpc("dd_friend_invite",{p_to:id}).then(({data,error})=>{localStorage.removeItem("dd_inv");
-        if(error)return toast("Non riesco a mandare la richiesta d'amicizia");
-        toast(data==="ok"?"Richiesta d'amicizia inviata":data==="exists"?"Siete già amici, o la richiesta è già partita":"Link non valido");
-        try{if(typeof pull==="function")pull(false)}catch(e){}});
-      return}
-    if(u&&(typeof SB==="undefined"||!SB)){localStorage.removeItem("dd_inv");return}
-  }catch(e){}setTimeout(chk,1500)})();
-})();
-
-/* La scuola: tolgo i doppioni dei quiz, aggiungo Amici */
-const _sv=scopriView;
-scopriView=function(){
-  let h=_sv();const u=me();if(!u||u.role!=="allievo")return h;
-  h=h.replace(/<button[^>]*data-d1[34][^>]*>[\s\S]*?<\/button>/g,"");
-  if(!isGuest(u)&&db.app&&db.app.feat&&db.app.feat.friends!==false){
-    const n=db.friends.filter(x=>x.b===u.id&&x.status==="pending").length;
-    h=h.replace(/(<div class="sec">Cosa facciamo<\/div>)/,`<button class="glass card hubask" id="nvf"><span class="hubic" style="background:#27D17A;color:#06231A">${IC.users}</span><div class="grow" style="text-align:left"><b>Amici${n?` · ${n} ${n===1?"richiesta":"richieste"}`:""}</b><div class="note">Compagni di corso, richieste e messaggi</div></div>${IC.right}</button>$1`);
-    then(()=>{const e=$("#nvf");if(e)e.onclick=()=>go("amici")});
-  }
-  return h;
-};
-})();
-</script>
-<script id="dd-ver">window.DD_VER="13 dicembre · 18:30";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-glass">/* ===== LIQUID GLASS · un solo tema: giallo → azzurro, vetro ===== */
 html{color-scheme:light;background:#DDEFFB}
 html body,html[data-theme] body{background:transparent!important;color:#12294F}
