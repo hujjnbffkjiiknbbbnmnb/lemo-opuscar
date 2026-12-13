@@ -6837,6 +6837,10 @@ html[data-nc] #ht4{display:none!important}
 .alt .tg b{display:block;font-size:17px;font-weight:800}
 .alt .tg small{display:block;margin-top:2px;font-size:14px;color:#52688C;line-height:1.3}
 .alt .tg .sw{flex:none}
+.alt .vh{width:100%;text-align:left;font:inherit;color:#12294F;cursor:pointer}
+.alt .vb{flex:none;max-width:42%;text-align:right;font-size:13px;font-weight:800;line-height:1.2;padding:7px 10px;border-radius:12px}
+.alt .vb.ok{background:rgba(39,209,122,.18);color:#0E6B3F}.alt .vb.wa{background:rgba(255,200,0,.3);color:#7A5300}.alt .vb.ko{background:rgba(255,90,70,.2);color:#A3271A}
+.vl{display:block;font-size:14px;font-weight:700;color:#41587F;margin-top:10px}.vl .inp{display:block;width:100%;margin-top:4px}
 .alt .nt{margin:4px 6px 14px;font-size:14px;color:#41587F;line-height:1.4}
 </style>
 <script id="dd-cfg">
@@ -6853,7 +6857,8 @@ if(typeof DD_GEST==="undefined"){
   const SVG=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const I={more:SVG('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),
     cfg:SVG('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
-    user:SVG('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>')};
+    user:SVG('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'),
+    car:SVG('<path d="M5 16V11l2-4.5h10L19 11v5"/><path d="M3 16h18v2.5H3z"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.5" cy="14" r=".6"/>')};
   tabsFor=function(u){
     const t=_tf(u);if(!isStaff(u)||isGuest(u))return t;
     const g=k=>t.find(x=>x[0]===k);
@@ -6866,19 +6871,53 @@ if(typeof DD_GEST==="undefined"){
     const u=me();if(!u||!isStaff(u)||isGuest(u))return _sv();
     const s=mySchool(u),mg=canManage(u);
     if(V.sub==="imp"&&mg&&s)return impView(s);
+    if(V.sub==="veh"&&s)return vehView(s,mg);
     const it=(id,ic,t,sub)=>`<button class="glass it" id="${id}"><span class="ic">${ic}</span><div><b>${t}</b><small>${sub}</small></div><span class="ch">›</span></button>`;
     then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
-      f("#a1",()=>go("community"));f("#a2",()=>go("ai"));f("#a3",()=>go("school"));f("#a4",()=>go({tab:"scopri",sub:"imp"}));f("#a5",()=>go("me"));f("#a6",()=>sheet("Vuoi uscire?",`<p class="note" style="margin:0 0 14px">Dovrai rientrare con la tua password.</p><button class="btn y full" id="xo">Sì, esci</button><button class="btn g full" id="xn" style="margin-top:8px">Resta</button>`,()=>{$("#xn").onclick=closeSheet;$("#xo").onclick=()=>{closeSheet();logout()}}))});
+      f("#a1",()=>go("community"));f("#a2",()=>go("ai"));f("#a3",()=>go("school"));f("#a4",()=>go({tab:"scopri",sub:"imp"}));f("#a7",()=>go({tab:"scopri",sub:"veh"}));f("#a5",()=>go("me"));f("#a6",()=>sheet("Vuoi uscire?",`<p class="note" style="margin:0 0 14px">Dovrai rientrare con la tua password.</p><button class="btn y full" id="xo">Sì, esci</button><button class="btn g full" id="xn" style="margin-top:8px">Resta</button>`,()=>{$("#xn").onclick=closeSheet;$("#xo").onclick=()=>{closeSheet();logout()}}))});
     return `<div class="bar"><h1 class="dt">Altro</h1></div><div class="wrap alt">
       <p class="sub">Tutto il resto, in un posto solo.</p>
       ${it("a1",IC.euro,"Conti","Quanto devono pagare gli allievi e cosa hanno già pagato")}
       ${it("a2",SV('<path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9z"/>'),"Assistente","Ti aiuta a scrivere messaggi e a organizzare il lavoro")}
       ${it("a3",IC.school,"La mia autoscuola","Nome, logo, descrizione e orari che vedono gli allievi")}
+      ${it("a7",I.car,"Veicoli",vehSub(s))}
       ${mg?it("a4",I.cfg,"Impostazioni dell'app","Scegli cosa vedono gli allievi nella loro app"):""}
       ${it("a5",I.user,"Il mio profilo","I tuoi dati e le notifiche")}
       ${it("a6",SV('<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>'),"Esci","Esci da questo account")}
     </div>`;
   };
+
+  const VK={auto:"Auto",moto:"Moto o scooter",camion:"Camion",bus:"Autobus"};
+  const VD=[["rev","Revisione"],["ass","Assicurazione"],["bol","Bollo"]];
+  const dl=d=>d?Math.ceil((new Date(d+"T12:00:00")-Date.now())/864e5):null;
+  const vst=v=>{let w=null;VD.forEach(([k])=>{const n=dl(v[k]);if(n!==null&&(w===null||n<w))w=n});return w};
+  const vtxt=n=>n===null?"Nessuna scadenza":n<0?`Scaduta da ${-n} ${-n===1?"giorno":"giorni"}`:n===0?"Scade oggi":`Scade tra ${n} ${n===1?"giorno":"giorni"}`;
+  const vcl=n=>n===null?"ok":n<0?"ko":n<=30?"wa":"ok";
+  function vehSub(s){const L=(s&&s.veh)||[];if(!L.length)return "Auto, moto e camion della scuola con le scadenze";const bad=L.filter(v=>{const n=vst(v);return n!==null&&n<=30}).length;return bad?`${bad} ${bad===1?"scadenza":"scadenze"} da controllare`:`${L.length} ${L.length===1?"veicolo":"veicoli"}, tutto in regola`}
+  function vehView(s,mg){
+    const L=(s.veh||[]).slice().sort((a,b)=>{const x=vst(a),y=vst(b);return (x===null?9e9:x)-(y===null?9e9:y)});
+    then(()=>{$("#bk").onclick=()=>go("scopri");const ad=$("#vadd");if(ad)ad.onclick=()=>vehEdit(s,null);
+      $$("[data-vid]").forEach(b=>b.onclick=()=>mg&&vehEdit(s,b.dataset.vid))});
+    return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Veicoli</h2>
+      <p class="sub">I veicoli di ${esc(s.name)} e le loro scadenze. Ti segnalo quelle entro 30 giorni.</p>
+      ${L.length?L.map(v=>{const n=vst(v);return `<button class="glass tg vh" data-vid="${esc(v.id)}"><div class="grow"><b>${esc(v.name||"Veicolo")}${v.plate?` · ${esc(v.plate)}`:""}</b><small>${esc(VK[v.kind]||"")}${v.note?" · "+esc(v.note):""}</small></div><span class="vb ${vcl(n)}">${vtxt(n)}</span></button>`}).join(""):`<div class="glass tg"><div class="grow"><b>Ancora nessun veicolo</b><small>Aggiungi il primo: nome, targa e le scadenze di revisione, assicurazione e bollo.</small></div></div>`}
+      ${mg?`<button class="btn y full" id="vadd" style="margin-top:6px">Aggiungi un veicolo</button>`:`<p class="nt">Solo il titolare e la segreteria possono cambiare i veicoli.</p>`}</div>`;
+  }
+  function vehEdit(s,id){
+    const v=id?(s.veh||[]).find(x=>x.id===id):{id:"v"+Date.now().toString(36),kind:"auto"},isNew=!id;if(!v)return;
+    sheet(isNew?"Nuovo veicolo":"Veicolo",`
+      <label class="vl">Nome<input class="inp" id="vn" placeholder="Per esempio: Fiat Panda" value="${esc(v.name||"")}"></label>
+      <label class="vl">Targa<input class="inp" id="vp" placeholder="AB123CD" value="${esc(v.plate||"")}" autocapitalize="characters"></label>
+      <label class="vl">Tipo<select class="inp" id="vk">${Object.keys(VK).map(k=>`<option value="${k}" ${v.kind===k?"selected":""}>${VK[k]}</option>`).join("")}</select></label>
+      ${VD.map(([k,t])=>`<label class="vl">${t}, scade il<input class="inp" type="date" id="v_${k}" value="${esc(v[k]||"")}"></label>`).join("")}
+      <label class="vl">Nota<input class="inp" id="vt" placeholder="Facoltativa" value="${esc(v.note||"")}"></label>
+      <button class="btn y full" id="vs" style="margin-top:10px">Salva</button>
+      ${isNew?"":`<button class="btn g full" id="vd" style="margin-top:8px;color:#C0392B">Elimina il veicolo</button>`}`,()=>{
+      $("#vs").onclick=()=>{const n=$("#vn").value.trim();if(!n)return toast("Scrivi il nome del veicolo");
+        const o=Object.assign({},v,{name:n,plate:$("#vp").value.trim().toUpperCase(),kind:$("#vk").value,note:$("#vt").value.trim()});VD.forEach(([k])=>{o[k]=$("#v_"+k).value||""});
+        const L=(s.veh||[]).filter(x=>x.id!==o.id);L.push(o);s.veh=L;save();closeSheet();go({tab:"scopri",sub:"veh"});toast("Salvato")};
+      const d=$("#vd");if(d)d.onclick=()=>{if(d.dataset.c){s.veh=(s.veh||[]).filter(x=>x.id!==v.id);save();closeSheet();go({tab:"scopri",sub:"veh"});toast("Eliminato")}else{d.dataset.c=1;d.textContent="Tocca di nuovo per eliminare"}}});
+  }
   function impView(s){
     const c=ddCfg(s);
     const L=[["quiz","Quiz patente","Quiz, simulazioni d'esame e i propri errori"],["incroci","Gioco degli incroci","Il gioco per imparare le precedenze"],["guida","Guida a Marsala","Il gioco di guida con i segnali stradali"],["compagni","Compagni e classifica","La classifica dei ragazzi e le sfide tra amici"]];
