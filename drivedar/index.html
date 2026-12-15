@@ -7502,7 +7502,7 @@ scopriView=function(){
 };
 })();
 </script>
-<script id="dd-ver">window.DD_VER="15 dicembre · 23:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="16 dicembre · 00:45";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-drive-css">
 #ddg{position:fixed;inset:0;z-index:420;background:linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%);color:#12294F;font-family:inherit;-webkit-user-select:none;user-select:none;touch-action:none;overflow:hidden}
 #ddg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -8451,6 +8451,13 @@ html[data-nc] #ht4{display:none!important}
 .alt .vb{flex:none;max-width:42%;text-align:right;font-size:13px;font-weight:800;line-height:1.2;padding:7px 10px;border-radius:12px}
 .alt .vb.ok{background:rgba(39,209,122,.18);color:#0E6B3F}.alt .vb.wa{background:rgba(255,200,0,.3);color:#7A5300}.alt .vb.ko{background:rgba(255,90,70,.2);color:#A3271A}
 .vl{display:block;font-size:14px;font-weight:700;color:#41587F;margin-top:10px}.vl .inp{display:block;width:100%;margin-top:4px}
+.alt .rns{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#6B83A8;margin:14px 0 6px}
+.alt .rnbk{display:flex;gap:12px;align-items:center;width:100%;font:inherit;color:#12294F;cursor:pointer;margin-bottom:8px}
+.alt .rnbk small{display:block;font-size:13px;color:#41587F}.alt .rnbk .vb{display:inline-block;margin-top:5px}
+.alt .rnd{flex:none;width:64px;text-align:center;background:#1E5FD8;color:#fff;border-radius:14px;padding:8px 4px}.alt .rnd b{display:block;font-size:13px;text-transform:capitalize}.alt .rnd span{font-size:17px;font-weight:900}
+.alt .rnbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.row3 .vl{margin-top:0;min-width:0}.row3 .vl:first-child{grid-column:1/-1}.row3 .inp{width:100%;min-width:0}
+.gdy{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:rgba(30,95,216,.08);margin-bottom:6px}.gdy b{display:block}.gdy small{color:#41587F}
 .alt .rnk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}
 .alt .rnk div{background:rgba(255,255,255,.7);border-radius:16px;padding:10px;text-align:center}.alt .rnk b{display:block;font-size:22px;font-weight:900;color:#12294F}.alt .rnk small{font-size:12px;color:#41587F;font-weight:700}
 .alt .rnk .wa{background:rgba(255,200,0,.3)}.alt .rnk .ko{background:rgba(255,90,70,.18)}
@@ -8548,7 +8555,7 @@ if(typeof DD_GEST==="undefined"){
   const rtx=n=>n===null?"Senza data":n<0?`Scaduta da ${-n} ${-n===1?"giorno":"giorni"}`:n===0?"Scade oggi":n<=60?`Scade tra ${n} ${n===1?"giorno":"giorni"}`:`Scade il `;
   const rcl=n=>n===null?"ok":n<0?"ko":n<=60?"wa":"ok";
   function demoRen(){const d=k=>{const x=new Date();x.setDate(x.getDate()+k);return x.toISOString().slice(0,10)};
-    return [{id:"r1",data:{first:"Marco",last:"Pace",phone:"3331234567",lic:"B",exp:d(24),ok:true}},{id:"r2",data:{first:"Giusy",last:"Lombardo",phone:"3289876543",lic:"B",exp:d(52),ok:true,sent:d(-2)}},{id:"r3",data:{first:"Vito",last:"Genna",phone:"3471112223",lic:"C",exp:d(-6),ok:false}},{id:"r4",data:{first:"Anna",last:"Marino",phone:"3405556667",lic:"B",exp:d(210),ok:true}}]}
+    return [{id:"r1",data:{first:"Marco",last:"Pace",phone:"3331234567",lic:"B",exp:d(24),ok:true}},{id:"r2",data:{first:"Giusy",last:"Lombardo",phone:"3289876543",lic:"B",exp:d(52),ok:true,sent:d(-2)}},{id:"r3",data:{first:"Vito",last:"Genna",phone:"3471112223",lic:"C",exp:d(-6),ok:false}},{id:"r4",data:{first:"Anna",last:"Marino",phone:"3405556667",lic:"B",exp:d(210),ok:true}},{id:"r5",data:{first:"Salvatore",last:"Parrinello",phone:"3397778889",lic:"B",exp:d(40),ok:true,src:"sito",book:{d:d(6),t:"18:20",docs_by:d(3),status:"prenotato",docs:false}}}]}
   async function renLoad(s){
     try{
       if(onl()){const {data,error}=await SB.from("dd_renewals").select("id,data").eq("school_id",s.id);if(error)throw error;RN=data||[];RNe=""}
@@ -8569,25 +8576,47 @@ if(typeof DD_GEST==="undefined"){
   function waLink(s,r){let p=String(r.data.phone||"").replace(/\D/g,"");if(p.length===10&&p[0]==="3")p="39"+p;
     const t=`Ciao ${r.data.first||""}, ti scriviamo da ${s.name}. La tua patente ${r.data.lic||""} scade il ${rfd(r.data.exp)}. Vuoi rinnovarla con noi? Ti aiutiamo con visita medica e pratica. Rispondi a questo messaggio e ti diamo un appuntamento.`;
     return "https://wa.me/"+p+"?text="+encodeURIComponent(t)}
+
+  function renDays(s){
+    s.cfg=s.cfg||{};const R=s.cfg.ren=s.cfg.ren||{days:[],price:""};R.days=(R.days||[]).filter(x=>x.d>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.d<b.d?-1:1);
+    const draw=()=>`<p class="nt" style="margin-top:0">Segna i giorni in cui il medico è in sede: il sito mostra solo questi, con turni da 5 minuti. Se non ne segni nessuno, il sito propone i prossimi martedì dalle 18:15.</p>
+      ${R.days.length?R.days.map((x,i)=>`<div class="gdy"><div class="grow"><b>${esc(rfd(x.d))}</b><small>dalle ${esc(x.t0)} alle ${esc(x.t1)}</small></div><button class="btn g" data-dx="${i}" style="color:#C0392B;padding:8px 12px">Togli</button></div>`).join(""):`<div class="gdy"><div class="grow"><b>Nessun giorno segnato</b><small>Il sito usa i martedì dalle 18:15.</small></div></div>`}
+      <div class="row3"><label class="vl">Giorno<input class="inp" type="date" id="gd"></label><label class="vl">Dalle<input class="inp" type="time" id="g0" value="18:15" step="300"></label><label class="vl">Alle<input class="inp" type="time" id="g1" value="19:10" step="300"></label></div>
+      <button class="btn y full" id="gadd" style="margin-top:10px">Aggiungi il giorno</button>
+      <label class="vl" style="margin-top:16px">Importo da mostrare dopo la prenotazione (facoltativo)<input class="inp" id="gp" placeholder="Es. 80 €" value="${esc(R.price||"")}"></label>
+      <button class="btn g full" id="gsv" style="margin-top:10px">Salva l'importo</button>`;
+    const bind=()=>{
+      $$("[data-dx]").forEach(b=>b.onclick=()=>{R.days.splice(+b.dataset.dx,1);save();renDays(s)});
+      $("#gadd").onclick=()=>{const d=$("#gd").value,t0=$("#g0").value,t1=$("#g1").value;if(!d)return toast("Scegli il giorno");if(!(t0<t1))return toast("Controlla gli orari");
+        R.days=R.days.filter(x=>x.d!==d);R.days.push({d,t0,t1,step:5});save();toast("Giorno aggiunto: il sito lo mostra subito");renDays(s)};
+      $("#gsv").onclick=()=>{R.price=$("#gp").value.trim();save();toast("Importo salvato")};
+    };
+    sheet("Giorni del medico",draw(),bind);
+  }
   function renView(s){
     const draw=()=>{const box=$("#rnl");if(!box)return;const q=(($("#rnq")||{}).value||"").toLowerCase();
       const L=(RN||[]).filter(r=>!q||((r.data.first||"")+" "+(r.data.last||"")+" "+(r.data.phone||"")).toLowerCase().includes(q))
         .sort((a,b)=>{const x=rdl(a.data.exp),y=rdl(b.data.exp);return (x===null?9e9:x)-(y===null?9e9:y)});
       const n60=(RN||[]).filter(r=>{const d=rdl(r.data.exp);return d!==null&&d>=0&&d<=60}).length,nko=(RN||[]).filter(r=>{const d=rdl(r.data.exp);return d!==null&&d<0}).length;
       $("#rnk").innerHTML=`<div><b>${(RN||[]).length}</b><small>clienti</small></div><div class="wa"><b>${n60}</b><small>entro 60 giorni</small></div><div class="ko"><b>${nko}</b><small>già scadute</small></div>`;
+      const td=new Date().toISOString().slice(0,10),BK=(RN||[]).filter(r=>r.data.book&&r.data.book.status!=="annullato"&&r.data.book.d>=td).sort((a,b)=>(a.data.book.d+a.data.book.t)<(b.data.book.d+b.data.book.t)?-1:1);
+      const pb=$("#rnp");if(pb)pb.innerHTML=BK.length?`<div class="rns">Prenotazioni dal sito</div>`+BK.map(r=>{const k=r.data.book,late=!k.docs&&k.docs_by<td;
+        return `<button class="glass tg rnbk" data-rid="${esc(r.id)}"><div class="rnd"><b>${esc(new Date(k.d+"T12:00:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"}))}</b><span>${esc(k.t)}</span></div><div class="grow" style="text-align:left"><b>${esc((r.data.first||"")+" "+(r.data.last||""))}</b><small>Patente ${esc(r.data.lic||"")}${k.note?" · "+esc(k.note):""}</small><span class="vb ${k.docs?"ok":late?"ko":"wa"}">${k.docs?"Documenti ricevuti":late?"Documenti non arrivati":"Documenti entro "+esc(rfd(k.docs_by))}</span></div></button>`}).join(""):"";
+      $$("#rnp [data-rid]").forEach(b=>b.onclick=()=>renEdit(s,b.dataset.rid));
       box.innerHTML=RNe?`<p class="nt">${esc(RNe)}</p>`:L.length?L.map(r=>{const d=rdl(r.data.exp),can=r.data.ok&&r.data.phone;
         return `<div class="glass tg rn"><button class="grow rnb" data-rid="${esc(r.id)}"><b>${esc((r.data.first||"")+" "+(r.data.last||""))}</b><small>Patente ${esc(r.data.lic||"")} · ${d===null?"senza data":rfd(r.data.exp)}${r.data.sent?` · avvisato il ${esc(rfd(r.data.sent))}`:""}</small><span class="vb ${rcl(d)}">${d!==null&&d>60?"In regola":rtx(d)}</span></button>
           ${can?`<a class="rnw" data-wa="${esc(r.id)}" href="${waLink(s,r)}" target="_blank" rel="noopener" aria-label="Manda il promemoria su WhatsApp">WhatsApp</a>`:`<span class="rnn">${r.data.phone?"Senza consenso":"Senza telefono"}</span>`}</div>`}).join(""):`<div class="glass tg"><div class="grow"><b>${q?"Nessun risultato":"Ancora nessun cliente"}</b><small>${q?"Prova con un altro nome.":"Quando qualcuno rinnova o prende la patente, segnalo qui: due mesi prima della scadenza ti ricordo di avvisarlo."}</small></div></div>`;
       $$("[data-rid]").forEach(b=>b.onclick=()=>renEdit(s,b.dataset.rid));
       $$("[data-wa]").forEach(a=>a.addEventListener("click",()=>{const r=RN.find(x=>x.id===a.dataset.wa);if(r){r.data.sent=new Date().toISOString().slice(0,10);renSave(s,r).then(draw)}}));
     };
-    then(()=>{$("#bk").onclick=()=>go("scopri");$("#rna").onclick=()=>renEdit(s,null);$("#rnq").oninput=draw;
+    then(()=>{$("#bk").onclick=()=>go("scopri");$("#rna").onclick=()=>renEdit(s,null);$("#rng").onclick=()=>renDays(s);$("#rnq").oninput=draw;
       if(RN)draw();renLoad(s).then(draw)});
     return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Rinnovi patente</h2>
       <p class="sub">I clienti che hanno rinnovato o preso la patente da voi. Due mesi prima della scadenza mandi il promemoria su WhatsApp con un tocco: il messaggio è già scritto.</p>
       <div class="rnk" id="rnk"></div>
-      <button class="btn y full" id="rna" style="margin:4px 0 12px">Aggiungi un cliente</button>
+      <div class="rnbt"><button class="btn y" id="rna">Aggiungi un cliente</button><button class="btn g" id="rng">Giorni del medico</button></div>
       <input class="inp" id="rnq" placeholder="Cerca per nome o telefono" style="width:100%;margin-bottom:10px">
+      <div id="rnp"></div><div class="rns">Tutti i clienti</div>
       <div id="rnl"><p class="nt">Carico…</p></div>
       <p class="nt">Solo titolare e segreteria vedono questo elenco. Il promemoria si manda solo a chi ha dato il consenso.</p></div>`;
   }
@@ -8603,6 +8632,7 @@ if(typeof DD_GEST==="undefined"){
       <label class="vl" style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type="checkbox" id="ro" ${D.ok?"checked":""} style="width:22px;height:22px;flex:none;margin-top:2px">Il cliente ha dato il consenso a essere avvisato della prossima scadenza</label>
       <label class="vl">Nota<input class="inp" id="rt" placeholder="Facoltativa" value="${esc(D.note||"")}"></label>
       <button class="btn y full" id="rs" style="margin-top:12px">Salva</button>
+      ${D.book&&D.book.status!=="annullato"?`<div class="vl" style="margin-top:14px">Prenotazione: ${esc(rfd(D.book.d))} alle ${esc(D.book.t)}</div><div class="rny" style="grid-template-columns:1fr 1fr"><button class="btn ${D.book.docs?"g":"y"}" id="rdc">${D.book.docs?"Documenti: annulla":"Documenti ricevuti"}</button><button class="btn g" id="rbx" style="color:#C0392B">Annulla visita</button></div>`:""}
       ${isNew?"":`<div class="vl" style="margin-top:14px">Ha rinnovato? Nuova scadenza:</div><div class="rny">${[10,5,3,2].map(y=>`<button class="btn g" data-y="${y}">+${y} anni</button>`).join("")}</div>
       <button class="btn g full" id="rd" style="margin-top:10px;color:#C0392B">Elimina il cliente</button>`}`,()=>{
       const read=()=>Object.assign({},D,{first:$("#rf").value.trim(),last:$("#rl").value.trim(),phone:$("#rp").value.trim(),lic:$("#rk").value,exp:$("#re").value||"",ok:$("#ro").checked,note:$("#rt").value.trim()});
@@ -8611,6 +8641,8 @@ if(typeof DD_GEST==="undefined"){
         if(await renSave(s,{id:r.id,data:o}))done("Salvato")};
       $$("[data-y]").forEach(b=>b.onclick=async()=>{const o=read();o.exp=add(+b.dataset.y);delete o.sent;o.renewed=new Date().toISOString().slice(0,10);
         if(await renSave(s,{id:r.id,data:o}))done("Rinnovo segnato: scade il "+rfd(o.exp))});
+      const dc=$("#rdc");if(dc)dc.onclick=async()=>{const o=read();o.book=Object.assign({},D.book,{docs:!D.book.docs});if(await renSave(s,{id:r.id,data:o}))done(o.book.docs?"Documenti segnati come ricevuti":"Documenti segnati come mancanti")};
+      const bx=$("#rbx");if(bx)bx.onclick=async()=>{if(!bx.dataset.c){bx.dataset.c=1;bx.textContent="Tocca di nuovo";return}const o=read();o.book=Object.assign({},D.book,{status:"annullato"});if(await renSave(s,{id:r.id,data:o}))done("Visita annullata: l'orario torna libero")};
       const d=$("#rd");if(d)d.onclick=async()=>{if(!d.dataset.c){d.dataset.c=1;d.textContent="Tocca di nuovo per eliminare";return}if(await renSave(s,r,true))done("Eliminato")};
     });
   }
