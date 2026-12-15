@@ -8,3 +8,4 @@ self.addEventListener("push",e=>{let d={};try{d=e.data.json()}catch(_){}e.waitUn
 self.addEventListener("notificationclick",e=>{e.notification.close();const raw=((e.notification.data&&e.notification.data.url)||"./").replace(/^\//,"");const u=new URL(raw,self.registration.scope).href;e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(l=>{for(const c of l){if("focus" in c){if(c.navigate)c.navigate(u);return c.focus()}}return self.clients.openWindow(u)}))});
 /* v5 */
 /* v8 */
+/* v12 */

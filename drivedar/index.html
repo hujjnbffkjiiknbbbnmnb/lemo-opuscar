@@ -7389,118 +7389,6 @@ setTimeout(function chk(){try{if(go1)return;const m=/[?&]go=(\w+)/.exec(location
   setTimeout(chk,700)},1500);
 })();
 </script>
-<style id="dd-cfg-css">
-html[data-nq] #ht1,html[data-nq] #hq{display:none!important}
-html[data-ni][data-nd] #ht2,html[data-ni] [data-a="inc"]{display:none!important}
-html[data-nc] #ht4{display:none!important}
-.alt h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 4px 2px}
-.alt .sub{margin:0 4px 14px;color:#41587F;font-size:15px}
-.alt .it{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border-radius:22px;font:inherit;color:#12294F;cursor:pointer}
-.alt .it .ic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(180deg,#FFE766,#FFC800);color:#12294F}
-.alt .it .ic svg{width:24px;height:24px}
-.alt .it b{display:block;font-size:17px;font-weight:800}
-.alt .it small{display:block;margin-top:2px;font-size:14px;line-height:1.3;color:#52688C}
-.alt .it .ch{margin-left:auto;color:#6B83A8;font-size:22px}
-.alt .bk{display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.6);border-radius:99px;padding:9px 14px;font:inherit;font-weight:800;color:#12294F;margin:2px 0 10px;cursor:pointer}
-.alt .tg{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:10px;border-radius:22px}
-.alt .tg .grow{flex:1}
-.alt .tg b{display:block;font-size:17px;font-weight:800}
-.alt .tg small{display:block;margin-top:2px;font-size:14px;color:#52688C;line-height:1.3}
-.alt .tg .sw{flex:none}
-.alt .vh{width:100%;text-align:left;font:inherit;color:#12294F;cursor:pointer}
-.alt .vb{flex:none;max-width:42%;text-align:right;font-size:13px;font-weight:800;line-height:1.2;padding:7px 10px;border-radius:12px}
-.alt .vb.ok{background:rgba(39,209,122,.18);color:#0E6B3F}.alt .vb.wa{background:rgba(255,200,0,.3);color:#7A5300}.alt .vb.ko{background:rgba(255,90,70,.2);color:#A3271A}
-.vl{display:block;font-size:14px;font-weight:700;color:#41587F;margin-top:10px}.vl .inp{display:block;width:100%;margin-top:4px}
-.alt .nt{margin:4px 6px 14px;font-size:14px;color:#41587F;line-height:1.4}
-</style>
-<script id="dd-cfg">
-(()=>{
-const CFGD={quiz:true,incroci:true,guida:true,compagni:true};
-window.ddCfg=s=>Object.assign({},CFGD,(s&&s.cfg)||{});
-const setAttrs=()=>{try{const u=me();const s=u&&mySchool(u);const c=ddCfg(s);const h=document.documentElement;
-  h.toggleAttribute("data-nq",u&&u.role==="allievo"&&!c.quiz);h.toggleAttribute("data-ni",u&&u.role==="allievo"&&!c.incroci);h.toggleAttribute("data-nd",u&&u.role==="allievo"&&!c.guida);h.toggleAttribute("data-nc",u&&u.role==="allievo"&&!c.compagni)}catch(e){}};
-const _r=render;render=function(){setAttrs();return _r.apply(this,arguments)};
-const _tf=tabsFor;
-if(typeof DD_GEST==="undefined"){
-  tabsFor=function(u){let t=_tf(u);try{if(u&&u.role==="allievo"){const s=mySchool(u);if(s&&!ddCfg(s).compagni)t=t.filter(x=>x[0]!=="community")}}catch(e){}return t};
-}else{
-  const SVG=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const I={more:SVG('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),
-    cfg:SVG('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
-    user:SVG('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'),
-    car:SVG('<path d="M5 16V11l2-4.5h10L19 11v5"/><path d="M3 16h18v2.5H3z"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.5" cy="14" r=".6"/>')};
-  tabsFor=function(u){
-    const t=_tf(u);if(!isStaff(u)||isGuest(u))return t;
-    const g=k=>t.find(x=>x[0]===k);
-    return [g("home"),g("people"),["feed","Annunci",IC.board],g("chat"),["scopri","Altro",I.more]].filter(Boolean);
-  };
-  logo=function(s=40){return `<img src="mark.png?v=5" width="${s}" height="${s}" alt="DriveDar Gestione" style="flex:none;display:block;border-radius:21%;object-fit:cover">`};
-  ACT2.community=ACT2.ai=ACT2.school="scopri";
-  const _sv=scopriView;
-  scopriView=function(){
-    const u=me();if(!u||!isStaff(u)||isGuest(u))return _sv();
-    const s=mySchool(u),mg=canManage(u);
-    if(V.sub==="imp"&&mg&&s)return impView(s);
-    if(V.sub==="veh"&&s)return vehView(s,mg);
-    const it=(id,ic,t,sub)=>`<button class="glass it" id="${id}"><span class="ic">${ic}</span><div><b>${t}</b><small>${sub}</small></div><span class="ch">›</span></button>`;
-    then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
-      f("#a1",()=>go("community"));f("#a2",()=>go("ai"));f("#a3",()=>go("school"));f("#a4",()=>go({tab:"scopri",sub:"imp"}));f("#a7",()=>go({tab:"scopri",sub:"veh"}));f("#a8",()=>{if(typeof gestione==="function")gestione()});f("#a5",()=>go("me"));f("#a6",()=>sheet("Vuoi uscire?",`<p class="note" style="margin:0 0 14px">Dovrai rientrare con la tua password.</p><button class="btn y full" id="xo">Sì, esci</button><button class="btn g full" id="xn" style="margin-top:8px">Resta</button>`,()=>{$("#xn").onclick=closeSheet;$("#xo").onclick=()=>{closeSheet();logout()}}))});
-    return `<div class="bar"><h1 class="dt">Altro</h1></div><div class="wrap alt">
-      
-      ${it("a1",IC.euro,"Conti","Chi deve pagare e cosa ha già pagato")}
-      ${mg?it("a8",SVG('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/>'),"Quiz, rinnovi e premi","Ragazzi da confermare, classifica, patenti in scadenza"):""}
-      ${it("a3",IC.school,"La mia autoscuola","Nome, logo, orari che vedono gli allievi")}
-      ${it("a7",I.car,"Veicoli",vehSub(s))}
-      ${mg?it("a4",I.cfg,"Impostazioni dell'app","Scegli cosa vedono gli allievi nella loro app"):""}
-      ${it("a2",SV('<path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9z"/>'),"Assistente","Ti aiuta a scrivere messaggi")}
-      ${it("a5",I.user,"Il mio profilo","I tuoi dati, notifiche, esci")}
-    </div>`;
-  };
-
-  const VK={auto:"Auto",moto:"Moto o scooter",camion:"Camion",bus:"Autobus"};
-  const VD=[["rev","Revisione"],["ass","Assicurazione"],["bol","Bollo"]];
-  const dl=d=>d?Math.ceil((new Date(d+"T12:00:00")-Date.now())/864e5):null;
-  const vst=v=>{let w=null;VD.forEach(([k])=>{const n=dl(v[k]);if(n!==null&&(w===null||n<w))w=n});return w};
-  const vtxt=n=>n===null?"Nessuna scadenza":n<0?`Scaduta da ${-n} ${-n===1?"giorno":"giorni"}`:n===0?"Scade oggi":`Scade tra ${n} ${n===1?"giorno":"giorni"}`;
-  const vcl=n=>n===null?"ok":n<0?"ko":n<=30?"wa":"ok";
-  function vehSub(s){const L=(s&&s.veh)||[];if(!L.length)return "Auto, moto e camion della scuola con le scadenze";const bad=L.filter(v=>{const n=vst(v);return n!==null&&n<=30}).length;return bad?`${bad} ${bad===1?"scadenza":"scadenze"} da controllare`:`${L.length} ${L.length===1?"veicolo":"veicoli"}, tutto in regola`}
-  function vehView(s,mg){
-    const L=(s.veh||[]).slice().sort((a,b)=>{const x=vst(a),y=vst(b);return (x===null?9e9:x)-(y===null?9e9:y)});
-    then(()=>{$("#bk").onclick=()=>go("scopri");const ad=$("#vadd");if(ad)ad.onclick=()=>vehEdit(s,null);
-      $$("[data-vid]").forEach(b=>b.onclick=()=>mg&&vehEdit(s,b.dataset.vid))});
-    return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Veicoli</h2>
-      <p class="sub">I veicoli di ${esc(s.name)} e le loro scadenze. Ti segnalo quelle entro 30 giorni.</p>
-      ${L.length?L.map(v=>{const n=vst(v);return `<button class="glass tg vh" data-vid="${esc(v.id)}"><div class="grow"><b>${esc(v.name||"Veicolo")}${v.plate?` · ${esc(v.plate)}`:""}</b><small>${esc(VK[v.kind]||"")}${v.note?" · "+esc(v.note):""}</small></div><span class="vb ${vcl(n)}">${vtxt(n)}</span></button>`}).join(""):`<div class="glass tg"><div class="grow"><b>Ancora nessun veicolo</b><small>Aggiungi il primo: nome, targa e le scadenze di revisione, assicurazione e bollo.</small></div></div>`}
-      ${mg?`<button class="btn y full" id="vadd" style="margin-top:6px">Aggiungi un veicolo</button>`:`<p class="nt">Solo il titolare e la segreteria possono cambiare i veicoli.</p>`}</div>`;
-  }
-  function vehEdit(s,id){
-    const v=id?(s.veh||[]).find(x=>x.id===id):{id:"v"+Date.now().toString(36),kind:"auto"},isNew=!id;if(!v)return;
-    sheet(isNew?"Nuovo veicolo":"Veicolo",`
-      <label class="vl">Nome<input class="inp" id="vn" placeholder="Per esempio: Fiat Panda" value="${esc(v.name||"")}"></label>
-      <label class="vl">Targa<input class="inp" id="vp" placeholder="AB123CD" value="${esc(v.plate||"")}" autocapitalize="characters"></label>
-      <label class="vl">Tipo<select class="inp" id="vk">${Object.keys(VK).map(k=>`<option value="${k}" ${v.kind===k?"selected":""}>${VK[k]}</option>`).join("")}</select></label>
-      ${VD.map(([k,t])=>`<label class="vl">${t}, scade il<input class="inp" type="date" id="v_${k}" value="${esc(v[k]||"")}"></label>`).join("")}
-      <label class="vl">Nota<input class="inp" id="vt" placeholder="Facoltativa" value="${esc(v.note||"")}"></label>
-      <button class="btn y full" id="vs" style="margin-top:10px">Salva</button>
-      ${isNew?"":`<button class="btn g full" id="vd" style="margin-top:8px;color:#C0392B">Elimina il veicolo</button>`}`,()=>{
-      $("#vs").onclick=()=>{const n=$("#vn").value.trim();if(!n)return toast("Scrivi il nome del veicolo");
-        const o=Object.assign({},v,{name:n,plate:$("#vp").value.trim().toUpperCase(),kind:$("#vk").value,note:$("#vt").value.trim()});VD.forEach(([k])=>{o[k]=$("#v_"+k).value||""});
-        const L=(s.veh||[]).filter(x=>x.id!==o.id);L.push(o);s.veh=L;save();closeSheet();go({tab:"scopri",sub:"veh"});toast("Salvato")};
-      const d=$("#vd");if(d)d.onclick=()=>{if(d.dataset.c){s.veh=(s.veh||[]).filter(x=>x.id!==v.id);save();closeSheet();go({tab:"scopri",sub:"veh"});toast("Eliminato")}else{d.dataset.c=1;d.textContent="Tocca di nuovo per eliminare"}}});
-  }
-  function impView(s){
-    const c=ddCfg(s);
-    const L=[["quiz","Quiz patente","Quiz, simulazioni d'esame e i propri errori"],["incroci","Gioco degli incroci","Il gioco per imparare le precedenze"],["guida","Guida a Marsala","Il gioco di guida con i segnali stradali"],["compagni","Compagni e classifica","La classifica dei ragazzi e le sfide tra amici"]];
-    then(()=>{$("#bk").onclick=()=>go("scopri");
-      $$("[data-cf]").forEach(b=>b.onclick=()=>{s.cfg=Object.assign({},ddCfg(s),{[b.dataset.cf]:!ddCfg(s)[b.dataset.cf]});save();go({tab:"scopri",sub:"imp"});toast("Fatto: gli allievi lo vedranno nella loro app")})});
-    return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Impostazioni dell'app</h2>
-      <p class="sub">Qui scegli cosa vedono gli allievi di ${esc(s.name)} nella loro app. Puoi cambiare idea quando vuoi.</p>
-      ${L.map(([k,t,d])=>`<div class="glass tg"><div class="grow"><b>${t}</b><small>${d}</small></div><button class="sw ${c[k]?"on":""}" data-cf="${k}" aria-label="${t}"></button></div>`).join("")}
-      <p class="nt">Se spegni una cosa, sparisce dalla Home degli allievi. I loro dati non vengono cancellati.</p></div>`;
-  }
-}
-})();
-</script>
 <style id="dd-nav-css">
 .hub [data-d14="e"],.hub [data-d14="q"],.hub [data-d13="shr"]{display:none!important}
 #app .why{display:none!important}
@@ -7614,7 +7502,7 @@ scopriView=function(){
 };
 })();
 </script>
-<script id="dd-ver">window.DD_VER="13 dicembre · 21:30";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="15 dicembre · 23:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-drive-css">
 #ddg{position:fixed;inset:0;z-index:420;background:linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%);color:#12294F;font-family:inherit;-webkit-user-select:none;user-select:none;touch-action:none;overflow:hidden}
 #ddg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -8539,6 +8427,204 @@ window.ddGames=function(){
   sheet("Giochi",items.join("")||"<p>Nessun gioco attivo.</p>",()=>{const a=$("#dg1"),b=$("#dg2");if(a)a.onclick=()=>{closeSheet();open()};if(b)b.onclick=()=>{closeSheet();window.dd14g()}});
 };
 window.__ddg={get G(){return G},FLAGS,LEVELS,VEH,vehImg,vehOf,buildRoute,at,begin,KMH,sig,intro,menu,garage,sv,sw,vehOf,steer};
+})();
+</script>
+<style id="dd-cfg-css">
+html[data-nq] #ht1,html[data-nq] #hq{display:none!important}
+html[data-ni][data-nd] #ht2,html[data-ni] [data-a="inc"]{display:none!important}
+html[data-nc] #ht4{display:none!important}
+.alt h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 4px 2px}
+.alt .sub{margin:0 4px 14px;color:#41587F;font-size:15px}
+.alt .it{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border-radius:22px;font:inherit;color:#12294F;cursor:pointer}
+.alt .it .ic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(180deg,#FFE766,#FFC800);color:#12294F}
+.alt .it .ic svg{width:24px;height:24px}
+.alt .it b{display:block;font-size:17px;font-weight:800}
+.alt .it small{display:block;margin-top:2px;font-size:14px;line-height:1.3;color:#52688C}
+.alt .it .ch{margin-left:auto;color:#6B83A8;font-size:22px}
+.alt .bk{display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.6);border-radius:99px;padding:9px 14px;font:inherit;font-weight:800;color:#12294F;margin:2px 0 10px;cursor:pointer}
+.alt .tg{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:10px;border-radius:22px}
+.alt .tg .grow{flex:1}
+.alt .tg b{display:block;font-size:17px;font-weight:800}
+.alt .tg small{display:block;margin-top:2px;font-size:14px;color:#52688C;line-height:1.3}
+.alt .tg .sw{flex:none}
+.alt .vh{width:100%;text-align:left;font:inherit;color:#12294F;cursor:pointer}
+.alt .vb{flex:none;max-width:42%;text-align:right;font-size:13px;font-weight:800;line-height:1.2;padding:7px 10px;border-radius:12px}
+.alt .vb.ok{background:rgba(39,209,122,.18);color:#0E6B3F}.alt .vb.wa{background:rgba(255,200,0,.3);color:#7A5300}.alt .vb.ko{background:rgba(255,90,70,.2);color:#A3271A}
+.vl{display:block;font-size:14px;font-weight:700;color:#41587F;margin-top:10px}.vl .inp{display:block;width:100%;margin-top:4px}
+.alt .rnk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}
+.alt .rnk div{background:rgba(255,255,255,.7);border-radius:16px;padding:10px;text-align:center}.alt .rnk b{display:block;font-size:22px;font-weight:900;color:#12294F}.alt .rnk small{font-size:12px;color:#41587F;font-weight:700}
+.alt .rnk .wa{background:rgba(255,200,0,.3)}.alt .rnk .ko{background:rgba(255,90,70,.18)}
+.alt .rn{display:flex;align-items:center;gap:10px}
+.alt .rnb{text-align:left;border:0;background:none;font:inherit;color:#12294F;cursor:pointer;padding:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:0}
+.alt .rnb .vb{margin-top:3px}
+.alt .rnw{flex:none;background:#25D366;color:#06281A;font-weight:800;font-size:14px;padding:10px 12px;border-radius:14px;text-decoration:none}
+.alt .rnn{flex:none;font-size:12px;color:#6B83A8;font-weight:700;max-width:80px;text-align:right}
+.rny{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.rny .btn{padding:10px 4px}
+.alt .nt{margin:4px 6px 14px;font-size:14px;color:#41587F;line-height:1.4}
+</style>
+<script id="dd-cfg">
+(()=>{
+const CFGD={quiz:true,incroci:true,guida:true,compagni:true};
+window.ddCfg=s=>Object.assign({},CFGD,(s&&s.cfg)||{});
+const setAttrs=()=>{try{const u=me();const s=u&&mySchool(u);const c=ddCfg(s);const h=document.documentElement;
+  h.toggleAttribute("data-nq",u&&u.role==="allievo"&&!c.quiz);h.toggleAttribute("data-ni",u&&u.role==="allievo"&&!c.incroci);h.toggleAttribute("data-nd",u&&u.role==="allievo"&&!c.guida);h.toggleAttribute("data-nc",u&&u.role==="allievo"&&!c.compagni)}catch(e){}};
+const _r=render;render=function(){setAttrs();return _r.apply(this,arguments)};
+const _tf=tabsFor;
+if(typeof DD_GEST==="undefined"){
+  tabsFor=function(u){let t=_tf(u);try{if(u&&u.role==="allievo"){const s=mySchool(u);if(s&&!ddCfg(s).compagni)t=t.filter(x=>x[0]!=="community")}}catch(e){}return t};
+}else{
+  const SVG=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I={more:SVG('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),
+    cfg:SVG('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
+    user:SVG('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'),
+    car:SVG('<path d="M5 16V11l2-4.5h10L19 11v5"/><path d="M3 16h18v2.5H3z"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.5" cy="14" r=".6"/>')};
+  tabsFor=function(u){
+    const t=_tf(u);if(!isStaff(u)||isGuest(u))return t;
+    const g=k=>t.find(x=>x[0]===k);
+    return [g("home"),g("people"),["feed","Annunci",IC.board],g("chat"),["scopri","Altro",I.more]].filter(Boolean);
+  };
+  logo=function(s=40){return `<img src="mark.png?v=5" width="${s}" height="${s}" alt="DriveDar Gestione" style="flex:none;display:block;border-radius:21%;object-fit:cover">`};
+  ACT2.community=ACT2.ai=ACT2.school="scopri";
+  const _sv=scopriView;
+  scopriView=function(){
+    const u=me();if(!u||!isStaff(u)||isGuest(u))return _sv();
+    const s=mySchool(u),mg=canManage(u);
+    if(V.sub==="imp"&&mg&&s)return impView(s);
+    if(V.sub==="veh"&&s)return vehView(s,mg);
+    if(V.sub==="ren"&&s)return renView(s);
+    const it=(id,ic,t,sub)=>`<button class="glass it" id="${id}"><span class="ic">${ic}</span><div><b>${t}</b><small>${sub}</small></div><span class="ch">›</span></button>`;
+    then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+      f("#a1",()=>go("community"));f("#a2",()=>go("ai"));f("#a3",()=>go("school"));f("#a4",()=>go({tab:"scopri",sub:"imp"}));f("#a7",()=>go({tab:"scopri",sub:"veh"}));f("#a9",()=>go({tab:"scopri",sub:"ren"}));f("#a8",()=>{if(typeof gestione==="function")gestione()});f("#a5",()=>go("me"));f("#a6",()=>sheet("Vuoi uscire?",`<p class="note" style="margin:0 0 14px">Dovrai rientrare con la tua password.</p><button class="btn y full" id="xo">Sì, esci</button><button class="btn g full" id="xn" style="margin-top:8px">Resta</button>`,()=>{$("#xn").onclick=closeSheet;$("#xo").onclick=()=>{closeSheet();logout()}}))});
+    return `<div class="bar"><h1 class="dt">Altro</h1></div><div class="wrap alt">
+      
+      ${it("a1",IC.euro,"Conti","Chi deve pagare e cosa ha già pagato")}
+      ${mg?it("a8",SVG('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/>'),"Quiz, rinnovi e premi","Ragazzi da confermare, classifica, patenti in scadenza"):""}
+      ${it("a3",IC.school,"La mia autoscuola","Nome, logo, orari che vedono gli allievi")}
+      ${it("a9",SVG('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="12" r="2.2"/><path d="M13 10h5M13 14h3"/>'),"Rinnovi patente",renSub())}
+      ${it("a7",I.car,"Veicoli",vehSub(s))}
+      ${mg?it("a4",I.cfg,"Impostazioni dell'app","Scegli cosa vedono gli allievi nella loro app"):""}
+      ${it("a2",SV('<path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9z"/>'),"Assistente","Ti aiuta a scrivere messaggi")}
+      ${it("a5",I.user,"Il mio profilo","I tuoi dati, notifiche, esci")}
+    </div>`;
+  };
+
+  const VK={auto:"Auto",moto:"Moto o scooter",camion:"Camion",bus:"Autobus"};
+  const VD=[["rev","Revisione"],["ass","Assicurazione"],["bol","Bollo"]];
+  const dl=d=>d?Math.ceil((new Date(d+"T12:00:00")-Date.now())/864e5):null;
+  const vst=v=>{let w=null;VD.forEach(([k])=>{const n=dl(v[k]);if(n!==null&&(w===null||n<w))w=n});return w};
+  const vtxt=n=>n===null?"Nessuna scadenza":n<0?`Scaduta da ${-n} ${-n===1?"giorno":"giorni"}`:n===0?"Scade oggi":`Scade tra ${n} ${n===1?"giorno":"giorni"}`;
+  const vcl=n=>n===null?"ok":n<0?"ko":n<=30?"wa":"ok";
+  function vehSub(s){const L=(s&&s.veh)||[];if(!L.length)return "Auto, moto e camion della scuola con le scadenze";const bad=L.filter(v=>{const n=vst(v);return n!==null&&n<=30}).length;return bad?`${bad} ${bad===1?"scadenza":"scadenze"} da controllare`:`${L.length} ${L.length===1?"veicolo":"veicoli"}, tutto in regola`}
+  function vehView(s,mg){
+    const L=(s.veh||[]).slice().sort((a,b)=>{const x=vst(a),y=vst(b);return (x===null?9e9:x)-(y===null?9e9:y)});
+    then(()=>{$("#bk").onclick=()=>go("scopri");const ad=$("#vadd");if(ad)ad.onclick=()=>vehEdit(s,null);
+      $$("[data-vid]").forEach(b=>b.onclick=()=>mg&&vehEdit(s,b.dataset.vid))});
+    return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Veicoli</h2>
+      <p class="sub">I veicoli di ${esc(s.name)} e le loro scadenze. Ti segnalo quelle entro 30 giorni.</p>
+      ${L.length?L.map(v=>{const n=vst(v);return `<button class="glass tg vh" data-vid="${esc(v.id)}"><div class="grow"><b>${esc(v.name||"Veicolo")}${v.plate?` · ${esc(v.plate)}`:""}</b><small>${esc(VK[v.kind]||"")}${v.note?" · "+esc(v.note):""}</small></div><span class="vb ${vcl(n)}">${vtxt(n)}</span></button>`}).join(""):`<div class="glass tg"><div class="grow"><b>Ancora nessun veicolo</b><small>Aggiungi il primo: nome, targa e le scadenze di revisione, assicurazione e bollo.</small></div></div>`}
+      ${mg?`<button class="btn y full" id="vadd" style="margin-top:6px">Aggiungi un veicolo</button>`:`<p class="nt">Solo il titolare e la segreteria possono cambiare i veicoli.</p>`}</div>`;
+  }
+  function vehEdit(s,id){
+    const v=id?(s.veh||[]).find(x=>x.id===id):{id:"v"+Date.now().toString(36),kind:"auto"},isNew=!id;if(!v)return;
+    sheet(isNew?"Nuovo veicolo":"Veicolo",`
+      <label class="vl">Nome<input class="inp" id="vn" placeholder="Per esempio: Fiat Panda" value="${esc(v.name||"")}"></label>
+      <label class="vl">Targa<input class="inp" id="vp" placeholder="AB123CD" value="${esc(v.plate||"")}" autocapitalize="characters"></label>
+      <label class="vl">Tipo<select class="inp" id="vk">${Object.keys(VK).map(k=>`<option value="${k}" ${v.kind===k?"selected":""}>${VK[k]}</option>`).join("")}</select></label>
+      ${VD.map(([k,t])=>`<label class="vl">${t}, scade il<input class="inp" type="date" id="v_${k}" value="${esc(v[k]||"")}"></label>`).join("")}
+      <label class="vl">Nota<input class="inp" id="vt" placeholder="Facoltativa" value="${esc(v.note||"")}"></label>
+      <button class="btn y full" id="vs" style="margin-top:10px">Salva</button>
+      ${isNew?"":`<button class="btn g full" id="vd" style="margin-top:8px;color:#C0392B">Elimina il veicolo</button>`}`,()=>{
+      $("#vs").onclick=()=>{const n=$("#vn").value.trim();if(!n)return toast("Scrivi il nome del veicolo");
+        const o=Object.assign({},v,{name:n,plate:$("#vp").value.trim().toUpperCase(),kind:$("#vk").value,note:$("#vt").value.trim()});VD.forEach(([k])=>{o[k]=$("#v_"+k).value||""});
+        const L=(s.veh||[]).filter(x=>x.id!==o.id);L.push(o);s.veh=L;save();closeSheet();go({tab:"scopri",sub:"veh"});toast("Salvato")};
+      const d=$("#vd");if(d)d.onclick=()=>{if(d.dataset.c){s.veh=(s.veh||[]).filter(x=>x.id!==v.id);save();closeSheet();go({tab:"scopri",sub:"veh"});toast("Eliminato")}else{d.dataset.c=1;d.textContent="Tocca di nuovo per eliminare"}}});
+  }
+
+  /* ---------- Rinnovi patente: scadenze dei clienti, promemoria WhatsApp ---------- */
+  const RLS="dd_ren_demo";let RN=null,RNe="";
+  const onl=()=>typeof SB!=="undefined"&&SB&&typeof SBX!=="undefined"&&SBX.user;
+  const rdl=d=>d?Math.ceil((new Date(d+"T12:00:00")-Date.now())/864e5):null;
+  const rfd=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
+  const rtx=n=>n===null?"Senza data":n<0?`Scaduta da ${-n} ${-n===1?"giorno":"giorni"}`:n===0?"Scade oggi":n<=60?`Scade tra ${n} ${n===1?"giorno":"giorni"}`:`Scade il `;
+  const rcl=n=>n===null?"ok":n<0?"ko":n<=60?"wa":"ok";
+  function demoRen(){const d=k=>{const x=new Date();x.setDate(x.getDate()+k);return x.toISOString().slice(0,10)};
+    return [{id:"r1",data:{first:"Marco",last:"Pace",phone:"3331234567",lic:"B",exp:d(24),ok:true}},{id:"r2",data:{first:"Giusy",last:"Lombardo",phone:"3289876543",lic:"B",exp:d(52),ok:true,sent:d(-2)}},{id:"r3",data:{first:"Vito",last:"Genna",phone:"3471112223",lic:"C",exp:d(-6),ok:false}},{id:"r4",data:{first:"Anna",last:"Marino",phone:"3405556667",lic:"B",exp:d(210),ok:true}}]}
+  async function renLoad(s){
+    try{
+      if(onl()){const {data,error}=await SB.from("dd_renewals").select("id,data").eq("school_id",s.id);if(error)throw error;RN=data||[];RNe=""}
+      else{let L=null;try{L=JSON.parse(localStorage.getItem(RLS))}catch(e){}RN=L||demoRen();RNe=""}
+    }catch(e){RN=RN||[];RNe="Non riesco a caricare i rinnovi. Controlla la connessione."}
+    return RN;
+  }
+  async function renSave(s,row,del){
+    if(onl()){
+      const q=del?SB.from("dd_renewals").delete().eq("id",row.id):SB.from("dd_renewals").upsert({id:row.id,school_id:s.id,data:row.data,updated_at:new Date().toISOString()});
+      const {error}=await q;if(error){toast("Non salvato: controlla la connessione");return false}
+    }
+    RN=(RN||[]).filter(x=>x.id!==row.id);if(!del)RN.push(row);
+    if(!onl())try{localStorage.setItem(RLS,JSON.stringify(RN))}catch(e){}
+    return true;
+  }
+  function renSub(){if(!RN)return "Le patenti dei clienti in scadenza, con promemoria WhatsApp";const n=RN.filter(r=>{const d=rdl(r.data.exp);return d!==null&&d<=60}).length;return n?`${n} da avvisare nei prossimi 60 giorni`:"Nessuna patente in scadenza a breve"}
+  function waLink(s,r){let p=String(r.data.phone||"").replace(/\D/g,"");if(p.length===10&&p[0]==="3")p="39"+p;
+    const t=`Ciao ${r.data.first||""}, ti scriviamo da ${s.name}. La tua patente ${r.data.lic||""} scade il ${rfd(r.data.exp)}. Vuoi rinnovarla con noi? Ti aiutiamo con visita medica e pratica. Rispondi a questo messaggio e ti diamo un appuntamento.`;
+    return "https://wa.me/"+p+"?text="+encodeURIComponent(t)}
+  function renView(s){
+    const draw=()=>{const box=$("#rnl");if(!box)return;const q=(($("#rnq")||{}).value||"").toLowerCase();
+      const L=(RN||[]).filter(r=>!q||((r.data.first||"")+" "+(r.data.last||"")+" "+(r.data.phone||"")).toLowerCase().includes(q))
+        .sort((a,b)=>{const x=rdl(a.data.exp),y=rdl(b.data.exp);return (x===null?9e9:x)-(y===null?9e9:y)});
+      const n60=(RN||[]).filter(r=>{const d=rdl(r.data.exp);return d!==null&&d>=0&&d<=60}).length,nko=(RN||[]).filter(r=>{const d=rdl(r.data.exp);return d!==null&&d<0}).length;
+      $("#rnk").innerHTML=`<div><b>${(RN||[]).length}</b><small>clienti</small></div><div class="wa"><b>${n60}</b><small>entro 60 giorni</small></div><div class="ko"><b>${nko}</b><small>già scadute</small></div>`;
+      box.innerHTML=RNe?`<p class="nt">${esc(RNe)}</p>`:L.length?L.map(r=>{const d=rdl(r.data.exp),can=r.data.ok&&r.data.phone;
+        return `<div class="glass tg rn"><button class="grow rnb" data-rid="${esc(r.id)}"><b>${esc((r.data.first||"")+" "+(r.data.last||""))}</b><small>Patente ${esc(r.data.lic||"")} · ${d===null?"senza data":rfd(r.data.exp)}${r.data.sent?` · avvisato il ${esc(rfd(r.data.sent))}`:""}</small><span class="vb ${rcl(d)}">${d!==null&&d>60?"In regola":rtx(d)}</span></button>
+          ${can?`<a class="rnw" data-wa="${esc(r.id)}" href="${waLink(s,r)}" target="_blank" rel="noopener" aria-label="Manda il promemoria su WhatsApp">WhatsApp</a>`:`<span class="rnn">${r.data.phone?"Senza consenso":"Senza telefono"}</span>`}</div>`}).join(""):`<div class="glass tg"><div class="grow"><b>${q?"Nessun risultato":"Ancora nessun cliente"}</b><small>${q?"Prova con un altro nome.":"Quando qualcuno rinnova o prende la patente, segnalo qui: due mesi prima della scadenza ti ricordo di avvisarlo."}</small></div></div>`;
+      $$("[data-rid]").forEach(b=>b.onclick=()=>renEdit(s,b.dataset.rid));
+      $$("[data-wa]").forEach(a=>a.addEventListener("click",()=>{const r=RN.find(x=>x.id===a.dataset.wa);if(r){r.data.sent=new Date().toISOString().slice(0,10);renSave(s,r).then(draw)}}));
+    };
+    then(()=>{$("#bk").onclick=()=>go("scopri");$("#rna").onclick=()=>renEdit(s,null);$("#rnq").oninput=draw;
+      if(RN)draw();renLoad(s).then(draw)});
+    return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Rinnovi patente</h2>
+      <p class="sub">I clienti che hanno rinnovato o preso la patente da voi. Due mesi prima della scadenza mandi il promemoria su WhatsApp con un tocco: il messaggio è già scritto.</p>
+      <div class="rnk" id="rnk"></div>
+      <button class="btn y full" id="rna" style="margin:4px 0 12px">Aggiungi un cliente</button>
+      <input class="inp" id="rnq" placeholder="Cerca per nome o telefono" style="width:100%;margin-bottom:10px">
+      <div id="rnl"><p class="nt">Carico…</p></div>
+      <p class="nt">Solo titolare e segreteria vedono questo elenco. Il promemoria si manda solo a chi ha dato il consenso.</p></div>`;
+  }
+  function renEdit(s,id){
+    const r=id?(RN||[]).find(x=>x.id===id):{id:"rn"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),data:{lic:"B",ok:false}},isNew=!id;if(!r)return;const D=r.data;
+    const add=y=>{const x=new Date();x.setFullYear(x.getFullYear()+y);return x.toISOString().slice(0,10)};
+    sheet(isNew?"Nuovo cliente":"Cliente",`
+      <label class="vl">Nome<input class="inp" id="rf" value="${esc(D.first||"")}"></label>
+      <label class="vl">Cognome<input class="inp" id="rl" value="${esc(D.last||"")}"></label>
+      <label class="vl">Telefono (WhatsApp)<input class="inp" id="rp" type="tel" inputmode="tel" value="${esc(D.phone||"")}"></label>
+      <label class="vl">Patente<select class="inp" id="rk">${["AM","A","B","C","D","CQC","CE"].map(k=>`<option ${D.lic===k?"selected":""}>${k}</option>`).join("")}</select></label>
+      <label class="vl">Scade il<input class="inp" id="re" type="date" value="${esc(D.exp||"")}"></label>
+      <label class="vl" style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type="checkbox" id="ro" ${D.ok?"checked":""} style="width:22px;height:22px;flex:none;margin-top:2px">Il cliente ha dato il consenso a essere avvisato della prossima scadenza</label>
+      <label class="vl">Nota<input class="inp" id="rt" placeholder="Facoltativa" value="${esc(D.note||"")}"></label>
+      <button class="btn y full" id="rs" style="margin-top:12px">Salva</button>
+      ${isNew?"":`<div class="vl" style="margin-top:14px">Ha rinnovato? Nuova scadenza:</div><div class="rny">${[10,5,3,2].map(y=>`<button class="btn g" data-y="${y}">+${y} anni</button>`).join("")}</div>
+      <button class="btn g full" id="rd" style="margin-top:10px;color:#C0392B">Elimina il cliente</button>`}`,()=>{
+      const read=()=>Object.assign({},D,{first:$("#rf").value.trim(),last:$("#rl").value.trim(),phone:$("#rp").value.trim(),lic:$("#rk").value,exp:$("#re").value||"",ok:$("#ro").checked,note:$("#rt").value.trim()});
+      const done=m=>{closeSheet();toast(m);go({tab:"scopri",sub:"ren"})};
+      $("#rs").onclick=async()=>{const o=read();if(!o.first&&!o.last)return toast("Scrivi almeno il nome");if(!o.exp)return toast("Scegli la data di scadenza");
+        if(await renSave(s,{id:r.id,data:o}))done("Salvato")};
+      $$("[data-y]").forEach(b=>b.onclick=async()=>{const o=read();o.exp=add(+b.dataset.y);delete o.sent;o.renewed=new Date().toISOString().slice(0,10);
+        if(await renSave(s,{id:r.id,data:o}))done("Rinnovo segnato: scade il "+rfd(o.exp))});
+      const d=$("#rd");if(d)d.onclick=async()=>{if(!d.dataset.c){d.dataset.c=1;d.textContent="Tocca di nuovo per eliminare";return}if(await renSave(s,r,true))done("Eliminato")};
+    });
+  }
+  function impView(s){
+    const c=ddCfg(s);
+    const L=[["quiz","Quiz patente","Quiz, simulazioni d'esame e i propri errori"],["incroci","Gioco degli incroci","Il gioco per imparare le precedenze"],["guida","Guida a Marsala","Il gioco di guida con i segnali stradali"],["compagni","Compagni e classifica","La classifica dei ragazzi e le sfide tra amici"]];
+    then(()=>{$("#bk").onclick=()=>go("scopri");
+      $$("[data-cf]").forEach(b=>b.onclick=()=>{s.cfg=Object.assign({},ddCfg(s),{[b.dataset.cf]:!ddCfg(s)[b.dataset.cf]});save();go({tab:"scopri",sub:"imp"});toast("Fatto: gli allievi lo vedranno nella loro app")})});
+    return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Impostazioni dell'app</h2>
+      <p class="sub">Qui scegli cosa vedono gli allievi di ${esc(s.name)} nella loro app. Puoi cambiare idea quando vuoi.</p>
+      ${L.map(([k,t,d])=>`<div class="glass tg"><div class="grow"><b>${t}</b><small>${d}</small></div><button class="sw ${c[k]?"on":""}" data-cf="${k}" aria-label="${t}"></button></div>`).join("")}
+      <p class="nt">Se spegni una cosa, sparisce dalla Home degli allievi. I loro dati non vengono cancellati.</p></div>`;
+  }
+}
 })();
 </script>
 <style id="dd-glass">/* ===== LIQUID GLASS · un solo tema: giallo → azzurro, vetro ===== */
