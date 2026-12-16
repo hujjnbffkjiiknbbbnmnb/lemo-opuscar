@@ -262,6 +262,11 @@ footer a{color:#fff}
 .tkt .ln{font-size:13.5px;align-items:baseline}.tkt .ln span{flex:none;color:#666;font:700 12.5px Jak,sans-serif;text-transform:uppercase;letter-spacing:.6px}.tkt .ln b{font-family:Jak,sans-serif;font-weight:800;flex:1;min-width:0}
 @media (max-width:860px){.roles{grid-template-columns:1fr}.lock .al{font-size:33px}.ok .lock svg.v{width:80px;height:68px}}
 @media (prefers-reduced-motion:reduce){#intro{display:none}.rv{opacity:1;transform:none}.lock .al span{opacity:1;transform:none}}
+.tkt .ln b{white-space:nowrap}.tkt .ln.col{flex-direction:column;gap:2px}.tkt .ln.col b{white-space:normal;text-align:left}
+.lock{display:block;height:auto;margin:0 auto 14px;max-width:300px}
+.lock img{width:100%;height:auto;clip-path:inset(0 100% 0 0);animation:wipe 1.5s .2s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes wipe{0%{clip-path:inset(0 100% 0 0)}35%{clip-path:inset(0 76% 0 0)}50%{clip-path:inset(0 76% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+.tkt{animation-delay:1.5s!important}
 </style>
 </head>
 <body>
@@ -346,7 +351,6 @@ footer a{color:#fff}
     </div>
     <div class="side">
       <div class="card"><h3>Cosa portare</h3><p style="color:var(--m);margin:0 0 6px;font-size:15px">Passa in sede e portali <b>2-3 giorni prima</b> della visita (segreteria aperta Lun–Gio, 17–20). Senza documenti la prenotazione non è valida.</p><ul class="docs" id="docs"></ul></div>
-      <div class="card"><h3>Quanto durerà?</h3><p style="color:var(--m);margin:0;font-size:15px">Patenti A e B: dipende dall'età.</p><label class="f" for="age">Quanti anni hai?</label><input class="in" id="age" type="number" inputmode="numeric" min="18" max="110" placeholder="Es. 52"><div class="res" id="res"></div><p class="note">Meno di 50 anni: 10 · da 50 a 70: 5 · da 70 a 80: 3 · oltre 80: 2 anni.</p></div>
     </div>
   </div>
 </div></section>
@@ -376,10 +380,6 @@ footer a{color:#fff}
   </div>
 </div></section>
 
-<section id="quiz" style="padding-top:0"><div class="wrap g2">
-  <div class="qcard"><span style="font-weight:800;font-size:13px;letter-spacing:1px;color:var(--y)">PROVA UNA DOMANDA</span><div class="qq" id="qq"></div><div class="tf"><button id="qv">VERO</button><button id="qf">FALSO</button></div><div class="ex" id="qe"></div></div>
-  <div class="card" style="display:flex;flex-direction:column;justify-content:center"><span style="font-weight:800;color:var(--b);font-size:13px;letter-spacing:1.4px;text-transform:uppercase">DriveDar · la nostra app</span><h3 style="font-size:30px;margin:8px 0">Allenati ai quiz, gratis</h3><p style="color:var(--m);margin:0 0 16px">Domande del quiz ufficiale, giochi di guida per le strade di Marsala e la classifica degli allievi. Si apre dal telefono, senza scaricare niente.</p><a class="btn bk" href="../drivedar/" style="align-self:flex-start">Apri DriveDar</a></div>
-</div></section>
 
 <section id="storia" style="background:#FAFBFE"><div class="wrap">
   <div class="sh"><span class="k">Chi siamo</span><h2>Un'autoscuola di famiglia</h2><p>Aperta nel 2007 a Marsala, in Contrada Berbaro 204. Al timone c'è Giacomo Glen Valenti, nel mondo della guida da quasi 30 anni, insieme alla sua famiglia.</p></div>
@@ -467,7 +467,7 @@ function done(fn,ph,j){
   try{localStorage.setItem("valenti_pren",JSON.stringify({c:code,p:ph}))}catch(e){}
   const msg=encodeURIComponent(`Ciao, sono ${fn}. Ho prenotato il rinnovo della patente per ${fd(S.d)} alle ${S.t}.${code?" Codice "+code+".":""}${j&&j.n?" Numero "+j.n+".":""}`);
   const n=j&&j.n?j.n:"";
-  $("#ok").innerHTML=`<div class="lock">${VSVG}<div class="al">${"ALENTI".split("").map((c,k)=>`<span style="animation-delay:${(0.95+k*0.07).toFixed(2)}s">${c}</span>`).join("")}</div></div>
+  $("#ok").innerHTML=`<div class="lock"><img src="logo-valenti.webp" width="640" height="405" alt="Autoscuola Valenti"></div>
    <div class="tkt"><div class="hd2">Autoscuola Valenti · Rinnovo patente</div>
     ${n?`<div class="num"><small>Il tuo numero</small>N. ${esc(n)}</div>`:""}
     <div class="ln"><span>Nome</span><b>${esc(fn)}</b></div>
@@ -475,7 +475,7 @@ function done(fn,ph,j){
     <div class="ln"><span>Giorno</span><b>${esc(fd(S.d,{weekday:"short",day:"numeric",month:"short"}))}</b></div>
     <div class="ln"><span>Orario</span><b>${esc(S.t)}</b></div>
     <div class="ln hi"><span>Documenti entro</span><b>${esc(fd(docsBy(S.d),{weekday:"short",day:"numeric",month:"short"}))}</b></div>
-    <div class="ln"><span>Cosa portare</span><b>Patente, foto, documento<br>e codice fiscale</b></div>
+    <div class="ln col"><span>Cosa portare</span><b>Patente, foto tessera, documento d'identità e codice fiscale</b></div>
     <div class="ln"><span>Prezzo</span><b>${S.price?esc(S.price)+" · in sede":"Da valutare in sede"}</b></div>
     ${code?`<div class="ln"><span>Codice</span><b>${esc(code)}</b></div>`:""}
     <div class="ft">Senza documenti entro la data, la prenotazione non è valida.<br>Contrada Berbaro 204 · Marsala · 327 694 3462</div></div>
@@ -511,11 +511,7 @@ $("#mg").onclick=()=>check(false);
 try{const sv=JSON.parse(localStorage.getItem("valenti_pren")||"null");if(sv&&sv.c){$("#mc").value=sv.c;$("#mp").value=sv.p}}catch(e){}
 loadDays();
 try{const fab=$(".fab");new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle("hide",e.isIntersecting))).observe($("#rinnovo"))}catch(e){}
-$("#age").oninput=()=>{const a=+$("#age").value;$("#res").textContent=!a||a<16?"":a<50?"10 anni":a<70?"5 anni":a<80?"3 anni":"2 anni"};
-const Q=[["Al segnale di STOP bisogna fermarsi sempre, anche se l'incrocio è libero.",1,"Vero: allo STOP ci si ferma sempre e si dà la precedenza."],["In una rotatoria ha la precedenza chi sta per entrare.",0,"Falso: di solito la precedenza ce l'ha chi è già dentro la rotatoria."],["Con la nebbia si possono accendere i fendinebbia anteriori.",1,"Vero: servono proprio quando si vede poco."]];
-let qi=Math.floor(Math.random()*Q.length);$("#qq").textContent=Q[qi][0];
-const ans=v=>{const ok=v===Q[qi][1];$("#qe").innerHTML=`<b>${ok?"Esatto!":"Sbagliato."}</b> ${esc(Q[qi][2])} <a href="../drivedar/">Continua su DriveDar ›</a>`};
-$("#qv").onclick=()=>ans(1);$("#qf").onclick=()=>ans(0);
+if($("#age"))$("#age").oninput=()=>{const a=+$("#age").value;$("#res").textContent=!a||a<16?"":a<50?"10 anni":a<70?"5 anni":a<80?"3 anni":"2 anni"};
 
 /* intro */
 (()=>{const I=$("#intro");if(!I)return;let seen=false;try{seen=sessionStorage.getItem("vintro")}catch(e){}
