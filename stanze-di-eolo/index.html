@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le Stanze di Eolo · Casa vacanze a Marsala, a 500 m dal mare</title>
-<meta name="description" content="Cinque stanze, cinque venti. Casa vacanze a Marsala a 500 metri dal Lido Signorino: giardino, barbecue, parco giochi, parcheggio privato. Richiedi la tua stanza: rispondiamo entro 6 ore.">
+<meta name="description" content="Cinque stanze a Marsala. Casa vacanze a Marsala a 500 metri dal Lido Signorino: giardino, barbecue, parco giochi, parcheggio privato. Richiedi la tua stanza: rispondiamo entro 6 ore.">
 <meta name="theme-color" content="#F7931E">
 <link rel="icon" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta property="og:title" content="Le Stanze di Eolo · Marsala">
-<meta property="og:description" content="Cinque stanze, cinque venti. A 500 metri dal mare.">
+<meta property="og:description" content="Cinque stanze, a 500 metri dal mare. A 500 metri dal mare.">
 <meta property="og:image" content="img/eolo-giardino-relax.webp">
 <link rel="preload" href="fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -78,7 +78,7 @@ section{padding:84px 0;position:relative}
 .sh h2{font-size:clamp(36px,6vw,60px)}
 .sh p{color:var(--mute);font-size:17.5px;margin:12px 0 0}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
+.rv.vis{opacity:1;transform:none}
 /* rosa dei venti */
 #stanze{background:linear-gradient(180deg,var(--cream),#fff)}
 .rg{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:34px;align-items:center}
@@ -125,7 +125,7 @@ section{padding:84px 0;position:relative}
 .mare h3{font-size:clamp(28px,4vw,40px)}
 .mare .road{position:relative;height:16px;border-radius:99px;background:rgba(255,255,255,.25);margin-top:16px;overflow:hidden}
 .mare .road i{position:absolute;inset:0;width:0;background:#fff;border-radius:99px;transition:width 2.2s cubic-bezier(.3,.8,.3,1)}
-.mare.in .road i{width:100%}
+.mare.vis .road i{width:100%}
 .mare .ends{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-top:6px;opacity:.95}
 /* storia */
 #storia{background:var(--ink);color:#fff;overflow:hidden}
@@ -263,333 +263,318 @@ footer a{color:#fff}
 .rvc p{font:400 19px/1.4 Serif,serif;margin:8px 0 12px}
 .rvc small{color:var(--mute);font-weight:700}
 @media (max-width:900px){.pl,.rvw{grid-template-columns:1fr}.dst button{padding:6px 8px;font-size:12px}}
+.hd .lang{border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:inherit;border-radius:99px;padding:7px 11px;font:800 13px Jak,sans-serif;cursor:pointer;margin-inline-start:auto}
+#hdr.solid .hd .lang{border-color:#E3D9C7;background:#fff;color:var(--ink)}
+.hd .lang+.btn{margin-inline-start:8px}
+.lsheet{position:fixed;inset:0;z-index:90;background:rgba(7,20,48,.5);display:flex;align-items:flex-end;justify-content:center}
+.lsheet[hidden]{display:none}
+.lbox{background:#fff;border-radius:26px 26px 0 0;padding:20px;width:min(560px,100%);display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.lsheet{align-items:center}.lbox{border-radius:26px}}
+.lbox button{border:2px solid #EFE6D6;background:#FFFBF4;border-radius:14px;padding:13px;font:700 16px Jak,sans-serif;color:var(--ink);cursor:pointer;text-align:start}
+.lbox button.on{border-color:var(--sun2,#F7931E);background:#FFF1DE}
+.rg3{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:stretch}
+@media(max-width:860px){.rg3{grid-template-columns:1fr}}
+.m3{position:relative;border-radius:30px;overflow:hidden;min-height:420px;background:linear-gradient(180deg,#F9B47A,#FCE3C2);box-shadow:0 24px 60px rgba(13,42,69,.16)}
+.m3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.m3fb{position:absolute;inset:0}.m3fb[hidden]{display:none}.m3fb img{width:100%;height:100%;object-fit:cover}
+.rch{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:7px;border-radius:99px;box-shadow:0 8px 24px rgba(13,42,69,.15)}
+.rch button{width:42px;height:42px;border-radius:50%;border:0;background:transparent;font:800 17px Jak,sans-serif;color:var(--ink);cursor:pointer}
+.rch button.on{background:linear-gradient(135deg,#F15A24,#FBB03B);color:#fff}
+.m3n{position:absolute;top:12px;inset-inline-start:14px;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.4);opacity:.9}
+.room .pi{cursor:pointer}
+.room .dot{width:12px;height:12px;border-radius:50%;flex:none}.room .dot.f{background:#5BAA4A}.room .dot.b{background:#1AA3DD}
+.room .from{margin-inline-start:auto;background:#FFF1DE;color:#B45309;border-radius:99px;padding:4px 10px;font-size:13px}
+#eolo{position:relative;background:#14212F;color:#F6E9D6;padding-top:0;padding-bottom:0}
+#eolo .wrap{padding-top:70px;padding-bottom:70px}
+#eolo .k{color:#E8B074}#eolo h2{color:#fff}#eolo .sh p{color:#D9CBB6}
+.meander{height:22px;background:repeating-linear-gradient(90deg,#D9792E 0 4px,transparent 4px 22px),#14212F;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 20h40V2H8v12h24V8H16' fill='none' stroke='black' stroke-width='4'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M0 20h40V2H8v12h24V8H16' fill='none' stroke='black' stroke-width='4'/%3E%3C/svg%3E") repeat-x;background:#D9792E}
+.myth{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.myth{grid-template-columns:1fr}}
+.mc{background:#1D2D3E;border-radius:24px;overflow:hidden;border:1px solid rgba(232,176,116,.25)}
+.mc .va svg{display:block;width:100%;height:auto}
+.mc .mb{padding:18px 20px 22px}.mc .mn{font:400 28px Serif,serif;color:#E8B074;margin-inline-end:8px}
+.mc b{font:400 23px Serif,serif;color:#fff}.mc p{margin:8px 0 0;color:#D9CBB6;line-height:1.55}
+.game{margin-top:26px;display:grid;grid-template-columns:1fr 1.6fr;gap:22px;align-items:center;background:#1D2D3E;border-radius:28px;padding:22px;border:1px solid rgba(232,176,116,.25)}
+@media(max-width:820px){.game{grid-template-columns:1fr}}
+.game h3{font:400 30px Serif,serif;color:#fff;margin:0 0 6px}.game p{color:#D9CBB6;margin:0}
+.gwin{margin-top:14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.gwin[hidden]{display:none}.gwin b{color:#FBB03B}
+.gsea{position:relative;border-radius:20px;overflow:hidden}.gsea svg{display:block;width:100%;height:auto}
+.otre{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;border:0;background:#fff;border-radius:99px;padding:6px 16px 6px 6px;font:800 14px Jak,sans-serif;color:#5A3412;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .15s}
+.otre svg{width:40px;height:44px}.otre.on{transform:scale(.94)}.otre.on svg{animation:puff .25s infinite alternate}
+@keyframes puff{to{transform:scale(1.12) rotate(-6deg)}}
+.gal figure{position:relative}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(13,42,69,.6);color:#fff;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:700}
+[dir=rtl] .galnav{direction:ltr}
+@media(max-width:520px){.hd .nm small{display:none}.hd .nm{font-size:17px;line-height:1.1}.hd .btn{padding:11px 15px}}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><button id="skip">Salta</button><div class="sun"></div><div class="rose"><img src="img/logo.png" alt=""></div><div class="ln">Cinque stanze, cinque venti</div></div>
+<div id="intro" aria-hidden="true"><button id="skip" data-i="skip">Salta</button><div class="sun"></div><div class="rose"><img src="img/logo.png" alt=""></div><div class="ln" data-i="intro">Cinque stanze, a un passo dal mare</div></div>
 
-<header id="hdr"><div class="wrap hd"><img src="img/logo.png" alt="Le Stanze di Eolo"><div class="nm">Le Stanze di Eolo<small>Casa vacanze · Marsala</small></div>
-<nav><a href="#stanze">Le stanze</a><a href="#giorno">La giornata</a><a href="#intorno">Intorno</a><a href="#casa">La casa</a><a href="#storia">La storia</a><a href="#contatti">Contatti</a></nav>
-<a class="btn bs" href="#richiedi">Richiedi</a></div></header>
+<header id="hdr"><div class="wrap hd"><img src="img/logo.png" alt="Le Stanze di Eolo"><div class="nm">Le Stanze di Eolo<small data-i="sub">Casa vacanze · Marsala</small></div>
+<nav><a href="#stanze" data-i="nav_rooms">Le stanze</a><a href="#giorno" data-i="nav_day">La giornata</a><a href="#eolo" data-i="nav_eolo">Eolo</a><a href="#intorno" data-i="nav_around">Intorno</a><a href="#contatti" data-i="nav_contact">Contatti</a></nav>
+<button class="lang" id="lang" aria-label="Lingua">IT</button><a class="btn bs" href="#richiedi" data-i="cta">Richiedi</a></div></header>
+<div class="lsheet" id="lsheet" hidden><div class="lbox" id="lbox"></div></div>
 
 <div class="hero"><div class="ph"></div><canvas id="wind"></canvas>
-  <div class="wx" id="wx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="wxa"><path d="M12 3v18M12 3l-5 5M12 3l5 5"/></svg><div><span id="wxt">—</span><small id="wxs">Marsala adesso</small></div></div>
+  <div class="wx" id="wx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="wxa"><path d="M12 3v18M12 3l-5 5M12 3l5 5"/></svg><div><span id="wxt">—</span><small id="wxs"></small></div></div>
   <div class="wrap in">
-    <span class="k" style="color:#FFE9B0">Marsala · Sicilia</span>
-    <h1>Cinque stanze,<br><em>cinque venti.</em></h1>
-    <p>Una casa vacanze nuova a 500 metri dal mare, con giardino, barbecue e parco giochi. Ogni stanza porta il nome di un vento di Eolo.</p>
-    <div class="ctas"><a class="btn bs" href="#richiedi">Richiedi la tua stanza</a><a class="btn bw" href="#stanze">Scegli il tuo vento</a></div>
-    <div class="pills"><span>500 m dal Lido Signorino</span><span>Parcheggio privato</span><span>Aperti da marzo 2027</span></div>
+    <span class="k" style="color:#FFE9B0" data-i="hero_k">Marsala · Sicilia</span>
+    <h1 data-ih="hero_h">Cinque stanze,<br><em>a 500 metri dal mare.</em></h1>
+    <p data-i="hero_p"></p>
+    <div class="ctas"><a class="btn bs" href="#richiedi" data-i="hero_b1">Richiedi la tua stanza</a><a class="btn bw" href="#stanze" data-i="hero_b2">Esplora la casa in 3D</a></div>
+    <div class="pills"><span data-i="pill1"></span><span data-i="pill2"></span><span data-i="pill3"></span></div>
   </div>
 </div>
 
 <section id="stanze"><div class="wrap">
-  <div class="sh rv"><span class="k">Le stanze</span><h2>Scegli il tuo vento</h2><p>Tocca un vento sulla rosa: l'ago gira e ti mostra la sua stanza.</p></div>
-  <div class="rg">
-    <div class="rv"><div class="rosebox" id="rose"></div><div class="chipsw" id="wch"></div></div>
+  <div class="sh rv"><span class="k" data-i="r_k">Le stanze</span><h2 data-i="r_h">Esplora la casa</h2><p data-i="r_p"></p></div>
+  <div class="rg3">
+    <div class="m3 rv"><canvas id="c3d"></canvas><div class="m3fb" id="m3fb"><img src="img/eolo-giardino-relax.webp" alt=""></div><div class="rch" id="rch3"></div><small class="m3n" data-i="r_note"></small></div>
     <div class="room rv" id="room"></div>
   </div>
 </div></section>
 
 <section id="giorno"><div class="sky" id="sky"><canvas id="stars"></canvas><div class="sunm" id="sunm"></div><div class="hz"></div>
-  <div class="wrap dayin"><span class="k" style="color:#fff;opacity:.9">Una giornata da Eolo</span><h2 id="dtit">Il caffè in giardino</h2><p id="dtxt"></p>
-  <div class="dsl"><input type="range" id="dr" min="0" max="1000" value="80" aria-label="Ora del giorno"><div class="dst" id="dst"></div></div></div></div></section>
-<section id="intorno"><div class="wrap">
-  <div class="sh rv"><span class="k">Intorno a te</span><h2>Marsala da vivere</h2><p>Dalla casa al mare a piedi, e in pochi minuti d'auto i posti che rendono famosa questa punta di Sicilia.</p></div>
-  <div class="pl rv" id="pl"></div>
-</div></section>
-<section id="galleria"><div class="sh wrap rv" style="margin-bottom:16px"><span class="k">Le foto</span><h2>Com'è davvero</h2><p>Foto vere del giardino e degli spazi di tutti. Le foto di ogni stanza le trovi scegliendo il tuo vento.</p></div>
-  <div class="galnav"><button id="gp" aria-label="Indietro">‹</button><button id="gn" aria-label="Avanti">›</button></div>
+  <div class="wrap dayin"><span class="k" style="color:#fff;opacity:.9" data-i="d_k">Una giornata da Eolo</span><h2 id="dtit"></h2><p id="dtxt"></p>
+  <div class="dsl"><input type="range" id="dr" min="0" max="1000" value="60" aria-label="Ora"><div class="dst" id="dst"></div></div></div></div></section>
+
+<section id="eolo"><div class="meander"></div><div class="wrap">
+  <div class="sh rv"><span class="k" data-i="e_k">Il mito</span><h2 data-i="e_h">Chi è Eolo?</h2><p data-i="e_p"></p></div>
+  <div class="myth rv" id="myth"></div>
+  <div class="game rv"><div class="gtxt"><h3 data-i="g_h">Soffia come Eolo</h3><p data-i="g_p"></p><div class="gwin" id="gwin" hidden><b data-i="g_win"></b><button class="btn bw" id="gagain" data-i="g_again">Ancora</button></div></div>
+    <div class="gsea" id="gsea"><svg viewBox="0 0 600 260" id="gsvg"></svg><button class="otre" id="otre" aria-label="Otre dei venti"><svg viewBox="0 0 80 90"><path d="M40 8c-6 0-9 4-9 8 0 3 2 5 2 7-14 6-25 20-25 37 0 17 14 26 32 26s32-9 32-26c0-17-11-31-25-37 0-2 2-4 2-7 0-4-3-8-9-8z" fill="#B8742F" stroke="#5A3412" stroke-width="3"/><path d="M30 22h20" stroke="#5A3412" stroke-width="4" stroke-linecap="round"/><path d="M22 52c8-4 28-4 36 0" stroke="#E8B074" stroke-width="3" fill="none" opacity=".7"/></svg><span data-i="g_btn">Tieni premuto</span></button></div></div>
+</div><div class="meander b"></div></section>
+
+<section id="galleria"><div class="sh wrap rv" style="margin-bottom:16px"><span class="k" data-i="gal_k">Le foto</span><h2 data-i="gal_h">Com'è davvero</h2><p data-i="gal_p"></p></div>
+  <div class="galnav"><button id="gp" aria-label="‹">‹</button><button id="gn" aria-label="›">›</button></div>
   <div class="gal" id="gal"></div>
 </section>
 
 <section id="casa"><div class="wrap">
-  <div class="sh rv"><span class="k">La casa</span><h2>Tutto quello che serve, niente di troppo</h2><p>Tre stanze sul retro, per chi cerca silenzio. Due affacciate sul giardino, per chi vuole i bambini sempre sotto gli occhi.</p></div>
+  <div class="sh rv"><span class="k" data-i="c_k">La casa</span><h2 data-i="c_h"></h2><p data-i="c_p"></p></div>
   <div class="fg rv" id="feat"></div>
-  <div class="mare rv" id="mare"><div><h3>Il mare è sempre dritto.</h3><p style="margin:8px 0 0;opacity:.95">Dal cancello al Lido Signorino sono circa 500 metri, una strada sola, senza giri né stradine.</p>
+  <div class="mare rv" id="mare"><div><h3 data-i="sea_h"></h3><p style="margin:8px 0 0;opacity:.95" data-i="sea_p"></p>
     <div class="road"><i></i></div><div class="ends"><span>Le Stanze di Eolo</span><span>Lido Signorino</span></div></div>
-    <a class="btn bw" href="https://www.google.com/maps/search/?api=1&query=Lido+Signorino+Marsala" target="_blank" rel="noopener">Vedi sulla mappa</a></div>
+    <a class="btn bw" href="https://www.google.com/maps/search/?api=1&query=Lido+Signorino+Marsala" target="_blank" rel="noopener" data-i="sea_b"></a></div>
 </div></section>
 
-<section id="recensioni" hidden><div class="wrap"><div class="sh rv"><span class="k">Dicono di noi</span><h2>Le parole dei nostri ospiti</h2></div><div class="rvw" id="rvw"></div></div></section>
+<section id="intorno"><div class="wrap">
+  <div class="sh rv"><span class="k" data-i="a_k"></span><h2 data-i="a_h"></h2><p data-i="a_p"></p></div>
+  <div class="pl rv" id="pl"></div>
+</div></section>
+
+<section id="recensioni" hidden><div class="wrap"><div class="sh rv"><span class="k" data-i="rv_k"></span><h2 data-i="rv_h"></h2></div><div class="rvw" id="rvw"></div></div></section>
+
 <section id="storia"><div class="wrap">
-  <div class="sh rv"><span class="k">La storia</span><h2>Una terra dove arrivano tutti i venti</h2><p>Marsala è la punta più a ovest della Sicilia. Da qui sono passati Fenici, Romani, mercanti inglesi e Garibaldi. Tocca una data.</p></div>
-  <div class="tl rv" id="tl"></div>
-  <div class="era" id="era"></div>
+  <div class="sh rv"><span class="k" data-i="s_k"></span><h2 data-i="s_h"></h2><p data-i="s_p"></p></div>
+  <div class="tl rv" id="tl"></div><div class="era" id="era"></div>
 </div></section>
 
 <section id="richiedi"><div class="wrap">
-  <div class="sh rv"><span class="k">Richiedi</span><h2>Richiedi la tua stanza</h2><p>Scegli stanza e date, lascia telefono ed email. Ti rispondiamo noi entro 6 ore per confermare.</p></div>
+  <div class="sh rv"><span class="k" data-i="q_k"></span><h2 data-i="q_h"></h2><p data-i="q_p"></p></div>
   <div class="rq">
     <div class="box" id="bx">
       <div id="form">
-        <div class="step"><b><i>1</i>La stanza</b><div class="chips" id="rch"></div></div>
-        <div class="step"><b><i>2</i>Arrivo e partenza</b><div class="cal" id="cal"></div><div class="nts" id="nts">Tocca il giorno di arrivo, poi quello di partenza.</div></div>
-        <div class="step"><b><i>3</i>Quanti siete</b><div class="gs"><button id="gm" aria-label="Meno">−</button><b id="gv">2</b><button id="gpp" aria-label="Più">+</button><span style="color:var(--mute);font-weight:700">ospiti</span></div></div>
-        <div class="step"><b><i>4</i>I tuoi contatti</b>
-          <label class="f" for="nm">Nome e cognome</label><input class="in2" id="nm" autocomplete="name">
-          <div class="row2"><div><label class="f" for="ph">Telefono <small>(WhatsApp)</small></label><input class="in2" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+39 333 123 4567"></div>
-          <div><label class="f" for="em">Email</label><input class="in2" id="em" type="email" inputmode="email" autocomplete="email" placeholder="nome@email.it"></div></div>
-          <label class="f" for="nt">Richieste <small>(facoltativo: bambini, orario di arrivo…)</small></label><input class="in2" id="nt">
-          <label class="chk"><input type="checkbox" id="ok"><span>Accetto che usiate i miei dati solo per rispondere a questa richiesta. <a href="#pv" id="pvl">Leggi l'informativa</a></span></label>
-          <div id="pv"><b>Informativa breve.</b> I dati che scrivi (nome, telefono, email, date, richieste) servono solo per rispondere alla tua richiesta di soggiorno e, se confermi, per la prenotazione. Non li diamo a nessuno e non li usiamo per pubblicità. Per vederli o cancellarli scrivi a lestanzedieolo@gmail.com.</div>
+        <div class="step"><b><i>1</i><span data-i="q1"></span></b><div class="chips" id="rch"></div></div>
+        <div class="step"><b><i>2</i><span data-i="q2"></span></b><div class="cal" id="cal"></div><div class="nts" id="nts"></div></div>
+        <div class="step"><b><i>3</i><span data-i="q3"></span></b><div class="gs"><button id="gm" aria-label="−">−</button><b id="gv">2</b><button id="gpp" aria-label="+">+</button><span style="color:var(--mute);font-weight:700" data-i="guests"></span></div></div>
+        <div class="step"><b><i>4</i><span data-i="q4"></span></b>
+          <label class="f" for="nm" data-i="l_name"></label><input class="in2" id="nm" autocomplete="name">
+          <div class="row2"><div><label class="f" for="ph" data-i="l_phone"></label><input class="in2" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+39 333 123 4567"></div>
+          <div><label class="f" for="em" data-i="l_mail"></label><input class="in2" id="em" type="email" inputmode="email" autocomplete="email" placeholder="name@email.com"></div></div>
+          <label class="f" for="nt" data-i="l_note"></label><input class="in2" id="nt">
+          <label class="chk"><input type="checkbox" id="ok"><span><span data-i="consent"></span> <a href="#pv" id="pvl" data-i="privacy"></a></span></label>
+          <div id="pv" data-i="pv"></div>
         </div>
         <div class="err" id="er"></div>
-        <button class="btn bs" id="go" style="width:100%">Invia la richiesta</button>
-        <p style="font-size:13.5px;color:var(--mute);text-align:center;margin:10px 0 0">Non paghi niente adesso. La richiesta diventa una prenotazione solo quando ti confermiamo noi.</p>
+        <button class="btn bs" id="go" style="width:100%" data-i="send"></button>
+        <p style="font-size:13.5px;color:var(--mute);text-align:center;margin:10px 0 0" data-i="nopay"></p>
       </div>
       <div id="sent" hidden></div>
     </div>
     <div class="side">
-      <div class="card rv"><h3>Come funziona</h3><ol><li>Invii la richiesta con stanza e date.</li><li>Entro 6 ore ti scriviamo su WhatsApp o per email.</li><li>Ti confermiamo disponibilità e prezzo.</li><li>Arrivi: parcheggi dentro, il mare è a 500 metri.</li></ol></div>
-      <div class="card rv"><h3>Preferisci scriverci?</h3><p style="color:var(--mute);margin:0 0 12px">Siamo su WhatsApp al 352 277 1353.</p><a class="btn bg" style="width:100%" href="https://wa.me/393522771353?text=Ciao%2C%20vorrei%20informazioni%20su%20Le%20Stanze%20di%20Eolo." target="_blank" rel="noopener">Scrivi su WhatsApp</a></div>
+      <div class="card rv"><h3 data-i="how_h"></h3><ol><li data-i="how1"></li><li data-i="how2"></li><li data-i="how3"></li><li data-i="how4"></li></ol></div>
+      <div class="card rv"><h3 data-i="w_h"></h3><p style="color:var(--mute);margin:0 0 12px" data-i="w_p"></p><a class="btn bg" style="width:100%" id="wab" target="_blank" rel="noopener" data-i="w_b"></a></div>
     </div>
   </div>
 </div></section>
 
 <section id="contatti"><div class="wrap">
-  <div class="sh rv"><span class="k">Contatti</span><h2>Ti aspettiamo a Marsala</h2><p>Siamo aperti da marzo 2027. Le richieste per l'estate si possono già inviare.</p></div>
+  <div class="sh rv"><span class="k" data-i="ct_k"></span><h2 data-i="ct_h"></h2><p data-i="ct_p"></p></div>
   <div class="ct rv">
-    <a href="https://wa.me/393522771353" target="_blank" rel="noopener"><b>WhatsApp</b>352 277 1353</a>
-    <a href="tel:+393522771353"><b>Chiama</b>352 277 1353</a>
+    <a href="https://wa.me/393522771353" target="_blank" rel="noopener"><b>WhatsApp</b>+39 352 277 1353</a>
+    <a href="tel:+393522771353"><b data-i="call"></b>+39 352 277 1353</a>
     <a href="mailto:lestanzedieolo@gmail.com"><b>Email</b>lestanzedieolo@gmail.com</a>
-    <a href="https://www.google.com/maps/search/?api=1&query=Le+Stanze+di+Eolo+Marsala" target="_blank" rel="noopener"><b>Dove siamo</b>Marsala (TP) · Apri la mappa</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Le+Stanze+di+Eolo+Marsala" target="_blank" rel="noopener"><b data-i="where"></b><span>Marsala (TP) · </span><span data-i="map"></span></a>
   </div>
 </div></section>
 
-<footer><div class="wrap">Le Stanze di Eolo · Case vacanze, Marsala (TP) · CIN IT081011C2RSEIN515 · CIR 19081011C214040<br>Della famiglia Valenti · <a href="mailto:lestanzedieolo@gmail.com">lestanzedieolo@gmail.com</a></div></footer>
-<a class="fab" href="https://wa.me/393522771353" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
+<footer><div class="wrap">Le Stanze di Eolo · Marsala (TP) · CIN IT081011C2RSEIN515 · CIR 19081011C214040<br><span data-i="family"></span> · <a href="mailto:lestanzedieolo@gmail.com">lestanzedieolo@gmail.com</a></div></footer>
+<a class="fab" href="https://wa.me/393522771353" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
 
-<script>
-(()=>{
+<script src="i18n.js"></script>
+<script>(()=>{
 const SB="https://zukyunsdujbohfitiocg.supabase.co",KEY="sb_publishable_kwRar7n6xyJJ3LGWL6Wz9A_VL39Tttr",WA="393522771353",OPEN="2027-03-01";
 const H={"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-const pd=s=>new Date(s+"T12:00:00");
-const fd=(s,o)=>pd(s).toLocaleDateString("it-IT",o||{weekday:"short",day:"numeric",month:"long"});
-const rpc=async(fn,b)=>{const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:H,body:JSON.stringify(b)});let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&j.message)||"Errore");return j};
-
+const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),pd=s=>new Date(s+"T12:00:00");
+const L=window.EI18N;const LANGS=["it","en","de","fr","es","pt","ru","zh","ja","ar"];
+let LG=(()=>{try{const s=localStorage.getItem("eolo_lang");if(s&&L[s])return s}catch(e){}const n=(navigator.language||"it").slice(0,2).toLowerCase();return L[n]?n:"it"})();
+const q=new URLSearchParams(location.search).get("lang");if(q&&L[q])LG=q;
+const t=(k,v)=>{let s=(L[LG]&&L[LG][k])||L.it[k]||"";if(v)Object.keys(v).forEach(x=>s=s.replace("{"+x+"}",v[x]));return s};
+const fd=(s,o)=>pd(s).toLocaleDateString(LG==="zh"?"zh-CN":LG,o||{weekday:"short",day:"numeric",month:"long"});
+const PUB={rooms:{},reviews:[],from:{}};
+const ROOMS=[1,2,3,4,5];const FRONT=n=>n<=2;
+const GENERIC=["eolo-camera-1","eolo-camera-2","eolo-twin1","eolo-camera-3","eolo-studio"];
+let RI=1;
+function applyLang(){
+  document.documentElement.lang=LG;document.documentElement.dir=L[LG].rtl?"rtl":"ltr";
+  $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));$$("[data-ih]").forEach(e=>e.innerHTML=t(e.dataset.ih));
+  $("#lang").textContent=LG.toUpperCase();$("#wab").href=`https://wa.me/${WA}?text=${encodeURIComponent(t("wa_msg"))}`;
+  renderAll()}
+function renderAll(){roomPanel();roomChips();feat();around();myth();era(EI);dayTexts();drawCal();nts();reviews();gallery();if(window._dayset)window._dayset();
+  $("#wxs").textContent=t("wx_now")}
+/* lingua */
+$("#lang").onclick=()=>{const s=$("#lsheet");s.hidden=false;$("#lbox").innerHTML=LANGS.map(k=>`<button data-l="${k}" class="${k===LG?"on":""}">${L[k].name}</button>`).join("");
+  $$("#lbox [data-l]").forEach(b=>b.onclick=()=>{LG=b.dataset.l;try{localStorage.setItem("eolo_lang",LG)}catch(e){}s.hidden=true;applyLang()})};
+$("#lsheet").onclick=e=>{if(e.target.id==="lsheet")e.currentTarget.hidden=true};
 /* intro */
 (()=>{const I=$("#intro");let seen=false;try{seen=sessionStorage.getItem("eintro")}catch(e){}
  const end=()=>{if(!I.isConnected)return;I.classList.add("out");setTimeout(()=>I.remove(),900);try{sessionStorage.setItem("eintro",1)}catch(e){}};
- if(seen||matchMedia("(prefers-reduced-motion:reduce)").matches){I.remove();return}
- $("#skip").onclick=end;I.onclick=end;setTimeout(end,2900)})();
-/* header */
+ if(seen||matchMedia("(prefers-reduced-motion:reduce)").matches){I.remove();return}$("#skip").onclick=end;I.onclick=end;setTimeout(end,2900)})();
 const hdr=$("#hdr");const sc=()=>hdr.classList.toggle("solid",scrollY>innerHeight*.6);addEventListener("scroll",sc,{passive:true});sc();
-
-/* vento nella foto: scie che seguono la direzione del vento */
-let WDIR=300,WSPD=14; /* di default maestrale leggero, finché non arriva il meteo vero */
-(()=>{const c=$("#wind"),x=c.getContext("2d");let W,Hh,P=[];
- const rs=()=>{const r=devicePixelRatio>1?1.5:1;W=c.width=c.offsetWidth*r;Hh=c.height=c.offsetHeight*r};rs();addEventListener("resize",rs);
- const mk=()=>({x:Math.random()*W,y:Math.random()*Hh*.8,l:40+Math.random()*120,a:0,life:120+Math.random()*120,t:0,w:.6+Math.random()*1.6});
- for(let i=0;i<46;i++){const p=mk();p.t=Math.random()*p.life;P.push(p)}
+/* vento sulla foto */
+let WDIR=300,WSPD=14;
+(()=>{const c=$("#wind"),x=c.getContext("2d");let W,Hh,P=[];const rs=()=>{const r=devicePixelRatio>1?1.5:1;W=c.width=c.offsetWidth*r;Hh=c.height=c.offsetHeight*r};rs();addEventListener("resize",rs);
+ const mk=()=>({x:Math.random()*W,y:Math.random()*Hh*.8,l:40+Math.random()*120,life:120+Math.random()*120,t:0,w:.6+Math.random()*1.6});for(let i=0;i<46;i++){const p=mk();p.t=Math.random()*p.life;P.push(p)}
  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
- const f=()=>{requestAnimationFrame(f);if(!vis)return;x.clearRect(0,0,W,Hh);
-  const ang=(WDIR+180)*Math.PI/180; /* il vento va verso dir+180 */
-  const vx=Math.sin(ang),vy=-Math.cos(ang),sp=.8+WSPD/8;
-  for(const p of P){p.t++;p.x+=vx*sp*2;p.y+=vy*sp*2;
-   if(p.t>p.life||p.x<-200||p.x>W+200||p.y<-200||p.y>Hh+200){Object.assign(p,mk())}
-   const k=Math.sin(Math.PI*p.t/p.life);
-   const g=x.createLinearGradient(p.x,p.y,p.x-vx*p.l,p.y-vy*p.l);g.addColorStop(0,`rgba(255,255,255,${.55*k})`);g.addColorStop(1,"rgba(255,255,255,0)");
-   x.strokeStyle=g;x.lineWidth=p.w;x.lineCap="round";x.beginPath();x.moveTo(p.x,p.y);
-   x.quadraticCurveTo(p.x-vx*p.l*.5+vy*8,p.y-vy*p.l*.5-vx*8,p.x-vx*p.l,p.y-vy*p.l);x.stroke()}};f()})();
-/* meteo vero di Marsala (se la rete lo permette) */
-const WNAME=d=>["Tramontana","Grecale","Levante","Scirocco","Ostro","Libeccio","Ponente","Maestrale"][Math.round(((d%360)+360)%360/45)%8];
-fetch("https://api.open-meteo.com/v1/forecast?latitude=37.80&longitude=12.44&current=temperature_2m,wind_speed_10m,wind_direction_10m&timezone=Europe%2FRome").then(r=>r.json()).then(j=>{
- const c=j&&j.current;if(!c)return;WDIR=c.wind_direction_10m;WSPD=c.wind_speed_10m;
- $("#wxt").textContent=`${Math.round(c.temperature_2m)}° · ${WNAME(WDIR)}`;$("#wxs").textContent=`vento ${Math.round(WSPD)} km/h · Marsala adesso`;
- $("#wxa").style.transform=`rotate(${WDIR+180}deg)`;$("#wx").classList.add("on")}).catch(()=>{});
-
-/* stanze e rosa dei venti */
-const ROOMS=[
- {n:"Tramontana",deg:0,dir:"da nord",t:"Il vento fresco e asciutto del nord. A Marsala arriva passando sopra lo Stagnone, le saline e Mozia.",img:"eolo-camera-1"},
- {n:"Levante",deg:90,dir:"da est",t:"Il vento che soffia da dove sorge il sole: arriva dall'interno, dalle vigne del vino Marsala.",img:"eolo-camera-2"},
- {n:"Scirocco",deg:135,dir:"da sud-est",t:"Il vento caldo che nasce sul Sahara e attraversa il mare fino alla Sicilia.",img:"eolo-twin1"},
- {n:"Libeccio",deg:225,dir:"da sud-ovest",t:"Il vento del mare aperto, quello che arriva su Capo Boeo, dove sorgeva l'antica Lilibeo.",img:"eolo-camera-3"},
- {n:"Maestrale",deg:315,dir:"da nord-ovest",t:"Il vento che pulisce il cielo e porta le giornate più limpide, quelle in cui dal mare si vedono le isole Egadi.",img:"eolo-studio"}];
-const FEAT=["Aria condizionata","Angolo cottura","Giardino","Parcheggio privato","Mare a 500 m"];
-let RI=0,PUB={rooms:{},reviews:[],from:{}};
-const rose=$("#rose");
-(()=>{const C=220,R=170;let s=`<svg viewBox="-70 -40 580 520" aria-label="Rosa dei venti">
- <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F15A24"/><stop offset=".5" stop-color="#FBB03B"/><stop offset=".5" stop-color="#BFD9F2"/><stop offset="1" stop-color="#7FB2E5"/></linearGradient></defs>
- <circle cx="${C}" cy="${C}" r="${R+28}" fill="#fff" stroke="#E8D9BF" stroke-width="6" stroke-dasharray="3 7"/>
- <circle cx="${C}" cy="${C}" r="${R-26}" fill="url(#sg)" opacity=".95"/>`;
- for(let i=0;i<16;i++){const a=i*22.5*Math.PI/180,l=i%4===0?R-26:i%2?R-90:R-60,w=i%4===0?14:7;
-  const tip=[C+Math.sin(a)*l,C-Math.cos(a)*l],L=[C+Math.sin(a-Math.PI/2)*w,C-Math.cos(a-Math.PI/2)*w],Rr=[C+Math.sin(a+Math.PI/2)*w,C-Math.cos(a+Math.PI/2)*w];
-  s+=`<path d="M${L} L${tip} L${C},${C}Z" fill="#fff" opacity=".9"/><path d="M${Rr} L${tip} L${C},${C}Z" fill="#0E7FB8" opacity="${i%4===0?.55:.3}"/>`}
- s+=`<g id="needle"><path d="M${C} ${C-118} L${C+11} ${C} L${C} ${C+16} L${C-11} ${C}Z" fill="#F15A24" stroke="#fff" stroke-width="3"/><circle cx="${C}" cy="${C}" r="9" fill="#0D2A45" stroke="#fff" stroke-width="3"/></g>`;
- ROOMS.forEach((r,i)=>{const a=r.deg*Math.PI/180,x=C+Math.sin(a)*(R+28),y=C-Math.cos(a)*(R+28),sn=Math.sin(a),tx=C+sn*(R+28)+(sn>.3?24:sn<-.3?-24:0),ty=C-Math.cos(a)*(R+28)+(Math.abs(sn)>.3?6:(Math.cos(a)>0?-26:38)),an=sn>.3?"start":sn<-.3?"end":"middle";
-  s+=`<g class="wd" data-i="${i}" role="button" tabindex="0" aria-label="${r.n}"><circle class="hit" cx="${x}" cy="${y}" r="34"/><circle cx="${x}" cy="${y}" r="15" fill="#0E7FB8" stroke="#fff" stroke-width="4"/><text x="${tx}" y="${ty}" text-anchor="${an}">${r.n}</text></g>`});
- rose.innerHTML=s+"</svg>";
- $("#wch").innerHTML=ROOMS.map((r,i)=>`<button data-i="${i}">${r.n}</button>`).join("");
- $$("#rose .wd, #wch button").forEach(b=>{b.onclick=()=>pick(+b.dataset.i);b.onkeydown=e=>{if(e.key==="Enter")pick(+b.dataset.i)}});
-})();
-const WI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg>';
-let spins=0;
-function pick(i){const prev=ROOMS[RI].deg;RI=i;const r=ROOMS[i];
- /* l'ago gira sempre nel verso più corto */
- let d=r.deg-((prev%360)+360)%360;if(d>180)d-=360;if(d<-180)d+=360;spins+=d;
- $("#needle").style.transform=`rotate(${spins}deg)`;
- $$("#rose .wd").forEach(g=>g.classList.toggle("on",+g.dataset.i===i));$$("#wch button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));
- const ph=(PUB.rooms[r.n]&&PUB.rooms[r.n].photos)||[];const fr=PUB.from&&PUB.from[r.n];
- $("#room").innerHTML=`${ph.length?`<div class="pi" style="background-image:url('${esc(ph[0])}')"><b>${r.n}</b>${ph.length>1?`<small>${ph.length} foto · tocca per vederle</small>`:""}</div>`:`<div class="pi wind" style="--a:${r.deg}deg"><div class="ws"></div><b>${r.n}</b><small>${r.dir.replace("da ","Soffia da ")}</small></div>`}
-  <div class="bd"><div class="wf">${WI}Il vento che soffia ${r.dir}${fr?`<span class="from">da ${Math.round(fr)} € a notte</span>`:""}</div><p>${esc(r.t)}</p>
-  <div class="feat">${FEAT.map(f=>`<span>${f}</span>`).join("")}</div>
-  <button class="btn bs" id="rgo" style="width:100%">Richiedi la stanza ${r.n}</button></div>`;
- $("#rgo").onclick=()=>{setRoom(r.n);$("#bx").scrollIntoView({behavior:"smooth"})};
- const pi=$("#room .pi");if(ph.length>1)pi.onclick=()=>lightbox(ph,0);
-}
-spins=0;pick(0);
-/* cambia vento da sola finché nessuno tocca */
-let auto=setInterval(()=>pick((RI+1)%ROOMS.length),4200);
-["pointerdown","keydown"].forEach(e=>rose.parentElement.addEventListener(e,()=>{clearInterval(auto)},{once:true}));
-$("#room").addEventListener("pointerdown",()=>clearInterval(auto),{once:true});
-
-/* galleria */
-const GAL=[["eolo-giardino-relax","Il giardino"],["eolo-door","L'ingresso"],["eolo-bbq","Il barbecue"],["eolo-giardino-giochi","Il parco giochi"],["eolo-pitch","Il campetto"],["eolo-garden","Il prato"],["eolo-play","I giochi per i bambini"]];
-$("#gal").innerHTML=GAL.map(g=>`<figure><img src="img/${g[0]}.webp" alt="${g[1]}" loading="lazy" width="1000" height="750"><figcaption>${g[1]}</figcaption></figure>`).join("");
-const gs=k=>{const g=$("#gal");g.scrollBy({left:k*(g.querySelector("figure").offsetWidth+14),behavior:"smooth"})};$("#gp").onclick=()=>gs(-1);$("#gn").onclick=()=>gs(1);
-
-/* la casa */
-const IC={
- snow:'<path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5"/>',
- pan:'<path d="M3 11h14a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM17 12h4"/>',
- car:'<path d="M5 17h14l-1.5-5.5A2 2 0 0 0 15.6 10H8.4a2 2 0 0 0-1.9 1.5zM7.5 19.5v-2M16.5 19.5v-2"/>',
- kid:'<circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 11l4-2 4 2M9 21l3-6 3 6"/>',
- fire:'<path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-9z"/>',
- ball:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/>',
- moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
- key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>'};
-const FG=[["snow","Aria condizionata","In tutte e cinque le stanze."],["pan","Angolo cottura","Per colazioni e cene senza uscire."],["car","Parcheggio privato","Dentro la struttura, compreso nel prezzo."],["kid","Parco giochi","Nel giardino, a vista dalle stanze."],["fire","Barbecue","Per le serate d'estate all'aperto."],["ball","Campetto","Un piccolo campo per giocare a pallone."],["moon","Silenzio","Tre stanze sono sul retro, lontane dalla strada."],["key","Casa nuova","Finita nel 2022, tutto pulito e moderno."]];
-$("#feat").innerHTML=FG.map(f=>`<div class="fc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[f[0]]}</svg></div><b>${f[1]}</b><span>${f[2]}</span></div>`).join("");
-
-/* storia */
-const ERA=[["VIII sec. a.C.","I Fenici a Mozia","Sull'isola di Mozia, in mezzo alla laguna dello Stagnone, i Fenici fondano una città di mercanti. Ci arrivavano via mare, spinti dai venti."],
- ["397 a.C.","Nasce Lilibeo","Dopo la distruzione di Mozia, i sopravvissuti si spostano sulla terraferma, a Capo Boeo: nasce Lilibeo, la città che oggi è Marsala."],
- ["1773","Il vino Marsala","Il mercante inglese John Woodhouse assaggia il vino di queste terre e lo fa conoscere in tutto il mondo."],
- ["1860","Garibaldi sbarca","L'11 maggio Garibaldi e i Mille sbarcano a Marsala: comincia la spedizione che porterà all'unità d'Italia."],
- ["2022","Le Stanze di Eolo","La famiglia Valenti finisce la casa: cinque stanze, ognuna con il nome di un vento, a 500 metri dal mare."]];
-let EI=4;
-function era(i){EI=i;$$("#tl button").forEach((b,k)=>b.classList.toggle("on",k===i));const e=ERA[i];
- $("#era").innerHTML=`<div class="yr">${e[0]}</div><div><h3>${e[1]}</h3><p>${e[2]}</p></div>`}
-$("#tl").innerHTML=ERA.map((e,i)=>`<button data-i="${i}">${e[0]}</button>`).join("");$$("#tl button").forEach(b=>b.onclick=()=>era(+b.dataset.i));era(0);
-
-/* richiesta */
-const S={room:"",a:"",z:"",g:2,busy:[],m:null};
-const RN=["Tramontana","Levante","Scirocco","Libeccio","Maestrale","Qualsiasi"];
-$("#rch").innerHTML=RN.map(r=>`<button class="chip" data-r="${r}">${r==="Qualsiasi"?"Una qualsiasi":r}</button>`).join("");
-function setRoom(r){S.room=r;$$("#rch .chip").forEach(b=>b.classList.toggle("on",b.dataset.r===r));drawCal()}
-$$("#rch .chip").forEach(b=>b.onclick=()=>setRoom(b.dataset.r));
-const today=iso(new Date()),first=today>OPEN?today:OPEN;
-S.m=pd(first);S.m.setDate(1);
-const busyDay=d=>S.busy.some(b=>(S.room==="Qualsiasi"||!S.room?false:b.room===S.room)&&d>=b.f&&d<b.t);
-function drawCal(){const m=S.m,y=m.getFullYear(),mo=m.getMonth();const fdw=(new Date(y,mo,1).getDay()+6)%7,nd=new Date(y,mo+1,0).getDate();
- let h=`<div class="ch"><button id="cp" aria-label="Mese prima" ${iso(new Date(y,mo,1))<=first.slice(0,8)+"01"?"disabled":""}>‹</button><b>${m.toLocaleDateString("it-IT",{month:"long",year:"numeric"})}</b><button id="cn" aria-label="Mese dopo">›</button></div><div class="gr">`;
- h+=["L","M","M","G","V","S","D"].map(d=>`<span>${d}</span>`).join("");
- for(let i=0;i<fdw;i++)h+="<i></i>";
- for(let d=1;d<=nd;d++){const ds=`${y}-${pad(mo+1)}-${pad(d)}`;const off=ds<first||busyDay(ds);
-  let c="";if(ds===S.a)c="a";else if(ds===S.z)c="z";else if(S.a&&S.z&&ds>S.a&&ds<S.z)c="in";
-  h+=`<button data-d="${ds}" class="${c}" ${off?"disabled":""}>${d}</button>`}
- h+=`</div><div class="lg"><span>Aperti dal 1 marzo 2027</span><span>Barrato = non disponibile</span></div>`;
- $("#cal").innerHTML=h;
- $("#cp").onclick=()=>{S.m.setMonth(S.m.getMonth()-1);drawCal()};$("#cn").onclick=()=>{S.m.setMonth(S.m.getMonth()+1);drawCal()};
- $$("#cal .gr button").forEach(b=>b.onclick=()=>{const d=b.dataset.d;
-  if(!S.a||S.z||d<=S.a){S.a=d;S.z=""}else{
-   /* niente notti occupate in mezzo */
-   let x=pd(S.a),okk=true;while(iso(x)<d){if(busyDay(iso(x))){okk=false;break}x.setDate(x.getDate()+1)}
-   if(!okk){S.a=d;S.z=""}else S.z=d}
-  nts();drawCal()});
-}
-function nights(){return S.a&&S.z?Math.round((pd(S.z)-pd(S.a))/864e5):0}
-function nts(){const n=nights();$("#nts").textContent=!S.a?"Tocca il giorno di arrivo, poi quello di partenza.":!S.z?`Arrivo ${fd(S.a)}. Ora tocca il giorno di partenza.`:`${fd(S.a)} → ${fd(S.z)} · ${n} ${n===1?"notte":"notti"}`}
-fetch(`${SB}/rest/v1/rpc/eolo_busy`,{method:"POST",headers:H,body:JSON.stringify({p_from:first,p_to:"2028-12-31"})}).then(r=>r.json()).then(j=>{if(Array.isArray(j)){S.busy=j;drawCal()}}).catch(()=>{});
-drawCal();
-$("#gm").onclick=()=>{S.g=Math.max(1,S.g-1);$("#gv").textContent=S.g};$("#gpp").onclick=()=>{S.g=Math.min(6,S.g+1);$("#gv").textContent=S.g};
-$("#pvl").onclick=e=>{e.preventDefault();$("#pv").classList.toggle("on")};
-$("#go").onclick=async()=>{const e=$("#er"),nm=$("#nm").value.trim(),ph=$("#ph").value.trim(),em=$("#em").value.trim();
- if(!S.room){e.textContent="Scegli la stanza (o 'Una qualsiasi')";return}
- if(!S.a||!S.z){e.textContent="Scegli il giorno di arrivo e quello di partenza";return}
- if(nm.length<3){e.textContent="Scrivi nome e cognome";return}
- if(ph.replace(/\D/g,"").length<8){e.textContent="Scrivi il numero di telefono";return}
- if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){e.textContent="Scrivi un'email valida";return}
- if(!$("#ok").checked){e.textContent="Serve il consenso per poterti rispondere";return}
- e.textContent="";const b=$("#go");b.disabled=true;b.textContent="Invio…";
- try{const j=await rpc("eolo_request",{p_room:S.room,p_from:S.a,p_to:S.z,p_guests:S.g,p_name:nm,p_phone:ph,p_email:em,p_note:$("#nt").value.trim(),p_lang:"it"});
-  if(!j||!j.ok){e.textContent=(j&&j.err)||"Non riuscito, riprova";return}
-  sent(j.code,nm)}
- catch(x){e.textContent=/fetch|network|Failed/i.test(x.message||"")?"Connessione assente: riprova o scrivici su WhatsApp":(x.message||"Errore")}
- finally{b.disabled=false;b.textContent="Invia la richiesta"}};
-function sent(code,nm){const until=Date.now()+6*3600e3;try{localStorage.setItem("eolo_req",JSON.stringify({code,until}))}catch(e){}
- const msg=encodeURIComponent(`Ciao, sono ${nm}. Ho inviato dal sito la richiesta ${code}: stanza ${S.room}, dal ${fd(S.a,{day:"numeric",month:"long"})} al ${fd(S.z,{day:"numeric",month:"long"})}, ${S.g} ospiti.`);
- $("#form").hidden=true;const s=$("#sent");s.hidden=false;
- s.innerHTML=`<div class="done"><div class="rs"><svg viewBox="0 0 150 150"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F15A24"/><stop offset="1" stop-color="#FBB03B"/></linearGradient></defs><circle class="ring" cx="75" cy="75" r="68" fill="none" stroke="url(#dg)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 75 75)"/><path class="ok" d="M47 77l19 19 38-40" fill="none" stroke="#1AA3DD" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <h3>Richiesta inviata!</h3><div class="code">${esc(code)}</div>
-  <div class="sm"><div><span>Stanza</span><b>${esc(S.room==="Qualsiasi"?"Una qualsiasi":S.room)}</b></div><div><span>Arrivo</span><b>${esc(fd(S.a))}</b></div><div><span>Partenza</span><b>${esc(fd(S.z))}</b></div><div><span>Ospiti</span><b>${S.g}</b></div></div>
-  <p style="margin:6px 0 0;font-weight:700">Ti rispondiamo entro</p><div class="clock"><div><b id="ch">6</b><small>ore</small></div><div><b id="cm">00</b><small>minuti</small></div></div>
-  <p style="color:var(--mute);margin:0 0 14px">Ti scriviamo su WhatsApp o all'email che hai lasciato. Non è ancora una prenotazione: lo diventa quando ti confermiamo.</p>
-  <a class="btn bg" style="width:100%" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Mandaci anche un WhatsApp</a></div>`;
- const tick=()=>{const l=Math.max(0,until-Date.now());const h=Math.floor(l/3600e3),m=Math.floor(l%3600e3/60e3);if(!$("#ch"))return;$("#ch").textContent=h;$("#cm").textContent=pad(m)};tick();setInterval(tick,30e3);
- $("#bx").scrollIntoView({behavior:"smooth",block:"start"});
-}
-/* comparsa allo scroll */
-(()=>{const L=$$(".rv, .mare");if(!("IntersectionObserver" in window)){L.forEach(e=>e.classList.add("in"));return}
- const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}}),{threshold:.15});L.forEach(e=>o.observe(e))})();
-try{const fab=$(".fab");new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle("hide",e.isIntersecting))).observe($("#richiedi"))}catch(e){}
-
-/* dati dal gestionale: foto stanze, recensioni, prezzi */
-async function loadPub(){try{const r=await fetch(`${SB}/rest/v1/rpc/eolo_public`,{method:"POST",headers:H,body:"{}"});const j=await r.json();if(j&&j.rooms){PUB=j;pick(RI);
-  const R=j.reviews||[];if(R.length){$("#recensioni").hidden=false;$("#rvw").innerHTML=R.slice(0,9).map(v=>`<div class="rvc"><div class="st">${"★".repeat(v.stars)}</div><p>“${esc(v.text)}”</p><small>${esc(v.name)}${v.src?" · "+esc(v.src):""}</small></div>`).join("")}}}catch(e){}}
-function lightbox(L,i){const d=document.createElement("div");d.className="lb";const sh=()=>d.innerHTML=`<img src="${esc(L[i])}" alt=""><button style="top:16px;right:16px">×</button>${L.length>1?`<button style="left:12px" data-k="-1">‹</button><button style="right:12px" data-k="1">›</button>`:""}`;
-  sh();d.onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){i=(i+ +k+L.length)%L.length;sh()}else if(e.target===d||e.target.textContent==="×")d.remove()};document.body.appendChild(d)}
-loadPub();
-/* una giornata da Eolo: trascini il sole e cambia il cielo */
+ const f=()=>{requestAnimationFrame(f);if(!vis)return;x.clearRect(0,0,W,Hh);const ang=(WDIR+180)*Math.PI/180,vx=Math.sin(ang),vy=-Math.cos(ang),sp=.8+WSPD/8;
+  for(const p of P){p.t++;p.x+=vx*sp*2;p.y+=vy*sp*2;if(p.t>p.life||p.x<-200||p.x>W+200||p.y<-200||p.y>Hh+200)Object.assign(p,mk());const k=Math.sin(Math.PI*p.t/p.life);
+   const g=x.createLinearGradient(p.x,p.y,p.x-vx*p.l,p.y-vy*p.l);g.addColorStop(0,`rgba(255,255,255,${.55*k})`);g.addColorStop(1,"rgba(255,255,255,0)");x.strokeStyle=g;x.lineWidth=p.w;x.lineCap="round";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-vx*p.l,p.y-vy*p.l);x.stroke()}};f()})();
+fetch("https://api.open-meteo.com/v1/forecast?latitude=37.80&longitude=12.44&current=temperature_2m,wind_speed_10m,wind_direction_10m&timezone=Europe%2FRome").then(r=>r.json()).then(j=>{const c=j&&j.current;if(!c)return;WDIR=c.wind_direction_10m;WSPD=c.wind_speed_10m;
+ $("#wxt").textContent=`${Math.round(c.temperature_2m)}° · ${t("wind")} ${Math.round(WSPD)} km/h`;$("#wxa").style.transform=`rotate(${WDIR+180}deg)`;$("#wx").classList.add("on")}).catch(()=>{});
+/* modellino 3D */
+let E3=null;
+function start3d(){if(E3||!window.initEolo)return;try{const c=$("#c3d");const gl=c.getContext("webgl2")||c.getContext("webgl");if(!gl)throw 0;
+  E3=window.initEolo(c,{seaLabel:(LG==="it"?"MARE 500 m":"SEA 500 m"),onPick:n=>{RI=n;roomPanel();roomChips()}});$("#m3fb").hidden=true}catch(e){$("#m3fb").hidden=false}}
+window.addEventListener("eolo3d-ready",()=>{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){start3d();io.disconnect()}},{rootMargin:"300px"});io.observe($("#c3d"))});
+if(window.initEolo)window.dispatchEvent(new Event("eolo3d-ready"));
+function roomChips(){$("#rch3").innerHTML=ROOMS.map(n=>`<button class="${n===RI?"on":""}" data-n="${n}">${n}</button>`).join("");$$("#rch3 button").forEach(b=>b.onclick=()=>{RI=+b.dataset.n;if(E3)E3.pick(RI);roomPanel();roomChips()})}
+function roomPanel(){const key="Stanza "+RI,ph=(PUB.rooms[key]&&PUB.rooms[key].photos)||[],fr=PUB.from&&PUB.from[key];
+  const img=ph.length?ph[0]:`img/${GENERIC[RI-1]}.webp`;
+  $("#room").innerHTML=`<div class="pi" style="background-image:url('${esc(img)}')"><b>${t("room")} ${RI}</b><small>${ph.length?(ph.length>1?"1 / "+ph.length:""):t("ph_generic")}</small></div>
+   <div class="bd"><div class="wf"><span class="dot ${FRONT(RI)?"f":"b"}"></span>${t(FRONT(RI)?"front":"back")}${fr?`<span class="from">${t("from_night",{p:Math.round(fr)})}</span>`:""}</div>
+   <div class="feat">${["f_air","f_kitch","f_garden","f_park","f_sea"].map(f=>`<span>${t(f)}</span>`).join("")}</div>
+   <button class="btn bs" id="rgo" style="width:100%">${t("ask_room",{n:RI})}</button></div>`;
+  $("#rgo").onclick=()=>{setRoom(key);$("#bx").scrollIntoView({behavior:"smooth"})};
+  if(ph.length>1)$("#room .pi").onclick=()=>lightbox(ph,0)}
+function lightbox(Lp,i){const d=document.createElement("div");d.className="lb";const sh=()=>d.innerHTML=`<img src="${esc(Lp[i])}" alt=""><button style="top:16px;right:16px">×</button>${Lp.length>1?`<button style="left:12px" data-k="-1">‹</button><button style="right:12px" data-k="1">›</button>`:""}`;
+  sh();d.onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){i=(i+ +k+Lp.length)%Lp.length;sh()}else if(e.target===d||e.target.textContent==="×")d.remove()};document.body.appendChild(d)}
+/* una giornata */
+const DM=[[.06,"07:30","d1t","d1"],[.25,"10:00","d2t","d2"],[.48,"15:00","d3t","d3"],[.74,"19:30","d4t","d4"],[.94,"21:30","d5t","d5"]];
+let curD=-1;function dayTexts(){curD=-1;$("#dst").innerHTML=DM.map((m,i)=>`<button data-i="${i}">${m[1]}</button>`).join("");$$("#dst button").forEach(b=>b.onclick=()=>window._dayto(DM[+b.dataset.i][0]))}
 (()=>{const sky=$("#sky"),sun=$("#sunm"),cv=$("#stars"),x=cv.getContext("2d");let S=[];
  const rs=()=>{cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;S=Array.from({length:90},()=>[Math.random()*cv.width,Math.random()*cv.height*.6,Math.random()*1.4+.3])};rs();addEventListener("resize",rs);
  const K=[[0,["#2B1E4A","#C2557A","#F7A86B"]],[.2,["#5AA9E6","#9CCDF0","#FFE6B8"]],[.45,["#1A7FCB","#55A8E0","#BFE1F7"]],[.72,["#6B2F6B","#F15A24","#FBB03B"]],[1,["#071430","#0D2A45","#24476E"]]];
- const M=[[.06,"07:30","Il caffè in giardino","La giornata comincia all'aperto: colazione sul prato, all'ombra della palma, mentre la casa dorme ancora."],
-  [.25,"10:00","Al mare a piedi","Esci dal cancello e vai sempre dritto: in pochi minuti sei al Lido Signorino, con l'asciugamano sulla spalla."],
-  [.48,"15:00","Mozia e lo Stagnone","Una barca attraversa la laguna dalle acque bassissime e ti porta sull'isola dei Fenici, abitata quasi tremila anni fa."],
-  [.74,"19:30","Il tramonto sulle saline","I mulini a vento e le vasche di sale si colorano di rosa e d'arancio: uno dei tramonti più belli di tutta la Sicilia."],
-  [.94,"21:30","La sera da Eolo","Barbecue in giardino con gli amici, oppure una passeggiata nel centro storico di Marsala, tra piazze e vino."]];
- const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
- let cur=-1;const st=$("#dst");st.innerHTML=M.map((m,i)=>`<button data-i="${i}">${m[1]}</button>`).join("");
- const set=t=>{let a=K[0],b=K[K.length-1];for(let i=0;i<K.length-1;i++)if(t>=K[i][0]&&t<=K[i+1][0]){a=K[i];b=K[i+1];break}
-   const k=(t-a[0])/((b[0]-a[0])||1),c=a[1].map((h,i)=>`rgb(${mix(hx(h),hx(b[1][i]),k).join(",")})`);
-   sky.style.background=`linear-gradient(180deg,${c[0]},${c[1]} 55%,${c[2]})`;
-   const night=t>.86,W=sky.offsetWidth,Hh=sky.offsetHeight,ang=Math.PI*(night?(t-.86)/.14*.6+.2:Math.min(1,t/.86));
-   sun.style.left=(W*.08+(W*.84)*(night?(t-.86)/.14:Math.min(1,t/.86)))+"px";sun.style.top=(Hh*.66-Math.sin(ang)*Hh*.5)+"px";
-   sun.style.background=night?"radial-gradient(circle at 35% 35%,#FFFFFF,#DDE6F2 60%,#B9C6D8)":`radial-gradient(circle,#FFF8D6,${t>.6?"#F7931E":"#FFD36B"} 70%)`;
-   sun.style.boxShadow=night?"0 0 50px 12px rgba(220,230,255,.35)":"0 0 80px 30px rgba(255,210,120,.55)";sun.style.width=sun.style.height=(night?70:110)+"px";
-   x.clearRect(0,0,cv.width,cv.height);const so=Math.max(0,(t-.8)/.2)+Math.max(0,(.04-t)/.04)*.6;if(so>0){x.fillStyle="#fff";S.forEach(s=>{x.globalAlpha=so*(.4+Math.random()*.6);x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill()});x.globalAlpha=1}
-   let mi=0;M.forEach((m,i)=>{if(Math.abs(t-m[0])<Math.abs(t-M[mi][0]))mi=i});
-   if(mi!==cur){cur=mi;$("#dtit").textContent=M[mi][2];$("#dtxt").textContent=M[mi][1]+" · "+M[mi][3];$$("#dst button").forEach((b,i)=>b.classList.toggle("on",i===mi))}};
- const r=$("#dr");r.oninput=()=>set(r.value/1000);
- $$("#dst button").forEach(b=>b.onclick=()=>{const to=M[+b.dataset.i][0]*1000,fr=+r.value,t0=performance.now();const an=n=>{const k=Math.min(1,(n-t0)/700),e=1-Math.pow(1-k,3);r.value=fr+(to-fr)*e;set(r.value/1000);if(k<1)requestAnimationFrame(an)};requestAnimationFrame(an)});
- set(.06);r.value=60;
- /* gira da solo la prima volta che lo vedi */
- let done=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!done){done=true;const t0=performance.now();const an=n=>{const k=Math.min(1,(n-t0)/5200);r.value=60+k*(740-60);set(r.value/1000);if(k<1&&!r.matches(":active"))requestAnimationFrame(an)};requestAnimationFrame(an)}},{threshold:.5}).observe(sky);
- addEventListener("resize",()=>set(r.value/1000));
-})();
-/* intorno a te */
-(()=>{const A={
- mare:'<svg viewBox="0 0 300 150" preserveAspectRatio="none"><rect width="300" height="150" fill="#BFE1F7"/><circle cx="230" cy="40" r="22" fill="#FFD36B"/><path d="M0 85 Q75 70 150 85 T300 85 V150 H0Z" fill="#1AA3DD"/><path d="M0 105 Q75 92 150 105 T300 105 V150 H0Z" fill="#0E7FB8"/><path d="M0 128 Q150 112 300 128 V150 H0Z" fill="#F4E3C1"/></svg>',
- sale:'<svg viewBox="0 0 300 150" preserveAspectRatio="none"><defs><linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F15A24"/><stop offset="1" stop-color="#FBB03B"/></linearGradient></defs><rect width="300" height="150" fill="url(#sg1)"/><circle cx="80" cy="78" r="26" fill="#FFF1C4" opacity=".9"/><rect x="0" y="92" width="300" height="58" fill="#F6C7B8"/><path d="M0 110h300M0 128h300M100 92v58M200 92v58" stroke="#fff" stroke-width="3" opacity=".7"/><g fill="#5B2A1F"><rect x="210" y="52" width="16" height="42"/><path d="M218 56l-30-14 2-4 30 14zM218 56l30 14-2 4-30-14zM218 56l14-30 4 2-14 30zM218 56l-14 30-4-2 14-30z"/></g></svg>',
- mozia:'<svg viewBox="0 0 300 150" preserveAspectRatio="none"><rect width="300" height="150" fill="#D8EEF6"/><path d="M0 95 H300 V150 H0Z" fill="#7FC6D9"/><path d="M60 95 Q150 55 240 95Z" fill="#9BB56E"/><g fill="#E9D8B4"><rect x="120" y="70" width="8" height="25"/><rect x="134" y="66" width="8" height="29"/><rect x="148" y="70" width="8" height="25"/><rect x="116" y="64" width="44" height="6"/></g><path d="M40 120 l30 0 -6 8 -18 0z" fill="#fff"/><path d="M55 120 v-16 l10 12z" fill="#fff"/></svg>',
- centro:'<svg viewBox="0 0 300 150" preserveAspectRatio="none"><rect width="300" height="150" fill="#FBE7C6"/><g fill="#E8C48E"><rect x="30" y="60" width="60" height="90"/><rect x="200" y="50" width="70" height="100"/></g><path d="M105 150 V70 Q150 20 195 70 V150 H175 V95 Q150 65 125 95 V150Z" fill="#D9A866"/><rect x="0" y="140" width="300" height="10" fill="#C98F4A"/></svg>',
- vino:'<svg viewBox="0 0 300 150" preserveAspectRatio="none"><rect width="300" height="150" fill="#F3E6D8"/><g fill="#7A2E2E"><ellipse cx="70" cy="100" rx="40" ry="34"/><ellipse cx="150" cy="100" rx="40" ry="34"/><ellipse cx="230" cy="100" rx="40" ry="34"/></g><g fill="#5A1F1F"><rect x="66" y="66" width="8" height="68"/><rect x="146" y="66" width="8" height="68"/><rect x="226" y="66" width="8" height="68"/></g><g stroke="#C9A36A" stroke-width="4" fill="none"><ellipse cx="70" cy="100" rx="40" ry="34"/><ellipse cx="150" cy="100" rx="40" ry="34"/><ellipse cx="230" cy="100" rx="40" ry="34"/></g></svg>',
- egadi:'<svg viewBox="0 0 300 150" preserveAspectRatio="none"><rect width="300" height="150" fill="#CDEAF7"/><path d="M0 90 H300 V150 H0Z" fill="#1AA3DD"/><path d="M150 90 Q190 55 250 90Z" fill="#7C9A6B"/><path d="M60 90 Q85 72 115 90Z" fill="#8FAE7C"/><path d="M40 118 h60 l-10 12 h-44z" fill="#fff"/><rect x="58" y="106" width="26" height="12" fill="#fff"/></svg>'};
- const P=[["mare","500 m · a piedi","Lido Signorino","Il mare più vicino: esci e vai sempre dritto, senza girare."],
-  ["sale","In auto","Le saline e la Via del Sale","Mulini a vento, vasche di sale e fenicotteri. Al tramonto è uno spettacolo."],
-  ["mozia","Lo Stagnone","Isola di Mozia","Si arriva in barca attraverso la laguna: qui c'era una città dei Fenici."],
-  ["centro","In auto","Il centro storico","Porta Garibaldi, le piazze, le chiese barocche e la sera da passeggiare."],
-  ["vino","Marsala e dintorni","Le cantine del Marsala","Il vino che ha reso famosa la città nel mondo, da assaggiare dove nasce."],
-  ["egadi","Dal porto di Marsala","Le isole Egadi","Traghetti e aliscafi per Favignana: una giornata tra mare e grotte."]];
- $("#pl").innerHTML=P.map(p=>`<div class="pc"><div class="art">${A[p[0]]}</div><div class="bd"><span class="dist">${p[1]}</span><b>${p[2]}</b><p>${p[3]}</p></div></div>`).join("");
-})();
-window.setRoom=setRoom;
+ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));const r=$("#dr");
+ const set=tt=>{let a=K[0],b=K[K.length-1];for(let i=0;i<K.length-1;i++)if(tt>=K[i][0]&&tt<=K[i+1][0]){a=K[i];b=K[i+1];break}
+   const k=(tt-a[0])/((b[0]-a[0])||1),c=a[1].map((h,i)=>`rgb(${mix(hx(h),hx(b[1][i]),k).join(",")})`);sky.style.background=`linear-gradient(180deg,${c[0]},${c[1]} 55%,${c[2]})`;
+   const night=tt>.86,W=sky.offsetWidth,Hh=sky.offsetHeight,p=night?(tt-.86)/.14:Math.min(1,tt/.86),ang=Math.PI*(night?p*.6+.2:p);
+   sun.style.left=(W*.08+W*.84*p)+"px";sun.style.top=(Hh*.62-Math.sin(ang)*Hh*.46)+"px";
+   sun.style.background=night?"radial-gradient(circle at 35% 35%,#fff,#DDE6F2 60%,#B9C6D8)":`radial-gradient(circle,#FFF8D6,${tt>.6?"#F7931E":"#FFD36B"} 70%)`;sun.style.width=sun.style.height=(night?70:110)+"px";
+   x.clearRect(0,0,cv.width,cv.height);const so=Math.max(0,(tt-.8)/.2)+Math.max(0,(.04-tt)/.04)*.6;if(so>0){x.fillStyle="#fff";S.forEach(s=>{x.globalAlpha=so*(.4+Math.random()*.6);x.beginPath();x.arc(s[0],s[1],s[2],0,7);x.fill()});x.globalAlpha=1}
+   let mi=0;DM.forEach((m,i)=>{if(Math.abs(tt-m[0])<Math.abs(tt-DM[mi][0]))mi=i});
+   if(mi!==curD){curD=mi;$("#dtit").textContent=t(DM[mi][2]);$("#dtxt").textContent=DM[mi][1]+" · "+t(DM[mi][3]);$$("#dst button").forEach((b,i)=>b.classList.toggle("on",i===mi))}};
+ window._dayset=()=>set(r.value/1000);
+ window._dayto=to=>{const fr=+r.value,t0=performance.now(),T=to*1000;const an=n=>{const k=Math.min(1,(n-t0)/700),e=1-Math.pow(1-k,3);r.value=fr+(T-fr)*e;set(r.value/1000);if(k<1)requestAnimationFrame(an)};requestAnimationFrame(an)};
+ r.oninput=()=>set(r.value/1000);
+ let done=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!done){done=true;const t0=performance.now();const an=n=>{const k=Math.min(1,(n-t0)/5200);r.value=60+k*680;set(r.value/1000);if(k<1)requestAnimationFrame(an)};requestAnimationFrame(an)}},{threshold:.5}).observe(sky);
+ addEventListener("resize",()=>set(r.value/1000));})();
+/* il mito, con figure in stile vaso greco */
+const VASE={
+ e1:`<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#D9792E"/><path d="M0 150 Q75 135 150 150 T300 150 V200 H0Z" fill="#1F1206"/><ellipse cx="150" cy="138" rx="70" ry="14" fill="#1F1206"/><rect x="95" y="96" width="110" height="42" fill="none" stroke="#1F1206" stroke-width="6"/><path d="M95 96 l8-10 h94 l8 10" fill="#1F1206"/><g fill="#1F1206"><circle cx="150" cy="58" r="13"/><path d="M135 70 h30 l8 26 h-46z"/><path d="M120 50 q-30 -10 -48 6 M180 50 q30 -10 48 6 M120 40 q-26 -22 -54 -10 M180 40 q26 -22 54 -10" stroke="#1F1206" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>`,
+ e2:`<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#D9792E"/><path d="M0 160 H300 V200 H0Z" fill="#1F1206"/><g fill="#1F1206"><circle cx="95" cy="62" r="12"/><path d="M82 74 h26 l6 50 h-38z"/><circle cx="205" cy="62" r="12"/><path d="M192 74 h26 l6 50 h-38z"/><path d="M60 46 l14 -22 l10 20z"/></g><path d="M150 112c-5 0-7 3-7 6 0 2 1 3 1 5-11 5-19 15-19 28 0 13 11 20 25 20s25-7 25-20c0-13-8-23-19-28 0-2 1-3 1-5 0-3-2-6-7-6z" fill="#1F1206"/><path d="M114 98 l22 20 M186 98 l-22 20" stroke="#1F1206" stroke-width="6" stroke-linecap="round"/></svg>`,
+ e3:`<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#D9792E"/><path d="M0 150 Q50 140 100 150 T200 150 T300 150 V200 H0Z" fill="#1F1206"/><path d="M70 150 h150 l-20 22 h-110z" fill="#1F1206"/><path d="M140 150 V60 M140 62 Q190 80 140 128" stroke="#1F1206" stroke-width="6" fill="#1F1206" fill-opacity=".9"/><g stroke="#1F1206" stroke-width="5" fill="none" stroke-linecap="round"><path d="M230 70 q30 -10 50 6"/><path d="M226 96 q34 -6 60 10"/><path d="M234 44 q22 -14 46 -4"/><path d="M40 60 q-20 -8 -34 2"/></g></svg>`};
+function myth(){$("#myth").innerHTML=["e1","e2","e3"].map((k,i)=>`<div class="mc"><div class="va">${VASE[k]}</div><div class="mb"><span class="mn">${["I","II","III"][i]}</span><b>${t(k+"t")}</b><p>${t(k)}</p></div></div>`).join("")}
+/* gioco: soffia l'otre */
+(()=>{const svg=$("#gsvg");let x=0,hold=false,win=false,P=[],lt=0;
+ const draw=()=>{const bx=40+x*460;
+  svg.innerHTML=`<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CCDF0"/><stop offset="1" stop-color="#FFE6B8"/></linearGradient></defs><rect width="600" height="260" fill="url(#gs)"/>
+   <path d="M0 170 Q75 160 150 170 T300 170 T450 170 T600 170 V260 H0Z" fill="#1AA3DD"/><path d="M0 190 Q75 182 150 190 T300 190 T450 190 T600 190 V260 H0Z" fill="#0E7FB8"/>
+   <path d="M520 172 Q560 120 600 172Z" fill="#8FAE7C"/><text x="560" y="112" text-anchor="middle" font-size="14" font-weight="800" fill="#0D2A45">ITACA</text>
+   ${P.map(p=>`<path d="M${p.x} ${p.y} q20 -6 40 0" stroke="#fff" stroke-width="3" fill="none" opacity="${p.a}" stroke-linecap="round"/>`).join("")}
+   <g transform="translate(${bx} ${168+Math.sin(Date.now()/300)*3})"><path d="M-36 0 h72 l-12 16 h-48z" fill="#5A3412"/><path d="M0 0 V-62" stroke="#3A2410" stroke-width="4"/><path d="M2 -60 Q${30+(hold?14:0)} -32 2 -6Z" fill="#F4EBDD" stroke="#C9B48A" stroke-width="2"/><circle cx="-22" cy="6" r="3" fill="#E8B074"/></g>`};
+ const loop=n=>{const dt=Math.min(.25,((n||0)-lt)/1000||0);lt=n||0;if(hold&&!win){x=Math.min(1,x+dt/2.6);if(Math.random()<.5)P.push({x:20+Math.random()*80,y:60+Math.random()*90,a:.9})}else if(!win)x=Math.max(0,x-dt/12);
+  P.forEach(p=>{p.x+=7;p.a-=.02});P=P.filter(p=>p.a>0);if(x>=1&&!win){win=true;$("#gwin").hidden=false}draw();requestAnimationFrame(loop)};
+ const o=$("#otre");const on=e=>{e.preventDefault();hold=true;o.classList.add("on")},off=()=>{hold=false;o.classList.remove("on")};
+ o.addEventListener("pointerdown",on);o.addEventListener("pointerup",off);o.addEventListener("pointerleave",off);o.addEventListener("pointercancel",off);o.addEventListener("contextmenu",e=>e.preventDefault());
+ $("#gagain").onclick=()=>{x=0;win=false;$("#gwin").hidden=true};loop()})();
+/* galleria */
+const GAL=[["eolo-giardino-relax"],["eolo-door"],["eolo-camera-2","ph_generic"],["eolo-bbq"],["eolo-giardino-giochi"],["eolo-pitch"],["eolo-camera-1","ph_generic"],["eolo-cucina"],["eolo-bath"],["eolo-twin1","ph_generic"],["eolo-garden"],["eolo-kitchen2"],["eolo-play"]];
+const CAP={"eolo-giardino-relax":"f_garden","eolo-door":"room","eolo-bbq":"c5","eolo-giardino-giochi":"c4","eolo-pitch":"c6","eolo-cucina":"f_kitch","eolo-bath":"","eolo-garden":"f_garden","eolo-kitchen2":"f_kitch","eolo-play":"c4"};
+function gallery(){$("#gal").innerHTML=GAL.map(g=>{const c=g[1]?t(g[1]):CAP[g[0]]?t(CAP[g[0]]):"";return `<figure><img src="img/${g[0]}.webp" alt="${esc(c)}" loading="lazy" width="1000" height="750">${c&&CAP[g[0]]!=="room"?`<figcaption>${esc(c)}</figcaption>`:""}</figure>`}).join("")}
+const gs=k=>{const g=$("#gal");g.scrollBy({left:k*(g.querySelector("figure").offsetWidth+14),behavior:"smooth"})};$("#gp").onclick=()=>gs(-1);$("#gn").onclick=()=>gs(1);
+/* la casa */
+const IC={snow:'<path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5"/>',pan:'<path d="M3 11h14a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM17 12h4"/>',car:'<path d="M5 17h14l-1.5-5.5A2 2 0 0 0 15.6 10H8.4a2 2 0 0 0-1.9 1.5zM7.5 19.5v-2M16.5 19.5v-2"/>',kid:'<circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 11l4-2 4 2M9 21l3-6 3 6"/>',fire:'<path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-9z"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/>',moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>'};
+function feat(){const F=[["snow","c1"],["pan","c2"],["car","c3"],["kid","c4"],["fire","c5"],["ball","c6"],["moon","c7"],["key","c8"]];
+ $("#feat").innerHTML=F.map(f=>`<div class="fc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[f[0]]}</svg></div><b>${t(f[1])}</b><span>${t(f[1]+"s")}</span></div>`).join("")}
+/* intorno */
+const ART={mare:'<svg viewBox="0 0 300 150" preserveAspectRatio="none"><rect width="300" height="150" fill="#BFE1F7"/><circle cx="230" cy="40" r="22" fill="#FFD36B"/><path d="M0 85 Q75 70 150 85 T300 85 V150 H0Z" fill="#1AA3DD"/><path d="M0 105 Q75 92 150 105 T300 105 V150 H0Z" fill="#0E7FB8"/><path d="M0 128 Q150 112 300 128 V150 H0Z" fill="#F4E3C1"/></svg>',
+ sale:'<svg viewBox="0 0 300 150" preserveAspectRatio="none"><defs><linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F15A24"/><stop offset="1" stop-color="#FBB03B"/></linearGradient></defs><rect width="300" height="150" fill="url(#sg1)"/><circle cx="80" cy="78" r="26" fill="#FFF1C4" opacity=".9"/><rect y="92" width="300" height="58" fill="#F6C7B8"/><path d="M0 110h300M0 128h300M100 92v58M200 92v58" stroke="#fff" stroke-width="3" opacity=".7"/><g fill="#5B2A1F"><rect x="210" y="52" width="16" height="42"/><path d="M218 56l-30-14 2-4 30 14zM218 56l30 14-2 4-30-14zM218 56l14-30 4 2-14 30zM218 56l-14 30-4-2 14-30z"/></g></svg>',
+ mozia:'<svg viewBox="0 0 300 150" preserveAspectRatio="none"><rect width="300" height="150" fill="#D8EEF6"/><path d="M0 95 H300 V150 H0Z" fill="#7FC6D9"/><path d="M60 95 Q150 55 240 95Z" fill="#9BB56E"/><g fill="#E9D8B4"><rect x="120" y="70" width="8" height="25"/><rect x="134" y="66" width="8" height="29"/><rect x="148" y="70" width="8" height="25"/><rect x="116" y="64" width="44" height="6"/></g><path d="M40 120 l30 0 -6 8 -18 0z" fill="#fff"/></svg>',
+ centro:'<svg viewBox="0 0 300 150" preserveAspectRatio="none"><rect width="300" height="150" fill="#FBE7C6"/><g fill="#E8C48E"><rect x="30" y="60" width="60" height="90"/><rect x="200" y="50" width="70" height="100"/></g><path d="M105 150 V70 Q150 20 195 70 V150 H175 V95 Q150 65 125 95 V150Z" fill="#D9A866"/></svg>',
+ vino:'<svg viewBox="0 0 300 150" preserveAspectRatio="none"><rect width="300" height="150" fill="#F3E6D8"/><g fill="#7A2E2E"><ellipse cx="70" cy="100" rx="40" ry="34"/><ellipse cx="150" cy="100" rx="40" ry="34"/><ellipse cx="230" cy="100" rx="40" ry="34"/></g><g stroke="#C9A36A" stroke-width="4" fill="none"><ellipse cx="70" cy="100" rx="40" ry="34"/><ellipse cx="150" cy="100" rx="40" ry="34"/><ellipse cx="230" cy="100" rx="40" ry="34"/></g></svg>',
+ egadi:'<svg viewBox="0 0 300 150" preserveAspectRatio="none"><rect width="300" height="150" fill="#CDEAF7"/><path d="M0 90 H300 V150 H0Z" fill="#1AA3DD"/><path d="M150 90 Q190 55 250 90Z" fill="#7C9A6B"/><path d="M60 90 Q85 72 115 90Z" fill="#8FAE7C"/><path d="M40 118 h60 l-10 12 h-44z" fill="#fff"/></svg>'};
+function around(){const P=[["mare","a1"],["sale","a2"],["mozia","a3"],["centro","a4"],["vino","a5"],["egadi","a6"]];
+ $("#pl").innerHTML=P.map(p=>`<div class="pc"><div class="art">${ART[p[0]]}</div><div class="bd"><span class="dist">${t(p[1]+"t")}</span><b>${t(p[1])}</b><p>${t(p[1]+"d")}</p></div></div>`).join("")}
+/* storia */
+const ERA=[["VIII sec. a.C.","s1"],["397 a.C.","s2"],["1773","s3"],["1860","s4"],["2022","s5"]];let EI=0;
+function era(i){EI=i;$("#tl").innerHTML=ERA.map((e,k)=>`<button data-i="${k}" class="${k===i?"on":""}">${e[0]}</button>`).join("");$$("#tl button").forEach(b=>b.onclick=()=>era(+b.dataset.i));
+ const e=ERA[i];$("#era").innerHTML=`<div class="yr">${e[0]}</div><div><h3>${t(e[1])}</h3><p>${t(e[1]+"d")}</p></div>`}
+function reviews(){const R=PUB.reviews||[];$("#recensioni").hidden=!R.length;$("#rvw").innerHTML=R.slice(0,9).map(v=>`<div class="rvc"><div class="st">${"★".repeat(v.stars)}</div><p>“${esc(v.text)}”</p><small>${esc(v.name)}${v.src?" · "+esc(v.src):""}</small></div>`).join("")}
+fetch(`${SB}/rest/v1/rpc/eolo_public`,{method:"POST",headers:H,body:"{}"}).then(r=>r.json()).then(j=>{if(j&&j.rooms){Object.assign(PUB,j);roomPanel();reviews()}}).catch(()=>{});
+/* richiesta */
+const S={room:"",a:"",z:"",g:2,busy:[],m:null};
+function roomChipsForm(){$("#rch").innerHTML=[...ROOMS.map(n=>"Stanza "+n),"Qualsiasi"].map(r=>`<button class="chip ${S.room===r?"on":""}" data-r="${r}">${r==="Qualsiasi"?t("any"):t("room")+" "+r.slice(-1)}</button>`).join("");$$("#rch .chip").forEach(b=>b.onclick=()=>setRoom(b.dataset.r))}
+function setRoom(r){S.room=r;roomChipsForm();drawCal()}window.setRoom=setRoom;
+const today=iso(new Date()),first=today>OPEN?today:OPEN;S.m=pd(first);S.m.setDate(1);
+const busyDay=d=>S.busy.some(b=>S.room&&S.room!=="Qualsiasi"&&b.room===S.room&&d>=b.f&&d<b.t);
+function drawCal(){roomChipsForm();const m=S.m,y=m.getFullYear(),mo=m.getMonth(),fdw=(new Date(y,mo,1).getDay()+6)%7,nd=new Date(y,mo+1,0).getDate();
+ const wd=[...Array(7)].map((_,i)=>new Date(2024,0,1+i).toLocaleDateString(LG==="zh"?"zh-CN":LG,{weekday:"narrow"}));
+ let h=`<div class="ch"><button id="cp" ${iso(new Date(y,mo,1))<=first.slice(0,8)+"01"?"disabled":""}>‹</button><b>${m.toLocaleDateString(LG==="zh"?"zh-CN":LG,{month:"long",year:"numeric"})}</b><button id="cn">›</button></div><div class="gr">`+wd.map(d=>`<span>${d}</span>`).join("");
+ for(let i=0;i<fdw;i++)h+="<i></i>";
+ for(let d=1;d<=nd;d++){const ds=`${y}-${pad(mo+1)}-${pad(d)}`;const off=ds<first||busyDay(ds);let c="";if(ds===S.a)c="a";else if(ds===S.z)c="z";else if(S.a&&S.z&&ds>S.a&&ds<S.z)c="in";h+=`<button data-d="${ds}" class="${c}" ${off?"disabled":""}>${d}</button>`}
+ $("#cal").innerHTML=h+`</div><div class="lg"><span>${t("open")}</span><span>${t("busy")}</span></div>`;
+ $("#cp").onclick=()=>{S.m.setMonth(S.m.getMonth()-1);drawCal()};$("#cn").onclick=()=>{S.m.setMonth(S.m.getMonth()+1);drawCal()};
+ $$("#cal .gr button").forEach(b=>b.onclick=()=>{const d=b.dataset.d;if(!S.a||S.z||d<=S.a){S.a=d;S.z=""}else{let x=pd(S.a),ok=true;while(iso(x)<d){if(busyDay(iso(x))){ok=false;break}x.setDate(x.getDate()+1)}if(!ok){S.a=d;S.z=""}else S.z=d}nts();drawCal()})}
+const nights=()=>S.a&&S.z?Math.round((pd(S.z)-pd(S.a))/864e5):0;
+function nts(){const n=nights();$("#nts").textContent=!S.a?t("cal_hint"):!S.z?t("cal_arr",{d:fd(S.a)}):`${fd(S.a)} → ${fd(S.z)} · ${n} ${n===1?t("night"):t("nights")}`}
+fetch(`${SB}/rest/v1/rpc/eolo_busy`,{method:"POST",headers:H,body:JSON.stringify({p_from:first,p_to:"2028-12-31"})}).then(r=>r.json()).then(j=>{if(Array.isArray(j)){S.busy=j;drawCal()}}).catch(()=>{});
+$("#gm").onclick=()=>{S.g=Math.max(1,S.g-1);$("#gv").textContent=S.g};$("#gpp").onclick=()=>{S.g=Math.min(6,S.g+1);$("#gv").textContent=S.g};
+$("#pvl").onclick=e=>{e.preventDefault();$("#pv").classList.toggle("on")};
+$("#go").onclick=async()=>{const e=$("#er"),nm=$("#nm").value.trim(),ph=$("#ph").value.trim(),em=$("#em").value.trim();
+ if(!S.room)return e.textContent=t("e_room");if(!S.a||!S.z)return e.textContent=t("e_dates");if(nm.length<3)return e.textContent=t("e_name");
+ if(ph.replace(/\D/g,"").length<8)return e.textContent=t("e_phone");if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em))return e.textContent=t("e_mail");if(!$("#ok").checked)return e.textContent=t("e_ok");
+ e.textContent="";const b=$("#go");b.disabled=true;b.textContent=t("sending");
+ try{const r=await fetch(`${SB}/rest/v1/rpc/eolo_request`,{method:"POST",headers:H,body:JSON.stringify({p_room:S.room,p_from:S.a,p_to:S.z,p_guests:S.g,p_name:nm,p_phone:ph,p_email:em,p_note:$("#nt").value.trim(),p_lang:LG})});
+  const j=await r.json().catch(()=>null);if(!r.ok||!j||!j.ok){e.textContent=(j&&(j.err||j.message))||t("e_net");return}sent(j.code,nm)}
+ catch(x){e.textContent=t("e_net")}finally{b.disabled=false;b.textContent=t("send")}};
+function sent(code,nm){const until=Date.now()+6*3600e3;
+ const msg=encodeURIComponent(`${nm} · ${code} · ${S.room} · ${S.a} → ${S.z} · ${S.g}`);$("#form").hidden=true;const s=$("#sent");s.hidden=false;
+ s.innerHTML=`<div class="done"><div class="rs"><svg viewBox="0 0 150 150"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F15A24"/><stop offset="1" stop-color="#FBB03B"/></linearGradient></defs><circle class="ring" cx="75" cy="75" r="68" fill="none" stroke="url(#dg)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 75 75)"/><path class="ok" d="M47 77l19 19 38-40" fill="none" stroke="#1AA3DD" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h3>${t("sent_h")}</h3><div class="code">${esc(code)}</div>
+  <div class="sm"><div><span>${t("q1")}</span><b>${esc(S.room==="Qualsiasi"?t("any"):t("room")+" "+S.room.slice(-1))}</b></div><div><span>${t("arrive")}</span><b>${esc(fd(S.a))}</b></div><div><span>${t("leave")}</span><b>${esc(fd(S.z))}</b></div><div><span>${t("q3")}</span><b>${S.g}</b></div></div>
+  <p style="margin:6px 0 0;font-weight:700">${t("reply")}</p><div class="clock"><div><b id="ch">6</b><small>${t("hours")}</small></div><div><b id="cm">00</b><small>${t("mins")}</small></div></div>
+  <p style="color:var(--mute);margin:0 0 14px">${t("sent_p")}</p><a class="btn bg" style="width:100%" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${t("wa")}</a></div>`;
+ const tick=()=>{const l=Math.max(0,until-Date.now());if(!$("#ch"))return;$("#ch").textContent=Math.floor(l/3600e3);$("#cm").textContent=pad(Math.floor(l%3600e3/60e3))};tick();setInterval(tick,30e3);$("#bx").scrollIntoView({behavior:"smooth"})}
+/* comparsa */
+(()=>{const Lr=$$(".rv, .mare");if(!("IntersectionObserver" in window)){Lr.forEach(e=>e.classList.add("vis"));return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");o.unobserve(e.target)}}),{threshold:.12});Lr.forEach(e=>o.observe(e))})();
+try{const fab=$(".fab");new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle("hide",e.isIntersecting))).observe($("#richiedi"))}catch(e){}
+applyLang();
 })();
 </script>
+<script src="eolo3d.min.js" defer></script>
 </body>
 </html>
