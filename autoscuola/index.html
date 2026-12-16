@@ -233,7 +233,7 @@ footer a{color:#fff}
 .rpanel ol{margin:0 0 16px;padding-left:20px;line-height:1.7}
 /* comparsa allo scroll */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
+.rv.vis{opacity:1;transform:none}
 /* storia */
 .tl{position:relative;margin:26px 0 6px;padding-left:28px}
 .tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:4px;border-radius:9px;background:linear-gradient(var(--y),var(--b))}
@@ -265,8 +265,71 @@ footer a{color:#fff}
 .tkt .ln b{white-space:nowrap}.tkt .ln.col{flex-direction:column;gap:2px}.tkt .ln.col b{white-space:normal;text-align:left}
 .lock{display:block;height:auto;margin:0 auto 14px;max-width:300px}
 .lock img{width:100%;height:auto;clip-path:inset(0 100% 0 0);animation:wipe 1.5s .2s cubic-bezier(.6,0,.3,1) forwards}
-@keyframes wipe{0%{clip-path:inset(0 100% 0 0)}35%{clip-path:inset(0 76% 0 0)}50%{clip-path:inset(0 76% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes wipe{0%{clip-path:inset(0 100% 0 0)}30%{clip-path:inset(0 74% 0 0)}48%{clip-path:inset(0 74% 0 0)}100%{clip-path:inset(0 0 0 0)}}
 .tkt{animation-delay:1.5s!important}
+
+/* patente 3D */
+.lic3{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.stage{perspective:1200px;padding:30px 0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage:active{cursor:grabbing}
+.card3{position:relative;width:min(520px,100%);aspect-ratio:85.6/54;margin:0 auto;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.card3.drag{transition:none}
+.face{position:absolute;inset:0;border-radius:4.5% / 7%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+ background:radial-gradient(120% 90% at 80% 20%,#FDEFF4,transparent 55%),repeating-radial-gradient(circle at 70% 60%,rgba(214,120,160,.10) 0 2px,transparent 2px 7px),linear-gradient(135deg,#F7C9DA,#FBE4EC 45%,#D8EEF6 100%);
+ box-shadow:inset 0 0 0 1px rgba(160,80,120,.25)}
+.face:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);transform:translateX(var(--sh,-60%));pointer-events:none;mix-blend-mode:soft-light}
+.lbk{transform:rotateY(180deg)}
+.fr .eu{position:absolute;left:4%;top:6%;width:13%;aspect-ratio:1;background:#003399;border-radius:6%}
+.fr .eu svg{width:100%;height:100%}
+.fr .tt{position:absolute;left:20%;top:7%;color:#7A1F45}
+.fr .tt b{display:block;font:800 clamp(12px,2.6vw,19px)/1 Jak,sans-serif;letter-spacing:.5px}
+.fr .tt span{display:block;font:700 clamp(8px,1.5vw,11px) Jak,sans-serif;letter-spacing:1.5px;margin-top:3px;opacity:.85}
+.fr .pf{position:absolute;left:4%;top:30%;width:23%;aspect-ratio:60/76}
+.fr .pf svg{width:100%;height:100%}
+.fr .fl{position:absolute;left:31%;top:29%;margin:0;padding:0;list-style:none;font:700 clamp(9px,1.9vw,14px)/1.55 ui-monospace,Menlo,Consolas,monospace;color:#2B1A22}
+.fr .fl i{font-style:normal;color:#9B4A6E;margin-right:5px;font-size:.82em}
+.fr .fl b{color:#0A5ABE}
+.fr .sig{position:absolute;left:31%;bottom:7%;font:400 clamp(14px,3vw,22px) cursive;color:#1D2B6B;transform:rotate(-4deg)}
+.fr .lgw{position:absolute;right:4%;bottom:6%;width:20%;opacity:.9}
+.wm{position:absolute;right:-6%;top:44%;transform:rotate(-18deg);font:800 clamp(16px,4vw,30px) Jak,sans-serif;letter-spacing:6px;color:rgba(122,31,69,.13);pointer-events:none}
+.lbk table{position:absolute;inset:6% 5%;width:90%;border-collapse:collapse;font:700 clamp(9px,1.8vw,13px) Jak,sans-serif;color:#3A2230}
+.lbk td{border-bottom:1px solid rgba(122,31,69,.18);padding:2px 4px;transition:background .3s}
+.lbk td:first-child{width:18%;font-weight:800;color:#7A1F45}
+.lbk svg{height:1.3em;vertical-align:middle;color:#5A2A40}
+.lbk tr.on td{background:rgba(254,202,4,.65);color:#0A0A0A}
+.shadow3{width:70%;height:22px;margin:4px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(11,27,58,.28),transparent)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cats button{border:2.5px solid #DCE4F2;background:#fff;border-radius:14px;padding:10px 14px;font:800 16px Jak,sans-serif;color:var(--n);cursor:pointer;min-width:58px}
+.cats button.on{background:var(--b);border-color:var(--b);color:#fff;box-shadow:0 8px 18px rgba(14,100,207,.3)}
+.cinfo{background:#fff;border-radius:24px;padding:20px 22px;box-shadow:0 12px 30px rgba(11,27,58,.1);min-height:200px}
+.cinfo .age{display:inline-flex;align-items:baseline;gap:6px;background:var(--y);border-radius:14px;padding:6px 12px;font-weight:800;margin-bottom:10px}
+.cinfo .age b{font:800 26px Syne,sans-serif}
+.cinfo h3{font-size:26px;margin-bottom:6px;color:var(--k)}
+.cinfo p{margin:0 0 14px;color:var(--m)}
+/* assistente */
+.ai-b{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:8px 18px 8px 8px;background:var(--k);color:#fff;font:800 15px Jak,sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.3);cursor:pointer;transition:transform .2s,opacity .2s}
+.ai-b img{width:42px;height:42px;border-radius:50%;background:var(--y);padding:4px}
+.ai-b.hide{opacity:0;pointer-events:none;transform:scale(.8)}
+.ai{position:fixed;z-index:60;right:16px;bottom:16px;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100vh - 32px));background:#fff;border-radius:28px;box-shadow:0 30px 80px rgba(11,27,58,.35);display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:.25s cubic-bezier(.2,.8,.2,1)}
+.ai.on{transform:none;opacity:1;pointer-events:auto}
+.ai .top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--y)}
+.ai .top img{width:44px;height:44px}
+.ai .top b{display:block;font:800 17px Jak,sans-serif}.ai .top small{font-weight:700;color:#5A4A08;font-size:12.5px}
+.ai .top button{margin-left:auto;width:38px;height:38px;border:0;border-radius:50%;background:rgba(0,0,0,.1);font-size:20px;cursor:pointer}
+.ai .msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#F6F8FC}
+.ai .m{max-width:86%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.45;animation:in .25s ease}
+.ai .m.b{background:#fff;border-bottom-left-radius:6px;box-shadow:0 2px 8px rgba(11,27,58,.06)}
+.ai .m.u{align-self:flex-end;background:var(--b);color:#fff;border-bottom-right-radius:6px}
+.ai .m a.btn{margin-top:10px;padding:10px 14px;font-size:14px}
+.ai .dots{display:inline-flex;gap:4px}.ai .dots i{width:7px;height:7px;border-radius:50%;background:#9AA8C2;animation:bl 1s infinite}.ai .dots i:nth-child(2){animation-delay:.15s}.ai .dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+.ai .sug{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 0;scrollbar-width:none}
+.ai .sug button{flex:none;border:2px solid #DCE4F2;background:#fff;border-radius:99px;padding:7px 12px;font:700 13.5px Jak,sans-serif;cursor:pointer;color:var(--n)}
+.ai form{display:flex;gap:8px;padding:12px}
+.ai input{flex:1;font:600 16px Jak,sans-serif;padding:13px 15px;border:2px solid #DCE4F2;border-radius:16px}
+.ai input:focus{outline:0;border-color:var(--b)}
+.ai form button{width:50px;border:0;border-radius:16px;background:var(--b);color:#fff;cursor:pointer}
+@media (max-width:860px){.lic3{grid-template-columns:1fr}.ai{right:0;bottom:0;width:100vw;height:100svh;border-radius:0}}
 </style>
 </head>
 <body>
@@ -369,14 +432,20 @@ footer a{color:#fff}
 </div></section>
 
 <section id="patenti"><div class="wrap">
-  <div class="sh"><span class="k">Corsi</span><h2>Tutte le patenti, una scuola</h2><p>Dalla prima microcar alla patente per lavorare: teoria in aula informatizzata, guide con istruttore e doppio comando.</p></div>
-  <div class="rv svc">
-    <div class="sv hot"><span class="tg">La più richiesta</span><div class="lt">B</div><b>Patente B</b><p>Auto fino a 3,5 tonnellate. Teoria in aula e guide su strada.</p></div>
-    <div class="sv"><span class="tg">Dai 14 anni</span><div class="lt">AM</div><b>Ciclomotori e microcar</b><p>Il primo passo, in totale sicurezza.</p></div>
-    <div class="sv"><div class="lt">A<em>1</em>·A<em>2</em>·A</div><b>Moto</b><p>Dal primo scooter alla moto piena.</p></div>
-    <div class="sv"><span class="tg">Dai 17 anni</span><div class="lt">B<em>+</em></div><b>Guida accompagnata</b><p>Inizi a guidare con un accompagnatore prima della patente.</p></div>
-    <div class="sv"><span class="tg">Lavoro</span><div class="lt">C·D</div><b>Camion e autobus</b><p>C, C1, CE, D, DE: le patenti per lavorare su strada.</p></div>
-    <div class="sv"><span class="tg">Lavoro</span><div class="lt">CQC</div><b>Carta di qualificazione</b><p>Conseguimento e rinnovo per merci e persone.</p></div>
+  <div class="sh rv"><span class="k">Le patenti</span><h2>Girala. Questa può essere la tua.</h2><p>Trascina la patente con il dito per girarla. Tocca una categoria: ti diciamo da che età puoi prenderla e cosa puoi guidare.</p></div>
+  <div class="lic3 rv">
+    <div class="stage" id="stage"><div class="card3" id="card3">
+      <div class="face fr">
+        <div class="eu"><svg viewBox="0 0 40 40"><g fill="#FFDD00"><polygon points="20.0,6.4 21.0,9.0 19.0,9.0"/><polygon points="26.0,8.0 27.0,10.6 25.0,10.6"/><polygon points="30.4,12.4 31.4,15.0 29.4,15.0"/><polygon points="32.0,18.4 33.0,21.0 31.0,21.0"/><polygon points="30.4,24.4 31.4,27.0 29.4,27.0"/><polygon points="26.0,28.8 27.0,31.4 25.0,31.4"/><polygon points="20.0,30.4 21.0,33.0 19.0,33.0"/><polygon points="14.0,28.8 15.0,31.4 13.0,31.4"/><polygon points="9.6,24.4 10.6,27.0 8.6,27.0"/><polygon points="8.0,18.4 9.0,21.0 7.0,21.0"/><polygon points="9.6,12.4 10.6,15.0 8.6,15.0"/><polygon points="14.0,8.0 15.0,10.6 13.0,10.6"/></g><text x="20" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Arial">I</text></svg></div>
+        <div class="tt"><b>PATENTE DI GUIDA</b><span>REPUBBLICA ITALIANA</span></div>
+        <div class="pf"><svg viewBox="0 0 60 76"><rect width="60" height="76" rx="6" fill="#E9DDE3"/><circle cx="30" cy="28" r="12" fill="#C9B6C0"/><path d="M8 72c3-15 12-22 22-22s19 7 22 22" fill="#C9B6C0"/></svg></div>
+        <ul class="fl"><li><i>1.</i>ROSSI</li><li><i>2.</i>MARIO</li><li><i>3.</i>12.05.2008 MARSALA (TP)</li><li><i>4a.</i>16.12.2026 <i>4b.</i>16.12.2036</li><li><i>4c.</i>MIT-UCO</li><li><i>9.</i><b id="fcat">B</b></li></ul>
+        <div class="sig">Mario Rossi</div><div class="wm">FAC-SIMILE</div>
+        <img class="lgw" src="v-spunta.webp" alt="">
+      </div>
+      <div class="face lbk"><table id="ltab"></table><div class="wm">FAC-SIMILE</div></div>
+    </div><div class="shadow3"></div></div>
+    <div class="lside"><div class="cats" id="cats"></div><div class="cinfo" id="cinfo"></div></div>
   </div>
 </div></section>
 
@@ -399,8 +468,11 @@ footer a{color:#fff}
   <a class="sponsor" href="../eolo-2c07a44f/" target="_blank" rel="noopener"><img src="img/eolo.jpg" alt="" loading="lazy"><div><b>Le Stanze di Eolo</b><br><span style="font-size:14px;color:var(--m)">Il nostro sponsor: case vacanza a 500 m dal mare</span></div></a>
 </div></section>
 
-<footer><div class="wrap">Autoscuola Valenti · Contrada Berbaro 204, Marsala (TP) · <a href="../drivedar/privacy.html">Privacy</a> · <a href="vecchio.html">Sito precedente</a></div></footer>
-<a class="fab" href="https://wa.me/393276943462" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
+<footer><div class="wrap">Autoscuola Valenti · Contrada Berbaro 204, Marsala (TP) · <a href="../drivedar/privacy.html">Privacy</a></div></footer>
+<button class="ai-b" id="aib"><img src="stemma-64.png" alt="">Chiedi a Valenti</button>
+<div class="ai" id="ai" role="dialog" aria-label="Assistente Valenti"><div class="top"><img src="stemma-64.png" alt=""><div><b>Assistente Valenti</b><small>Risponde subito alle domande più comuni</small></div><button id="aix" aria-label="Chiudi">×</button></div>
+<div class="msgs" id="aim"></div><div class="sug" id="ais"></div>
+<form id="aif"><input id="aii" placeholder="Scrivi una domanda…" autocomplete="off"><button aria-label="Invia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>
 
 <script>
 (()=>{
@@ -467,7 +539,7 @@ function done(fn,ph,j){
   try{localStorage.setItem("valenti_pren",JSON.stringify({c:code,p:ph}))}catch(e){}
   const msg=encodeURIComponent(`Ciao, sono ${fn}. Ho prenotato il rinnovo della patente per ${fd(S.d)} alle ${S.t}.${code?" Codice "+code+".":""}${j&&j.n?" Numero "+j.n+".":""}`);
   const n=j&&j.n?j.n:"";
-  $("#ok").innerHTML=`<div class="lock"><img src="logo-valenti.webp" width="640" height="405" alt="Autoscuola Valenti"></div>
+  $("#ok").innerHTML=`<div class="lock"><img src="v-alenti.webp" width="560" height="326" alt="Valenti"></div>
    <div class="tkt"><div class="hd2">Autoscuola Valenti · Rinnovo patente</div>
     ${n?`<div class="num"><small>Il tuo numero</small>N. ${esc(n)}</div>`:""}
     <div class="ln"><span>Nome</span><b>${esc(fn)}</b></div>
@@ -510,7 +582,7 @@ function drawTrack(r,c,p){
 $("#mg").onclick=()=>check(false);
 try{const sv=JSON.parse(localStorage.getItem("valenti_pren")||"null");if(sv&&sv.c){$("#mc").value=sv.c;$("#mp").value=sv.p}}catch(e){}
 loadDays();
-try{const fab=$(".fab");new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle("hide",e.isIntersecting))).observe($("#rinnovo"))}catch(e){}
+try{const fab=$("#aib");new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle("hide",e.isIntersecting))).observe($("#bk"))}catch(e){}
 if($("#age"))$("#age").oninput=()=>{const a=+$("#age").value;$("#res").textContent=!a||a<16?"":a<50?"10 anni":a<70?"5 anni":a<80?"3 anni":"2 anni"};
 
 /* intro */
@@ -532,8 +604,76 @@ if($("#age"))$("#age").oninput=()=>{const a=+$("#age").value;$("#res").textConte
   p.innerHTML=`<h3>${r[0]}</h3><ol>${r[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${r[2]}`;p.classList.remove("on");void p.offsetWidth;p.classList.add("on");
   p.scrollIntoView({behavior:"smooth",block:"nearest"})})})();
 /* comparsa allo scroll */
-(()=>{const L=$$(".rv");if(!("IntersectionObserver" in window)){L.forEach(e=>e.classList.add("in"));return}
- const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}}),{threshold:.12});L.forEach(e=>o.observe(e))})();
+(()=>{const L=$$(".rv");if(!("IntersectionObserver" in window)){L.forEach(e=>e.classList.add("vis"));return}
+ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");o.unobserve(e.target)}}),{threshold:.12});L.forEach(e=>o.observe(e))})();
+
+/* patente 3D */
+(()=>{const st=$("#stage"),c=$("#card3");if(!c)return;
+ const IC={sc:'<svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="10" r="3"/><circle cx="19" cy="10" r="3"/><path d="M8 10h6l3-6h-4M14 4l2 6"/></svg>',
+  mo:'<svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="10" r="3.2"/><circle cx="19" cy="10" r="3.2"/><path d="M5 10l5-5h4l5 5M10 5l2 5"/></svg>',
+  au:'<svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10h20l-2-4-4-3H8L5 6z"/><circle cx="7" cy="11" r="2"/><circle cx="17" cy="11" r="2"/></svg>',
+  ca:'<svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 2h13v9H1zM14 5h5l3 3v3h-8"/><circle cx="5" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg>',
+  bu:'<svg viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="2" width="22" height="9" rx="2"/><path d="M4 5h4M10 5h4M16 5h4"/><circle cx="6" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg>'};
+ const L=[["AM","sc","14 anni","Ciclomotori e microcar","Scooter fino a 50 cc e minicar che vanno fino a 45 km/h. È la prima patente, già a 14 anni."],
+  ["A1","mo","16 anni","Moto fino a 125 cc","Le moto leggere: fino a 125 cc e 11 kW di potenza."],
+  ["A2","mo","18 anni","Moto di media potenza","Moto fino a 35 kW. Dopo 2 anni puoi passare alla A senza ricominciare da zero."],
+  ["A","mo","24 anni","Tutte le moto","Senza limiti di potenza. Si può prendere a 20 anni se hai la A2 da almeno 2 anni."],
+  ["B","au","18 anni","Automobili","Auto fino a 3,5 tonnellate e 8 passeggeri. Dai 17 anni puoi iniziare con la guida accompagnata."],
+  ["C1","ca","18 anni","Camion fino a 7,5 t","Furgoni e camion medi, per lavorare nelle consegne."],
+  ["C","ca","21 anni","Camion","Camion oltre 3,5 tonnellate. Per guidarli per lavoro serve anche la CQC."],
+  ["D1","bu","21 anni","Minibus","Fino a 16 passeggeri oltre l'autista."],
+  ["D","bu","24 anni","Autobus","Autobus di linea e turistici. Per il lavoro serve anche la CQC."]];
+ $("#ltab").innerHTML=L.map((r,i)=>`<tr data-i="${i}"><td>${r[0]}</td><td>${IC[r[1]]}</td><td>${r[3]}</td></tr>`).join("");
+ $("#cats").innerHTML=L.map((r,i)=>`<button data-i="${i}">${r[0]}</button>`).join("");
+ let rx=-8,ry=-22,auto=true,flip=false;
+ const set=()=>{c.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;c.querySelectorAll(".face").forEach(f=>f.style.setProperty("--sh",(((ry%360)+360)%360/360*240-120)+"%"))};set();
+ const info=i=>{const r=L[i];$$("#cats button").forEach((b,k)=>b.classList.toggle("on",k===i));$$("#ltab tr").forEach((t,k)=>t.classList.toggle("on",k===i));$("#fcat").textContent=r[0];
+  $("#cinfo").innerHTML=`<div class="age">dai <b>${r[2].split(" ")[0]}</b> anni</div><h3>Patente ${r[0]} · ${r[3]}</h3><p>${r[4]}</p><a class="btn bk" href="https://wa.me/${WA}?text=${encodeURIComponent("Ciao, vorrei informazioni sulla patente "+r[0]+".")}" target="_blank" rel="noopener">Chiedi info sulla ${r[0]}</a>`};
+ $$("#cats button").forEach(b=>b.onclick=()=>{auto=false;c.classList.remove("drag");info(+b.dataset.i);ry=180+(Math.round((ry-180)/360)*360);rx=-6;set()});
+ info(4);
+ let sx=0,sy=0,d=false;
+ st.addEventListener("pointerdown",e=>{d=true;auto=false;sx=e.clientX;sy=e.clientY;c.classList.add("drag");st.setPointerCapture(e.pointerId)});
+ st.addEventListener("pointermove",e=>{if(!d)return;ry+=(e.clientX-sx)*.5;rx=Math.max(-35,Math.min(35,rx-(e.clientY-sy)*.3));sx=e.clientX;sy=e.clientY;set()});
+ const up=()=>{if(!d)return;d=false;c.classList.remove("drag")};st.addEventListener("pointerup",up);st.addEventListener("pointercancel",up);
+ let t=0;const loop=()=>{if(auto&&!document.hidden){t+=.012;ry=-22+Math.sin(t)*28;rx=-8+Math.cos(t*.8)*5;set()}requestAnimationFrame(loop)};
+ new IntersectionObserver(es=>{if(es[0].isIntersecting&&auto){c.classList.add("drag")}}).observe(st);loop();
+})();
+/* assistente */
+(()=>{const A=$("#ai"),M=$("#aim");
+ const say=(h,who)=>{const d=document.createElement("div");d.className="m "+(who||"b");d.innerHTML=h;M.appendChild(d);M.scrollTop=M.scrollHeight;return d};
+ const WAB=t=>`<br><a class="btn bg" href="https://wa.me/${WA}?text=${encodeURIComponent(t||"Ciao, avrei una domanda.")}" target="_blank" rel="noopener">Scrivi alla segreteria</a>`;
+ const K=[
+  [/rinnov|scad|scade/,()=>`Il rinnovo lo fai tutto da noi: <b>prenoti online</b> giorno e ora della visita, porti i documenti in sede 2 giorni prima, fai la visita col medico in sede e la patente nuova arriva a casa col postino.<br><a class="btn bb" href="#rinnovo" data-close>Prenota il rinnovo</a>`],
+  [/document|cosa (devo |bisogna )?portare|cosa serve|cosa servono|foto tessera/,()=>`Per il rinnovo porta: la patente, un documento d'identità, il codice fiscale o la tessera sanitaria, una foto tessera recente e, se li usi, occhiali o lenti. Vanno consegnati in sede almeno 2 giorni prima della visita.`],
+  [/cost|prezz|quanto (si )?paga|euro|€/,()=>`I prezzi dipendono dalla patente e dal pacchetto: non te li invento qui. Rosalinda in segreteria te li dice subito.`+WAB("Ciao, vorrei sapere i prezzi.")],
+  [/orar|aper|chius|quando siete/,()=>`Siamo aperti dal <b>lunedì al giovedì, dalle 17 alle 20</b>.`],
+  [/dove|indirizz|arriv|mappa/,()=>`Siamo in <b>Contrada Berbaro 204, Marsala</b>.<br><a class="btn bw" href="https://www.google.com/maps/search/?api=1&query=Autoscuola+Valenti+Contrada+Berbaro+204+Marsala" target="_blank" rel="noopener">Apri la mappa</a>`],
+  [/medic|visita/,()=>`Il medico viene in sede, di solito il martedì intorno alle 18:15. La visita dura pochi minuti. Scegli il turno quando prenoti il rinnovo.`],
+  [/durat|quanti anni dura|vale|validit/,()=>`La patente A e B dura <b>10 anni</b> se hai meno di 50 anni, <b>5</b> dai 50 ai 70, <b>3</b> dai 70 agli 80 e <b>2</b> oltre gli 80.`],
+  [/foglio rosa/,()=>`Il foglio rosa arriva dopo l'esame di teoria. Vale 12 mesi e in quel periodo hai due tentativi per l'esame di guida.`],
+  [/quiz|teoria|esame|lezion/,()=>`La teoria si fa in aula e ti alleni ai quiz sull'app <b>DriveDar</b>, dal telefono. Quando sei pronto ti iscriviamo all'esame.<br><a class="btn bk" href="../drivedar/">Apri DriveDar</a>`],
+  [/guid(a|e)|istruttor|doppi/,()=>`Le guide si fanno con l'istruttore su auto con doppi comandi. Gli orari li fissi con la segreteria e li ritrovi su DriveDar, con il promemoria.`],
+  [/pers|rubat|smarrit|duplicat|deteriorat/,()=>`Se hai perso la patente o te l'hanno rubata, prima si fa la denuncia, poi chiediamo noi il duplicato. Passa in segreteria con un documento e la denuncia.`+WAB("Ciao, ho perso la patente: cosa devo fare?")],
+  [/punt/,()=>`Il saldo punti lo controlli sul Portale dell'automobilista. Per i corsi di recupero punti chiedi in segreteria.`+WAB("Ciao, vorrei informazioni sul recupero punti.")],
+  [/\bam\b|motorin|scooter|14 anni|microcar|minicar/,()=>catTxt(0)],[/\ba1\b|125|16 anni/,()=>catTxt(1)],[/\ba2\b/,()=>catTxt(2)],[/\bb\b|macchina|\bauto\b|patente normale/,()=>catTxt(4)],[/\bmoto|patente a\b/,()=>catTxt(3)],
+  [/\beta\b|anni/,()=>`Le età minime: AM 14 anni, A1 16, A2 e B 18, C 21, A e D 24. Tocca una categoria sulla patente qui sopra per i dettagli.<br><a class="btn bw" href="#patenti" data-close>Vedi le patenti</a>`],[/accompagnat|17 anni/,()=>`Dai 17 anni, con il foglio rosa, puoi guidare accompagnato da un adulto con la patente da almeno 10 anni. Chiedi in segreteria come si inizia.`],
+  [/camion|\bc1?\b/,()=>catTxt(6)],[/autobus|pullman|\bd1?\b/,()=>catTxt(8)],[/cqc/,()=>`La CQC serve a chi guida camion o autobus per lavoro. Facciamo sia il corso per prenderla sia quello di rinnovo.`],
+  [/drivedar|app/,()=>`DriveDar è la nostra app: vedi le tue guide, ti alleni ai quiz e leggi le novità della scuola. Si apre dal telefono, senza scaricarla.<br><a class="btn bk" href="../drivedar/">Apri DriveDar</a>`],
+  [/ciao|salve|buonasera|buongiorno/,()=>`Ciao! Chiedimi pure: rinnovo, documenti, patenti, orari…`],
+  [/grazie/,()=>`Di niente! Ti aspettiamo in Contrada Berbaro.`]];
+ const AGE={0:"14",1:"16",2:"18",3:"24",4:"18",6:"21",8:"24"};
+ const NAME={0:"AM: scooter fino a 50 cc e microcar",1:"A1: moto fino a 125 cc",2:"A2: moto di media potenza",3:"A: tutte le moto (a 20 anni se hai la A2 da 2 anni)",4:"B: le automobili",6:"C: i camion",8:"D: gli autobus"};
+ function catTxt(i){return `Patente ${NAME[i]}. Si può prendere da <b>${AGE[i]} anni</b>.<br><a class="btn bw" href="#patenti" data-close>Guarda la patente</a>`}
+ const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+ function answer(q){const t=norm(q);for(const [re,f] of K){if(re.test(t))return f()}
+  return `Questa non la so con certezza, e preferisco non inventare. Te lo dice la segreteria in un attimo.`+WAB(q)}
+ const ask=q=>{if(!q.trim())return;say(esc(q),"u");const w=say('<span class="dots"><i></i><i></i><i></i></span>');setTimeout(()=>{w.innerHTML=answer(q);M.scrollTop=M.scrollHeight;w.querySelectorAll("[data-close]").forEach(a=>a.addEventListener("click",()=>A.classList.remove("on")))},650)};
+ const SUG=["Come rinnovo la patente?","Cosa devo portare?","A che età la patente B?","Quando siete aperti?","Quanto costa?","Ho perso la patente"];
+ $("#ais").innerHTML=SUG.map(x=>`<button>${x}</button>`).join("");$$("#ais button").forEach(b=>b.onclick=()=>ask(b.textContent));
+ let first=true;$("#aib").onclick=()=>{A.classList.add("on");if(first){first=false;say("Ciao! Sono l'assistente dell'Autoscuola Valenti. Chiedimi del rinnovo, dei documenti, delle patenti o degli orari.")}setTimeout(()=>$("#aii").focus(),250)};
+ $("#aix").onclick=()=>A.classList.remove("on");
+ $("#aif").onsubmit=e=>{e.preventDefault();const v=$("#aii").value;$("#aii").value="";ask(v)};
+})();
 })();
 </script>
 </body>
