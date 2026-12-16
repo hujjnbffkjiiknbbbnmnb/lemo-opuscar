@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Stanze di Eolo · Casa vacanze a Marsala, a 500 m dal mare</title>
+<meta name="description" content="Cinque stanze, cinque venti. Casa vacanze a Marsala a 500 metri dal Lido Signorino: giardino, barbecue, parco giochi, parcheggio privato. Richiedi la tua stanza: rispondiamo entro 6 ore.">
+<meta name="theme-color" content="#F7931E">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:title" content="Le Stanze di Eolo · Marsala">
+<meta property="og:description" content="Cinque stanze, cinque venti. A 500 metri dal mare.">
+<meta property="og:image" content="img/eolo-giardino-relax.webp">
+<link rel="preload" href="fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Serif;src:url(fonts/dm-serif-display-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Serif;font-style:italic;src:url(fonts/dm-serif-display-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Brush;src:url(fonts/caveat-brush-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jak;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Jak;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--sky:#1AA3DD;--sky2:#0E7FB8;--sea:#7FB2E5;--sea0:#EAF4FD;--sun:#F7931E;--sun2:#F15A24;--gold:#FBB03B;--cream:#FFF8EC;--ink:#0D2A45;--mute:#53687F;--rope:#E8D9BF;--r:26px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:500 16px/1.6 Jak,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Serif,Georgia,serif;font-weight:400;line-height:1.04;margin:0;letter-spacing:-.3px}
+.k{display:inline-block;font:700 13px Jak,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--sky2);margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:16px 24px;font:700 16px Jak,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.bs{background:linear-gradient(135deg,var(--sun2),var(--sun) 55%,var(--gold));color:#fff;box-shadow:0 12px 26px rgba(241,90,36,.32)}
+.bk{background:var(--sky);color:#fff;box-shadow:0 12px 26px rgba(26,163,221,.3)}
+.bw{background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(13,42,69,.12)}
+.bg{background:#25D366;color:#063A1C}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,#F15A24 0%,#F7931E 30%,#FBB03B 48%,#FFE7A3 50%,#BFD9F2 50.4%,#7FB2E5 100%);display:grid;place-items:center;overflow:hidden;transition:opacity .8s,transform .9s cubic-bezier(.7,0,.2,1)}
+#intro.out{opacity:0;transform:scale(1.08)}
+#intro .sun{position:absolute;left:50%;top:50%;width:46vmin;height:46vmin;border-radius:50%;background:radial-gradient(circle,#FFF4C4,#FBB03B 60%,rgba(251,176,59,0) 72%);transform:translate(-50%,-10%);animation:rise 2.2s cubic-bezier(.2,.8,.2,1) both;clip-path:inset(0 0 calc(50% - 10%) 0)}
+@keyframes rise{from{transform:translate(-50%,30%)}to{transform:translate(-50%,-52%)}}
+#intro .rose{position:relative;width:min(300px,64vw);aspect-ratio:1;animation:spin 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spin{from{transform:rotate(-300deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+#intro .rose img{width:100%;height:100%;filter:drop-shadow(0 20px 40px rgba(13,42,69,.35))}
+#intro .ln{position:absolute;bottom:12%;left:0;right:0;text-align:center;font:400 clamp(22px,5vw,32px) Brush,cursive;color:#fff;text-shadow:0 2px 12px rgba(13,42,69,.4);opacity:0;animation:fi .8s 1.6s forwards}
+@keyframes fi{to{opacity:1}}
+#skip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;border:0;border-radius:99px;padding:9px 16px;background:rgba(255,255,255,.35);font:700 14px Jak,sans-serif;color:#fff;cursor:pointer}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(255,248,236,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(13,42,69,.08)}
+.hd{display:flex;align-items:center;gap:12px;height:70px}
+.hd img{width:48px;height:48px}
+.hd .nm{flex:1;font:400 22px Serif,serif;color:#fff;transition:color .3s;line-height:1}
+.hd .nm small{display:block;font:700 11px Jak,sans-serif;letter-spacing:1.6px;text-transform:uppercase;opacity:.85;margin-top:3px}
+header.solid .nm{color:var(--ink)}
+.hd nav{display:flex;gap:2px}
+.hd nav a{text-decoration:none;color:#fff;font-weight:700;font-size:15px;padding:8px 12px;border-radius:99px}
+header.solid .hd nav a{color:var(--ink)}
+.hd .btn{padding:11px 18px;font-size:14.5px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero .ph{position:absolute;inset:0;background:url(img/eolo-giardino-relax.webp) center/cover;transform:scale(1.08);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(241,90,36,.5),rgba(247,147,30,.2) 28%,rgba(13,42,69,.45) 52%,rgba(13,42,69,.88))}
+#wind{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;z-index:3;padding:0 20px 70px;width:100%}
+.hero h1{font-size:clamp(46px,9vw,104px);text-shadow:0 6px 30px rgba(0,0,0,.25)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{font-size:clamp(17px,2.2vw,21px);max-width:560px;margin:16px 0 24px;opacity:.95}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills span{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.wx{position:absolute;z-index:3;right:20px;top:90px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:12px 16px;display:none;align-items:center;gap:12px;font-weight:700}
+.wx.on{display:flex}
+.wx svg{width:34px;height:34px;transition:transform 1s}
+.wx small{display:block;font-weight:500;opacity:.9;font-size:12.5px}
+/* sezioni */
+section{padding:84px 0;position:relative}
+.sh{margin-bottom:30px;max-width:720px}
+.sh h2{font-size:clamp(36px,6vw,60px)}
+.sh p{color:var(--mute);font-size:17.5px;margin:12px 0 0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* rosa dei venti */
+#stanze{background:linear-gradient(180deg,var(--cream),#fff)}
+.rg{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:34px;align-items:center}
+.rosebox{position:relative;aspect-ratio:580/520;width:100%;max-width:440px;margin:0 auto}
+.rosebox svg{width:100%;height:100%;overflow:visible}
+.rosebox .wd{cursor:pointer}
+.rosebox .wd circle{transition:fill .2s}.rosebox .wd .hit{fill:transparent;stroke:none}
+.rosebox .wd text{font:700 19px Jak,sans-serif;fill:var(--ink);pointer-events:none}
+.rosebox .wd.on circle:not(.hit){fill:var(--sun)}
+.rosebox .wd.on text{fill:var(--sun2)}
+#needle{transition:transform 1.1s cubic-bezier(.3,1.4,.4,1);transform-origin:220px 220px}
+.room{background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 24px 60px rgba(13,42,69,.12)}
+.room .pi{position:relative;aspect-ratio:16/10;background:#ddd center/cover;transition:background-image .3s}
+.room .pi b{position:absolute;left:18px;bottom:14px;font:400 clamp(40px,6vw,58px) Serif,serif;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.room .pi small{position:absolute;right:14px;top:14px;background:rgba(13,42,69,.55);color:#fff;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700}
+.room .bd{padding:20px 22px 24px}
+.room .wf{display:flex;gap:10px;align-items:center;color:var(--sky2);font-weight:700;margin-bottom:6px}
+.room .wf svg{width:26px;height:26px;flex:none}
+.room p{margin:0 0 14px;color:var(--mute)}
+.feat{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.feat span{background:var(--sea0);color:var(--sky2);border-radius:99px;padding:6px 12px;font-weight:700;font-size:13.5px}
+.chipsw{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chipsw button{border:2px solid #E3D9C7;background:#fff;border-radius:99px;padding:8px 14px;font:700 14px Jak,sans-serif;color:var(--ink);cursor:pointer}
+.chipsw button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+/* galleria */
+#galleria{padding-top:20px}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;width:min(78vw,420px);margin:0;scroll-snap-align:center;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 14px 34px rgba(13,42,69,.14)}
+.gal img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.9);border-radius:99px;padding:6px 13px;font-weight:700;font-size:14px}
+.galnav{display:flex;gap:8px;justify-content:flex-end;max-width:1120px;margin:0 auto;padding:0 20px 10px}
+.galnav button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 16px rgba(13,42,69,.12);font-size:22px;font-weight:700;cursor:pointer;color:var(--ink)}
+/* casa */
+#casa{background:linear-gradient(180deg,#fff,var(--sea0))}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fc{background:#fff;border-radius:24px;padding:22px 20px;box-shadow:0 10px 28px rgba(13,42,69,.07)}
+.fc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--sun),var(--gold));color:#fff;margin-bottom:14px}
+.fc:nth-child(even) .ic{background:linear-gradient(135deg,var(--sky),var(--sea))}
+.fc .ic svg{width:26px;height:26px}
+.fc b{display:block;font:400 23px Serif,serif;line-height:1.1;margin-bottom:4px}
+.fc span{color:var(--mute);font-size:14.5px}
+.mare{margin-top:22px;border-radius:30px;overflow:hidden;background:linear-gradient(90deg,var(--sky2),var(--sky));color:#fff;padding:26px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.mare h3{font-size:clamp(28px,4vw,40px)}
+.mare .road{position:relative;height:16px;border-radius:99px;background:rgba(255,255,255,.25);margin-top:16px;overflow:hidden}
+.mare .road i{position:absolute;inset:0;width:0;background:#fff;border-radius:99px;transition:width 2.2s cubic-bezier(.3,.8,.3,1)}
+.mare.in .road i{width:100%}
+.mare .ends{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-top:6px;opacity:.95}
+/* storia */
+#storia{background:var(--ink);color:#fff;overflow:hidden}
+#storia .k{color:var(--gold)}#storia .sh p{color:#B9C9DA}
+.tl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+.tl::-webkit-scrollbar{display:none}
+.tl button{flex:none;border:0;background:rgba(255,255,255,.08);color:#fff;border-radius:99px;padding:10px 16px;font:700 15px Jak,sans-serif;cursor:pointer}
+.tl button.on{background:linear-gradient(135deg,var(--sun2),var(--gold));}
+.era{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center;min-height:260px}
+.era .yr{font:400 clamp(70px,12vw,140px) Serif,serif;line-height:.9;background:linear-gradient(135deg,var(--gold),var(--sun2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.era h3{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+.era p{color:#C9D7E6;font-size:17px;margin:0}
+.era>div{animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+/* richiesta */
+#richiedi{background:radial-gradient(1000px 500px at 80% 0%,rgba(251,176,59,.25),transparent 60%),var(--cream)}
+.rq{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
+.box{background:#fff;border-radius:30px;box-shadow:0 24px 60px rgba(13,42,69,.12);padding:24px;scroll-margin-top:90px}
+.box h3{font-size:26px;margin:0 0 4px}
+.q{color:var(--mute);margin:0 0 14px;font-size:15px}
+.step{margin-bottom:22px}
+.step>b{display:flex;align-items:center;gap:10px;font-size:16px;margin-bottom:10px}
+.step>b i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid #E3D9C7;background:#fff;border-radius:14px;padding:10px 14px;font:700 15px Jak,sans-serif;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cal{border:2px solid #EFE6D6;border-radius:22px;padding:12px}
+.cal .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal .ch b{font:400 22px Serif,serif;text-transform:capitalize}
+.cal .ch button{width:40px;height:40px;border-radius:12px;border:0;background:var(--sea0);font-size:20px;font-weight:700;color:var(--ink);cursor:pointer}
+.cal .ch button:disabled{opacity:.3}
+.cal .gr{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal .gr span{font-size:12px;font-weight:700;color:var(--mute);padding:4px 0}
+.cal .gr button{aspect-ratio:1;border:0;background:none;border-radius:12px;font:700 15px Jak,sans-serif;color:var(--ink);cursor:pointer;position:relative}
+.cal .gr button:disabled{color:#C9C0B0;cursor:not-allowed;text-decoration:line-through}
+.cal .gr button.in{background:#FFE9C7;border-radius:0}
+.cal .gr button.a,.cal .gr button.z{background:linear-gradient(135deg,var(--sun2),var(--sun));color:#fff;border-radius:12px}
+.cal .lg{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:8px;font-weight:700}
+.nts{font-weight:700;color:var(--sky2);margin-top:8px;min-height:22px}
+.gs{display:flex;align-items:center;gap:14px}
+.gs button{width:46px;height:46px;border-radius:50%;border:2px solid #E3D9C7;background:#fff;font-size:22px;font-weight:700;cursor:pointer;color:var(--ink)}
+.gs b{font:400 34px Serif,serif;min-width:30px;text-align:center}
+label.f{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+label.f small{font-weight:500;color:var(--mute)}
+.in2{width:100%;font:700 17px Jak,sans-serif;padding:14px 15px;border:2px solid #E3D9C7;border-radius:15px;color:var(--ink);background:#fff}
+.in2:focus{outline:0;border-color:var(--sky)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:11px;align-items:flex-start;margin:14px 0 0;font-size:14.5px;line-height:1.45}
+.chk input{width:22px;height:22px;flex:none;accent-color:var(--sun)}
+.err{color:#C42B1C;font-weight:700;min-height:22px;margin:10px 0}
+.side{display:grid;gap:14px}
+.card{background:#fff;border-radius:24px;padding:22px;box-shadow:0 10px 30px rgba(13,42,69,.08)}
+.card h3{font-size:24px;margin-bottom:8px}
+.card ol{margin:0;padding-left:20px;color:var(--mute);line-height:1.75}
+/* conferma */
+.done{text-align:center;padding:10px 4px}
+.done .rs{width:150px;height:150px;margin:0 auto 8px}
+.done .rs svg{width:100%;height:100%}
+.done .rs .ring{stroke-dasharray:440;stroke-dashoffset:440;animation:dr 1s .1s ease forwards}
+.done .rs .ok{stroke-dasharray:90;stroke-dashoffset:90;animation:dr .5s .9s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.done h3{font-size:34px}
+.done .code{display:inline-block;margin:12px 0;background:var(--ink);color:var(--gold);border-radius:14px;padding:8px 16px;font-weight:700;letter-spacing:2px}
+.clock{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.clock div{background:var(--sea0);border-radius:14px;padding:10px 14px;min-width:74px}
+.clock b{display:block;font:400 30px Serif,serif;color:var(--sky2)}
+.clock small{font-size:12px;font-weight:700;color:var(--mute)}
+.sm{background:var(--cream);border-radius:18px;padding:12px 16px;text-align:left;margin:12px 0;font-size:15px}
+.sm div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.sm span{color:var(--mute)}
+/* contatti */
+#contatti{background:linear-gradient(180deg,#F7931E,#F15A24);color:#fff}
+#contatti .k{color:#FFF1C9}#contatti .sh p{color:#FFE9D6}
+.ct{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ct a,.ct div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:22px;padding:20px;text-decoration:none;color:#fff}
+.ct b{display:block;font:400 22px Serif,serif}
+footer{background:var(--ink);color:#9FB3C8;padding:30px 0 46px;font-size:13.5px;line-height:1.7}
+footer a{color:#fff}
+#pv{display:none;background:#fff;border-radius:20px;padding:18px;margin-top:12px;color:var(--ink);font-size:14px}
+#pv.on{display:block}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:opacity .2s,transform .2s}
+.fab.hide{opacity:0;pointer-events:none;transform:scale(.6)}
+@media (max-width:900px){
+ .hd nav{display:none}
+ .rg,.rq,.era{grid-template-columns:1fr}
+ .fg{grid-template-columns:1fr 1fr}
+ .ct{grid-template-columns:1fr 1fr}
+ .mare{grid-template-columns:1fr}
+ section{padding:64px 0}
+ .ctas .btn{flex:1}
+ .wx{top:80px;right:12px;padding:9px 12px;font-size:14px}
+ .era{min-height:0}
+}
+@media (max-width:420px){.fg{gap:10px}.fc{padding:16px 14px}.fc b{font-size:19px}.fc span{font-size:13px}.fc .ic{width:44px;height:44px;margin-bottom:10px}.ct{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><button id="skip">Salta</button><div class="sun"></div><div class="rose"><img src="img/logo.png" alt=""></div><div class="ln">Cinque stanze, cinque venti</div></div>
+
+<header id="hdr"><div class="wrap hd"><img src="img/logo.png" alt="Le Stanze di Eolo"><div class="nm">Le Stanze di Eolo<small>Casa vacanze · Marsala</small></div>
+<nav><a href="#stanze">Le stanze</a><a href="#casa">La casa</a><a href="#storia">La storia</a><a href="#contatti">Contatti</a></nav>
+<a class="btn bs" href="#richiedi">Richiedi</a></div></header>
+
+<div class="hero"><div class="ph"></div><canvas id="wind"></canvas>
+  <div class="wx" id="wx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="wxa"><path d="M12 3v18M12 3l-5 5M12 3l5 5"/></svg><div><span id="wxt">—</span><small id="wxs">Marsala adesso</small></div></div>
+  <div class="wrap in">
+    <span class="k" style="color:#FFE9B0">Marsala · Sicilia</span>
+    <h1>Cinque stanze,<br><em>cinque venti.</em></h1>
+    <p>Una casa vacanze nuova a 500 metri dal mare, con giardino, barbecue e parco giochi. Ogni stanza porta il nome di un vento di Eolo.</p>
+    <div class="ctas"><a class="btn bs" href="#richiedi">Richiedi la tua stanza</a><a class="btn bw" href="#stanze">Scegli il tuo vento</a></div>
+    <div class="pills"><span>500 m dal Lido Signorino</span><span>Parcheggio privato</span><span>Aperti da marzo 2027</span></div>
+  </div>
+</div>
+
+<section id="stanze"><div class="wrap">
+  <div class="sh rv"><span class="k">Le stanze</span><h2>Scegli il tuo vento</h2><p>Tocca un vento sulla rosa: l'ago gira e ti mostra la sua stanza.</p></div>
+  <div class="rg">
+    <div class="rv"><div class="rosebox" id="rose"></div><div class="chipsw" id="wch"></div></div>
+    <div class="room rv" id="room"></div>
+  </div>
+</div></section>
+
+<section id="galleria"><div class="sh wrap rv" style="margin-bottom:16px"><span class="k">Le foto</span><h2>Com'è davvero</h2><p>Foto vere della casa, del giardino e delle stanze.</p></div>
+  <div class="galnav"><button id="gp" aria-label="Indietro">‹</button><button id="gn" aria-label="Avanti">›</button></div>
+  <div class="gal" id="gal"></div>
+</section>
+
+<section id="casa"><div class="wrap">
+  <div class="sh rv"><span class="k">La casa</span><h2>Tutto quello che serve, niente di troppo</h2><p>Tre stanze sul retro, per chi cerca silenzio. Due affacciate sul giardino, per chi vuole i bambini sempre sotto gli occhi.</p></div>
+  <div class="fg rv" id="feat"></div>
+  <div class="mare rv" id="mare"><div><h3>Il mare è sempre dritto.</h3><p style="margin:8px 0 0;opacity:.95">Dal cancello al Lido Signorino sono circa 500 metri, una strada sola, senza giri né stradine.</p>
+    <div class="road"><i></i></div><div class="ends"><span>Le Stanze di Eolo</span><span>Lido Signorino</span></div></div>
+    <a class="btn bw" href="https://www.google.com/maps/search/?api=1&query=Lido+Signorino+Marsala" target="_blank" rel="noopener">Vedi sulla mappa</a></div>
+</div></section>
+
+<section id="storia"><div class="wrap">
+  <div class="sh rv"><span class="k">La storia</span><h2>Una terra dove arrivano tutti i venti</h2><p>Marsala è la punta più a ovest della Sicilia. Da qui sono passati Fenici, Romani, mercanti inglesi e Garibaldi. Tocca una data.</p></div>
+  <div class="tl rv" id="tl"></div>
+  <div class="era" id="era"></div>
+</div></section>
+
+<section id="richiedi"><div class="wrap">
+  <div class="sh rv"><span class="k">Richiedi</span><h2>Richiedi la tua stanza</h2><p>Scegli stanza e date, lascia telefono ed email. Ti rispondiamo noi entro 6 ore per confermare.</p></div>
+  <div class="rq">
+    <div class="box" id="bx">
+      <div id="form">
+        <div class="step"><b><i>1</i>La stanza</b><div class="chips" id="rch"></div></div>
+        <div class="step"><b><i>2</i>Arrivo e partenza</b><div class="cal" id="cal"></div><div class="nts" id="nts">Tocca il giorno di arrivo, poi quello di partenza.</div></div>
+        <div class="step"><b><i>3</i>Quanti siete</b><div class="gs"><button id="gm" aria-label="Meno">−</button><b id="gv">2</b><button id="gpp" aria-label="Più">+</button><span style="color:var(--mute);font-weight:700">ospiti</span></div></div>
+        <div class="step"><b><i>4</i>I tuoi contatti</b>
+          <label class="f" for="nm">Nome e cognome</label><input class="in2" id="nm" autocomplete="name">
+          <div class="row2"><div><label class="f" for="ph">Telefono <small>(WhatsApp)</small></label><input class="in2" id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+39 333 123 4567"></div>
+          <div><label class="f" for="em">Email</label><input class="in2" id="em" type="email" inputmode="email" autocomplete="email" placeholder="nome@email.it"></div></div>
+          <label class="f" for="nt">Richieste <small>(facoltativo: bambini, orario di arrivo…)</small></label><input class="in2" id="nt">
+          <label class="chk"><input type="checkbox" id="ok"><span>Accetto che usiate i miei dati solo per rispondere a questa richiesta. <a href="#pv" id="pvl">Leggi l'informativa</a></span></label>
+          <div id="pv"><b>Informativa breve.</b> I dati che scrivi (nome, telefono, email, date, richieste) servono solo per rispondere alla tua richiesta di soggiorno e, se confermi, per la prenotazione. Non li diamo a nessuno e non li usiamo per pubblicità. Per vederli o cancellarli scrivi a lestanzedieolo@gmail.com.</div>
+        </div>
+        <div class="err" id="er"></div>
+        <button class="btn bs" id="go" style="width:100%">Invia la richiesta</button>
+        <p style="font-size:13.5px;color:var(--mute);text-align:center;margin:10px 0 0">Non paghi niente adesso. La richiesta diventa una prenotazione solo quando ti confermiamo noi.</p>
+      </div>
+      <div id="sent" hidden></div>
+    </div>
+    <div class="side">
+      <div class="card rv"><h3>Come funziona</h3><ol><li>Invii la richiesta con stanza e date.</li><li>Entro 6 ore ti scriviamo su WhatsApp o per email.</li><li>Ti confermiamo disponibilità e prezzo.</li><li>Arrivi: parcheggi dentro, il mare è a 500 metri.</li></ol></div>
+      <div class="card rv"><h3>Preferisci scriverci?</h3><p style="color:var(--mute);margin:0 0 12px">Siamo su WhatsApp al 352 277 1353.</p><a class="btn bg" style="width:100%" href="https://wa.me/393522771353?text=Ciao%2C%20vorrei%20informazioni%20su%20Le%20Stanze%20di%20Eolo." target="_blank" rel="noopener">Scrivi su WhatsApp</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="contatti"><div class="wrap">
+  <div class="sh rv"><span class="k">Contatti</span><h2>Ti aspettiamo a Marsala</h2><p>Siamo aperti da marzo 2027. Le richieste per l'estate si possono già inviare.</p></div>
+  <div class="ct rv">
+    <a href="https://wa.me/393522771353" target="_blank" rel="noopener"><b>WhatsApp</b>352 277 1353</a>
+    <a href="tel:+393522771353"><b>Chiama</b>352 277 1353</a>
+    <a href="mailto:lestanzedieolo@gmail.com"><b>Email</b>lestanzedieolo@gmail.com</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Le+Stanze+di+Eolo+Marsala" target="_blank" rel="noopener"><b>Dove siamo</b>Marsala (TP) · Apri la mappa</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Le Stanze di Eolo · Case vacanze, Marsala (TP) · CIN IT081011C2RSEIN515 · CIR 19081011C214040<br>Della famiglia Valenti · <a href="mailto:lestanzedieolo@gmail.com">lestanzedieolo@gmail.com</a></div></footer>
+<a class="fab" href="https://wa.me/393522771353" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
+
+<script>
+(()=>{
+const SB="https://zukyunsdujbohfitiocg.supabase.co",KEY="sb_publishable_kwRar7n6xyJJ3LGWL6Wz9A_VL39Tttr",WA="393522771353",OPEN="2027-03-01";
+const H={"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pd=s=>new Date(s+"T12:00:00");
+const fd=(s,o)=>pd(s).toLocaleDateString("it-IT",o||{weekday:"short",day:"numeric",month:"long"});
+const rpc=async(fn,b)=>{const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:H,body:JSON.stringify(b)});let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&j.message)||"Errore");return j};
+
+/* intro */
+(()=>{const I=$("#intro");let seen=false;try{seen=sessionStorage.getItem("eintro")}catch(e){}
+ const end=()=>{if(!I.isConnected)return;I.classList.add("out");setTimeout(()=>I.remove(),900);try{sessionStorage.setItem("eintro",1)}catch(e){}};
+ if(seen||matchMedia("(prefers-reduced-motion:reduce)").matches){I.remove();return}
+ $("#skip").onclick=end;I.onclick=end;setTimeout(end,2900)})();
+/* header */
+const hdr=$("#hdr");const sc=()=>hdr.classList.toggle("solid",scrollY>innerHeight*.6);addEventListener("scroll",sc,{passive:true});sc();
+
+/* vento nella foto: scie che seguono la direzione del vento */
+let WDIR=300,WSPD=14; /* di default maestrale leggero, finché non arriva il meteo vero */
+(()=>{const c=$("#wind"),x=c.getContext("2d");let W,Hh,P=[];
+ const rs=()=>{const r=devicePixelRatio>1?1.5:1;W=c.width=c.offsetWidth*r;Hh=c.height=c.offsetHeight*r};rs();addEventListener("resize",rs);
+ const mk=()=>({x:Math.random()*W,y:Math.random()*Hh*.8,l:40+Math.random()*120,a:0,life:120+Math.random()*120,t:0,w:.6+Math.random()*1.6});
+ for(let i=0;i<46;i++){const p=mk();p.t=Math.random()*p.life;P.push(p)}
+ let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+ const f=()=>{requestAnimationFrame(f);if(!vis)return;x.clearRect(0,0,W,Hh);
+  const ang=(WDIR+180)*Math.PI/180; /* il vento va verso dir+180 */
+  const vx=Math.sin(ang),vy=-Math.cos(ang),sp=.8+WSPD/8;
+  for(const p of P){p.t++;p.x+=vx*sp*2;p.y+=vy*sp*2;
+   if(p.t>p.life||p.x<-200||p.x>W+200||p.y<-200||p.y>Hh+200){Object.assign(p,mk())}
+   const k=Math.sin(Math.PI*p.t/p.life);
+   const g=x.createLinearGradient(p.x,p.y,p.x-vx*p.l,p.y-vy*p.l);g.addColorStop(0,`rgba(255,255,255,${.55*k})`);g.addColorStop(1,"rgba(255,255,255,0)");
+   x.strokeStyle=g;x.lineWidth=p.w;x.lineCap="round";x.beginPath();x.moveTo(p.x,p.y);
+   x.quadraticCurveTo(p.x-vx*p.l*.5+vy*8,p.y-vy*p.l*.5-vx*8,p.x-vx*p.l,p.y-vy*p.l);x.stroke()}};f()})();
+/* meteo vero di Marsala (se la rete lo permette) */
+const WNAME=d=>["Tramontana","Grecale","Levante","Scirocco","Ostro","Libeccio","Ponente","Maestrale"][Math.round(((d%360)+360)%360/45)%8];
+fetch("https://api.open-meteo.com/v1/forecast?latitude=37.80&longitude=12.44&current=temperature_2m,wind_speed_10m,wind_direction_10m&timezone=Europe%2FRome").then(r=>r.json()).then(j=>{
+ const c=j&&j.current;if(!c)return;WDIR=c.wind_direction_10m;WSPD=c.wind_speed_10m;
+ $("#wxt").textContent=`${Math.round(c.temperature_2m)}° · ${WNAME(WDIR)}`;$("#wxs").textContent=`vento ${Math.round(WSPD)} km/h · Marsala adesso`;
+ $("#wxa").style.transform=`rotate(${WDIR+180}deg)`;$("#wx").classList.add("on")}).catch(()=>{});
+
+/* stanze e rosa dei venti */
+const ROOMS=[
+ {n:"Tramontana",deg:0,dir:"da nord",t:"Il vento fresco e asciutto del nord. A Marsala arriva passando sopra lo Stagnone, le saline e Mozia.",img:"eolo-camera-1"},
+ {n:"Levante",deg:90,dir:"da est",t:"Il vento che soffia da dove sorge il sole: arriva dall'interno, dalle vigne del vino Marsala.",img:"eolo-camera-2"},
+ {n:"Scirocco",deg:135,dir:"da sud-est",t:"Il vento caldo che nasce sul Sahara e attraversa il mare fino alla Sicilia.",img:"eolo-twin1"},
+ {n:"Libeccio",deg:225,dir:"da sud-ovest",t:"Il vento del mare aperto, quello che arriva su Capo Boeo, dove sorgeva l'antica Lilibeo.",img:"eolo-camera-3"},
+ {n:"Maestrale",deg:315,dir:"da nord-ovest",t:"Il vento che pulisce il cielo e porta le giornate più limpide, quelle in cui dal mare si vedono le isole Egadi.",img:"eolo-studio"}];
+const FEAT=["Aria condizionata","Angolo cottura","Giardino","Parcheggio privato","Mare a 500 m"];
+let RI=0;
+const rose=$("#rose");
+(()=>{const C=220,R=170;let s=`<svg viewBox="-70 -40 580 520" aria-label="Rosa dei venti">
+ <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F15A24"/><stop offset=".5" stop-color="#FBB03B"/><stop offset=".5" stop-color="#BFD9F2"/><stop offset="1" stop-color="#7FB2E5"/></linearGradient></defs>
+ <circle cx="${C}" cy="${C}" r="${R+28}" fill="#fff" stroke="#E8D9BF" stroke-width="6" stroke-dasharray="3 7"/>
+ <circle cx="${C}" cy="${C}" r="${R-26}" fill="url(#sg)" opacity=".95"/>`;
+ for(let i=0;i<16;i++){const a=i*22.5*Math.PI/180,l=i%4===0?R-26:i%2?R-90:R-60,w=i%4===0?14:7;
+  const tip=[C+Math.sin(a)*l,C-Math.cos(a)*l],L=[C+Math.sin(a-Math.PI/2)*w,C-Math.cos(a-Math.PI/2)*w],Rr=[C+Math.sin(a+Math.PI/2)*w,C-Math.cos(a+Math.PI/2)*w];
+  s+=`<path d="M${L} L${tip} L${C},${C}Z" fill="#fff" opacity=".9"/><path d="M${Rr} L${tip} L${C},${C}Z" fill="#0E7FB8" opacity="${i%4===0?.55:.3}"/>`}
+ s+=`<g id="needle"><path d="M${C} ${C-118} L${C+11} ${C} L${C} ${C+16} L${C-11} ${C}Z" fill="#F15A24" stroke="#fff" stroke-width="3"/><circle cx="${C}" cy="${C}" r="9" fill="#0D2A45" stroke="#fff" stroke-width="3"/></g>`;
+ ROOMS.forEach((r,i)=>{const a=r.deg*Math.PI/180,x=C+Math.sin(a)*(R+28),y=C-Math.cos(a)*(R+28),sn=Math.sin(a),tx=C+sn*(R+28)+(sn>.3?24:sn<-.3?-24:0),ty=C-Math.cos(a)*(R+28)+(Math.abs(sn)>.3?6:(Math.cos(a)>0?-26:38)),an=sn>.3?"start":sn<-.3?"end":"middle";
+  s+=`<g class="wd" data-i="${i}" role="button" tabindex="0" aria-label="${r.n}"><circle class="hit" cx="${x}" cy="${y}" r="34"/><circle cx="${x}" cy="${y}" r="15" fill="#0E7FB8" stroke="#fff" stroke-width="4"/><text x="${tx}" y="${ty}" text-anchor="${an}">${r.n}</text></g>`});
+ rose.innerHTML=s+"</svg>";
+ $("#wch").innerHTML=ROOMS.map((r,i)=>`<button data-i="${i}">${r.n}</button>`).join("");
+ $$("#rose .wd, #wch button").forEach(b=>{b.onclick=()=>pick(+b.dataset.i);b.onkeydown=e=>{if(e.key==="Enter")pick(+b.dataset.i)}});
+})();
+const WI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></svg>';
+let spins=0;
+function pick(i){const prev=ROOMS[RI].deg;RI=i;const r=ROOMS[i];
+ /* l'ago gira sempre nel verso più corto */
+ let d=r.deg-((prev%360)+360)%360;if(d>180)d-=360;if(d<-180)d+=360;spins+=d;
+ $("#needle").style.transform=`rotate(${spins}deg)`;
+ $$("#rose .wd").forEach(g=>g.classList.toggle("on",+g.dataset.i===i));$$("#wch button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));
+ $("#room").innerHTML=`<div class="pi" style="background-image:url(img/${r.img}.webp)"><b>${r.n}</b><small>Foto di una delle nostre stanze</small></div>
+  <div class="bd"><div class="wf">${WI}Il vento che soffia ${r.dir}</div><p>${esc(r.t)}</p>
+  <div class="feat">${FEAT.map(f=>`<span>${f}</span>`).join("")}</div>
+  <button class="btn bs" id="rgo" style="width:100%">Richiedi la stanza ${r.n}</button></div>`;
+ $("#rgo").onclick=()=>{setRoom(r.n);$("#bx").scrollIntoView({behavior:"smooth"})};
+}
+spins=0;pick(0);
+/* cambia vento da sola finché nessuno tocca */
+let auto=setInterval(()=>pick((RI+1)%ROOMS.length),4200);
+["pointerdown","keydown"].forEach(e=>rose.parentElement.addEventListener(e,()=>{clearInterval(auto)},{once:true}));
+$("#room").addEventListener("pointerdown",()=>clearInterval(auto),{once:true});
+
+/* galleria */
+const GAL=[["eolo-giardino-relax","Il giardino"],["eolo-door","L'ingresso"],["eolo-camera-2","Una camera"],["eolo-bbq","Il barbecue"],["eolo-giardino-giochi","Il parco giochi"],["eolo-pitch","Il campetto"],["eolo-camera-1","Una camera"],["eolo-cucina","L'angolo cottura"],["eolo-bath","Il bagno"],["eolo-twin1","Letti singoli"],["eolo-garden","Il giardino"],["eolo-kitchen2","L'angolo cottura"]];
+$("#gal").innerHTML=GAL.map(g=>`<figure><img src="img/${g[0]}.webp" alt="${g[1]}" loading="lazy" width="1000" height="750"><figcaption>${g[1]}</figcaption></figure>`).join("");
+const gs=k=>{const g=$("#gal");g.scrollBy({left:k*(g.querySelector("figure").offsetWidth+14),behavior:"smooth"})};$("#gp").onclick=()=>gs(-1);$("#gn").onclick=()=>gs(1);
+
+/* la casa */
+const IC={
+ snow:'<path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5"/>',
+ pan:'<path d="M3 11h14a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM17 12h4"/>',
+ car:'<path d="M5 17h14l-1.5-5.5A2 2 0 0 0 15.6 10H8.4a2 2 0 0 0-1.9 1.5zM7.5 19.5v-2M16.5 19.5v-2"/>',
+ kid:'<circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 11l4-2 4 2M9 21l3-6 3 6"/>',
+ fire:'<path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-9z"/>',
+ ball:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/>',
+ moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>'};
+const FG=[["snow","Aria condizionata","In tutte e cinque le stanze."],["pan","Angolo cottura","Per colazioni e cene senza uscire."],["car","Parcheggio privato","Dentro la struttura, compreso nel prezzo."],["kid","Parco giochi","Nel giardino, a vista dalle stanze."],["fire","Barbecue","Per le serate d'estate all'aperto."],["ball","Campetto","Un piccolo campo per giocare a pallone."],["moon","Silenzio","Tre stanze sono sul retro, lontane dalla strada."],["key","Casa nuova","Finita nel 2022, tutto pulito e moderno."]];
+$("#feat").innerHTML=FG.map(f=>`<div class="fc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[f[0]]}</svg></div><b>${f[1]}</b><span>${f[2]}</span></div>`).join("");
+
+/* storia */
+const ERA=[["VIII sec. a.C.","I Fenici a Mozia","Sull'isola di Mozia, in mezzo alla laguna dello Stagnone, i Fenici fondano una città di mercanti. Ci arrivavano via mare, spinti dai venti."],
+ ["397 a.C.","Nasce Lilibeo","Dopo la distruzione di Mozia, i sopravvissuti si spostano sulla terraferma, a Capo Boeo: nasce Lilibeo, la città che oggi è Marsala."],
+ ["1773","Il vino Marsala","Il mercante inglese John Woodhouse assaggia il vino di queste terre e lo fa conoscere in tutto il mondo."],
+ ["1860","Garibaldi sbarca","L'11 maggio Garibaldi e i Mille sbarcano a Marsala: comincia la spedizione che porterà all'unità d'Italia."],
+ ["2022","Le Stanze di Eolo","La famiglia Valenti finisce la casa: cinque stanze, ognuna con il nome di un vento, a 500 metri dal mare."]];
+let EI=4;
+function era(i){EI=i;$$("#tl button").forEach((b,k)=>b.classList.toggle("on",k===i));const e=ERA[i];
+ $("#era").innerHTML=`<div class="yr">${e[0]}</div><div><h3>${e[1]}</h3><p>${e[2]}</p></div>`}
+$("#tl").innerHTML=ERA.map((e,i)=>`<button data-i="${i}">${e[0]}</button>`).join("");$$("#tl button").forEach(b=>b.onclick=()=>era(+b.dataset.i));era(0);
+
+/* richiesta */
+const S={room:"",a:"",z:"",g:2,busy:[],m:null};
+const RN=["Tramontana","Levante","Scirocco","Libeccio","Maestrale","Qualsiasi"];
+$("#rch").innerHTML=RN.map(r=>`<button class="chip" data-r="${r}">${r==="Qualsiasi"?"Una qualsiasi":r}</button>`).join("");
+function setRoom(r){S.room=r;$$("#rch .chip").forEach(b=>b.classList.toggle("on",b.dataset.r===r));drawCal()}
+$$("#rch .chip").forEach(b=>b.onclick=()=>setRoom(b.dataset.r));
+const today=iso(new Date()),first=today>OPEN?today:OPEN;
+S.m=pd(first);S.m.setDate(1);
+const busyDay=d=>S.busy.some(b=>(S.room==="Qualsiasi"||!S.room?false:b.room===S.room)&&d>=b.f&&d<b.t);
+function drawCal(){const m=S.m,y=m.getFullYear(),mo=m.getMonth();const fdw=(new Date(y,mo,1).getDay()+6)%7,nd=new Date(y,mo+1,0).getDate();
+ let h=`<div class="ch"><button id="cp" aria-label="Mese prima" ${iso(new Date(y,mo,1))<=first.slice(0,8)+"01"?"disabled":""}>‹</button><b>${m.toLocaleDateString("it-IT",{month:"long",year:"numeric"})}</b><button id="cn" aria-label="Mese dopo">›</button></div><div class="gr">`;
+ h+=["L","M","M","G","V","S","D"].map(d=>`<span>${d}</span>`).join("");
+ for(let i=0;i<fdw;i++)h+="<i></i>";
+ for(let d=1;d<=nd;d++){const ds=`${y}-${pad(mo+1)}-${pad(d)}`;const off=ds<first||busyDay(ds);
+  let c="";if(ds===S.a)c="a";else if(ds===S.z)c="z";else if(S.a&&S.z&&ds>S.a&&ds<S.z)c="in";
+  h+=`<button data-d="${ds}" class="${c}" ${off?"disabled":""}>${d}</button>`}
+ h+=`</div><div class="lg"><span>Aperti dal 1 marzo 2027</span><span>Barrato = non disponibile</span></div>`;
+ $("#cal").innerHTML=h;
+ $("#cp").onclick=()=>{S.m.setMonth(S.m.getMonth()-1);drawCal()};$("#cn").onclick=()=>{S.m.setMonth(S.m.getMonth()+1);drawCal()};
+ $$("#cal .gr button").forEach(b=>b.onclick=()=>{const d=b.dataset.d;
+  if(!S.a||S.z||d<=S.a){S.a=d;S.z=""}else{
+   /* niente notti occupate in mezzo */
+   let x=pd(S.a),okk=true;while(iso(x)<d){if(busyDay(iso(x))){okk=false;break}x.setDate(x.getDate()+1)}
+   if(!okk){S.a=d;S.z=""}else S.z=d}
+  nts();drawCal()});
+}
+function nights(){return S.a&&S.z?Math.round((pd(S.z)-pd(S.a))/864e5):0}
+function nts(){const n=nights();$("#nts").textContent=!S.a?"Tocca il giorno di arrivo, poi quello di partenza.":!S.z?`Arrivo ${fd(S.a)}. Ora tocca il giorno di partenza.`:`${fd(S.a)} → ${fd(S.z)} · ${n} ${n===1?"notte":"notti"}`}
+fetch(`${SB}/rest/v1/rpc/eolo_busy`,{method:"POST",headers:H,body:JSON.stringify({p_from:first,p_to:"2028-12-31"})}).then(r=>r.json()).then(j=>{if(Array.isArray(j)){S.busy=j;drawCal()}}).catch(()=>{});
+drawCal();
+$("#gm").onclick=()=>{S.g=Math.max(1,S.g-1);$("#gv").textContent=S.g};$("#gpp").onclick=()=>{S.g=Math.min(6,S.g+1);$("#gv").textContent=S.g};
+$("#pvl").onclick=e=>{e.preventDefault();$("#pv").classList.toggle("on")};
+$("#go").onclick=async()=>{const e=$("#er"),nm=$("#nm").value.trim(),ph=$("#ph").value.trim(),em=$("#em").value.trim();
+ if(!S.room){e.textContent="Scegli la stanza (o 'Una qualsiasi')";return}
+ if(!S.a||!S.z){e.textContent="Scegli il giorno di arrivo e quello di partenza";return}
+ if(nm.length<3){e.textContent="Scrivi nome e cognome";return}
+ if(ph.replace(/\D/g,"").length<8){e.textContent="Scrivi il numero di telefono";return}
+ if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){e.textContent="Scrivi un'email valida";return}
+ if(!$("#ok").checked){e.textContent="Serve il consenso per poterti rispondere";return}
+ e.textContent="";const b=$("#go");b.disabled=true;b.textContent="Invio…";
+ try{const j=await rpc("eolo_request",{p_room:S.room,p_from:S.a,p_to:S.z,p_guests:S.g,p_name:nm,p_phone:ph,p_email:em,p_note:$("#nt").value.trim(),p_lang:"it"});
+  if(!j||!j.ok){e.textContent=(j&&j.err)||"Non riuscito, riprova";return}
+  sent(j.code,nm)}
+ catch(x){e.textContent=/fetch|network|Failed/i.test(x.message||"")?"Connessione assente: riprova o scrivici su WhatsApp":(x.message||"Errore")}
+ finally{b.disabled=false;b.textContent="Invia la richiesta"}};
+function sent(code,nm){const until=Date.now()+6*3600e3;try{localStorage.setItem("eolo_req",JSON.stringify({code,until}))}catch(e){}
+ const msg=encodeURIComponent(`Ciao, sono ${nm}. Ho inviato dal sito la richiesta ${code}: stanza ${S.room}, dal ${fd(S.a,{day:"numeric",month:"long"})} al ${fd(S.z,{day:"numeric",month:"long"})}, ${S.g} ospiti.`);
+ $("#form").hidden=true;const s=$("#sent");s.hidden=false;
+ s.innerHTML=`<div class="done"><div class="rs"><svg viewBox="0 0 150 150"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F15A24"/><stop offset="1" stop-color="#FBB03B"/></linearGradient></defs><circle class="ring" cx="75" cy="75" r="68" fill="none" stroke="url(#dg)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 75 75)"/><path class="ok" d="M47 77l19 19 38-40" fill="none" stroke="#1AA3DD" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h3>Richiesta inviata!</h3><div class="code">${esc(code)}</div>
+  <div class="sm"><div><span>Stanza</span><b>${esc(S.room==="Qualsiasi"?"Una qualsiasi":S.room)}</b></div><div><span>Arrivo</span><b>${esc(fd(S.a))}</b></div><div><span>Partenza</span><b>${esc(fd(S.z))}</b></div><div><span>Ospiti</span><b>${S.g}</b></div></div>
+  <p style="margin:6px 0 0;font-weight:700">Ti rispondiamo entro</p><div class="clock"><div><b id="ch">6</b><small>ore</small></div><div><b id="cm">00</b><small>minuti</small></div></div>
+  <p style="color:var(--mute);margin:0 0 14px">Ti scriviamo su WhatsApp o all'email che hai lasciato. Non è ancora una prenotazione: lo diventa quando ti confermiamo.</p>
+  <a class="btn bg" style="width:100%" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Mandaci anche un WhatsApp</a></div>`;
+ const tick=()=>{const l=Math.max(0,until-Date.now());const h=Math.floor(l/3600e3),m=Math.floor(l%3600e3/60e3);if(!$("#ch"))return;$("#ch").textContent=h;$("#cm").textContent=pad(m)};tick();setInterval(tick,30e3);
+ $("#bx").scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* comparsa allo scroll */
+(()=>{const L=$$(".rv, .mare");if(!("IntersectionObserver" in window)){L.forEach(e=>e.classList.add("in"));return}
+ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}}),{threshold:.15});L.forEach(e=>o.observe(e))})();
+try{const fab=$(".fab");new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle("hide",e.isIntersecting))).observe($("#richiedi"))}catch(e){}
+window.setRoom=setRoom;
+})();
+</script>
+</body>
+</html>
