@@ -7630,6 +7630,24 @@ body.v3 .shell{background:#F3F5F9}
 .v3st div{padding:14px 12px;text-align:left}
 .v3st b{display:block;font-size:24px;font-weight:800;letter-spacing:-.5px;color:#0B1B3A}
 .v3st small{display:block;font-size:12.5px;font-weight:700;color:#6B7A93;line-height:1.25}
+.v3ready{display:flex;gap:16px;align-items:center;background:#fff;color:#0B1B3A;border-radius:24px;padding:16px 18px;margin-top:12px;box-shadow:0 8px 22px rgba(11,27,58,.08)}
+.v3ready svg{width:92px;height:92px;flex:none}.v3ready text{fill:#0B1B3A;font:900 22px system-ui,sans-serif}
+.v3ready small{font-size:11px;font-weight:900;letter-spacing:1.2px;color:#1565C0}.v3ready b{display:block;font-size:19px;font-weight:900;margin:2px 0 8px;line-height:1.2}
+.v3ready .pl{display:flex;flex-direction:column;gap:5px}.v3ready .pl span{font-size:13px;font-weight:700;color:#6B7A93;display:flex;gap:6px;align-items:center}
+.v3ready .pl .fl{color:#E8590C}.v3ready .pl .fl svg{width:16px;height:16px}.v3ready .pl .ok{color:#0F7A3A}
+.v3big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.v3big button{border:0;border-radius:24px;padding:18px 16px;min-height:150px;text-align:left;cursor:pointer;font:inherit;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;position:relative;overflow:hidden;transition:transform .15s}
+.v3big button:active{transform:scale(.97)}
+.v3big .v3yb{background:linear-gradient(150deg,#FFE066,#FFC107 60%,#FFA000);color:#3A2A00;box-shadow:0 12px 26px rgba(255,170,0,.35)}
+.v3big .v3bb{background:linear-gradient(150deg,#42A5F5,#1565C0 70%);color:#fff;box-shadow:0 12px 26px rgba(21,101,192,.35)}
+.v3big .ic{position:absolute;top:14px;left:14px;width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.35);display:grid;place-items:center}.v3big .ic svg{width:24px;height:24px}
+.v3big button:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.18)}
+.v3big b{font-size:19px;font-weight:900}.v3big small{font-size:13px;font-weight:700;opacity:.85}
+.v3row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.v3row button{border:0;cursor:pointer;font:inherit;color:#0B1B3A;display:flex;align-items:center;gap:10px;padding:12px;text-align:left;min-height:64px}
+.v3row .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}.v3row .ic svg{width:20px;height:20px}
+.v3row b{font-size:14.5px;font-weight:800;line-height:1.2}.v3row em{font-style:normal;margin-left:auto;font-size:12px;font-weight:800;color:#1565C0;background:#E3F0FF;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.v3news .slg{width:26px;height:26px;border-radius:8px;object-fit:cover}
 .v3qa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .v3qa button{border:0;text-align:left;padding:16px;cursor:pointer;font:inherit;color:#0B1B3A;display:flex;flex-direction:column;gap:10px;min-height:118px}
 .v3qa .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
@@ -7724,14 +7742,24 @@ function nextCard(u){const up=myLessons(u).filter(l=>l.status==="prog"&&startOf(
 function lessonList(arr){return arr.map(l=>{const [g,m]=dd(l.date);return `<div class="v3li" data-lid="${esc(l.id)}"><div class="d"><b>${g}</b><small>${m}</small></div><div class="g"><b>${l.type==="teoria"?esc(l.topic||"Teoria"):"Guida · patente "+esc(l.lic||"B")}</b><small>${l.time}–${endTime(l)}${l.type==="guida"&&l.instructor?" · "+esc(fullname(user(l.instructor))):""}</small></div>${l.type==="guida"&&typeof owed==="function"&&owed(l)?`<span class="tg">Da pagare</span>`:""}</div>`}).join("")}
 function newsList(s,n){const ps=(typeof schoolPosts==="function"&&s?schoolPosts(s.id):[]).slice(0,n);
   if(!ps.length)return `<div class="v3c v3empty">Per ora nessuna novità dalla scuola.</div>`;
-  return ps.map(p=>{const a=user(p.author);return `<div class="v3c v3news" data-go="feed"><div class="h">${av(a,26)}<b>${esc(s.name)}</b>· ${esc(typeof ago==="function"?ago(p.at||p.t||Date.now()):"")}</div><p>${esc(p.text||"")}</p>${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:""}</div>`}).join("")}
+  return ps.map(p=>{const a=user(p.author);return `<div class="v3c v3news" data-go="feed"><div class="h"><img class="slg" src="mark.png?v=4" alt=""><b>${esc(s.name)}</b>· ${esc(typeof ago==="function"?ago(p.at||p.t||Date.now()):"")}</div><p>${esc(p.text||"")}</p>${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:""}</div>`}).join("")}
 const bindCommon=(nx)=>then(()=>{
   $$("[data-go]").forEach(b=>{if(!b.onclick)b.onclick=()=>go(b.dataset.go)});
   $$("[data-lid]").forEach(r=>r.onclick=()=>{const l=db.lessons.find(x=>x.id===r.dataset.lid);if(l&&typeof lessonSheet==="function")lessonSheet(l)});
   const n=$("#v3nx");if(n&&nx)n.onclick=()=>lessonSheet(nx);
   const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
-  f("#v3q1",()=>window.dd14q());f("#v3q2",()=>window.dd14exam?window.dd14exam():window.dd14());f("#v3q3",()=>window.ddRinnovo());f("#v3q4",()=>go("agenda"));
+  f("#v3q1",()=>{markDay();window.dd14q()});f("#v3q2",()=>{markDay();window.dd14exam?window.dd14exam():window.dd14()});f("#v3q3",()=>window.ddRinnovo());f("#v3q4",()=>go("agenda"));
   document.body.classList.add("v3")});
+/* giorni di allenamento di fila e "pronto per l'esame" */
+const DAYK="dd_days";const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const days=()=>{try{return JSON.parse(localStorage.getItem(DAYK))||[]}catch(e){return []}};
+const markDay=()=>{try{const d=days(),t=today();if(!d.includes(t)){d.push(t);localStorage.setItem(DAYK,JSON.stringify(d.slice(-60)))}}catch(e){}};
+const streak=()=>{const d=new Set(days());let n=0,x=new Date();if(!d.has(today()))x.setDate(x.getDate()-1);for(;;){const k=x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");if(!d.has(k))break;n++;x.setDate(x.getDate()-1)}return n};
+function readyCard(st){const r=st.n?Math.max(0,Math.min(100,Math.round(.6*(st.pct||0)+.4*(st.ok/st.n*100)))):0,sk=streak(),dn=days().includes(today());
+  const lvl=!st.n?"Fai la prima simulazione":r<50?"Ancora un po' di allenamento":r<80?"Ci sei quasi":"Pronto per l'esame";
+  const C=2*Math.PI*42,off=C*(1-r/100);
+  return `<div class="v3ready"><svg viewBox="0 0 100 100"><defs><linearGradient id="v3rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC107"/><stop offset="1" stop-color="#1565C0"/></linearGradient></defs><circle cx="50" cy="50" r="42" stroke="#EEF2F8" stroke-width="10" fill="none"/><circle cx="50" cy="50" r="42" stroke="url(#v3rg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle">${r}%</text></svg>
+   <div class="tx"><small>PRONTO PER L'ESAME</small><b>${lvl}</b><div class="pl"><span class="fl">${I.fire||'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-2.5 1.2-4 2.5-5.2.2 2 1 3.2 2.2 3.2C10.5 8 10 5 12 2z"/></svg>'}${sk} ${sk===1?"giorno":"giorni"} di fila</span><span class="${dn?"ok":""}">${dn?"Allenamento di oggi fatto":"Oggi non ti sei ancora allenato"}</span></div></div></div>`}
 studentHome=function(){const u=me(),s=mySchool(u),st=stats();
   const [nc,up,nx]=nextCard(u);
   const done=db.lessons.filter(l=>l.student===u.id&&l.type==="guida"&&l.status==="fatta").length;
@@ -7739,14 +7767,12 @@ studentHome=function(){const u=me(),s=mySchool(u),st=stats();
   const h=new Date().getHours(),sal=h<13?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera";
   return `${hdr(sal,esc(u.first),u)}<div class="v3w">
    ${nc}
-   <div class="v3st"><div class="v3c"><b>${st.pct==null?"—":st.pct+"%"}</b><small>Media quiz</small></div><div class="v3c"><b>${st.ok}/${st.n}</b><small>Simulazioni superate</small></div><div class="v3c"><b>${done}</b><small>Guide fatte</small></div></div>
-   <div class="v3s">Inizia</div>
-   <div class="v3qa">
-    <button class="v3c" id="v3q1"><span class="ic y1">${I.bolt}</span><b>Quiz veloce</b><small>10 domande, non conta nella media</small></button>
-    <button class="v3c" id="v3q2"><span class="ic b1">${I.flag}</span><b>Simulazione</b><small>Come l'esame vero, conta nella media</small></button>
-    <button class="v3c" id="v3q3"><span class="ic k1">${I.card}</span><b>Rinnova la patente</b><small>Prenota la visita e prendi il numero</small></button>
-    <button class="v3c" id="v3q4"><span class="ic c1">${I.cal}</span><b>Le mie guide</b><small>Tutte, passate e future</small></button>
+   ${readyCard(st)}
+   <div class="v3big">
+    <button id="v3q1" class="v3yb"><span class="ic">${I.bolt}</span><b>Quiz veloce</b><small>10 domande · 2 minuti</small></button>
+    <button id="v3q2" class="v3bb"><span class="ic">${I.flag}</span><b>Simulazione</b><small>Come l'esame vero</small></button>
    </div>
+   <div class="v3row"><button class="v3c" id="v3q3"><span class="ic k1">${I.card}</span><b>Rinnova la patente</b></button><button class="v3c" id="v3q4"><span class="ic c1">${I.cal}</span><b>Le mie guide</b><em>${done}</em></button></div>
    ${up.length>1?`<div class="v3s">In programma <button data-go="agenda">Vedi tutte</button></div><div class="v3c">${lessonList(up.slice(1,4))}</div>`:""}
    <div class="v3s">Novità dalla scuola <button data-go="feed">Tutte</button></div>
    ${newsList(s,2)}
@@ -7767,7 +7793,7 @@ gamesView=function(){const u=me(),st=stats();
   const pct=st.pct,R=44,C=2*Math.PI*R,off=pct==null?C:C*(1-pct/100);
   const col=pct==null?"#DCE4F2":pct>=90?"#16A34A":pct>=75?"#FECA04":"#E5484D";
   then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
-   f("#qv1",()=>window.dd14q());f("#qv2",()=>window.dd14exam?window.dd14exam():window.dd14());f("#qv3",()=>window.dd14());
+   f("#qv1",()=>{markDay();window.dd14q()});f("#qv2",()=>{markDay();window.dd14exam?window.dd14exam():window.dd14()});f("#qv3",()=>window.dd14());
    const sr=$("#v3sr");if(sr)sr.oninput=()=>{const q=sr.value.toLowerCase();$$("#v3kb details").forEach(d=>d.hidden=q&&!d.textContent.toLowerCase().includes(q))};
    $$("[data-go]").forEach(b=>{if(!b.onclick)b.onclick=()=>go(b.dataset.go)});document.body.classList.add("v3")});
   const bars=st.last.length?st.last.map(x=>{const h=Math.max(8,Math.round((1-x.e/x.n)*100));return `<div class="${x.e<=st.pass?"":"no"}" style="height:${h}%"><span>${x.e}</span></div>`}).join(""):"";
@@ -7799,7 +7825,7 @@ profileView=function(){let h=_pv();const u=me();if(!u||isStaff(u))return h;
   return h.replace('<div class="wrap">',`<div class="wrap"><button class="v3c v3mode" id="v3rn" style="margin-top:6px"><span class="ic k1">${I.card}</span><div><b>Rinnova la patente</b><small>Scegli il giorno della visita: il medico viene in sede. Ti diamo il numero.</small></div></button>`)};
 })();
 </script>
-<script id="dd-ver">window.DD_VER="16 dicembre · 22:30";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="17 dicembre · 01:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-drive-css">
 #ddg{position:fixed;inset:0;z-index:420;background:linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%);color:#12294F;font-family:inherit;-webkit-user-select:none;user-select:none;touch-action:none;overflow:hidden}
 #ddg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
