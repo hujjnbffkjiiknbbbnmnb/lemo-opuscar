@@ -119,7 +119,7 @@ nav.mob{display:none}
  .app{grid-template-columns:1fr}aside{display:none}
  main{padding:calc(14px + env(safe-area-inset-top,0px)) 14px 110px}
  .top h1{font-size:30px;flex:1 1 100%;padding-right:110px}
- .demo{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ .demo{top:calc(6px + env(safe-area-inset-top,0px));left:auto;right:10px;transform:none;font-size:10px;opacity:.9}
  .kpi{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}
  nav.mob{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;background:rgba(13,42,69,.96);backdrop-filter:blur(10px);border-radius:22px;padding:6px;justify-content:space-around}
  nav.mob button{border:0;background:none;color:#9FB3C8;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:800;padding:7px 6px;border-radius:14px;cursor:pointer;position:relative;flex:1}
@@ -129,6 +129,13 @@ nav.mob{display:none}
  .rq{grid-template-columns:1fr}.timer{text-align:left}
  .row{grid-template-columns:1fr 1fr}
 }
+.tag.gc{background:#0D2A45;color:#fff}
+.gcode{display:flex;align-items:baseline;gap:10px;background:#FFF1DE;border-radius:16px;padding:12px 16px;margin-bottom:12px}.gcode small{color:#B45309;font-weight:800}.gcode b{font-size:32px;color:#0D2A45}
+.season{margin-top:12px;padding:16px;background:linear-gradient(135deg,#0D2A45,#17456F);color:#fff;border:0}
+.season .shd{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.season .shd b{font-size:19px}.season .shd small{display:block;opacity:.8;margin-top:2px}
+.season .sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.season .sgrid div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}.season .sgrid small{display:block;opacity:.8;font-size:12px}.season .sgrid b{font-size:20px}
+.season .pos{color:#7CE3A2}.season .neg{color:#FFB4A8}
+@media(max-width:600px){.season .sgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -136,7 +143,7 @@ nav.mob{display:none}
 <script>
 (()=>{
 const SB="https://zukyunsdujbohfitiocg.supabase.co",KEY="sb_publishable_kwRar7n6xyJJ3LGWL6Wz9A_VL39Tttr",AK="sb-zukyunsdujbohfitiocg-auth-token";
-const ROOMS=["Tramontana","Levante","Scirocco","Libeccio","Maestrale"];
+const ROOMS=["Stanza 1","Stanza 2","Stanza 3","Stanza 4","Stanza 5"];
 const CATI=["Soggiorno","Caparra","Extra","Altro"],CATO=["Pulizie","Lavanderia","Bollette","Manutenzione","Commissioni Booking","Tasse","Acquisti","Altro"];
 const MESI=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"],GG=["D","L","M","M","G","V","S"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -168,17 +175,17 @@ async function rest(path,opt={}){const r=await fetch(`${SB}/rest/v1/${path}`,Obj
 const rpc=(fn,b)=>rest("rpc/"+fn,{method:"POST",body:JSON.stringify(b||{})});
 
 /* ---------- dati (in prova: solo su questo telefono) ---------- */
-const DK="eg_demo_db";
+const DK="eg_demo_db2";
 function demoDb(){let d=null;try{d=JSON.parse(localStorage.getItem(DK))}catch(e){}if(d)return d;
   const t=new Date(),a=k=>{const x=new Date(t);x.setDate(x.getDate()+k);return iso(x)},h=k=>new Date(Date.now()-k*3600e3).toISOString();
   d={eolo_requests:[
-   {id:"r1",created_at:h(1.2),room:"Libeccio",d_from:"2027-03-12",d_to:"2027-03-16",guests:2,name:"Anna Bianchi",phone:"+39 333 1234567",email:"anna@email.it",note:"Arriviamo verso sera",status:"nuova",code:"E-7F3A2",price:null,reply:""},
+   {id:"r1",created_at:h(1.2),room:"Stanza 4",d_from:"2027-03-12",d_to:"2027-03-16",guests:2,name:"Anna Bianchi",phone:"+39 333 1234567",email:"anna@email.it",note:"Arriviamo verso sera",status:"nuova",code:"E-7F3A2",price:null,reply:""},
    {id:"r2",created_at:h(4.6),room:"Qualsiasi",d_from:"2027-04-02",d_to:"2027-04-06",guests:4,name:"Thomas Müller",phone:"+49 151 2345678",email:"thomas@mail.de",note:"Due bambini piccoli",status:"nuova",code:"E-K29PL",price:null,reply:""},
-   {id:"r3",created_at:h(30),room:"Tramontana",d_from:"2027-03-20",d_to:"2027-03-24",guests:2,name:"Marco Rossi",phone:"+39 320 9876543",email:"marco@email.it",note:"",status:"accettata",code:"E-Q8W1Z",price:280,reply:""}],
-   eolo_blocks:[{id:"b1",room:"Levante",d_from:"2027-03-08",d_to:"2027-03-13",label:"Booking"}],
-   eolo_prices:[{id:"p1",room:"Tramontana",d_from:"2027-03-01",d_to:"2027-05-31",night:65,min_nights:2},{id:"p2",room:"Tramontana",d_from:"2027-06-01",d_to:"2027-09-15",night:90,min_nights:3}],
-   eolo_conti:[{id:"c1",d:"2026-12-05",kind:"out",amount:180,cat:"Manutenzione",note:"Condizionatori",room:""},{id:"c2",d:"2026-12-10",kind:"out",amount:95,cat:"Bollette",note:"Luce",room:""},{id:"c3",d:"2026-11-20",kind:"in",amount:240,cat:"Caparra",note:"Rossi",room:"Tramontana"}],
-   eolo_reviews:[],eolo_rooms:[]};
+   {id:"r3",created_at:h(30),room:"Stanza 1",d_from:"2027-03-20",d_to:"2027-03-24",guests:2,name:"Marco Rossi",phone:"+39 320 9876543",email:"marco@email.it",note:"",status:"accettata",code:"E-Q8W1Z",price:280,reply:"",guest_code:"A1"}],
+   eolo_blocks:[{id:"b1",room:"Stanza 2",d_from:"2027-03-08",d_to:"2027-03-13",label:"Booking"}],
+   eolo_prices:[{id:"p1",room:"Stanza 1",d_from:"2027-03-01",d_to:"2027-05-31",night:65,min_nights:2},{id:"p2",room:"Stanza 1",d_from:"2027-06-01",d_to:"2027-09-15",night:90,min_nights:3}],
+   eolo_conti:[{id:"c1",d:"2026-12-05",kind:"out",amount:180,cat:"Manutenzione",note:"Condizionatori",room:""},{id:"c2",d:"2026-12-10",kind:"out",amount:95,cat:"Bollette",note:"Luce",room:""},{id:"c3",d:"2026-11-20",kind:"in",amount:240,cat:"Caparra",note:"Rossi",room:"Stanza 1"}],
+   eolo_reviews:[],eolo_rooms:[],eolo_seasons:[{id:"s0",name:"Estate 2026 (esempio)",closed_at:"2026-11-30T10:00:00Z",gross:9840,costs:2310,guests:118,bookings:41,nights:173,first_code:"A1",last_code:"O2"}]};
   localStorage.setItem(DK,JSON.stringify(d));return d}
 const dsave=d=>localStorage.setItem(DK,JSON.stringify(d));
 const DB={
@@ -193,8 +200,17 @@ const DB={
 /* ---------- stato ---------- */
 const S={tab:"req",reqF:"nuova",R:[],B:[],P:[],C:[],V:[],M:[],cal:new Date(),per:"mese",ref:new Date(),loaded:false};
 async function loadAll(){
-  const [R,B,P,C,V,M]=await Promise.all([DB.list("eolo_requests","&order=created_at.desc"),DB.list("eolo_blocks"),DB.list("eolo_prices","&order=room,d_from"),DB.list("eolo_conti","&order=d.desc"),DB.list("eolo_reviews","&order=created_at.desc"),DB.list("eolo_rooms")]);
-  Object.assign(S,{R:R||[],B:B||[],P:P||[],C:C||[],V:V||[],M:M||[],loaded:true})}
+  const [R,B,P,C,V,M,Z]=await Promise.all([DB.list("eolo_requests","&season_id=is.null&order=created_at.desc"),DB.list("eolo_blocks"),DB.list("eolo_prices","&order=room,d_from"),DB.list("eolo_conti","&season_id=is.null&order=d.desc"),DB.list("eolo_reviews","&order=created_at.desc"),DB.list("eolo_rooms"),DB.list("eolo_seasons","&order=closed_at.desc").catch(()=>[])]);
+  const cur=x=>!x.season_id;Object.assign(S,{R:(R||[]).filter(cur),B:B||[],P:P||[],C:(C||[]).filter(cur),V:V||[],M:M||[],Z:Z||[],loaded:true})}
+/* codice ospite: A1…Z1, poi A2…Z2 (si riparte a ogni stagione) */
+const codeAt=n=>String.fromCharCode(65+n%26)+(Math.floor(n/26)+1);
+async function guestCode(id){if(DEMO){const d=demoDb();const r=d.eolo_requests.find(x=>x.id===id);if(r.guest_code)return r.guest_code;const n=d.eolo_requests.filter(x=>!x.season_id&&x.guest_code).length;r.guest_code=codeAt(n);dsave(d);return r.guest_code}
+  return rpc("eolo_guest_code",{p_id:id})}
+async function closeSeason(name){if(DEMO){const d=demoDb();const C=d.eolo_conti.filter(x=>!x.season_id),A=d.eolo_requests.filter(x=>!x.season_id&&x.status==="accettata");
+   const codes=A.map(x=>x.guest_code).filter(Boolean).sort((a,b)=>(+a.slice(1)-+b.slice(1))||a.localeCompare(b));const id="s"+Date.now();
+   d.eolo_seasons.unshift({id,name,closed_at:new Date().toISOString(),gross:sum(C,"in"),costs:sum(C,"out"),guests:A.reduce((a,x)=>a+(+x.guests||0),0),bookings:A.length,nights:A.reduce((a,x)=>a+nights(x.d_from,x.d_to),0),first_code:codes.length?"A1":null,last_code:codes.pop()||null});
+   C.forEach(x=>x.season_id=id);d.eolo_requests.filter(x=>!x.season_id&&x.status!=="nuova").forEach(x=>x.season_id=id);dsave(d);return {ok:true}}
+  return rpc("eolo_close_season",{p_name:name})}
 const pending=()=>S.R.filter(r=>r.status==="nuova").length;
 const overlap=(room,f,t,skip)=>{const hit=[];S.R.filter(r=>r.status==="accettata"&&r.id!==skip&&r.room===room&&r.d_to>f&&r.d_from<t).forEach(r=>hit.push(r.name));S.B.filter(b=>b.room===room&&b.d_to>f&&b.d_from<t).forEach(b=>hit.push(b.label||"Blocco"));return hit};
 function priceFor(room,f,t){let tot=0,miss=false;for(let x=pd(f);iso(x)<t;x.setDate(x.getDate()+1)){const d=iso(x);const p=S.P.filter(p=>(p.room===room)&&d>=p.d_from&&d<=p.d_to)[0];if(p)tot+= +p.night;else miss=true}return miss?null:tot}
@@ -226,10 +242,10 @@ function timer(r){const lim=new Date(r.created_at).getTime()+6*3600e3,l=lim-Date
 function reqView(){const L=S.R.filter(r=>S.reqF==="tutte"||r.status===S.reqF);
   const nw=S.R.filter(r=>r.status==="nuova").length,acc=S.R.filter(r=>r.status==="accettata"),inc=acc.reduce((a,r)=>a+(+r.price||0),0);
   return `<div class="top"><h1>Richieste</h1><div class="seg"><button data-f="nuova" class="${S.reqF==="nuova"?"on":""}">Nuove</button><button data-f="accettata" class="${S.reqF==="accettata"?"on":""}">Accettate</button><button data-f="tutte" class="${S.reqF==="tutte"?"on":""}">Tutte</button></div><div class="sub">Dal sito arrivano qui. Rispondi entro 6 ore.</div></div>
-   <div class="kpi"><div class="card"><small>Da rispondere</small><b>${nw}</b></div><div class="card"><small>Accettate</small><b>${acc.length}</b></div><div class="card"><small>Notti prenotate</small><b>${acc.reduce((a,r)=>a+nights(r.d_from,r.d_to),0)}</b></div><div class="card"><small>Valore prenotazioni</small><b class="pos">${eur(inc)}</b></div></div>
+   <div class="kpi"><div class="card"><small>Da rispondere</small><b>${nw}</b></div><div class="card"><small>Accettate</small><b>${acc.length}</b></div><div class="card"><small>Ospiti in stagione</small><b>${acc.reduce((a,r)=>a+(+r.guests||0),0)}</b></div><div class="card"><small>Fatturato stagione</small><b class="pos">${eur(inc)}</b></div></div>
    ${L.length?L.map(r=>{const n=nights(r.d_from,r.d_to),ov=r.room!=="Qualsiasi"&&r.status==="nuova"?overlap(r.room,r.d_from,r.d_to,r.id):[];const est=r.room!=="Qualsiasi"?priceFor(r.room,r.d_from,r.d_to):null;
     return `<div class="card rq"><div><h3>${esc(r.name)}</h3><div class="meta">${esc(fd(r.d_from,{weekday:"short",day:"numeric",month:"short"}))} → ${esc(fd(r.d_to,{weekday:"short",day:"numeric",month:"short",year:"numeric"}))} · ${n} ${n===1?"notte":"notti"} · ${r.guests} ospiti</div>
-     <div class="tags"><span class="tag room">${esc(r.room==="Qualsiasi"?"Stanza qualsiasi":r.room)}</span><span class="tag ${r.status==="nuova"?"new":r.status==="accettata"?"acc":"rif"}">${r.status==="nuova"?"Nuova":r.status==="accettata"?"Accettata"+(r.price?" · "+eur(r.price):""):r.status==="rifiutata"?"Rifiutata":"Annullata"}</span><span class="tag">${esc(r.code)}</span>${ov.length?`<span class="tag warn">Occupata: ${esc(ov.join(", "))}</span>`:""}${est!=null&&r.status==="nuova"?`<span class="tag">Listino: ${eur(est)}</span>`:""}</div></div>${timer(r)}
+     <div class="tags"><span class="tag room">${esc(r.room==="Qualsiasi"?"Stanza qualsiasi":r.room)}</span><span class="tag ${r.status==="nuova"?"new":r.status==="accettata"?"acc":"rif"}">${r.status==="nuova"?"Nuova":r.status==="accettata"?"Accettata"+(r.price?" · "+eur(r.price):""):r.status==="rifiutata"?"Rifiutata":"Annullata"}</span>${r.guest_code?`<span class="tag gc">Ospite ${esc(r.guest_code)}</span>`:""}<span class="tag">${esc(r.code)}</span>${ov.length?`<span class="tag warn">Occupata: ${esc(ov.join(", "))}</span>`:""}${est!=null&&r.status==="nuova"?`<span class="tag">Listino: ${eur(est)}</span>`:""}</div></div>${timer(r)}
      ${r.note?`<div class="note">“${esc(r.note)}”</div>`:""}
      <div class="acts">${r.status==="nuova"?`<button class="btn bs" data-acc="${r.id}">Accetta</button><button class="btn bd" data-rif="${r.id}">Rifiuta</button>`:""}<a class="btn bg" href="https://wa.me/${esc(r.phone.replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn bo" href="tel:${esc(r.phone.replace(/[^\d+]/g,""))}">Chiama</a><a class="btn bo" href="mailto:${esc(r.email)}">Email</a></div></div>`}).join("")
    :`<div class="card empty">${S.reqF==="nuova"?"Nessuna richiesta da rispondere. Quando qualcuno chiede una stanza dal sito, compare qui.":"Niente da mostrare."}</div>`}`}
@@ -250,10 +266,11 @@ BIND.req=()=>{
       o.querySelector("#ago").onclick=async()=>{if(!room){o.querySelector("#aov").textContent="Scegli la stanza";return}
         const pr=parseFloat(String(o.querySelector("#apr").value).replace(",","."))||null;
         try{await DB.upd("eolo_requests",r.id,{status:"accettata",room,price:pr,done_at:new Date().toISOString()});
-         if(pr&&o.querySelector("#acn").checked)await DB.add("eolo_conti",{d:r.d_from,kind:"in",amount:pr,cat:"Soggiorno",note:r.name+" · "+r.code,room});
+         let gc="";try{gc=await guestCode(r.id)}catch(e){}r.guest_code=gc;
+         if(pr&&o.querySelector("#acn").checked)await DB.add("eolo_conti",{d:r.d_from,kind:"in",amount:pr,cat:"Soggiorno",note:(gc?"Ospite "+gc+" · ":"")+r.name+" · "+r.code,room});
          Object.assign(r,{status:"accettata",room,price:pr});await loadAll();o.remove();render();
          const m=encodeURIComponent(msgFor(r,true));
-         sheet("Fatto! Ora avvisa l'ospite",`<p style="color:var(--mute);margin:0 0 12px">Il messaggio è già scritto: tocca e invia.</p><div style="display:grid;gap:8px"><a class="btn bg" target="_blank" rel="noopener" href="https://wa.me/${r.phone.replace(/\D/g,"")}?text=${m}">Conferma su WhatsApp</a><a class="btn bo" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Conferma Le Stanze di Eolo "+r.code)}&body=${m}">Conferma per email</a></div>`)}
+         sheet("Fatto! Ora avvisa l'ospite",`${r.guest_code?`<div class="gcode"><small>Codice ospite</small><b>${esc(r.guest_code)}</b></div>`:""}<p style="color:var(--mute);margin:0 0 12px">${pr&&o.querySelector("#acn").checked?"Il prezzo è già nel fatturato della stagione. ":""}Il messaggio è già scritto: tocca e invia.</p><div style="display:grid;gap:8px"><a class="btn bg" target="_blank" rel="noopener" href="https://wa.me/${r.phone.replace(/\D/g,"")}?text=${m}">Conferma su WhatsApp</a><a class="btn bo" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Conferma Le Stanze di Eolo "+r.code)}&body=${m}">Conferma per email</a></div>`)}
         catch(e){o.querySelector("#aov").textContent=e.message}}})});
   $$("[data-rif]").forEach(b=>b.onclick=()=>{const r=S.R.find(x=>x.id===b.dataset.rif);
     sheet("Rifiutare la richiesta?",`<p style="color:var(--mute);margin:0 0 12px">${esc(r.name)} · ${esc(r.room)}. Dopo ti preparo il messaggio per l'ospite.</p><button class="btn bd" id="rgo" style="width:100%">Rifiuta</button>`,o=>{
@@ -329,10 +346,22 @@ function cntView(){const [f,t]=rangeOf(S.ref,S.per);const R=S.C.filter(c=>c.d>=f
   return `<div class="top"><h1>Conti</h1><div class="seg"><button data-per="mese" class="${S.per==="mese"?"on":""}">Mese</button><button data-per="anno" class="${S.per==="anno"?"on":""}">Anno</button></div><div class="seg"><button id="kp">‹</button><button class="on" style="min-width:130px;text-transform:capitalize">${S.per==="mese"?S.ref.toLocaleDateString("it-IT",{month:"long",year:"numeric"}):"Anno "+S.ref.getFullYear()}</button><button id="kn">›</button></div><button class="btn bo" id="kcsv">Excel</button></div>
    <div class="kpi"><div class="card"><small>Entrate (lordo)</small><b class="pos">${eur(inn)}</b>${dl(inn,sum(P,"in"))}</div><div class="card"><small>Uscite</small><b class="neg">${eur(out)}</b>${dl(out,sum(P,"out"),true)}</div><div class="card"><small>Netto</small><b class="${net<0?"neg":"pos"}">${seur(net)}</b>${dl(net,sum(P,"in")-sum(P,"out"))}</div><div class="card"><small>Margine</small><b>${inn?Math.round(net/inn*100)+"%":"—"}</b><small>di ogni euro incassato</small></div></div>
    <div class="g2"><div class="card" style="padding:14px 16px"><b>${S.per==="anno"?"Entrate e uscite mese per mese":"Andamento del mese"}</b>${ch}</div><div class="card ins" style="padding:14px 16px"><b>Analisi automatica</b><ul>${ins.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
-   <div class="g2" style="margin-top:12px">${cat("in")}${cat("out")}</div>
+   <div class="g2" style="margin-top:12px">${cat("in")}${cat("out")}</div>${seasonBox()}
    <div class="card" style="margin-top:12px"><div style="display:flex;gap:8px;padding:14px 16px;align-items:center"><b style="flex:1">Movimenti</b><button class="btn bo" id="kin" style="color:#0F7A3A">+ Entrata</button><button class="btn bo" id="kout" style="color:#B42318">− Uscita</button></div>
    ${R.length?`<table class="t"><thead><tr><th>Data</th><th>Voce</th><th class="r">Importo</th><th></th></tr></thead><tbody>${R.sort((a,b)=>a.d<b.d?1:-1).map(r=>`<tr><td>${fd(r.d)}</td><td><b>${esc(r.cat)}</b><small>${esc([r.room,r.note].filter(Boolean).join(" · "))}</small></td><td class="r ${r.kind==="in"?"pos":"neg"}"><b>${r.kind==="in"?"+":"−"} ${eur(r.amount)}</b></td><td class="r"><button class="x" data-kdel="${r.id}" aria-label="Cancella">×</button></td></tr>`).join("")}</tbody></table>`:`<p style="color:var(--mute);padding:0 16px 16px">Nessun movimento.</p>`}</div>`}
-BIND.cnt=()=>{$$("[data-per]").forEach(b=>b.onclick=()=>{S.per=b.dataset.per;S.ref=new Date();render()});
+function seasonBox(){const A=S.R.filter(r=>r.status==="accettata"),C=S.C,codes=A.map(r=>r.guest_code).filter(Boolean).sort((a,b)=>(+a.slice(1)-+b.slice(1))||a.localeCompare(b));
+  const g=sum(C,"in"),k=sum(C,"out"),gu=A.reduce((a,r)=>a+(+r.guests||0),0);
+  return `<div class="card season"><div class="shd"><div><b>Stagione in corso</b><small>${codes.length?`Ospiti da A1 a ${esc(codes[codes.length-1])}`:"Nessun ospite ancora"} · il prossimo sarà ${codeAt(codes.length)}</small></div><button class="btn bd" id="kclose">Chiudi stagione</button></div>
+   <div class="sgrid"><div><small>Lordo</small><b class="pos">${eur(g)}</b></div><div><small>Spese</small><b class="neg">${eur(k)}</b></div><div><small>Ospiti</small><b>${gu}</b></div><div><small>Prenotazioni</small><b>${A.length}</b></div></div></div>
+   <div class="card" style="margin-top:12px"><div style="padding:14px 16px 4px"><b>Archivio stagioni</b><small style="display:block;color:var(--mute)">Ogni stagione chiusa resta qui con lordo e ospiti.</small></div>
+   ${(S.Z||[]).length?`<table class="t"><thead><tr><th>Stagione</th><th class="r">Lordo</th><th class="r">Ospiti</th><th class="r">Notti</th></tr></thead><tbody>${S.Z.map(z=>`<tr><td><b>${esc(z.name)}</b><small>chiusa il ${esc(new Date(z.closed_at).toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"}))}${z.last_code?` · codici A1–${esc(z.last_code)}`:""} · netto ${seur((+z.gross)-(+z.costs))}</small></td><td class="r pos"><b>${eur(z.gross)}</b></td><td class="r"><b>${z.guests}</b><small>${z.bookings} pren.</small></td><td class="r">${z.nights}</td></tr>`).join("")}</tbody></table>`:`<div class="empty" style="padding:16px">Ancora nessuna stagione archiviata.</div>`}</div>`}
+BIND.cnt=()=>{
+  $("#kclose").onclick=()=>{const y=new Date().getFullYear(),def=(new Date().getMonth()<2?"Stagione "+(y-1):"Stagione "+y);
+   sheet("Chiudere la stagione?",`<p style="color:var(--mute);margin:0 0 10px">Lordo, spese, ospiti e notti finiscono nell'archivio. Conti e prenotazioni ripartono da zero, i codici ospite ripartono da A1. Le richieste ancora da rispondere restano.</p>
+    <label class="f">Nome della stagione</label><input class="in" id="szn" value="${esc(def)}"><label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="szk"> Ho capito: la stagione si azzera</label><div class="err" id="sze"></div>
+    <button class="btn bd" id="szgo" style="width:100%;margin-top:10px">Archivia e riparti da zero</button>`,o=>o.querySelector("#szgo").onclick=async()=>{
+     if(!o.querySelector("#szk").checked){o.querySelector("#sze").textContent="Spunta la casella per confermare";return}
+     try{const j=await closeSeason(o.querySelector("#szn").value.trim());if(j&&j.ok===false){o.querySelector("#sze").textContent=j.err;return}await loadAll();o.remove();render();toast("Stagione archiviata")}catch(e){o.querySelector("#sze").textContent=e.message}})};$$("[data-per]").forEach(b=>b.onclick=()=>{S.per=b.dataset.per;S.ref=new Date();render()});
   const mv=k=>{S.ref=S.per==="mese"?new Date(S.ref.getFullYear(),S.ref.getMonth()+k,1):new Date(S.ref.getFullYear()+k,0,1);render()};$("#kp").onclick=()=>mv(-1);$("#kn").onclick=()=>mv(1);
   $("#kcsv").onclick=()=>{const [f,t]=rangeOf(S.ref,S.per);const R=S.C.filter(c=>c.d>=f&&c.d<=t);const s="Data;Tipo;Categoria;Stanza;Nota;Importo\n"+R.map(r=>[r.d,r.kind==="in"?"Entrata":"Uscita",r.cat,r.room||"",(r.note||"").replace(/;/g,","),String(r.kind==="in"?r.amount:-r.amount).replace(".",",")].join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+s],{type:"text/csv"}));a.download=`conti-eolo-${f}.csv`;a.click()};
   const add=k=>{const cats=k==="in"?CATI:CATO;let c=cats[0],rm="";
