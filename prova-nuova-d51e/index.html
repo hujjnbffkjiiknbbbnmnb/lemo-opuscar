@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://zukyunsdujbohfitiocg.supabase.co; frame-src https://www.google.com; font-src 'self' data:; connect-src 'self' https://zukyunsdujbohfitiocg.supabase.co wss://zukyunsdujbohfitiocg.supabase.co https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://zukyunsdujbohfitiocg.supabase.co; frame-src 'self' https://www.google.com; font-src 'self' data:; connect-src 'self' https://zukyunsdujbohfitiocg.supabase.co wss://zukyunsdujbohfitiocg.supabase.co https://api.open-meteo.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>DriveDar</title>
@@ -6509,6 +6509,10 @@ function patente(bk){
 
 const quiz=()=>start(home);
 window.dd14=quiz;
+window.dd14exam=()=>start(startExam);
+window.dd14stats=()=>{try{const m=mem(),L=m.lic||"B",ex=m.ex.filter(x=>(x.l||"B")===L),P=(LICS[L]||LICS.B).pass;
+  const last=ex.slice(-10),pct=last.length?Math.round(last.reduce((a,x)=>a+(1-x.e/(x.n||30)),0)/last.length*100):null;
+  return {lic:L,n:ex.length,pass:P,ok:ex.filter(x=>x.e<=P).length,pct,last:last.map(x=>({t:x.t,e:x.e,n:x.n||30})),errs:Object.keys(m.errs[L]||{}).length}}catch(e){return {n:0,pct:null,last:[],ok:0,errs:0,pass:3,lic:"B"}}};
 
 /* ---------- per argomento / errori ---------- */
 function topics(){
@@ -7599,7 +7603,203 @@ scopriView=function(){
 };
 })();
 </script>
-<script id="dd-ver">window.DD_VER="16 dicembre · 18:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<style id="dd-v3-css">
+/* DriveDar allievi: aspetto da app vera */
+body.v3{background:#F3F5F9!important}
+body.v3 .shell{background:#F3F5F9}
+.v3w{padding:0 16px 120px;max-width:640px;margin:0 auto}
+.v3h{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 6px;max-width:640px;margin:0 auto}
+.v3h .lg{width:40px;height:40px;border-radius:12px;background:#FECA04;display:grid;place-items:center;overflow:hidden}
+.v3h .lg img{width:40px;height:40px}
+.v3h .tt{flex:1;min-width:0}
+.v3h .tt small{display:block;font-size:13px;font-weight:700;color:#6B7A93;letter-spacing:.2px}
+.v3h .tt h1{margin:0;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.6px;color:#0B1B3A}
+.v3h .av{border:0;background:none;padding:0;cursor:pointer}
+.v3s{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#6B7A93;margin:22px 4px 10px;display:flex;justify-content:space-between;align-items:center}
+.v3s a,.v3s button{font-size:14px;letter-spacing:0;text-transform:none;color:#0E64CF;background:none;border:0;font-weight:800;cursor:pointer;text-decoration:none}
+.v3c{background:#fff;border-radius:22px;box-shadow:0 1px 2px rgba(11,27,58,.06),0 8px 24px rgba(11,27,58,.06)}
+.v3next{position:relative;overflow:hidden;border-radius:26px;padding:20px;color:#fff;background:linear-gradient(140deg,#0E64CF 0%,#0A4FA8 60%,#08367A 100%);box-shadow:0 18px 40px rgba(14,100,207,.35);cursor:pointer}
+.v3next .v{position:absolute;right:-30px;bottom:-26px;width:210px;opacity:.22;transform:rotate(-6deg)}
+.v3next small{display:block;font-size:12px;font-weight:800;letter-spacing:1.2px;color:#FECA04}
+.v3next b{display:block;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.8px;margin:6px 0 4px}
+.v3next span{display:block;font-size:15px;opacity:.92}
+.v3next .who{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.v3next .who i{font-style:normal;background:rgba(255,255,255,.16);border-radius:99px;padding:6px 11px;font-size:13px;font-weight:700}
+.v3next.none{background:linear-gradient(140deg,#1B2B4A,#0B1B3A)}
+.v3st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.v3st div{padding:14px 12px;text-align:left}
+.v3st b{display:block;font-size:24px;font-weight:800;letter-spacing:-.5px;color:#0B1B3A}
+.v3st small{display:block;font-size:12.5px;font-weight:700;color:#6B7A93;line-height:1.25}
+.v3qa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v3qa button{border:0;text-align:left;padding:16px;cursor:pointer;font:inherit;color:#0B1B3A;display:flex;flex-direction:column;gap:10px;min-height:118px}
+.v3qa .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+.v3qa .ic svg{width:22px;height:22px}
+.v3qa b{font-size:16px;font-weight:800}
+.v3qa small{font-size:13px;color:#6B7A93;font-weight:600;line-height:1.3;margin-top:-6px}
+.y1{background:#FECA04;color:#0A0A0A}.b1{background:#0E64CF;color:#fff}.c1{background:#E3F4FF;color:#0E64CF}.k1{background:#0B1B3A;color:#FECA04}
+.v3li{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid #EEF1F6;cursor:pointer}
+.v3li:last-child{border-bottom:0}
+.v3li .d{width:50px;text-align:center;flex:none;border-radius:14px;background:#F3F5F9;padding:6px 0}
+.v3li .d b{display:block;font-size:19px;font-weight:800;color:#0B1B3A;line-height:1.1}
+.v3li .d small{font-size:11px;font-weight:800;color:#0E64CF;text-transform:uppercase}
+.v3li .g{flex:1;min-width:0}.v3li .g b{display:block;font-size:15.5px;color:#0B1B3A}.v3li .g small{color:#6B7A93;font-size:13px}
+.v3li .tg{font-size:12px;font-weight:800;border-radius:99px;padding:4px 9px;background:#FFF3C4;color:#7A5A00}
+.v3news{padding:14px;cursor:pointer;margin-bottom:10px}
+.v3news .h{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B7A93;font-weight:700;margin-bottom:6px}
+.v3news .h b{color:#0B1B3A}
+.v3news p{margin:0;font-size:15px;color:#1D2B45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.v3news img{width:100%;border-radius:14px;margin-top:10px;max-height:180px;object-fit:cover}
+.v3empty{padding:20px;text-align:center;color:#6B7A93}
+/* quiz */
+.v3avg{display:flex;align-items:center;gap:18px;padding:18px}
+.v3ring{width:104px;height:104px;flex:none;position:relative}
+.v3ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.v3ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:800;color:#0B1B3A}
+.v3avg .t b{display:block;font-size:19px;font-weight:800;color:#0B1B3A}
+.v3avg .t small{display:block;color:#6B7A93;font-size:14px;line-height:1.4;margin-top:4px}
+.v3mode{display:flex;gap:14px;align-items:center;padding:16px;border:0;width:100%;text-align:left;cursor:pointer;font:inherit;margin-bottom:10px}
+.v3mode .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;flex:none}
+.v3mode .ic svg{width:28px;height:28px}
+.v3mode b{display:block;font-size:17px;font-weight:800;color:#0B1B3A}
+.v3mode small{display:block;font-size:13.5px;color:#6B7A93;margin-top:2px;line-height:1.35}
+.v3mode .pill{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 9px}
+.v3bars{display:flex;align-items:flex-end;gap:6px;height:120px;padding:14px 14px 8px}
+.v3bars div{flex:1;border-radius:8px 8px 4px 4px;background:#16A34A;position:relative;min-height:6px}
+.v3bars div.no{background:#E5484D}
+.v3bars div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;font-weight:800;color:#6B7A93}
+.v3leg{display:flex;justify-content:space-between;font-size:12px;color:#6B7A93;font-weight:700;padding:0 14px 12px}
+.v3k{padding:0}
+.v3k details{border-bottom:1px solid #EEF1F6}
+.v3k details:last-child{border:0}
+.v3k summary{list-style:none;cursor:pointer;padding:15px 16px;font-weight:800;font-size:15.5px;color:#0B1B3A;display:flex;justify-content:space-between;align-items:center}
+.v3k summary::-webkit-details-marker{display:none}
+.v3k summary:after{content:"+";font-size:22px;color:#0E64CF;font-weight:700}
+.v3k details[open] summary:after{content:"−"}
+.v3k p{margin:0;padding:0 16px 16px;color:#33435E;font-size:15px;line-height:1.55}
+.v3srch{width:100%;font:600 16px inherit;font-family:inherit;padding:13px 15px;border:0;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(11,27,58,.06);margin-bottom:10px}
+/* rinnovo dentro l'app */
+.v3frame{position:fixed;inset:0;z-index:300;background:#fff;display:flex;flex-direction:column;animation:v3up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes v3up{from{transform:translateY(40px);opacity:0}}
+.v3frame .tb{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:#FECA04}
+.v3frame .tb b{flex:1;font-size:17px;font-weight:800}
+.v3frame .tb button{width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.1);font-size:22px;cursor:pointer}
+.v3frame iframe{flex:1;border:0;width:100%}
+body.v3 .li .ib.g[data-chat],body.v3 [data-msg]{display:none!important}
+</style>
+<script id="dd-v3">
+(()=>{
+if(typeof DD_GEST!=="undefined")return;
+const SV=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I={home:SV('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),
+ quiz:SV('<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
+ news:SV('<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/>'),
+ friends:SV('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.6.2 4.4 1.9 5 4.9"/>'),
+ me:SV('<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.3 4-7 8-7s7.2 2.7 8 7"/>'),
+ bolt:SV('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
+ flag:SV('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
+ card:SV('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="12" r="2.2"/><path d="M13 10h5M13 14h3"/>'),
+ cal:SV('<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>'),
+ book:SV('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/>'),
+ redo:SV('<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/>')};
+const VSRC="../autoscuola/v-spunta.webp";
+const RINNOVO="../autoscuola/?app=1#rinnovo";
+const MESI=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+const stats=()=>window.dd14stats?window.dd14stats():{n:0,pct:null,last:[],ok:0,errs:0,pass:3};
+window.ddRinnovo=()=>{const f=document.createElement("div");f.className="v3frame";
+  f.innerHTML=`<div class="tb"><b>Rinnovo patente</b><button aria-label="Chiudi">×</button></div><iframe src="${RINNOVO}" title="Rinnovo patente"></iframe>`;
+  document.body.appendChild(f);f.querySelector("button").onclick=()=>f.remove()};
+/* schede: Home, Quiz, Novità, Amici, Profilo. Niente chat. */
+const _tf=tabsFor;
+tabsFor=function(u){const t=_tf(u);if(!u||isStaff(u))return t;
+  if(isGuest(u))return[["community","Quiz",I.quiz],["feed","Novità",I.news],["me","Profilo",I.me]];
+  return[["home","Home",I.home],["community","Quiz",I.quiz],["feed","Novità",I.news],["amici","Amici",I.friends],["me","Profilo",I.me]]};
+/* niente chat per gli allievi: se ci si arriva da un vecchio link si torna alla Home */
+const _go=go;go=function(v){const u=me();if(u&&!isStaff(u)&&(v==="chat"||(v&&v.tab==="chat")||(v&&v.tab==="thread")))v="home";return _go(v)};
+const hdr=(small,title,u)=>`<div class="v3h"><div class="lg"><img src="mark.png?v=4" alt=""></div><div class="tt"><small>${small}</small><h1>${title}</h1></div>${u?`<button class="av" data-go="me" aria-label="Profilo">${av(u,40)}</button>`:""}</div>`;
+const dd=d=>{const x=new Date(d+"T12:00:00");return [x.getDate(),MESI[x.getMonth()]]};
+function nextCard(u){const up=myLessons(u).filter(l=>l.status==="prog"&&startOf(l).getTime()+l.dur*60000>Date.now()).sort((a,b)=>startOf(a)-startOf(b));const nx=up[0];
+  if(!nx)return [`<div class="v3next none"><img class="v" src="${VSRC}" alt=""><small>PROSSIMA GUIDA</small><b>Nessuna in programma</b><span>Quando la scuola ti fissa una guida la trovi qui, con il promemoria sul telefono.</span></div>`,up];
+  return [`<div class="v3next" id="v3nx"><img class="v" src="${VSRC}" alt=""><small>${nx.type==="teoria"?"PROSSIMA LEZIONE":"PROSSIMA GUIDA"}</small><b>${esc(rel(nx))}</b><span>${esc(longDate(nx.date))} · ${nx.time}–${endTime(nx)}</span>
+   <div class="who">${nx.type==="guida"?`<i>Con ${esc(fullname(user(nx.instructor)))}</i><i>Patente ${esc(nx.lic||u.lic||"B")}</i>`:`<i>${esc(nx.topic||"Teoria")}</i>`}${nx.place?`<i>${esc(nx.place)}</i>`:""}</div></div>`,up,nx]}
+function lessonList(arr){return arr.map(l=>{const [g,m]=dd(l.date);return `<div class="v3li" data-lid="${esc(l.id)}"><div class="d"><b>${g}</b><small>${m}</small></div><div class="g"><b>${l.type==="teoria"?esc(l.topic||"Teoria"):"Guida · patente "+esc(l.lic||"B")}</b><small>${l.time}–${endTime(l)}${l.type==="guida"&&l.instructor?" · "+esc(fullname(user(l.instructor))):""}</small></div>${l.type==="guida"&&typeof owed==="function"&&owed(l)?`<span class="tg">Da pagare</span>`:""}</div>`}).join("")}
+function newsList(s,n){const ps=(typeof schoolPosts==="function"&&s?schoolPosts(s.id):[]).slice(0,n);
+  if(!ps.length)return `<div class="v3c v3empty">Per ora nessuna novità dalla scuola.</div>`;
+  return ps.map(p=>{const a=user(p.author);return `<div class="v3c v3news" data-go="feed"><div class="h">${av(a,26)}<b>${esc(s.name)}</b>· ${esc(typeof ago==="function"?ago(p.at||p.t||Date.now()):"")}</div><p>${esc(p.text||"")}</p>${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:""}</div>`}).join("")}
+const bindCommon=(nx)=>then(()=>{
+  $$("[data-go]").forEach(b=>{if(!b.onclick)b.onclick=()=>go(b.dataset.go)});
+  $$("[data-lid]").forEach(r=>r.onclick=()=>{const l=db.lessons.find(x=>x.id===r.dataset.lid);if(l&&typeof lessonSheet==="function")lessonSheet(l)});
+  const n=$("#v3nx");if(n&&nx)n.onclick=()=>lessonSheet(nx);
+  const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+  f("#v3q1",()=>window.dd14q());f("#v3q2",()=>window.dd14exam?window.dd14exam():window.dd14());f("#v3q3",()=>window.ddRinnovo());f("#v3q4",()=>go("agenda"));
+  document.body.classList.add("v3")});
+studentHome=function(){const u=me(),s=mySchool(u),st=stats();
+  const [nc,up,nx]=nextCard(u);
+  const done=db.lessons.filter(l=>l.student===u.id&&l.type==="guida"&&l.status==="fatta").length;
+  bindCommon(nx);
+  const h=new Date().getHours(),sal=h<13?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera";
+  return `${hdr(sal,esc(u.first),u)}<div class="v3w">
+   ${nc}
+   <div class="v3st"><div class="v3c"><b>${st.pct==null?"—":st.pct+"%"}</b><small>Media quiz</small></div><div class="v3c"><b>${st.ok}/${st.n}</b><small>Simulazioni superate</small></div><div class="v3c"><b>${done}</b><small>Guide fatte</small></div></div>
+   <div class="v3s">Inizia</div>
+   <div class="v3qa">
+    <button class="v3c" id="v3q1"><span class="ic y1">${I.bolt}</span><b>Quiz veloce</b><small>10 domande, non conta nella media</small></button>
+    <button class="v3c" id="v3q2"><span class="ic b1">${I.flag}</span><b>Simulazione</b><small>Come l'esame vero, conta nella media</small></button>
+    <button class="v3c" id="v3q3"><span class="ic k1">${I.card}</span><b>Rinnova la patente</b><small>Prenota la visita e prendi il numero</small></button>
+    <button class="v3c" id="v3q4"><span class="ic c1">${I.cal}</span><b>Le mie guide</b><small>Tutte, passate e future</small></button>
+   </div>
+   ${up.length>1?`<div class="v3s">In programma <button data-go="agenda">Vedi tutte</button></div><div class="v3c">${lessonList(up.slice(1,4))}</div>`:""}
+   <div class="v3s">Novità dalla scuola <button data-go="feed">Tutte</button></div>
+   ${newsList(s,2)}
+  </div>`};
+/* Quiz */
+const KB=[["Limiti di velocità","Se non ci sono cartelli diversi: 50 km/h in città, 90 sulle strade extraurbane secondarie, 110 sulle extraurbane principali e 130 in autostrada. Con la pioggia scendono a 90 sulle extraurbane principali e a 110 in autostrada."],
+ ["Neopatentati: i primi 3 anni","Per i primi tre anni non si superano i 100 km/h in autostrada e i 90 km/h sulle extraurbane principali. Il tasso alcolico deve essere zero."],
+ ["Alcol alla guida","Il limite è 0,5 grammi per litro. Per chi ha meno di 21 anni, per i neopatentati e per chi guida per lavoro il limite è zero."],
+ ["La precedenza a destra","A un incrocio senza segnali dai la precedenza ai veicoli che arrivano da destra. Lo STOP e il triangolo 'Dare precedenza' cambiano la regola: lì la precedenza la dai tu."],
+ ["Lo STOP","Allo STOP ti fermi sempre, anche se non arriva nessuno, poi dai la precedenza a chi arriva da destra e da sinistra."],
+ ["Le rotatorie","Di solito ha la precedenza chi è già dentro la rotatoria: chi entra trova il cartello 'Dare precedenza'."],
+ ["La distanza di sicurezza","È lo spazio che ti serve per fermarti se chi ti precede frena all'improvviso. Aumenta con la velocità e con la strada bagnata."],
+ ["Il foglio rosa","Arriva dopo l'esame di teoria e vale 12 mesi. In questo periodo hai fino a tre tentativi per l'esame di guida, a distanza di almeno un mese l'uno dall'altro."],
+ ["L'esame di teoria","Per la patente B sono 30 domande vero/falso in 20 minuti. Passi con al massimo 3 errori."],
+ ["Cinture e seggiolini","Le cinture vanno allacciate davanti e dietro. I bambini sotto i 150 cm viaggiano sul seggiolino adatto al loro peso e altezza."]];
+const _gv=typeof gamesView==="function"?gamesView:null;
+gamesView=function(){const u=me(),st=stats();
+  const pct=st.pct,R=44,C=2*Math.PI*R,off=pct==null?C:C*(1-pct/100);
+  const col=pct==null?"#DCE4F2":pct>=90?"#16A34A":pct>=75?"#FECA04":"#E5484D";
+  then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+   f("#qv1",()=>window.dd14q());f("#qv2",()=>window.dd14exam?window.dd14exam():window.dd14());f("#qv3",()=>window.dd14());
+   const sr=$("#v3sr");if(sr)sr.oninput=()=>{const q=sr.value.toLowerCase();$$("#v3kb details").forEach(d=>d.hidden=q&&!d.textContent.toLowerCase().includes(q))};
+   $$("[data-go]").forEach(b=>{if(!b.onclick)b.onclick=()=>go(b.dataset.go)});document.body.classList.add("v3")});
+  const bars=st.last.length?st.last.map(x=>{const h=Math.max(8,Math.round((1-x.e/x.n)*100));return `<div class="${x.e<=st.pass?"":"no"}" style="height:${h}%"><span>${x.e}</span></div>`}).join(""):"";
+  return `${hdr("Patente "+esc(st.lic||"B"),"Quiz",u&&!isGuest(u)?u:null)}<div class="v3w">
+   <div class="v3c v3avg"><div class="v3ring"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="${R}" fill="none" stroke="#EEF1F6" stroke-width="12"/><circle cx="52" cy="52" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${pct==null?"—":pct+"%"}</b></div>
+    <div class="t"><b>${pct==null?"Ancora nessuna media":pct>=90?"Sei pronto per l'esame":pct>=75?"Ci sei quasi":"Continua ad allenarti"}</b><small>${st.n?`Media delle ultime ${st.last.length} simulazioni. Superate ${st.ok} su ${st.n}.`:"La media la fanno solo le simulazioni d'esame. Fai la prima!"}</small></div></div>
+   <div class="v3s">Scegli</div>
+   <button class="v3c v3mode" id="qv1"><span class="ic y1">${I.bolt}</span><div><b>Quiz veloce</b><small>10 domande a caso, ti dice subito se è giusto.</small><span class="pill" style="background:#FFF3C4;color:#7A5A00">Non conta nella media</span></div></button>
+   <button class="v3c v3mode" id="qv2"><span class="ic b1">${I.flag}</span><div><b>Simulazione d'esame</b><small>30 domande in 20 minuti, come all'esame vero.</small><span class="pill" style="background:#E3F4FF;color:#0E64CF">Conta nella media</span></div></button>
+   <button class="v3c v3mode" id="qv3"><span class="ic c1">${I.redo}</span><div><b>Ripassa e argomenti</b><small>${st.errs?`${st.errs} domande sbagliate da rivedere, e tutte le domande per argomento.`:"Le domande divise per argomento."}</small></div></button>
+   ${bars?`<div class="v3s">Le ultime simulazioni</div><div class="v3c"><div class="v3bars">${bars}</div><div class="v3leg"><span>Numero sopra = errori</span><span>Verde = superata</span></div></div>`:""}
+   <div class="v3s">Spiegami</div>
+   <input class="v3srch" id="v3sr" placeholder="Cerca: velocità, alcol, precedenza…">
+   <div class="v3c v3k" id="v3kb">${KB.map(k=>`<details><summary>${k[0]}</summary><p>${k[1]}</p></details>`).join("")}</div>
+  </div>`};
+community=function(){return gamesView()};
+/* Novità: solo le comunicazioni della scuola, niente bacheca social */
+const _fv=feedView;
+feedView=function(){const u=me();if(!u||isStaff(u))return _fv();const s=mySchool(u);
+  then(()=>{document.body.classList.add("v3");$$("[data-go]").forEach(b=>{if(!b.onclick)b.onclick=()=>go(b.dataset.go)})});
+  const ps=(typeof schoolPosts==="function"&&s?schoolPosts(s.id):[]);
+  return `${hdr(s?esc(s.name):"La tua autoscuola","Novità",isGuest(u)?null:u)}<div class="v3w" style="padding-top:8px">
+   ${ps.length?ps.map(p=>{const a=user(p.author);return `<div class="v3c v3news" style="cursor:default"><div class="h"><img src="mark.png?v=4" alt="" style="width:34px;height:34px;border-radius:10px"><div><b>${esc(s.name)}</b><br><span style="font-weight:600">${esc(a?fullname(a):"")}</span></div></div>${p.kind==="promo"||p.promo?`<span class="tg" style="display:inline-block;margin:4px 0 8px;font-size:12px;font-weight:800;border-radius:99px;padding:4px 10px;background:#0B1B3A;color:#FECA04">OFFERTA</span>`:""}<p style="-webkit-line-clamp:unset;display:block">${esc(p.text||"")}</p>${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" style="max-height:none">`:""}</div>`}).join(""):`<div class="v3c v3empty">Quando la scuola pubblica un avviso o un'offerta, lo trovi qui.</div>`}
+  </div>`};
+/* Profilo: in cima il rinnovo */
+const _pv=profileView;
+profileView=function(){let h=_pv();const u=me();if(!u||isStaff(u))return h;
+  then(()=>{const b=$("#v3rn");if(b)b.onclick=()=>window.ddRinnovo();document.body.classList.add("v3")});
+  return h.replace('<div class="wrap">',`<div class="wrap"><button class="v3c v3mode" id="v3rn" style="margin-top:6px"><span class="ic k1">${I.card}</span><div><b>Rinnova la patente</b><small>Scegli il giorno della visita: il medico viene in sede. Ti diamo il numero.</small></div></button>`)};
+})();
+</script>
+<script id="dd-ver">window.DD_VER="16 dicembre · 22:30";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-drive-css">
 #ddg{position:fixed;inset:0;z-index:420;background:linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%);color:#12294F;font-family:inherit;-webkit-user-select:none;user-select:none;touch-action:none;overflow:hidden}
 #ddg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}

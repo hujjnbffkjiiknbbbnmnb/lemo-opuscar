@@ -13,6 +13,7 @@
 <meta property="og:image" content="stemma-512.png">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script id="appmode">if(/[?&]app=1/.test(location.search))document.documentElement.classList.add("app")</script>
 <style>
 @font-face{font-family:Jak;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Jak;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -330,6 +331,8 @@ footer a{color:#fff}
 .ai input:focus{outline:0;border-color:var(--b)}
 .ai form button{width:50px;border:0;border-radius:16px;background:var(--b);color:#fff;cursor:pointer}
 @media (max-width:860px){.lic3{grid-template-columns:1fr}.ai{right:0;bottom:0;width:100vw;height:100svh;border-radius:0}}
+html.app #intro,html.app header,html.app .hero,html.app .band,html.app #chi,html.app #come,html.app #patenti,html.app #storia,html.app #contatti,html.app footer,html.app #aib,html.app #ai{display:none!important}
+html.app #rinnovo{padding-top:20px}html.app #rinnovo .sh h2{font-size:30px}
 </style>
 </head>
 <body>
@@ -650,7 +653,7 @@ if($("#age"))$("#age").oninput=()=>{const a=+$("#age").value;$("#res").textConte
   [/dove|indirizz|arriv|mappa/,()=>`Siamo in <b>Contrada Berbaro 204, Marsala</b>.<br><a class="btn bw" href="https://www.google.com/maps/search/?api=1&query=Autoscuola+Valenti+Contrada+Berbaro+204+Marsala" target="_blank" rel="noopener">Apri la mappa</a>`],
   [/medic|visita/,()=>`Il medico viene in sede, di solito il martedì intorno alle 18:15. La visita dura pochi minuti. Scegli il turno quando prenoti il rinnovo.`],
   [/durat|quanti anni dura|vale|validit/,()=>`La patente A e B dura <b>10 anni</b> se hai meno di 50 anni, <b>5</b> dai 50 ai 70, <b>3</b> dai 70 agli 80 e <b>2</b> oltre gli 80.`],
-  [/foglio rosa/,()=>`Il foglio rosa arriva dopo l'esame di teoria. Vale 12 mesi e in quel periodo hai due tentativi per l'esame di guida.`],
+  [/foglio rosa/,()=>`Il foglio rosa arriva dopo l'esame di teoria. Vale 12 mesi e in quel periodo hai fino a tre tentativi per l'esame di guida, a distanza di almeno un mese uno dall'altro.`],
   [/quiz|teoria|esame|lezion/,()=>`La teoria si fa in aula e ti alleni ai quiz sull'app <b>DriveDar</b>, dal telefono. Quando sei pronto ti iscriviamo all'esame.<br><a class="btn bk" href="../drivedar/">Apri DriveDar</a>`],
   [/guid(a|e)|istruttor|doppi/,()=>`Le guide si fanno con l'istruttore su auto con doppi comandi. Gli orari li fissi con la segreteria e li ritrovi su DriveDar, con il promemoria.`],
   [/pers|rubat|smarrit|duplicat|deteriorat/,()=>`Se hai perso la patente o te l'hanno rubata, prima si fa la denuncia, poi chiediamo noi il duplicato. Passa in segreteria con un documento e la denuncia.`+WAB("Ciao, ho perso la patente: cosa devo fare?")],
