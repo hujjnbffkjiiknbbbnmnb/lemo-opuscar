@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EoloGestione · Le Stanze di Eolo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D2A45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../stanze-di-eolo/img/icon-192.png">
+<link rel="apple-touch-icon" href="../stanze-di-eolo/img/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+@font-face{font-family:Jak;src:url(../stanze-di-eolo/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Jak;src:url(../stanze-di-eolo/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2");font-weight:700 900;font-display:swap}
+@font-face{font-family:Serif;src:url(../stanze-di-eolo/fonts/dm-serif-display-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--ink:#0D2A45;--mute:#5B6F86;--line:#E6ECF3;--bg:#F2F5F9;--sky:#1AA3DD;--sky2:#0E7FB8;--sun:#F7931E;--sun2:#F15A24;--gold:#FBB03B;--ok:#16A34A;--no:#E5484D}
+*{box-sizing:border-box}
+body{margin:0;font:500 15px/1.5 Jak,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{background:var(--ink);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+aside .br{display:flex;align-items:center;gap:10px;margin:0 6px 22px}
+aside .br img{width:44px;height:44px}
+aside .br b{display:block;font:400 21px Serif,serif;line-height:1}
+aside .br small{font-size:11.5px;font-weight:700;letter-spacing:1px;color:#9FC6E6;text-transform:uppercase}
+.nb{display:flex;align-items:center;gap:12px;border:0;background:none;color:#C9D7E6;padding:11px 12px;border-radius:12px;cursor:pointer;font-weight:700;text-align:left;width:100%}
+.nb svg{width:21px;height:21px;flex:none}
+.nb.on{background:rgba(255,255,255,.1);color:#fff}
+.nb .pip{margin-left:auto;background:var(--sun);color:#fff;border-radius:99px;font-size:11px;font-weight:900;padding:1px 7px}
+aside .me{margin-top:auto;font-size:13px;color:#9FB3C8;padding:8px 12px}
+aside .me button{background:none;border:0;color:#fff;font-weight:800;cursor:pointer;padding:0;margin-top:4px}
+main{min-width:0;padding:22px 26px 110px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.top h1{margin:0;font:400 34px Serif,serif;flex:1;min-width:0}
+.top .sub{width:100%;color:var(--mute);margin-top:-8px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap}
+.bp{background:var(--ink);color:#fff}.bo{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.bs{background:linear-gradient(135deg,var(--sun2),var(--sun));color:#fff}.bg{background:#25D366;color:#063A1C}.bk{background:var(--sky);color:#fff}.bd{background:#fff;color:var(--no);box-shadow:inset 0 0 0 1.5px #F5C2C4}
+.btn:disabled{opacity:.5}
+.card{background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(13,42,69,.05),0 6px 20px rgba(13,42,69,.05)}
+.seg{display:inline-flex;background:#E7EDF4;border-radius:12px;padding:3px}
+.seg button{border:0;background:none;border-radius:9px;padding:7px 13px;font-weight:800;color:var(--mute);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.kpi .card{padding:14px 16px}.kpi small{display:block;color:var(--mute);font-weight:700;font-size:12.5px}.kpi b{display:block;font-size:24px;font-weight:900;letter-spacing:-.4px}
+.pos{color:#0F7A3A}.neg{color:#B42318}
+/* richieste */
+.rq{padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:10px 16px}
+.rq h3{margin:0;font-size:18px}
+.rq .meta{color:var(--mute);font-size:14px}
+.rq .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800;background:#EEF3F8;color:var(--ink)}
+.tag.room{background:#E3F4FF;color:var(--sky2)}.tag.new{background:#FFF0DC;color:#B45309}.tag.acc{background:#DCFCE7;color:#0F7A3A}.tag.rif{background:#FDE7E8;color:#B42318}.tag.warn{background:#FDE7E8;color:#B42318}
+.timer{text-align:right}.timer b{display:block;font-size:22px;font-weight:900}.timer small{color:var(--mute);font-weight:700;font-size:12px}
+.timer.late b{color:var(--no)}.timer.soon b{color:#B45309}.timer.okk b{color:var(--ok)}
+.rq .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.rq .note{grid-column:1/-1;background:#F7F9FC;border-radius:12px;padding:10px 12px;font-size:14px}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+/* calendario */
+.calw{overflow-x:auto;padding:6px 0 10px}
+.cal{border-collapse:separate;border-spacing:0;font-size:12.5px}
+.cal th,.cal td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);height:44px;min-width:38px;text-align:center;padding:0}
+.cal thead th{position:sticky;top:0;background:#fff;font-weight:800;height:46px}
+.cal thead th small{display:block;color:var(--mute);font-weight:700;font-size:10.5px}
+.cal thead th.we{color:var(--sun2)}
+.cal .rn{position:sticky;left:0;background:#fff;z-index:2;text-align:left;padding:0 12px;min-width:118px;font-weight:800}
+.cal td{cursor:pointer;position:relative}
+.cal td.today{background:#FFF8EC}
+.cal td .bar{position:absolute;left:0;right:-1px;top:8px;bottom:8px;display:flex;align-items:center;justify-content:flex-start;padding-left:6px;color:#fff;font-weight:800;font-size:11.5px;white-space:nowrap;overflow:visible;z-index:1}
+.cal td .bar.acc{background:var(--sky2)}.cal td .bar.blk{background:#8193A8}.cal td .bar.pen{background:repeating-linear-gradient(45deg,#F7931E,#F7931E 6px,#FBB03B 6px,#FBB03B 12px)}
+.cal td .bar.s{border-radius:10px 0 0 10px;left:3px;z-index:3}.cal td .bar.e{border-radius:0 10px 10px 0;right:3px}.cal td .bar.s.e{border-radius:10px}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);font-weight:700;margin-top:10px}
+.lg i{display:inline-block;width:14px;height:10px;border-radius:4px;margin-right:6px;vertical-align:0}
+/* tabelle */
+table.t{width:100%;border-collapse:collapse}
+table.t th{text-align:left;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--mute);padding:10px 12px;border-bottom:1px solid var(--line)}
+table.t td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.t td small{display:block;color:var(--mute);font-size:12.5px}
+table.t .r{text-align:right;white-space:nowrap}
+table.t tr:last-child td{border-bottom:0}
+.x{border:0;background:none;color:#A4B0C4;font-size:20px;cursor:pointer}
+.chs{width:100%;height:auto;font:600 11px Jak,sans-serif;fill:#7A8BA8}
+.ins ul{margin:0;padding-left:18px;line-height:1.7}
+.cat td.bw{width:40%}.cat td.bw i{display:block;height:8px;border-radius:99px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* foglio */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(13,42,69,.45);display:flex;align-items:flex-end;justify-content:center;animation:fi .2s}
+@keyframes fi{from{opacity:0}}
+.sh{background:#fff;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px)}}
+.sh h2{margin:0 0 12px;font:400 26px Serif,serif}
+label.f{display:block;font-weight:800;font-size:13px;margin:12px 0 5px}
+.in{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700}
+.in:focus{outline:0;border-color:var(--sky)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;font-weight:800;cursor:pointer;font-size:13.5px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.err{color:var(--no);font-weight:800;min-height:20px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;font-weight:800;z-index:80;animation:fi .2s}
+/* foto */
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}
+.ph div{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#EEF3F8}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+.rv{padding:14px 16px;border-bottom:1px solid var(--line)}
+.rv:last-child{border:0}
+.stars{color:var(--gold);letter-spacing:2px}
+/* accesso */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,#F15A24 0%,#F7931E 30%,#FBB03B 49%,#FFE7A3 50%,#BFD9F2 50.4%,#7FB2E5 100%)}
+.login .card{width:min(400px,100%);padding:28px 24px;text-align:center}
+.login img{width:110px;margin:-80px auto 6px;display:block;filter:drop-shadow(0 10px 20px rgba(13,42,69,.3))}
+.login h1{font:400 30px Serif,serif;margin:0}
+.login p{color:var(--mute);margin:6px 0 16px}
+.demo{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:90;background:var(--sun2);color:#fff;font-size:11px;font-weight:900;letter-spacing:1px;border-radius:99px;padding:3px 10px}
+nav.mob{display:none}
+@media (max-width:900px){
+ .app{grid-template-columns:1fr}aside{display:none}
+ main{padding:calc(14px + env(safe-area-inset-top,0px)) 14px 110px}
+ .top h1{font-size:30px;flex:1 1 100%;padding-right:110px}
+ .demo{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ .kpi{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}
+ nav.mob{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;background:rgba(13,42,69,.96);backdrop-filter:blur(10px);border-radius:22px;padding:6px;justify-content:space-around}
+ nav.mob button{border:0;background:none;color:#9FB3C8;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:800;padding:7px 6px;border-radius:14px;cursor:pointer;position:relative;flex:1}
+ nav.mob button svg{width:22px;height:22px}
+ nav.mob button.on{color:#fff;background:rgba(255,255,255,.1)}
+ nav.mob .pip{position:absolute;top:2px;right:18%;background:var(--sun);color:#fff;border-radius:99px;font-size:10px;padding:0 5px}
+ .rq{grid-template-columns:1fr}.timer{text-align:left}
+ .row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(()=>{
+const SB="https://zukyunsdujbohfitiocg.supabase.co",KEY="sb_publishable_kwRar7n6xyJJ3LGWL6Wz9A_VL39Tttr",AK="sb-zukyunsdujbohfitiocg-auth-token";
+const ROOMS=["Tramontana","Levante","Scirocco","Libeccio","Maestrale"];
+const CATI=["Soggiorno","Caparra","Extra","Altro"],CATO=["Pulizie","Lavanderia","Bollette","Manutenzione","Commissioni Booking","Tasse","Acquisti","Altro"];
+const MESI=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"],GG=["D","L","M","M","G","V","S"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),pd=s=>new Date(s+"T12:00:00");
+const fd=(s,o)=>pd(s).toLocaleDateString("it-IT",o||{day:"numeric",month:"short"});
+const nights=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const eur=n=>"€ "+(+n||0).toLocaleString("it-IT",{minimumFractionDigits:(+n)%1?2:0,maximumFractionDigits:2});
+const seur=n=>(n<0?"− ":n>0?"+ ":"")+eur(Math.abs(n));
+const SVG=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC={req:SVG('<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'),cal:SVG('<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>'),
+ eur:SVG('<path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/>'),tag:SVG('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>'),web:SVG('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')};
+const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
+const DEMO=/[?&]demo=1/.test(location.search)||localStorage.getItem("eg_demo")==="1";
+
+/* ---------- accesso: stesso account di DriveDar ---------- */
+let SES=null;
+const getSes=()=>{try{const j=JSON.parse(localStorage.getItem(AK));return j&&j.access_token?j:null}catch(e){return null}};
+async function refresh(){const s=getSes();if(!s)return null;if(s.expires_at&&s.expires_at*1000>Date.now()+60e3)return s;
+  try{const r=await fetch(`${SB}/auth/v1/token?grant_type=refresh_token`,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.refresh_token})});
+   if(!r.ok)return null;const j=await r.json();localStorage.setItem(AK,JSON.stringify(j));return j}catch(e){return s}}
+async function login(email,pw){const r=await fetch(`${SB}/auth/v1/token?grant_type=password`,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password:pw})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||"Accesso non riuscito");localStorage.setItem(AK,JSON.stringify(j));return j}
+const H=()=>({apikey:KEY,Authorization:"Bearer "+(SES?SES.access_token:KEY),"Content-Type":"application/json"});
+async function rest(path,opt={}){const r=await fetch(`${SB}/rest/v1/${path}`,Object.assign({headers:Object.assign(H(),opt.prefer?{Prefer:opt.prefer}:{})},opt));
+  if(r.status===401){SES=await refresh();if(SES)return rest(path,opt)}
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok)throw new Error((j&&(j.message||j.hint))||"Errore di connessione");return j}
+const rpc=(fn,b)=>rest("rpc/"+fn,{method:"POST",body:JSON.stringify(b||{})});
+
+/* ---------- dati (in prova: solo su questo telefono) ---------- */
+const DK="eg_demo_db";
+function demoDb(){let d=null;try{d=JSON.parse(localStorage.getItem(DK))}catch(e){}if(d)return d;
+  const t=new Date(),a=k=>{const x=new Date(t);x.setDate(x.getDate()+k);return iso(x)},h=k=>new Date(Date.now()-k*3600e3).toISOString();
+  d={eolo_requests:[
+   {id:"r1",created_at:h(1.2),room:"Libeccio",d_from:"2027-03-12",d_to:"2027-03-16",guests:2,name:"Anna Bianchi",phone:"+39 333 1234567",email:"anna@email.it",note:"Arriviamo verso sera",status:"nuova",code:"E-7F3A2",price:null,reply:""},
+   {id:"r2",created_at:h(4.6),room:"Qualsiasi",d_from:"2027-04-02",d_to:"2027-04-06",guests:4,name:"Thomas Müller",phone:"+49 151 2345678",email:"thomas@mail.de",note:"Due bambini piccoli",status:"nuova",code:"E-K29PL",price:null,reply:""},
+   {id:"r3",created_at:h(30),room:"Tramontana",d_from:"2027-03-20",d_to:"2027-03-24",guests:2,name:"Marco Rossi",phone:"+39 320 9876543",email:"marco@email.it",note:"",status:"accettata",code:"E-Q8W1Z",price:280,reply:""}],
+   eolo_blocks:[{id:"b1",room:"Levante",d_from:"2027-03-08",d_to:"2027-03-13",label:"Booking"}],
+   eolo_prices:[{id:"p1",room:"Tramontana",d_from:"2027-03-01",d_to:"2027-05-31",night:65,min_nights:2},{id:"p2",room:"Tramontana",d_from:"2027-06-01",d_to:"2027-09-15",night:90,min_nights:3}],
+   eolo_conti:[{id:"c1",d:"2026-12-05",kind:"out",amount:180,cat:"Manutenzione",note:"Condizionatori",room:""},{id:"c2",d:"2026-12-10",kind:"out",amount:95,cat:"Bollette",note:"Luce",room:""},{id:"c3",d:"2026-11-20",kind:"in",amount:240,cat:"Caparra",note:"Rossi",room:"Tramontana"}],
+   eolo_reviews:[],eolo_rooms:[]};
+  localStorage.setItem(DK,JSON.stringify(d));return d}
+const dsave=d=>localStorage.setItem(DK,JSON.stringify(d));
+const DB={
+ async list(t,q){if(DEMO)return demoDb()[t].slice();return rest(`${t}?select=*${q||""}`)},
+ async add(t,o){if(DEMO){const d=demoDb();o=Object.assign({id:"x"+Math.random().toString(36).slice(2,9),created_at:new Date().toISOString()},o);d[t].push(o);dsave(d);return o}
+   const j=await rest(t,{method:"POST",body:JSON.stringify(o),prefer:"return=representation"});return j&&j[0]},
+ async upd(t,id,o,key){key=key||"id";if(DEMO){const d=demoDb();const r=d[t].find(x=>x[key]===id);if(r)Object.assign(r,o);else d[t].push(Object.assign({[key]:id},o));dsave(d);return}
+   if(t==="eolo_rooms")return rest(`${t}?on_conflict=room`,{method:"POST",body:JSON.stringify(Object.assign({room:id},o)),prefer:"resolution=merge-duplicates"});
+   return rest(`${t}?${key}=eq.${encodeURIComponent(id)}`,{method:"PATCH",body:JSON.stringify(o)})},
+ async del(t,id){if(DEMO){const d=demoDb();d[t]=d[t].filter(x=>x.id!==id);dsave(d);return}return rest(`${t}?id=eq.${encodeURIComponent(id)}`,{method:"DELETE"})}};
+
+/* ---------- stato ---------- */
+const S={tab:"req",reqF:"nuova",R:[],B:[],P:[],C:[],V:[],M:[],cal:new Date(),per:"mese",ref:new Date(),loaded:false};
+async function loadAll(){
+  const [R,B,P,C,V,M]=await Promise.all([DB.list("eolo_requests","&order=created_at.desc"),DB.list("eolo_blocks"),DB.list("eolo_prices","&order=room,d_from"),DB.list("eolo_conti","&order=d.desc"),DB.list("eolo_reviews","&order=created_at.desc"),DB.list("eolo_rooms")]);
+  Object.assign(S,{R:R||[],B:B||[],P:P||[],C:C||[],V:V||[],M:M||[],loaded:true})}
+const pending=()=>S.R.filter(r=>r.status==="nuova").length;
+const overlap=(room,f,t,skip)=>{const hit=[];S.R.filter(r=>r.status==="accettata"&&r.id!==skip&&r.room===room&&r.d_to>f&&r.d_from<t).forEach(r=>hit.push(r.name));S.B.filter(b=>b.room===room&&b.d_to>f&&b.d_from<t).forEach(b=>hit.push(b.label||"Blocco"));return hit};
+function priceFor(room,f,t){let tot=0,miss=false;for(let x=pd(f);iso(x)<t;x.setDate(x.getDate()+1)){const d=iso(x);const p=S.P.filter(p=>(p.room===room)&&d>=p.d_from&&d<=p.d_to)[0];if(p)tot+= +p.night;else miss=true}return miss?null:tot}
+
+/* ---------- foglio ---------- */
+function sheet(title,html,bind){const o=document.createElement("div");o.className="ov";o.innerHTML=`<div class="sh" role="dialog"><h2>${title}</h2>${html}</div>`;
+  o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);if(bind)bind(o);return o}
+
+/* ---------- viste ---------- */
+const TABS=[["req","Richieste",IC.req],["cal","Calendario",IC.cal],["prz","Prezzi",IC.tag],["cnt","Conti",IC.eur],["web","Sito",IC.web]];
+function shell(inner){const p=pending();
+  return `${DEMO?'<div class="demo">VERSIONE DI PROVA</div>':""}<div class="app"><aside><div class="br"><img src="../stanze-di-eolo/img/logo.png" alt=""><div><b>EoloGestione</b><small>Le Stanze di Eolo</small></div></div>
+   ${TABS.map(t=>`<button class="nb ${S.tab===t[0]?"on":""}" data-t="${t[0]}">${t[2]}${t[1]}${t[0]==="req"&&p?`<span class="pip">${p}</span>`:""}</button>`).join("")}
+   <div class="me">${DEMO?"Prova: i dati restano su questo telefono":esc(SES&&SES.user&&SES.user.email||"")}<br><button id="out">${DEMO?"Esci dalla prova":"Esci"}</button></div></aside>
+   <main>${inner}</main></div>
+   <nav class="mob">${TABS.map(t=>`<button class="${S.tab===t[0]?"on":""}" data-t="${t[0]}">${t[2]}${t[1]}${t[0]==="req"&&p?`<span class="pip">${p}</span>`:""}</button>`).join("")}</nav>`}
+function render(){const V={req:reqView,cal:calView,prz:przView,cnt:cntView,web:webView}[S.tab];
+  $("#root").innerHTML=shell(V());
+  $$("[data-t]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();scrollTo(0,0)});
+  $("#out").onclick=()=>{if(DEMO){localStorage.removeItem("eg_demo");location.href=location.pathname}else{localStorage.removeItem(AK);location.reload()}};
+  (BIND[S.tab]||(()=>{}))()}
+const BIND={};
+
+/* Richieste */
+function timer(r){const lim=new Date(r.created_at).getTime()+6*3600e3,l=lim-Date.now();
+  if(r.status!=="nuova")return `<div class="timer"><small>${r.status==="accettata"?"Accettata":r.status==="rifiutata"?"Rifiutata":"Annullata"}</small></div>`;
+  if(l<=0)return `<div class="timer late"><b>Scaduta</b><small>da ${Math.round(-l/3600e3*10)/10} ore</small></div>`;
+  const h=Math.floor(l/3600e3),m=Math.floor(l%3600e3/60e3);return `<div class="timer ${l<3600e3?"late":l<3*3600e3?"soon":"okk"}"><b>${h} h ${pad(m)}</b><small>per rispondere</small></div>`}
+function reqView(){const L=S.R.filter(r=>S.reqF==="tutte"||r.status===S.reqF);
+  const nw=S.R.filter(r=>r.status==="nuova").length,acc=S.R.filter(r=>r.status==="accettata"),inc=acc.reduce((a,r)=>a+(+r.price||0),0);
+  return `<div class="top"><h1>Richieste</h1><div class="seg"><button data-f="nuova" class="${S.reqF==="nuova"?"on":""}">Nuove</button><button data-f="accettata" class="${S.reqF==="accettata"?"on":""}">Accettate</button><button data-f="tutte" class="${S.reqF==="tutte"?"on":""}">Tutte</button></div><div class="sub">Dal sito arrivano qui. Rispondi entro 6 ore.</div></div>
+   <div class="kpi"><div class="card"><small>Da rispondere</small><b>${nw}</b></div><div class="card"><small>Accettate</small><b>${acc.length}</b></div><div class="card"><small>Notti prenotate</small><b>${acc.reduce((a,r)=>a+nights(r.d_from,r.d_to),0)}</b></div><div class="card"><small>Valore prenotazioni</small><b class="pos">${eur(inc)}</b></div></div>
+   ${L.length?L.map(r=>{const n=nights(r.d_from,r.d_to),ov=r.room!=="Qualsiasi"&&r.status==="nuova"?overlap(r.room,r.d_from,r.d_to,r.id):[];const est=r.room!=="Qualsiasi"?priceFor(r.room,r.d_from,r.d_to):null;
+    return `<div class="card rq"><div><h3>${esc(r.name)}</h3><div class="meta">${esc(fd(r.d_from,{weekday:"short",day:"numeric",month:"short"}))} → ${esc(fd(r.d_to,{weekday:"short",day:"numeric",month:"short",year:"numeric"}))} · ${n} ${n===1?"notte":"notti"} · ${r.guests} ospiti</div>
+     <div class="tags"><span class="tag room">${esc(r.room==="Qualsiasi"?"Stanza qualsiasi":r.room)}</span><span class="tag ${r.status==="nuova"?"new":r.status==="accettata"?"acc":"rif"}">${r.status==="nuova"?"Nuova":r.status==="accettata"?"Accettata"+(r.price?" · "+eur(r.price):""):r.status==="rifiutata"?"Rifiutata":"Annullata"}</span><span class="tag">${esc(r.code)}</span>${ov.length?`<span class="tag warn">Occupata: ${esc(ov.join(", "))}</span>`:""}${est!=null&&r.status==="nuova"?`<span class="tag">Listino: ${eur(est)}</span>`:""}</div></div>${timer(r)}
+     ${r.note?`<div class="note">“${esc(r.note)}”</div>`:""}
+     <div class="acts">${r.status==="nuova"?`<button class="btn bs" data-acc="${r.id}">Accetta</button><button class="btn bd" data-rif="${r.id}">Rifiuta</button>`:""}<a class="btn bg" href="https://wa.me/${esc(r.phone.replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a><a class="btn bo" href="tel:${esc(r.phone.replace(/[^\d+]/g,""))}">Chiama</a><a class="btn bo" href="mailto:${esc(r.email)}">Email</a></div></div>`}).join("")
+   :`<div class="card empty">${S.reqF==="nuova"?"Nessuna richiesta da rispondere. Quando qualcuno chiede una stanza dal sito, compare qui.":"Niente da mostrare."}</div>`}`}
+function msgFor(r,ok){const n=nights(r.d_from,r.d_to);const fdl=s=>fd(s,{weekday:"long",day:"numeric",month:"long"});
+  return ok?`Ciao ${r.name.split(" ")[0]}, siamo Le Stanze di Eolo! La tua richiesta ${r.code} è confermata: stanza ${r.room}, da ${fdl(r.d_from)} a ${fdl(r.d_to)} (${n} notti, ${r.guests} ospiti)${r.price?`, totale ${eur(r.price)}`:""}. Ti aspettiamo a Marsala, a 500 metri dal mare!`
+   :`Ciao ${r.name.split(" ")[0]}, siamo Le Stanze di Eolo. Grazie per la richiesta ${r.code}: purtroppo per le date da ${fdl(r.d_from)} a ${fdl(r.d_to)} non abbiamo disponibilità. Se puoi spostare le date, scrivici e ti troviamo una soluzione.`}
+BIND.req=()=>{
+  $$("[data-f]").forEach(b=>b.onclick=()=>{S.reqF=b.dataset.f;render()});
+  $$("[data-acc]").forEach(b=>b.onclick=()=>{const r=S.R.find(x=>x.id===b.dataset.acc);let room=r.room==="Qualsiasi"?"":r.room;
+    const est=()=>room?priceFor(room,r.d_from,r.d_to):null;
+    sheet("Accetta la richiesta",`<p style="margin:0 0 6px;color:var(--mute)">${esc(r.name)} · ${nights(r.d_from,r.d_to)} notti · ${r.guests} ospiti</p>
+     <label class="f">Stanza</label><div class="chips" id="arm">${ROOMS.map(x=>`<button class="chip ${x===room?"on":""}" data-r="${x}">${x}</button>`).join("")}</div><div class="err" id="aov"></div>
+     <label class="f">Prezzo totale (€)</label><input class="in" id="apr" inputmode="decimal" placeholder="Es. 280" value="${est()!=null?est():""}">
+     <label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="acn" checked> Segna l'incasso nei conti (alla data di arrivo)</label>
+     <button class="btn bs" id="ago" style="width:100%;margin-top:14px">Conferma</button>`,o=>{
+      const chk=()=>{const ov=room?overlap(room,r.d_from,r.d_to,r.id):[];o.querySelector("#aov").textContent=ov.length?"Attenzione, in quelle date è già occupata: "+ov.join(", "):""};chk();
+      o.querySelectorAll("[data-r]").forEach(c=>c.onclick=()=>{room=c.dataset.r;o.querySelectorAll("[data-r]").forEach(x=>x.classList.toggle("on",x===c));const e=est();if(e!=null)o.querySelector("#apr").value=e;chk()});
+      o.querySelector("#ago").onclick=async()=>{if(!room){o.querySelector("#aov").textContent="Scegli la stanza";return}
+        const pr=parseFloat(String(o.querySelector("#apr").value).replace(",","."))||null;
+        try{await DB.upd("eolo_requests",r.id,{status:"accettata",room,price:pr,done_at:new Date().toISOString()});
+         if(pr&&o.querySelector("#acn").checked)await DB.add("eolo_conti",{d:r.d_from,kind:"in",amount:pr,cat:"Soggiorno",note:r.name+" · "+r.code,room});
+         Object.assign(r,{status:"accettata",room,price:pr});await loadAll();o.remove();render();
+         const m=encodeURIComponent(msgFor(r,true));
+         sheet("Fatto! Ora avvisa l'ospite",`<p style="color:var(--mute);margin:0 0 12px">Il messaggio è già scritto: tocca e invia.</p><div style="display:grid;gap:8px"><a class="btn bg" target="_blank" rel="noopener" href="https://wa.me/${r.phone.replace(/\D/g,"")}?text=${m}">Conferma su WhatsApp</a><a class="btn bo" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Conferma Le Stanze di Eolo "+r.code)}&body=${m}">Conferma per email</a></div>`)}
+        catch(e){o.querySelector("#aov").textContent=e.message}}})});
+  $$("[data-rif]").forEach(b=>b.onclick=()=>{const r=S.R.find(x=>x.id===b.dataset.rif);
+    sheet("Rifiutare la richiesta?",`<p style="color:var(--mute);margin:0 0 12px">${esc(r.name)} · ${esc(r.room)}. Dopo ti preparo il messaggio per l'ospite.</p><button class="btn bd" id="rgo" style="width:100%">Rifiuta</button>`,o=>{
+      o.querySelector("#rgo").onclick=async()=>{await DB.upd("eolo_requests",r.id,{status:"rifiutata",done_at:new Date().toISOString()});await loadAll();o.remove();render();
+        const m=encodeURIComponent(msgFor(r,false));sheet("Avvisa l'ospite",`<div style="display:grid;gap:8px"><a class="btn bg" target="_blank" rel="noopener" href="https://wa.me/${r.phone.replace(/\D/g,"")}?text=${m}">Scrivi su WhatsApp</a><a class="btn bo" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Le Stanze di Eolo "+r.code)}&body=${m}">Scrivi per email</a></div>`)}})});
+};
+/* Calendario */
+function calView(){const m=S.cal,y=m.getFullYear(),mo=m.getMonth(),nd=new Date(y,mo+1,0).getDate(),td=iso(new Date());
+  const days=Array.from({length:nd},(_,i)=>iso(new Date(y,mo,i+1)));
+  const occ=(room,d)=>{const a=S.R.find(r=>r.status==="accettata"&&r.room===room&&d>=r.d_from&&d<r.d_to);if(a)return{k:"acc",l:a.name.split(" ")[0],f:a.d_from,t:a.d_to,id:"r:"+a.id};
+    const b=S.B.find(b=>b.room===room&&d>=b.d_from&&d<b.d_to);if(b)return{k:"blk",l:b.label||"Chiuso",f:b.d_from,t:b.d_to,id:"b:"+b.id};
+    const p=S.R.find(r=>r.status==="nuova"&&r.room===room&&d>=r.d_from&&d<r.d_to);if(p)return{k:"pen",l:"Richiesta",f:p.d_from,t:p.d_to,id:"p:"+p.id};return null};
+  const occN=days.map(d=>ROOMS.filter(r=>occ(r,d)&&occ(r,d).k!=="pen").length);
+  const rate=Math.round(occN.reduce((a,b)=>a+b,0)/(nd*ROOMS.length)*100);
+  return `<div class="top"><h1>Calendario</h1><div class="seg"><button id="cp">‹</button><button class="on" style="min-width:150px;text-transform:capitalize">${m.toLocaleDateString("it-IT",{month:"long",year:"numeric"})}</button><button id="cn">›</button></div><button class="btn bp" id="cadd">+ Blocca date</button>
+   <div class="sub">Occupazione del mese: <b>${rate}%</b>. Tocca un giorno libero per bloccarlo (per esempio una prenotazione arrivata da Booking).</div></div>
+   <div class="card calw"><table class="cal"><thead><tr><th class="rn">Stanza</th>${days.map(d=>{const x=pd(d);return `<th class="${[0,6].includes(x.getDay())?"we":""}"><small>${GG[x.getDay()]}</small>${x.getDate()}</th>`}).join("")}</tr></thead>
+   <tbody>${ROOMS.map(r=>`<tr><th class="rn">${r}</th>${days.map(d=>{const o=occ(r,d);if(!o)return `<td class="${d===td?"today":""}" data-free="${r}|${d}"></td>`;
+     const s=d===o.f||d===days[0],e=iso(new Date(pd(d).getTime()+864e5))===o.t;return `<td class="${d===td?"today":""}" data-occ="${o.id}"><div class="bar ${o.k} ${d===o.f?"s":""} ${e?"e":""}">${s?esc(o.l):""}</div></td>`}).join("")}</tr>`).join("")}</tbody></table></div>
+   <div class="lg"><span><i style="background:var(--sky2)"></i>Prenotata dal sito</span><span><i style="background:#8193A8"></i>Bloccata (Booking, chiusura…)</span><span><i style="background:repeating-linear-gradient(45deg,#F7931E,#F7931E 4px,#FBB03B 4px,#FBB03B 8px)"></i>Richiesta in attesa</span></div>`}
+function blockSheet(room,d){let rm=room||ROOMS[0];const nx=d?iso(new Date(pd(d).getTime()+864e5)):"";
+  sheet("Blocca date",`<label class="f">Stanza</label><div class="chips" id="brm">${ROOMS.map(x=>`<button class="chip ${x===rm?"on":""}" data-r="${x}">${x}</button>`).join("")}</div>
+   <div class="row"><div><label class="f">Dal</label><input class="in" type="date" id="bf" value="${d||""}"></div><div><label class="f">Al (partenza)</label><input class="in" type="date" id="bt" value="${nx}"></div></div>
+   <label class="f">Motivo</label><div class="chips" id="blb">${["Booking","Airbnb","Telefono","Chiuso","Lavori"].map((x,i)=>`<button class="chip ${i?"":"on"}" data-l="${x}">${x}</button>`).join("")}</div>
+   <div class="err" id="be"></div><button class="btn bp" id="bgo" style="width:100%;margin-top:10px">Blocca</button>`,o=>{let lb="Booking";
+   o.querySelectorAll("[data-r]").forEach(c=>c.onclick=()=>{rm=c.dataset.r;o.querySelectorAll("[data-r]").forEach(x=>x.classList.toggle("on",x===c))});
+   o.querySelectorAll("[data-l]").forEach(c=>c.onclick=()=>{lb=c.dataset.l;o.querySelectorAll("[data-l]").forEach(x=>x.classList.toggle("on",x===c))});
+   o.querySelector("#bgo").onclick=async()=>{const f=o.querySelector("#bf").value,t=o.querySelector("#bt").value;if(!f||!t||t<=f){o.querySelector("#be").textContent="Controlla le date";return}
+     const ov=overlap(rm,f,t);if(ov.length&&!o.dataset.c){o.dataset.c=1;o.querySelector("#be").textContent="Già occupata: "+ov.join(", ")+". Tocca di nuovo per bloccare lo stesso.";return}
+     await DB.add("eolo_blocks",{room:rm,d_from:f,d_to:t,label:lb});await loadAll();o.remove();render();toast("Date bloccate")}})}
+BIND.cal=()=>{$("#cp").onclick=()=>{S.cal=new Date(S.cal.getFullYear(),S.cal.getMonth()-1,1);render()};$("#cn").onclick=()=>{S.cal=new Date(S.cal.getFullYear(),S.cal.getMonth()+1,1);render()};
+  $("#cadd").onclick=()=>blockSheet();
+  $$("[data-free]").forEach(c=>c.onclick=()=>{const [r,d]=c.dataset.free.split("|");blockSheet(r,d)});
+  $$("[data-occ]").forEach(c=>c.onclick=()=>{const [k,id]=c.dataset.occ.split(":");
+    if(k==="b"){const b=S.B.find(x=>x.id===id);sheet("Date bloccate",`<p style="color:var(--mute)">${esc(b.room)} · ${esc(b.label)} · ${fd(b.d_from)} → ${fd(b.d_to)}</p><button class="btn bd" id="bdel" style="width:100%">Sblocca</button>`,o=>o.querySelector("#bdel").onclick=async()=>{await DB.del("eolo_blocks",id);await loadAll();o.remove();render()})}
+    else{S.tab="req";S.reqF=k==="r"?"accettata":"nuova";render()}})};
+/* Prezzi */
+function przView(){const by=r=>S.P.filter(p=>p.room===r);
+  return `<div class="top"><h1>Prezzi</h1><button class="btn bp" id="padd">+ Nuovo periodo</button><div class="sub">Prezzo a notte per stanza e periodo. Servono per calcolare il totale quando accetti una richiesta, e sul sito compare "da € … a notte".</div></div>
+   ${ROOMS.map(r=>{const L=by(r);return `<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px 4px"><b style="font-size:17px">${r}</b><span class="tag">${L.length?"da "+eur(Math.min(...L.map(p=>+p.night)))+" a notte":"nessun prezzo"}</span></div>
+    ${L.length?`<table class="t"><thead><tr><th>Periodo</th><th class="r">A notte</th><th class="r">Minimo</th><th></th></tr></thead><tbody>${L.map(p=>`<tr><td>${fd(p.d_from,{day:"numeric",month:"short",year:"numeric"})} → ${fd(p.d_to,{day:"numeric",month:"short",year:"numeric"})}</td><td class="r"><b>${eur(p.night)}</b></td><td class="r">${p.min_nights} ${p.min_nights==1?"notte":"notti"}</td><td class="r"><button class="x" data-pdel="${p.id}" aria-label="Cancella">×</button></td></tr>`).join("")}</tbody></table>`:`<p style="color:var(--mute);padding:0 16px 14px;margin:6px 0 0">Aggiungi il primo periodo.</p>`}</div>`}).join("")}`}
+BIND.prz=()=>{$("#padd").onclick=()=>{let sel=new Set([ROOMS[0]]);
+  sheet("Nuovo periodo di prezzo",`<label class="f">Stanze</label><div class="chips">${ROOMS.map((x,i)=>`<button class="chip ${i?"":"on"}" data-r="${x}">${x}</button>`).join("")}<button class="chip" data-all>Tutte</button></div>
+   <div class="row"><div><label class="f">Dal</label><input class="in" type="date" id="pf"></div><div><label class="f">Al</label><input class="in" type="date" id="pt"></div></div>
+   <div class="row"><div><label class="f">Prezzo a notte (€)</label><input class="in" id="pn" inputmode="decimal" placeholder="Es. 70"></div><div><label class="f">Notti minime</label><input class="in" id="pm" inputmode="numeric" value="1"></div></div>
+   <div class="err" id="pe"></div><button class="btn bp" id="pgo" style="width:100%;margin-top:10px">Salva</button>`,o=>{
+   const sync=()=>o.querySelectorAll("[data-r]").forEach(x=>x.classList.toggle("on",sel.has(x.dataset.r)));
+   o.querySelectorAll("[data-r]").forEach(c=>c.onclick=()=>{sel.has(c.dataset.r)?sel.delete(c.dataset.r):sel.add(c.dataset.r);sync()});
+   o.querySelector("[data-all]").onclick=()=>{sel=new Set(ROOMS);sync()};
+   o.querySelector("#pgo").onclick=async()=>{const f=o.querySelector("#pf").value,t=o.querySelector("#pt").value,n=parseFloat(String(o.querySelector("#pn").value).replace(",",".")),mn=parseInt(o.querySelector("#pm").value)||1;
+     if(!sel.size||!f||!t||t<f||!(n>0)){o.querySelector("#pe").textContent="Controlla stanze, date e prezzo";return}
+     for(const r of sel)await DB.add("eolo_prices",{room:r,d_from:f,d_to:t,night:n,min_nights:mn});await loadAll();o.remove();render();toast("Prezzo salvato")}})};
+  $$("[data-pdel]").forEach(b=>b.onclick=async()=>{await DB.del("eolo_prices",b.dataset.pdel);await loadAll();render()})};
+/* Conti */
+const sum=(R,k)=>R.filter(r=>r.kind===k).reduce((a,r)=>a+ +r.amount,0);
+function rangeOf(ref,per){return per==="mese"?[iso(new Date(ref.getFullYear(),ref.getMonth(),1)),iso(new Date(ref.getFullYear(),ref.getMonth()+1,0))]:[ref.getFullYear()+"-01-01",ref.getFullYear()+"-12-31"]}
+function cntView(){const [f,t]=rangeOf(S.ref,S.per);const R=S.C.filter(c=>c.d>=f&&c.d<=t);
+  const pr=S.per==="mese"?new Date(S.ref.getFullYear(),S.ref.getMonth()-1,1):new Date(S.ref.getFullYear()-1,0,1);const [pf,pt]=rangeOf(pr,S.per);const P=S.C.filter(c=>c.d>=pf&&c.d<=pt);
+  const inn=sum(R,"in"),out=sum(R,"out"),net=inn-out;
+  const dl=(a,b,inv)=>{if(!b)return `<small>nessun confronto</small>`;const p=Math.round((a-b)/Math.abs(b)*100),up=p>=0;return `<small class="${(inv?!up:up)?"pos":"neg"}" style="font-weight:800">${up?"▲":"▼"} ${Math.abs(p)}% vs ${S.per==="mese"?"mese prima":"anno prima"}</small>`};
+  // grafico
+  let ch="";if(S.per==="anno"){const I=Array(12).fill(0),O=Array(12).fill(0);R.forEach(r=>{const m=+r.d.slice(5,7)-1;(r.kind==="in"?I:O)[m]+= +r.amount});const mx=Math.max(1,...I,...O),W=640,Hh=220,pl=44,pb=26,bw=(W-pl-10)/12;
+    ch=`<svg viewBox="0 0 ${W} ${Hh}" class="chs">`;for(let i=0;i<=4;i++){const y=10+(Hh-pb-10)*i/4;ch+=`<line x1="${pl}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#E8EDF5"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${Math.round(mx*(1-i/4))}</text>`}
+    I.forEach((v,i)=>{const x=pl+i*bw+bw*.15,w=bw*.33,hi=(Hh-pb-10)*v/mx,ho=(Hh-pb-10)*O[i]/mx;ch+=`<rect x="${x}" y="${Hh-pb-hi}" width="${w}" height="${hi}" rx="3" fill="#16A34A"/><rect x="${x+w+2}" y="${Hh-pb-ho}" width="${w}" height="${ho}" rx="3" fill="#E5484D"/><text x="${pl+i*bw+bw/2}" y="${Hh-8}" text-anchor="middle">${MESI[i]}</text>`});ch+="</svg>"}
+  else{const nd=new Date(S.ref.getFullYear(),S.ref.getMonth()+1,0).getDate(),day=Array(nd).fill(0);R.forEach(x=>day[+x.d.slice(8,10)-1]+=(x.kind==="in"?1:-1)*x.amount);let c=0;const cum=day.map(v=>c+=v),mn=Math.min(0,...cum),mx=Math.max(1,...cum),W=640,Hh=200,pl=44,pb=24,sy=v=>10+(Hh-pb-10)*(mx-v)/(mx-mn||1),sx=i=>pl+(W-pl-10)*i/(nd-1);
+    const pts=cum.map((v,i)=>sx(i)+","+sy(v)).join(" ");ch=`<svg viewBox="0 0 ${W} ${Hh}" class="chs"><line x1="${pl}" x2="${W-6}" y1="${sy(0)}" y2="${sy(0)}" stroke="#C9D3E3" stroke-dasharray="4 4"/><text x="${pl-6}" y="${sy(mx)+4}" text-anchor="end">${Math.round(mx)}</text><text x="${pl-6}" y="${sy(mn)+4}" text-anchor="end">${Math.round(mn)}</text><polygon points="${sx(0)},${sy(0)} ${pts} ${sx(nd-1)},${sy(0)}" fill="${c>=0?"rgba(22,163,74,.12)":"rgba(229,72,77,.12)"}"/><polyline points="${pts}" fill="none" stroke="${c>=0?"#16A34A":"#E5484D"}" stroke-width="3"/>${[1,8,15,22,nd].map(d=>`<text x="${sx(d-1)}" y="${Hh-6}" text-anchor="middle">${d}</text>`).join("")}</svg>`}
+  const cat=k=>{const by={};R.filter(r=>r.kind===k).forEach(r=>by[r.cat]=(by[r.cat]||0)+ +r.amount);const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]),tot=k==="in"?inn:out;
+    return rows.length?`<div class="card" style="padding:14px 16px"><div style="display:flex;justify-content:space-between"><b>${k==="in"?"Da dove entrano i soldi":"Dove si spende"}</b><span style="color:var(--mute);font-weight:800">${eur(tot)}</span></div><table class="t cat">${rows.map(([c,v])=>`<tr><td>${esc(c)}</td><td class="bw"><i style="width:${Math.max(3,v/rows[0][1]*100)}%;background:${k==="in"?"#16A34A":"#E5484D"}"></i></td><td class="r">${Math.round(v/tot*100)}%</td><td class="r"><b>${eur(v)}</b></td></tr>`).join("")}</table></div>`:""};
+  const byRoom={};R.filter(r=>r.kind==="in"&&r.room).forEach(r=>byRoom[r.room]=(byRoom[r.room]||0)+ +r.amount);const best=Object.entries(byRoom).sort((a,b)=>b[1]-a[1])[0];
+  const by={};R.filter(r=>r.kind==="out").forEach(r=>by[r.cat]=(by[r.cat]||0)+ +r.amount);const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+  const ins=[];if(top)ins.push(`La spesa più grande è <b>${esc(top[0])}</b>: ${eur(top[1])} (${Math.round(top[1]/out*100)}% delle uscite).`);if(best)ins.push(`La stanza che rende di più è <b>${esc(best[0])}</b>: ${eur(best[1])}.`);
+  if(inn)ins.push(`Su 100 € incassati ne restano <b>${Math.round(net/inn*100)}</b>.`);if(net<0)ins.push(`<b>Attenzione:</b> le uscite superano le entrate di ${eur(-net)}.`);if(!ins.length)ins.push("Segna entrate e uscite: qui compare l'analisi.");
+  return `<div class="top"><h1>Conti</h1><div class="seg"><button data-per="mese" class="${S.per==="mese"?"on":""}">Mese</button><button data-per="anno" class="${S.per==="anno"?"on":""}">Anno</button></div><div class="seg"><button id="kp">‹</button><button class="on" style="min-width:130px;text-transform:capitalize">${S.per==="mese"?S.ref.toLocaleDateString("it-IT",{month:"long",year:"numeric"}):"Anno "+S.ref.getFullYear()}</button><button id="kn">›</button></div><button class="btn bo" id="kcsv">Excel</button></div>
+   <div class="kpi"><div class="card"><small>Entrate (lordo)</small><b class="pos">${eur(inn)}</b>${dl(inn,sum(P,"in"))}</div><div class="card"><small>Uscite</small><b class="neg">${eur(out)}</b>${dl(out,sum(P,"out"),true)}</div><div class="card"><small>Netto</small><b class="${net<0?"neg":"pos"}">${seur(net)}</b>${dl(net,sum(P,"in")-sum(P,"out"))}</div><div class="card"><small>Margine</small><b>${inn?Math.round(net/inn*100)+"%":"—"}</b><small>di ogni euro incassato</small></div></div>
+   <div class="g2"><div class="card" style="padding:14px 16px"><b>${S.per==="anno"?"Entrate e uscite mese per mese":"Andamento del mese"}</b>${ch}</div><div class="card ins" style="padding:14px 16px"><b>Analisi automatica</b><ul>${ins.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
+   <div class="g2" style="margin-top:12px">${cat("in")}${cat("out")}</div>
+   <div class="card" style="margin-top:12px"><div style="display:flex;gap:8px;padding:14px 16px;align-items:center"><b style="flex:1">Movimenti</b><button class="btn bo" id="kin" style="color:#0F7A3A">+ Entrata</button><button class="btn bo" id="kout" style="color:#B42318">− Uscita</button></div>
+   ${R.length?`<table class="t"><thead><tr><th>Data</th><th>Voce</th><th class="r">Importo</th><th></th></tr></thead><tbody>${R.sort((a,b)=>a.d<b.d?1:-1).map(r=>`<tr><td>${fd(r.d)}</td><td><b>${esc(r.cat)}</b><small>${esc([r.room,r.note].filter(Boolean).join(" · "))}</small></td><td class="r ${r.kind==="in"?"pos":"neg"}"><b>${r.kind==="in"?"+":"−"} ${eur(r.amount)}</b></td><td class="r"><button class="x" data-kdel="${r.id}" aria-label="Cancella">×</button></td></tr>`).join("")}</tbody></table>`:`<p style="color:var(--mute);padding:0 16px 16px">Nessun movimento.</p>`}</div>`}
+BIND.cnt=()=>{$$("[data-per]").forEach(b=>b.onclick=()=>{S.per=b.dataset.per;S.ref=new Date();render()});
+  const mv=k=>{S.ref=S.per==="mese"?new Date(S.ref.getFullYear(),S.ref.getMonth()+k,1):new Date(S.ref.getFullYear()+k,0,1);render()};$("#kp").onclick=()=>mv(-1);$("#kn").onclick=()=>mv(1);
+  $("#kcsv").onclick=()=>{const [f,t]=rangeOf(S.ref,S.per);const R=S.C.filter(c=>c.d>=f&&c.d<=t);const s="Data;Tipo;Categoria;Stanza;Nota;Importo\n"+R.map(r=>[r.d,r.kind==="in"?"Entrata":"Uscita",r.cat,r.room||"",(r.note||"").replace(/;/g,","),String(r.kind==="in"?r.amount:-r.amount).replace(".",",")].join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+s],{type:"text/csv"}));a.download=`conti-eolo-${f}.csv`;a.click()};
+  const add=k=>{const cats=k==="in"?CATI:CATO;let c=cats[0],rm="";
+   sheet(k==="in"?"Nuova entrata":"Nuova uscita",`<label class="f">Importo (€)</label><input class="in" id="ka" inputmode="decimal" style="font-size:24px" placeholder="0">
+    <label class="f">Voce</label><div class="chips" id="kc">${cats.map((x,i)=>`<button class="chip ${i?"":"on"}" data-c="${x}">${x}</button>`).join("")}</div>
+    <label class="f">Stanza (facoltativo)</label><div class="chips" id="kr"><button class="chip on" data-r="">Nessuna</button>${ROOMS.map(x=>`<button class="chip" data-r="${x}">${x}</button>`).join("")}</div>
+    <div class="row"><div><label class="f">Giorno</label><input class="in" type="date" id="kd" value="${iso(new Date())}"></div><div><label class="f">Nota</label><input class="in" id="kno"></div></div>
+    <div class="err" id="ke"></div><button class="btn bp" id="kgo" style="width:100%;margin-top:10px">Salva</button>`,o=>{
+    o.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{c=b.dataset.c;o.querySelectorAll("[data-c]").forEach(x=>x.classList.toggle("on",x===b))});
+    o.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{rm=b.dataset.r;o.querySelectorAll("[data-r]").forEach(x=>x.classList.toggle("on",x===b))});
+    setTimeout(()=>o.querySelector("#ka").focus(),100);
+    o.querySelector("#kgo").onclick=async()=>{const v=parseFloat(String(o.querySelector("#ka").value).replace(/[€\s.]/g,"").replace(",","."));if(!(v>0)){o.querySelector("#ke").textContent="Scrivi l'importo";return}
+      await DB.add("eolo_conti",{d:o.querySelector("#kd").value||iso(new Date()),kind:k,amount:Math.round(v*100)/100,cat:c,note:o.querySelector("#kno").value.trim(),room:rm});await loadAll();o.remove();render();toast("Salvato")}})};
+  $("#kin").onclick=()=>add("in");$("#kout").onclick=()=>add("out");
+  $$("[data-kdel]").forEach(b=>b.onclick=()=>sheet("Cancellare il movimento?",`<button class="btn bd" id="kd2" style="width:100%">Cancella</button>`,o=>o.querySelector("#kd2").onclick=async()=>{await DB.del("eolo_conti",b.dataset.kdel);await loadAll();o.remove();render()}))};
+/* Sito: foto stanze e recensioni */
+function webView(){const ph=r=>{const m=S.M.find(x=>x.room===r);return m&&Array.isArray(m.photos)?m.photos:[]};
+  return `<div class="top"><h1>Sito</h1><a class="btn bo" href="../stanze-di-eolo/" target="_blank" rel="noopener">Apri il sito</a><div class="sub">Quello che carichi qui compare subito sul sito delle Stanze di Eolo.</div></div>
+   <div class="g2">${ROOMS.map(r=>{const P=ph(r);return `<div class="card" style="padding:14px 16px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">${r}</b><label class="btn bo" style="padding:8px 12px">+ Foto<input type="file" accept="image/*" multiple hidden data-up="${r}"></label></div>
+    ${P.length?`<div class="ph">${P.map((u,i)=>`<div><img src="${esc(u)}" alt=""><button data-pd="${r}|${i}" aria-label="Togli">×</button></div>`).join("")}</div>`:`<p style="color:var(--mute);margin:10px 0 0">Nessuna foto: sul sito questa stanza si vede senza foto.</p>`}</div>`}).join("")}</div>
+   <div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px"><b style="font-size:17px">Recensioni sul sito</b><button class="btn bp" id="radd">+ Aggiungi</button></div>
+   ${S.V.length?S.V.map(v=>`<div class="rv" style="display:flex;gap:10px"><div style="flex:1"><span class="stars">${"★".repeat(v.stars)}${"☆".repeat(5-v.stars)}</span> <b>${esc(v.name)}</b> <small style="color:var(--mute)">${esc(v.src||"")}</small><div>${esc(v.text)}</div></div><button class="x" data-vdel="${v.id}" aria-label="Togli">×</button></div>`).join("")
+   :`<p style="color:var(--mute);padding:0 16px 16px;margin:0">Copia qui le recensioni vere dei vostri ospiti (da Booking o scritte da loro): sul sito compaiono con nome e stelle. Solo recensioni vere.</p>`}</div>`}
+async function shrink(file){const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=URL.createObjectURL(file)});
+  const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return new Promise(ok=>c.toBlob(b=>ok(b),"image/jpeg",.85))}
+BIND.web=()=>{
+  $$("[data-up]").forEach(inp=>inp.onchange=async()=>{const r=inp.dataset.up,m=S.M.find(x=>x.room===r),P=m&&Array.isArray(m.photos)?m.photos.slice():[];
+    toast("Carico le foto…");
+    for(const f of [...inp.files].slice(0,8)){const b=await shrink(f);
+      if(DEMO){P.push(await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(b)}))}
+      else{const path=`${r.toLowerCase()}/${Date.now()}-${Math.random().toString(36).slice(2,6)}.jpg`;
+        const up=await fetch(`${SB}/storage/v1/object/eolo/${path}`,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+SES.access_token,"Content-Type":"image/jpeg"},body:b});
+        if(!up.ok){toast("Foto non caricata");continue}P.push(`${SB}/storage/v1/object/public/eolo/${path}`)}}
+    await DB.upd("eolo_rooms",r,{photos:P.slice(0,12),updated_at:new Date().toISOString()},"room");await loadAll();render();toast("Foto caricate")});
+  $$("[data-pd]").forEach(b=>b.onclick=async()=>{const [r,i]=b.dataset.pd.split("|");const m=S.M.find(x=>x.room===r);const P=m.photos.slice();P.splice(+i,1);await DB.upd("eolo_rooms",r,{photos:P},"room");await loadAll();render()});
+  $("#radd").onclick=()=>{let st=5;sheet("Nuova recensione",`<label class="f">Nome dell'ospite</label><input class="in" id="vn" placeholder="Es. Anna, Milano">
+    <label class="f">Stelle</label><div class="chips">${[5,4,3].map(n=>`<button class="chip ${n===5?"on":""}" data-s="${n}">${"★".repeat(n)}</button>`).join("")}</div>
+    <label class="f">Testo</label><textarea class="in" id="vt" rows="4" placeholder="Le parole dell'ospite"></textarea>
+    <label class="f">Da dove viene</label><div class="chips">${["Booking","Google","Ospite"].map((x,i)=>`<button class="chip ${i?"":"on"}" data-o="${x}">${x}</button>`).join("")}</div>
+    <div class="err" id="ve"></div><button class="btn bp" id="vgo" style="width:100%;margin-top:10px">Pubblica sul sito</button>`,o=>{let src="Booking";
+    o.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{st=+b.dataset.s;o.querySelectorAll("[data-s]").forEach(x=>x.classList.toggle("on",x===b))});
+    o.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{src=b.dataset.o;o.querySelectorAll("[data-o]").forEach(x=>x.classList.toggle("on",x===b))});
+    o.querySelector("#vgo").onclick=async()=>{const n=o.querySelector("#vn").value.trim(),t=o.querySelector("#vt").value.trim();if(n.length<2||t.length<5){o.querySelector("#ve").textContent="Scrivi nome e testo";return}
+      await DB.add("eolo_reviews",{name:n,text:t,stars:st,src,d:iso(new Date())});await loadAll();o.remove();render();toast("Pubblicata")}})};
+  $$("[data-vdel]").forEach(b=>b.onclick=async()=>{await DB.del("eolo_reviews",b.dataset.vdel);await loadAll();render()})};
+
+/* ---------- avvio ---------- */
+function loginView(msg){$("#root").innerHTML=`<div class="login"><div class="card"><img src="../stanze-di-eolo/img/logo.png" alt=""><h1>EoloGestione</h1><p>Entra con lo stesso account di DriveDar.</p>
+  <input class="in" id="le" type="email" placeholder="Email" autocomplete="username" style="margin-bottom:8px"><input class="in" id="lp" type="password" placeholder="Password" autocomplete="current-password">
+  <div class="err" id="ler">${esc(msg||"")}</div><button class="btn bp" id="lgo" style="width:100%">Entra</button>
+  <button class="btn bo" id="ldemo" style="width:100%;margin-top:8px">Prova senza account</button></div></div>`;
+  const go=async()=>{const b=$("#lgo");b.disabled=true;b.textContent="Entro…";try{SES=await login($("#le").value.trim(),$("#lp").value);await boot()}catch(e){$("#ler").textContent=e.message;b.disabled=false;b.textContent="Entra"}};
+  $("#lgo").onclick=go;$("#lp").onkeydown=e=>{if(e.key==="Enter")go()};
+  $("#ldemo").onclick=()=>{localStorage.setItem("eg_demo","1");location.reload()}}
+async function boot(){
+  if(DEMO){await loadAll();render();return}
+  SES=await refresh();if(!SES){loginView();return}
+  $("#root").innerHTML=`<div class="empty">Carico…</div>`;
+  try{const ok=await rpc("eolo_can");if(!ok){loginView("Questo account non può gestire Le Stanze di Eolo.");return}await loadAll();render()}
+  catch(e){loginView(/fetch|network|Failed/i.test(e.message)?"Connessione assente, riprova.":e.message)}
+}
+setInterval(()=>{if(S.loaded&&S.tab==="req"&&!document.querySelector(".ov"))render()},60e3);
+document.addEventListener("visibilitychange",async()=>{if(!document.hidden&&S.loaded){try{await loadAll();if(!document.querySelector(".ov"))render()}catch(e){}}});
+boot();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>
