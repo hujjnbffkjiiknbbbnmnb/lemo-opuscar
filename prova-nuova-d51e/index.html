@@ -7533,30 +7533,23 @@ const SVG=(d,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="n
 const IGAME=SVG('<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="16" cy="11.5" r=".7"/><circle cx="18" cy="13.5" r=".7"/>');
 const cfgOf=()=>{try{return ddCfg(mySchool(me()))}catch(e){return{quiz:true,incroci:true,guida:true,compagni:true}}};
 const pts=()=>{try{const q=window.ddDriveStats();return Object.values(q.xp||{}).reduce((a,b)=>a+b,0)}catch(e){return 0}};
+const IQUIZ=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>`;
 const _tf=tabsFor;
 tabsFor=function(u){
   if(u&&!isGuest(u)&&u.role!=="allievo"){const un=unreadCount(u);const t=_tf(u),g=k=>t.find(x=>x[0]===k);
     return[g("home")||["home","Agenda",IC.cal],g("people")||["people","Allievi",IC.users],["community","Giochi",IGAME],["chat","Chat",IC.chat,un],g("feed")||["feed","Bacheca",IC.board]].filter(Boolean)}
-  if(u&&isGuest(u)){const un=unreadCount(u);return[["community","Giochi",IGAME],["amici","Amici",IC.users],["scopri","La scuola",IC.compass],["chat","Chat",IC.chat,un],["me","Profilo",IC.user]]}
+  if(u&&isGuest(u)){const un=unreadCount(u);return[["community","Quiz",IQUIZ],["scopri","La scuola",IC.compass],["chat","Chat",IC.chat,un],["me","Profilo",IC.user]]}
   if(!u||u.role!=="allievo")return _tf(u);
   const un=unreadCount(u);
-  return[["home","Home",IC.home],["community","Giochi",IGAME],["agenda","Agenda",IC.cal],["chat","Chat",IC.chat,un],["scopri","La scuola",IC.compass]];
+  return[["home","Home",IC.home],["community","Quiz",IQUIZ],["agenda","Agenda",IC.cal],["chat","Chat",IC.chat,un],["scopri","La scuola",IC.compass]];
 };
 ACT2.amici="scopri";ACT2.user="scopri";
 const _co=community;
 function gamesView(){
-  const c=cfgOf(),p=pts();
-  then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
-    f("#gm1",()=>window.ddDrive&&window.ddDrive());f("#gm2",()=>window.dd14g());f("#gm3",()=>window.dd14q());f("#gm4",()=>window.dd14());f("#gm5",()=>window.ddBoards&&window.ddBoards());f("#gm6",()=>window.ddTrasporti&&window.ddTrasporti())});
-  const road='<svg class="bg" viewBox="0 0 150 110" aria-hidden="true"><path d="M-10 100C30 60 70 95 110 45S150 10 170 0" fill="none" stroke="#12294F" stroke-opacity=".18" stroke-width="30" stroke-linecap="round"/><path d="M-10 100C30 60 70 95 110 45S150 10 170 0" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round"/><rect x="82" y="40" width="26" height="14" rx="5" fill="#12294F" transform="rotate(-38 95 47)"/></svg>';
-  const cross='<svg class="bg" viewBox="0 0 150 110" aria-hidden="true"><path d="M0 55h150M75 0v110" stroke="#fff" stroke-opacity=".35" stroke-width="30"/><rect x="28" y="48" width="24" height="13" rx="5" fill="#fff"/><rect x="68" y="12" width="13" height="24" rx="5" fill="#FFC800"/></svg>';
-  const truck='<svg class="bg" viewBox="0 0 150 110" aria-hidden="true"><rect x="20" y="38" width="72" height="40" rx="6" fill="#fff" fill-opacity=".9"/><path d="M92 50h22l14 14v14H92z" fill="#FFC800"/><circle cx="42" cy="82" r="9" fill="#12294F"/><circle cx="112" cy="82" r="9" fill="#12294F"/></svg>';
-  return `<div class="bar"><h1>Giochi</h1></div><div class="wrap gmv">
-    ${c.guida!==false?`<button class="gh y" id="gm1"><b>Guida a Marsala</b><small>Guida per le strade vere. Più punti fai, più auto sblocchi.</small>${p?`<span class="pt">${p} punti</span>`:""}${road}</button>`:""}
-    ${c.incroci!==false?`<button class="gh b" id="gm2"><b>Incroci</b><small>Chi passa per primo? Tocca le auto nell'ordine giusto.</small>${cross}</button>`:""}
-    ${c.quiz!==false?`<div class="g2"><button class="glass gs" id="gm3"><i style="background:#FFC800">${SVG('<path d="M13.5 2 4.5 13.5h6L9.5 22l9-11.5h-6z"/>')}</i><b>Allenati ora</b><small>10 domande, un solo tocco</small></button>
-      <button class="glass gs" id="gm4"><i style="background:#3FB8EC">${SVG('<path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h3"/>')}</i><b>Quiz patente</b><small>Esame, argomenti, errori</small></button></div>`:""}
-    ${c.compagni!==false?`<button class="glass gr" id="gm5"><i>${SVG('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/>')}</i><div><b>Classifiche e sfide</b><small>La tua scuola, tutta Italia, 1 contro 1</small></div><span class="ch">›</span></button>`:""}
+  then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};f("#gm3",()=>window.dd14q());f("#gm4",()=>window.dd14())});
+  return `<div class="bar"><h1>Quiz</h1></div><div class="wrap gmv">
+    <button class="gh y" id="gm3"><b>Allenati ora</b><small>10 domande a caso, un tocco e parti. Ti dico subito cosa hai sbagliato.</small></button>
+    <button class="gh b" id="gm4"><b>Quiz patente</b><small>Simulazione d'esame, domande per argomento e i tuoi errori da ripassare.</small></button>
   </div>`;
 }
 community=function(){return gamesView()};
@@ -7597,7 +7590,7 @@ const _sv=scopriView;
 scopriView=function(){
   let h=_sv();const u=me();if(!u||u.role!=="allievo")return h;
   h=h.replace(/<button[^>]*data-d1[34][^>]*>[\s\S]*?<\/button>/g,"");
-  if(!isGuest(u)&&db.app&&db.app.feat&&db.app.feat.friends!==false){
+  if(false){
     const n=db.friends.filter(x=>x.b===u.id&&x.status==="pending").length;
     h=h.replace(/(<div class="sec">Cosa facciamo<\/div>)/,`<button class="glass card hubask" id="nvf"><span class="hubic" style="background:#27D17A;color:#06231A">${IC.users}</span><div class="grow" style="text-align:left"><b>Amici${n?` · ${n} ${n===1?"richiesta":"richieste"}`:""}</b><div class="note">Compagni di corso, richieste e messaggi</div></div>${IC.right}</button>$1`);
     then(()=>{const e=$("#nvf");if(e)e.onclick=()=>go("amici")});
@@ -7606,7 +7599,7 @@ scopriView=function(){
 };
 })();
 </script>
-<script id="dd-ver">window.DD_VER="16 dicembre · 12:30";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="16 dicembre · 18:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-drive-css">
 #ddg{position:fixed;inset:0;z-index:420;background:linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%);color:#12294F;font-family:inherit;-webkit-user-select:none;user-select:none;touch-action:none;overflow:hidden}
 #ddg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -8611,12 +8604,15 @@ if(typeof DD_GEST==="undefined"){
     if(V.sub==="ren"&&s)return renView(s);
     const it=(id,ic,t,sub)=>`<button class="glass it" id="${id}"><span class="ic">${ic}</span><div><b>${t}</b><small>${sub}</small></div><span class="ch">›</span></button>`;
     then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
-      f("#a1",()=>go("community"));f("#a2",()=>go("ai"));f("#a3",()=>go("school"));f("#a4",()=>go({tab:"scopri",sub:"imp"}));f("#a7",()=>go({tab:"scopri",sub:"veh"}));f("#a9",()=>go({tab:"scopri",sub:"ren"}));f("#a8",()=>{if(typeof gestione==="function")gestione()});f("#a5",()=>go("me"));f("#a6",()=>sheet("Vuoi uscire?",`<p class="note" style="margin:0 0 14px">Dovrai rientrare con la tua password.</p><button class="btn y full" id="xo">Sì, esci</button><button class="btn g full" id="xn" style="margin-top:8px">Resta</button>`,()=>{$("#xn").onclick=closeSheet;$("#xo").onclick=()=>{closeSheet();logout()}}))});
-    return `<div class="bar"><h1 class="dt">Altro</h1></div><div class="wrap alt">
+      f("#a1",()=>go("community"));f("#b1",()=>go("people"));f("#b2",()=>go("feed"));f("#b3",()=>go("chat"));f("#a2",()=>go("ai"));f("#a3",()=>go("school"));f("#a4",()=>go({tab:"scopri",sub:"imp"}));f("#a7",()=>go({tab:"scopri",sub:"veh"}));f("#a9",()=>go({tab:"scopri",sub:"ren"}));f("#a8",()=>{if(typeof gestione==="function")gestione()});f("#a5",()=>go("me"));f("#a6",()=>sheet("Vuoi uscire?",`<p class="note" style="margin:0 0 14px">Dovrai rientrare con la tua password.</p><button class="btn y full" id="xo">Sì, esci</button><button class="btn g full" id="xn" style="margin-top:8px">Resta</button>`,()=>{$("#xn").onclick=closeSheet;$("#xo").onclick=()=>{closeSheet();logout()}}))});
+    return `<div class="bar"><h1 class="dt">Menu</h1></div><div class="wrap alt">
       
-      <div class="grp">Lavoro di ogni giorno</div>
-      ${it("a9",SVG('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="12" r="2.2"/><path d="M13 10h5M13 14h3"/>'),"Rinnovi patente",renSub())}
-      ${it("a1",IC.euro,"Conti","Chi deve pagare e cosa ha già pagato")}
+      <div class="grp">Persone e messaggi</div>
+      ${it("b1",IC.users||I.user,"Allievi","Iscritti, richieste da confermare, schede")}
+      ${it("b3",IC.chat||I.user,"Chat","Messaggi con allievi e istruttori")}
+      ${it("b2",IC.board||I.more,"Annunci","Avvisi e offerte che vedono i ragazzi")}
+      <div class="grp">Altro lavoro</div>
+      ${it("a1",IC.euro,"Guide da incassare","Chi deve ancora pagare le guide")}
       ${mg?it("a8",SVG('<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3M12 14v4M8 20h8"/>'),"Quiz e premi","Ragazzi da confermare e classifica"):""}
       ${it("a7",I.car,"Veicoli",vehSub(s))}
       <div class="grp">La scuola e l'app</div>
@@ -8667,7 +8663,7 @@ if(typeof DD_GEST==="undefined"){
   const rtx=n=>n===null?"Senza data":n<0?`Scaduta da ${-n} ${-n===1?"giorno":"giorni"}`:n===0?"Scade oggi":n<=60?`Scade tra ${n} ${n===1?"giorno":"giorni"}`:`Scade il `;
   const rcl=n=>n===null?"ok":n<0?"ko":n<=60?"wa":"ok";
   function demoRen(){const d=k=>{const x=new Date();x.setDate(x.getDate()+k);return x.toISOString().slice(0,10)};
-    return [{id:"r1",data:{first:"Marco",last:"Pace",phone:"3331234567",lic:"B",exp:d(24),ok:true}},{id:"r2",data:{first:"Giusy",last:"Lombardo",phone:"3289876543",lic:"B",exp:d(52),ok:true,sent:d(-2)}},{id:"r3",data:{first:"Vito",last:"Genna",phone:"3471112223",lic:"C",exp:d(-6),ok:false}},{id:"r4",data:{first:"Anna",last:"Marino",phone:"3405556667",lic:"B",exp:d(210),ok:true}},{id:"r5",data:{first:"Salvatore",last:"Parrinello",phone:"3397778889",lic:"B",exp:d(40),ok:true,src:"sito",book:{d:d(6),t:"18:20",docs_by:d(3),status:"prenotato",docs:false}}}]}
+    return [{id:"r1",data:{first:"Marco",last:"Pace",phone:"3331234567",lic:"B",exp:d(24),ok:true}},{id:"r2",data:{first:"Giusy",last:"Lombardo",phone:"3289876543",lic:"B",exp:d(52),ok:true,sent:d(-2)}},{id:"r3",data:{first:"Vito",last:"Genna",phone:"3471112223",lic:"C",exp:d(-6),ok:false}},{id:"r4",data:{first:"Anna",last:"Marino",phone:"3405556667",lic:"B",exp:d(210),ok:true}},{id:"r5",data:{first:"Salvatore",last:"Parrinello",phone:"3397778889",lic:"B",exp:d(40),ok:true,src:"sito",book:{n:4,code:"V-DEMO12",d:d(6),t:"18:20",docs_by:d(3),status:"prenotato",docs:false}}}]}
   async function renLoad(s){
     try{
       if(onl()){const {data,error}=await SB.from("dd_renewals").select("id,data").eq("school_id",s.id);if(error)throw error;RN=data||[];RNe=""}
@@ -8713,7 +8709,7 @@ if(typeof DD_GEST==="undefined"){
       $("#rnk").innerHTML=`<div><b>${(RN||[]).length}</b><small>clienti</small></div><div class="wa"><b>${n60}</b><small>entro 60 giorni</small></div><div class="ko"><b>${nko}</b><small>già scadute</small></div>`;
       const td=new Date().toISOString().slice(0,10),BK=(RN||[]).filter(r=>r.data.book&&r.data.book.status!=="annullato"&&r.data.book.d>=td).sort((a,b)=>(a.data.book.d+a.data.book.t)<(b.data.book.d+b.data.book.t)?-1:1);
       const pb=$("#rnp");if(pb)pb.innerHTML=BK.length?`<div class="rns">Prenotazioni dal sito</div>`+BK.map(r=>{const k=r.data.book,late=!k.docs&&k.docs_by<td;
-        return `<button class="glass tg rnbk" data-rid="${esc(r.id)}"><div class="rnd"><b>${esc(new Date(k.d+"T12:00:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"}))}</b><span>${esc(k.t)}</span></div><div class="grow" style="text-align:left"><b>${esc((r.data.first||"")+" "+(r.data.last||""))}</b><small>Patente ${esc(r.data.lic||"")}${k.note?" · "+esc(k.note):""}</small><span class="vb ${k.docs?"ok":late?"ko":"wa"}">${k.docs?"Documenti ricevuti":late?"Documenti non arrivati":"Documenti entro "+esc(rfd(k.docs_by))}</span></div></button>`}).join(""):"";
+        return `<button class="glass tg rnbk" data-rid="${esc(r.id)}"><div class="rnd"><b>${esc(new Date(k.d+"T12:00:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"}))}</b><span>${esc(k.t)}</span></div><div class="grow" style="text-align:left"><b>${k.n?`<span style="background:#12294F;color:#FFD60A;border-radius:8px;padding:1px 7px;margin-right:6px;font-size:13px">N. ${esc(k.n)}</span>`:""}${esc((r.data.first||"")+" "+(r.data.last||""))}</b><small>Patente ${esc(r.data.lic||"")}${k.status==="visitato"?" · visita fatta":""}${k.note?" · "+esc(k.note):""}</small><span class="vb ${k.docs?"ok":late?"ko":"wa"}">${k.docs?"Documenti ricevuti":late?"Documenti non arrivati":"Documenti entro "+esc(rfd(k.docs_by))}</span></div></button>`}).join(""):"";
       $$("#rnp [data-rid]").forEach(b=>b.onclick=()=>renEdit(s,b.dataset.rid));
       box.innerHTML=RNe?`<p class="nt">${esc(RNe)}</p>`:L.length?L.map(r=>{const d=rdl(r.data.exp),can=r.data.ok&&r.data.phone;
         return `<div class="glass tg rn"><button class="grow rnb" data-rid="${esc(r.id)}"><b>${esc((r.data.first||"")+" "+(r.data.last||""))}</b><small>Patente ${esc(r.data.lic||"")} · ${d===null?"senza data":rfd(r.data.exp)}${r.data.sent?` · avvisato il ${esc(rfd(r.data.sent))}`:""}</small><span class="vb ${rcl(d)}">${d!==null&&d>60?"In regola":rtx(d)}</span></button>
