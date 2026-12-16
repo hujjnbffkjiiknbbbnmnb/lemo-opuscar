@@ -6999,7 +6999,7 @@ const _r=render;render=function(){const x=_r.apply(this,arguments);try{
 }catch(e){}return x};
 })();
 </script>
-<script id="dd-ver">window.DD_VER="16 dicembre · 22:30";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="17 dicembre · 00:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-cfg-css">.lesson.guida.prog .top2::after,.lesson.teoria.prog .top2::after{display:none!important}
 .lesson .pay{width:auto;height:auto;border-radius:99px;padding:3px 9px;font-size:11.5px;font-weight:800;line-height:1.2;background:none!important}
 .lesson .pay.no{color:#B42318;background:#FDECEA!important}.lesson .pay.no::before{content:"Da pagare"}
@@ -7324,6 +7324,28 @@ table.mt .r{text-align:right;white-space:nowrap;font-weight:800}
 table.mt td button{border:0;background:none;color:#A4B0C4;font-size:18px;cursor:pointer}
 .rk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(18,41,79,.07);font-weight:900;font-size:13px}
 .rk.t0{background:#FFD60A}.rk.t1{background:#D9E1EC}.rk.t2{background:#F2C9A0}
+
+.tkg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tk{border:0;text-align:left;padding:12px 13px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:2px}
+.tk.on{box-shadow:0 0 0 2.5px #0E64CF}
+.tk small{font-size:12.5px;font-weight:800;color:#5A6E8F}.tk b{font-size:26px;font-weight:900;color:#12294F;line-height:1.1}
+.tk span{font-size:12.5px;font-weight:900}.tk i{font-style:normal;font-size:11px;color:#8A9BB5;font-weight:700}
+.adv{display:flex;gap:12px;padding:10px 0;border-top:1px solid rgba(18,41,79,.07)}
+.adv>span{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:900;color:#fff;background:#0E64CF}
+.adv.up>span{background:#16A34A}.adv.down>span{background:#E5484D}.adv.warn>span{background:#F59E0B}
+.adv b{display:block;color:#12294F}.adv p{margin:2px 0 0;color:#41587F;font-size:14px;line-height:1.45}
+.gq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
+.gq button{border:0;text-align:left;padding:12px 14px;cursor:pointer;font-family:inherit}
+.gq b{display:block;color:#12294F;font-size:15px}.gq small{color:#5A6E8F;font-size:12.5px;font-weight:600}
+.gq button:first-child{background:linear-gradient(135deg,#0E64CF,#0A4FA8)!important}.gq button:first-child b,.gq button:first-child small{color:#fff}
+.notes{background:#FFF8D6;border-radius:20px;padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(180,140,0,.12);border:1px solid #F5E3A0}
+.notes .nh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.notes .nh b{font-size:16px;color:#5A4500}.notes .nh small{font-size:12px;color:#8A7330;font-weight:700}
+.notes .na{display:flex;gap:6px;margin:8px 0 4px}.notes input{flex:1;border:1.5px solid #EAD58A;background:#fff;border-radius:12px;padding:10px 12px;font:600 15px inherit;font-family:inherit}
+.notes .na button{width:44px;border:0;border-radius:12px;background:#5A4500;color:#FFE27A;font-size:22px;font-weight:900;cursor:pointer}
+.notes .ni{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed #EAD58A;font-size:15px;color:#3D3000}
+.notes .ni.dn span{text-decoration:line-through;opacity:.5}
+.notes .ck{width:24px;height:24px;flex:none;border-radius:7px;border:2px solid #C9A93A;background:#fff;color:#16A34A;font-weight:900;cursor:pointer;padding:0}
+.notes .ni span{flex:1;min-width:0}.notes .nx{border:0;background:none;color:#B59A4A;font-size:18px;cursor:pointer}
 </style>
 <script id="dd-conti">
 (()=>{
@@ -7508,6 +7530,76 @@ function boardView(){if(B.rows===null){if(!B.busy)loadBoard();return `<div class
     <p class="note" style="text-align:center">La media guarda le ultime 15 simulazioni. All'esame di teoria si passa con al massimo 3 errori.</p>
   </div>`}
 
+/* ---------- Andamento (tipo borsa) e consigli ---------- */
+const T={ren:null};
+async function loadRen(){if(T.ren!==null)return;T.ren=[];
+  try{if(!onl()){const d=JSON.parse(localStorage.getItem("dd_ren_demo")||"[]");T.ren=(d||[]).map(r=>r.data||r)}
+   else{const s=mySchool(me());const {data}=await SB.from("dd_renewals").select("data").eq("school_id",s.id);T.ren=(data||[]).map(r=>r.data)}}catch(e){}
+  if(V.tab==="scopri"&&V.sub==="trend")render()}
+const wk=d=>{const x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return iso(x)};
+function weeks(n){const a=[],t=new Date();for(let i=n-1;i>=0;i--){const d=new Date(t);d.setDate(d.getDate()-i*7);a.push(wk(d))}return a}
+function series(dates,n){const W=weeks(n),c=Object.fromEntries(W.map(w=>[w,0]));dates.forEach(d=>{if(!d)return;const k=wk(new Date(d));if(k in c)c[k]++});return W.map(w=>c[w])}
+function spark(v,w,h){const mx=Math.max(1,...v),mn=Math.min(...v),sx=i=>i*(w-4)/(v.length-1)+2,sy=x=>h-4-(h-8)*(x-mn)/((mx-mn)||1);let p="";
+  for(let i=1;i<v.length;i++){const up=v[i]>=v[i-1];p+=`<line x1="${sx(i-1).toFixed(1)}" y1="${sy(v[i-1]).toFixed(1)}" x2="${sx(i).toFixed(1)}" y2="${sy(v[i]).toFixed(1)}" stroke="${up?"#16A34A":"#E5484D"}" stroke-width="2.6" stroke-linecap="round"/>`}
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none">${p}</svg>`}
+function bigChart(v,labels){const W=600,H=200,pl=30,pb=22,mx=Math.max(1,...v),sx=i=>pl+i*(W-pl-10)/(v.length-1),sy=x=>10+(H-pb-10)*(1-x/mx);
+  let g=`<svg viewBox="0 0 ${W} ${H}" class="chs">`;for(let i=0;i<=3;i++){const y=10+(H-pb-10)*i/3;g+=`<line x1="${pl}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#E8EDF5"/><text x="${pl-5}" y="${y+4}" text-anchor="end">${Math.round(mx*(1-i/3))}</text>`}
+  const ma=v.map((x,i)=>{const s=v.slice(Math.max(0,i-3),i+1);return s.reduce((a,b)=>a+b,0)/s.length});
+  for(let i=1;i<v.length;i++){const up=v[i]>=v[i-1];g+=`<line x1="${sx(i-1)}" y1="${sy(v[i-1])}" x2="${sx(i)}" y2="${sy(v[i])}" stroke="${up?"#16A34A":"#E5484D"}" stroke-width="3.2" stroke-linecap="round"/>`}
+  g+=`<polyline fill="none" stroke="#0E64CF" stroke-width="1.6" stroke-dasharray="5 4" points="${ma.map((x,i)=>sx(i)+","+sy(x)).join(" ")}"/>`;
+  v.forEach((x,i)=>{if(i%3===0||i===v.length-1)g+=`<text x="${sx(i)}" y="${H-5}" text-anchor="middle">${labels[i]}</text>`});
+  return g+`</svg><div class="lgd"><span><i style="background:#16A34A"></i>Sale</span><span><i style="background:#E5484D"></i>Scende</span><span><i style="background:#0E64CF"></i>Media di 4 settimane</span></div>`}
+let TSEL="guide";
+function trendView(){if(T.ren===null){loadRen()}
+  const u=me(),s=mySchool(u),N=12,W=weeks(N),lab=W.map(w=>{const d=new Date(w+"T12:00:00");return d.getDate()+"/"+(d.getMonth()+1)});
+  const L=db.lessons.filter(l=>{const st=user(l.student);return st&&mySchool(st)&&mySchool(st).id===s.id||l.school===s.id});
+  const guide=series(L.filter(l=>l.type==="guida"&&l.status!=="annullata").map(l=>l.date),N);
+  const teoria=series(L.filter(l=>l.type==="teoria").map(l=>l.date),N);
+  const studs=membersOf(s.id,"allievo");const isc=series(studs.map(x=>x.created||(x.data&&x.data.created)),N);
+  const ren=series((T.ren||[]).map(r=>r.book&&r.book.at).filter(Boolean),N);
+  const owe=L.filter(l=>l.type==="guida"&&typeof owed==="function"&&owed(l)).length;
+  const M={guide:["Guide",guide],ren:["Rinnovi prenotati",ren],isc:["Nuovi iscritti",isc],teoria:["Lezioni di teoria",teoria]};
+  const card=(k)=>{const [n,v]=M[k],a=v.slice(-4).reduce((x,y)=>x+y,0),b=v.slice(-8,-4).reduce((x,y)=>x+y,0),p=b?Math.round((a-b)/b*100):a?100:0,up=a>=b;
+    return `<button class="glass card tk ${TSEL===k?"on":""}" data-tk="${k}"><small>${n}</small><b>${a}</b><span class="${up?"pos":"neg2"}">${up?"▲":"▼"} ${Math.abs(p)}%</span>${spark(v,140,34)}<i>ultime 4 settimane</i></button>`};
+  /* consigli */
+  const adv=[];const tr=k=>{const v=M[k][1];return [v.slice(-4).reduce((x,y)=>x+y,0),v.slice(-8,-4).reduce((x,y)=>x+y,0)]};
+  const [ra,rb]=tr("ren");if(ra>rb)adv.push(["up","I rinnovi stanno salendo","La gente cerca il rinnovo: aggiungi un giorno del medico in più e pubblica un'offerta sul rinnovo nelle Novità."]);
+  else if(ra<rb)adv.push(["down","I rinnovi stanno scendendo","Ricorda i clienti in scadenza dalla scheda Rinnovi: un messaggio WhatsApp due mesi prima riporta la gente da voi."]);
+  const [ia,ib]=tr("isc");if(ia<ib)adv.push(["down","Meno iscritti del mese prima","È il momento di investire nella pubblicità: un video su TikTok o Instagram con i ragazzi appena patentati."]);
+  else if(ia>ib)adv.push(["up","Gli iscritti crescono","Quello che state facendo funziona: tenete lo stesso tipo di pubblicità e non abbassate i prezzi."]);
+  const lic={};studs.forEach(x=>{const l=x.lic||"B";lic[l]=(lic[l]||0)+1});const top=Object.entries(lic).sort((a,b)=>b[1]-a[1])[0];
+  if(top)adv.push(["info","Cosa vuole la gente: patente "+top[0],`${top[1]} allievi su ${studs.length} fanno la ${top[0]}. Le offerte e la pubblicità rendono di più se parlano di questa patente.`]);
+  const [ga,gb]=tr("guide");if(ga<gb&&gb)adv.push(["down","Meno guide del mese prima","Ci sono istruttori con ore libere: proponi pacchetti di guide o guide nel weekend."]);
+  if(owe)adv.push(["warn",`${owe} ${owe===1?"guida da incassare":"guide da incassare"}`,"Soldi già lavorati ma non ancora entrati: sistemali dalla scheda Guide."]);
+  const dow=[0,0,0,0,0,0,0];L.filter(l=>l.type==="guida").forEach(l=>dow[new Date(l.date+"T12:00:00").getDay()]++);const GN=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+  if(L.length){const mi=dow.indexOf(Math.max(...dow));adv.push(["info","Il giorno più pieno è il "+GN[mi],"Se un giorno è sempre pieno, lì conviene aggiungere un istruttore o un'auto."])}
+  if(!adv.length)adv.push(["info","Servono più dati","Quando ci saranno guide, iscritti e rinnovi di qualche settimana, qui arrivano i consigli."]);
+  then(()=>{$$("[data-tk]").forEach(b=>b.onclick=()=>{TSEL=b.dataset.tk;render()});const p=$("#tpub");if(p)p.onclick=()=>go("feed")});
+  const AI={up:"▲",down:"▼",warn:"!",info:"i"};
+  return `<div class="bar"><div class="grow"><h1>Andamento</h1><div class="sub">Come va l'autoscuola, settimana per settimana</div></div><button class="ib g" id="tpub" style="width:auto;padding:0 12px;font-weight:800;font-size:13px">Pubblica novità</button></div>
+  <div class="wrap cpro">
+   <div class="tkg">${Object.keys(M).map(card).join("")}</div>
+   <div class="glass card chc"><div class="cth"><b>${M[TSEL][0]} · ultime 12 settimane</b></div>${bigChart(M[TSEL][1],lab)}</div>
+   <div class="glass card ins"><div class="cth"><b>Consigli</b><span class="aib">calcolati sui vostri numeri</span></div>
+    ${adv.map(a=>`<div class="adv ${a[0]}"><span>${AI[a[0]]}</span><div><b>${esc(a[1])}</b><p>${esc(a[2])}</p></div></div>`).join("")}</div>
+   <p class="note" style="text-align:center">Entrate, uscite e bilancio sono nella scheda Conti, protetti dal codice.</p>
+  </div>`}
+/* ---------- Appunti sulla schermata Guide ---------- */
+const NT={rows:null};
+async function loadNotes(){NT.rows=[];try{if(!onl()){NT.rows=JSON.parse(localStorage.getItem("dd_notes_demo")||"[]")}else{const s=mySchool(me());const {data}=await SB.from("dd_notes").select("*").eq("school_id",s.id).order("created_at",{ascending:false}).limit(30);NT.rows=data||[]}}catch(e){}if(V.tab==="home")render()}
+async function noteAdd(t){const s=mySchool(me());if(!onl()){const r=JSON.parse(localStorage.getItem("dd_notes_demo")||"[]");r.unshift({id:"n"+Date.now(),text:t,done:false,created_at:new Date().toISOString()});localStorage.setItem("dd_notes_demo",JSON.stringify(r))}else await SB.from("dd_notes").insert({school_id:s.id,text:t});await loadNotes()}
+async function noteSet(id,o){if(!onl()){const r=JSON.parse(localStorage.getItem("dd_notes_demo")||"[]");const i=r.findIndex(x=>x.id===id);if(o===null)r.splice(i,1);else Object.assign(r[i],o);localStorage.setItem("dd_notes_demo",JSON.stringify(r))}
+  else{if(o===null)await SB.from("dd_notes").delete().eq("id",id);else await SB.from("dd_notes").update(o).eq("id",id)}await loadNotes()}
+function notesBox(){if(NT.rows===null){setTimeout(loadNotes,0);NT.rows=[]}
+  const R=NT.rows.filter(r=>!r.done).concat(NT.rows.filter(r=>r.done).slice(0,3));
+  then(()=>{const i=$("#ntin");if(!i)return;const add=async()=>{const t=i.value.trim();if(!t)return;i.value="";await noteAdd(t)};
+    $("#ntadd").onclick=add;i.onkeydown=e=>{if(e.key==="Enter")add()};
+    $$("[data-ntd]").forEach(b=>b.onclick=()=>{const r=NT.rows.find(x=>x.id===b.dataset.ntd);noteSet(r.id,{done:!r.done})});
+    $$("[data-ntx]").forEach(b=>b.onclick=()=>noteSet(b.dataset.ntx,null))});
+  return `<div class="notes"><div class="nh"><b>Appunti</b><small>${NT.rows.filter(r=>!r.done).length} da fare · li vede tutto lo staff</small></div>
+   <div class="na"><input id="ntin" placeholder="Scrivi un appunto e premi invio…" maxlength="300"><button id="ntadd" aria-label="Aggiungi">+</button></div>
+   ${R.map(r=>`<div class="ni ${r.done?"dn":""}"><button class="ck" data-ntd="${esc(r.id)}" aria-label="Fatto">${r.done?"✓":""}</button><span>${esc(r.text)}</span><button class="nx" data-ntx="${esc(r.id)}" aria-label="Cancella">×</button></div>`).join("")}</div>`}
+
 /* tre schede: Guide, Conti, Rinnovi */
 const _tf=tabsFor;
 tabsFor=function(u){const t=_tf(u);if(!isStaff(u)||isGuest(u))return t;
@@ -7519,6 +7611,7 @@ const _sv=scopriView;
 scopriView=function(){const u=me();if(!u||!isStaff(u)||isGuest(u))return _sv();
   if(V.sub==="conti"){mark("conti");return contiView()}
   if(V.sub==="board"){mark("board");return boardView()}
+  if(V.sub==="trend"){mark("home");return trendView()}
   if(V.sub==="ren"){mark("ren");return _sv().replace('<button class="bk" id="bk">','<button class="bk" id="bk" style="display:none">')}
   mark("home");return _sv()};
 const _st=staffToday;
@@ -7527,7 +7620,8 @@ staffToday=function(){let h=_st();const u=me();
   const pend=canManage(u)&&s?db.members.filter(m=>m.school===s.id&&m.status==="pending").length:0;const n=un+pend;
   const btn=`<button class="mn" id="gmn">Menu${n?`<span class="pip">${n}</span>`:""}</button>`;
   h=h.replace('<button class="ib g" id="td"',btn+'<button class="ib g" id="td"');
-  then(()=>{const b=$("#gmn");if(b)b.onclick=()=>go({tab:"scopri"})});return h};
+  h=h.replace(/(<div class="wrap\s*"[^>]*>)/,`$1<div class="gq"><button class="glass card" id="gtr"><b>Andamento</b><small>Come va la scuola · consigli</small></button><button class="glass card" id="gpb"><b>Pubblica novità</b><small>Arriva come notifica ai ragazzi</small></button></div>${notesBox()}`);
+  then(()=>{const b=$("#gmn");if(b)b.onclick=()=>go({tab:"scopri"});const t=$("#gtr");if(t)t.onclick=()=>go({tab:"scopri",sub:"trend"});const p=$("#gpb");if(p)p.onclick=()=>go("feed")});return h};
 })();
 </script>
 <style id="dd-glass">/* ===== LIQUID GLASS · un solo tema: giallo → azzurro, vetro ===== */
