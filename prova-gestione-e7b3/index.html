@@ -7657,5 +7657,52 @@ if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
 window.ddIcons=scan;
 })();
 </script>
+<style id="dd-gate-css">
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 600px at 50% 0%,#FFE15A,#FECA04 55%,#F2B800)}
+.gate .gc{width:min(400px,100%);background:#fff;border-radius:30px;padding:30px 24px 26px;text-align:center;box-shadow:0 30px 70px rgba(11,27,58,.25)}
+.gate .gc img{width:96px;height:96px;margin:-78px auto 10px;display:block;border-radius:26px;box-shadow:0 14px 30px rgba(11,27,58,.25)}
+.gate h1{margin:0;font-size:26px;font-weight:900;letter-spacing:-.5px;color:#0B1B3A}
+.gate p{margin:6px 0 18px;color:#5A6E8F;font-size:15px}
+.gate .st{display:flex;gap:6px;justify-content:center;margin-bottom:16px}.gate .st i{width:36px;height:6px;border-radius:99px;background:#E3E9F2}.gate .st i.on{background:#0E64CF}
+.gate input{width:100%;font:800 18px inherit;font-family:inherit;padding:15px;border:2px solid #DCE4F2;border-radius:16px;text-align:center;color:#0B1B3A;background:#fff}
+.gate input:focus{outline:0;border-color:#0E64CF}
+.gate .er{color:#C0392B;font-weight:800;min-height:22px;margin:10px 0}
+.gate button.go{width:100%;border:0;border-radius:16px;padding:16px;font:900 16px inherit;font-family:inherit;background:#0B1B3A;color:#FECA04;cursor:pointer}
+.gate button.bk{border:0;background:none;color:#0E64CF;font-weight:800;margin-top:12px;cursor:pointer;font-family:inherit}
+</style>
+<script id="dd-gate">
+(()=>{
+if(typeof DD_GEST==="undefined"||typeof SB==="undefined"||!SB)return;
+const EM="gestione-valenti@drivedar.app";
+const MES=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const ym=v=>{v=String(v||"").toLowerCase().replace(/\s+/g,"");let m=v.match(/^(\d{4})-(\d{2})/);if(m)return m[1]+"-"+m[2];
+  m=v.match(/^(?:\d{1,2}[\/.-])?(\d{1,2})[\/.-](\d{4})$/);if(m)return m[2]+"-"+String(m[1]).padStart(2,"0");
+  for(let i=0;i<12;i++){if(v.startsWith(MES[i])){const y=v.slice(MES[i].length).match(/\d{4}/);if(y)return y[0]+"-"+String(i+1).padStart(2,"0")}}return ""};
+let G={step:1,pw:"",msg:""};
+const _av=authView;
+authView=function(){
+  if(SBX.connecting){_av();return}
+  const lg=(document.querySelector('link[rel="apple-touch-icon"]')||{}).href||"mark.png";
+  const box=G.step===1?`<div class="st"><i class="on"></i><i></i></div><h1>DriveDar Gestione</h1><p>Autoscuola Valenti · scrivi la password</p>
+     <input id="gp" type="password" autocomplete="current-password" placeholder="Password" value="">
+     <div class="er">${esc(G.msg)}</div><button class="go" id="gg">Avanti</button>`
+   :`<div class="st"><i class="on"></i><i class="on"></i></div><h1>Un'ultima cosa</h1><p>In che mese e anno ha aperto l'autoscuola?</p>
+     <input id="gd" placeholder="es. gennaio 2000" autocomplete="off" autocapitalize="off">
+     <div class="er">${esc(G.msg)}</div><button class="go" id="gg">Entra</button><button class="bk" id="gb">‹ Indietro</button>`;
+  $("#app").innerHTML=`<div class="gate"><div class="gc"><img src="${lg}" alt="">${box}</div></div>`;
+  const i=$("#gp")||$("#gd");setTimeout(()=>i&&i.focus(),60);
+  const enter=async()=>{
+    if(G.step===1){const v=$("#gp").value;if(!v){G.msg="Scrivi la password";return authView()}G.pw=v;G.step=2;G.msg="";return authView()}
+    const d=ym($("#gd").value);if(!d){G.msg="Scrivi mese e anno, per esempio: marzo 2010";return authView()}
+    const b=$("#gg");b.disabled=true;b.textContent="Entro…";
+    const {data,error}=await SB.auth.signInWithPassword({email:EM,password:G.pw+"#"+d});
+    if(error){G={step:1,pw:"",msg:/rate|too many/i.test(error.message||"")?"Troppi tentativi: aspetta qualche minuto.":/fetch|network/i.test(error.message||"")?"Connessione assente, riprova.":"Password o data sbagliate. Riprova."};return authView()}
+    SBX.connecting=true;_av();const u=await afterLogin(data.user);SBX.connecting=false;G={step:1,pw:"",msg:""};
+    if(!u){await SB.auth.signOut();G.msg="Non riesco ad aprire la gestione. Riprova.";return authView()}
+    resetAlerts();V={tab:"home"};R={};_enter=true;go("home")};
+  $("#gg").onclick=enter;i.onkeydown=e=>{if(e.key==="Enter")enter()};const bk=$("#gb");if(bk)bk.onclick=()=>{G={step:1,pw:"",msg:""};authView()};
+};
+})();
+</script>
 </body>
 </html>
