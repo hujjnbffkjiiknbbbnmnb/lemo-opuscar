@@ -6999,7 +6999,7 @@ const _r=render;render=function(){const x=_r.apply(this,arguments);try{
 }catch(e){}return x};
 })();
 </script>
-<script id="dd-ver">window.DD_VER="17 dicembre · 00:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="17 dicembre · 09:30";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-cfg-css">.lesson.guida.prog .top2::after,.lesson.teoria.prog .top2::after{display:none!important}
 .lesson .pay{width:auto;height:auto;border-radius:99px;padding:3px 9px;font-size:11.5px;font-weight:800;line-height:1.2;background:none!important}
 .lesson .pay.no{color:#B42318;background:#FDECEA!important}.lesson .pay.no::before{content:"Da pagare"}
@@ -7335,7 +7335,9 @@ table.mt td button{border:0;background:none;color:#A4B0C4;font-size:18px;cursor:
 .adv.up>span{background:#16A34A}.adv.down>span{background:#E5484D}.adv.warn>span{background:#F59E0B}
 .adv b{display:block;color:#12294F}.adv p{margin:2px 0 0;color:#41587F;font-size:14px;line-height:1.45}
 .gq{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
-.gq button{border:0;text-align:left;padding:12px 14px;cursor:pointer;font-family:inherit}
+.gq button,.gq a{border:0;text-align:left;padding:12px 14px;cursor:pointer;font-family:inherit;text-decoration:none}
+.gq .geo{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFF3E2,#E6F5FD)!important}.gq .geo img{width:40px;height:40px;border-radius:50%;flex:none}
+.main>.bar:not(:has(img)) h1::before{content:"";display:inline-block;width:32px;height:32px;background:url(mark.png?v=4) center/cover;border-radius:10px;vertical-align:-6px;margin-right:9px;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 .gq b{display:block;color:#12294F;font-size:15px}.gq small{color:#5A6E8F;font-size:12.5px;font-weight:600}
 .gq button:first-child{background:linear-gradient(135deg,#0E64CF,#0A4FA8)!important}.gq button:first-child b,.gq button:first-child small{color:#fff}
 .notes{background:#FFF8D6;border-radius:20px;padding:12px 14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(180,140,0,.12);border:1px solid #F5E3A0}
@@ -7410,8 +7412,8 @@ function lockView(){
   return `<div class="wrap ct3"><div class="lock"><div class="pad">${IK.lock}</div>
     <h2>${nw?"Scegli il codice dei conti":"Conti"}</h2>
     <p>${nw?"Da 4 a 8 numeri. Lo dai solo a chi deve vedere i conti. Senza codice nessuno, nemmeno gli istruttori, vede questa sezione.":"Scrivi il codice per vedere entrate e uscite."}</p>
-    <input class="pin" id="cpin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
-    ${nw?`<input class="pin" id="cpin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="ripeti il codice"  style="margin-top:8px">`:""}
+    <input class="pin" id="cpin" data-eye="1" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+    ${nw?`<input class="pin" id="cpin2" data-eye="1" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="ripeti il codice"  style="margin-top:8px">`:""}
     <div class="er" id="cer">${esc(C.err)}</div>
     <button class="btn y" id="cgo" style="width:100%">${nw?"Salva il codice":"Apri i conti"}</button></div></div>`;
 }
@@ -7620,7 +7622,7 @@ staffToday=function(){let h=_st();const u=me();
   const pend=canManage(u)&&s?db.members.filter(m=>m.school===s.id&&m.status==="pending").length:0;const n=un+pend;
   const btn=`<button class="mn" id="gmn">Menu${n?`<span class="pip">${n}</span>`:""}</button>`;
   h=h.replace('<button class="ib g" id="td"',btn+'<button class="ib g" id="td"');
-  h=h.replace(/(<div class="wrap\s*"[^>]*>)/,`$1<div class="gq"><button class="glass card" id="gtr"><b>Andamento</b><small>Come va la scuola · consigli</small></button><button class="glass card" id="gpb"><b>Pubblica novità</b><small>Arriva come notifica ai ragazzi</small></button></div>${notesBox()}`);
+  h=h.replace(/(<div class="wrap\s*"[^>]*>)/,`$1<div class="gq"><button class="glass card" id="gtr"><b>Andamento</b><small>Come va la scuola · consigli</small></button><button class="glass card" id="gpb"><b>Pubblica novità</b><small>Arriva come notifica ai ragazzi</small></button><a class="glass card geo" href="../eolo-gestione/"><img src="../stanze-di-eolo/img/logo.png" alt=""><span><b>Le Stanze di Eolo</b><small>Arrivi, pulizie e richieste: stesso accesso</small></span></a></div>${notesBox()}`);
   then(()=>{const b=$("#gmn");if(b)b.onclick=()=>go({tab:"scopri"});const t=$("#gtr");if(t)t.onclick=()=>go({tab:"scopri",sub:"trend"});const p=$("#gpb");if(p)p.onclick=()=>go("feed")});return h};
 })();
 </script>

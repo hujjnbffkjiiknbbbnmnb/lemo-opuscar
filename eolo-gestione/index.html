@@ -258,7 +258,7 @@ const TABS=[["oggi","Oggi",IC.home],["req","Richieste",IC.req],["cal","Calendari
 function shell(inner){const p=pending();
   return `${DEMO?'<div class="demo">VERSIONE DI PROVA</div>':""}<div class="app"><aside><div class="br"><img src="../stanze-di-eolo/img/logo.png" alt=""><div><b>EoloGestione</b><small>Le Stanze di Eolo</small></div></div>
    ${TABS.map(t=>`<button class="nb ${S.tab===t[0]?"on":""}" data-t="${t[0]}">${t[2]}${t[1]}${t[0]==="req"&&p?`<span class="pip">${p}</span>`:""}</button>`).join("")}
-   <div class="me">${DEMO?"Prova: i dati restano su questo telefono":esc(SES&&SES.user&&SES.user.email||"")}<br><button id="out">${DEMO?"Esci dalla prova":"Esci"}</button></div></aside>
+   <a class="nb" href="../m-69136f9e/" style="text-decoration:none;margin-top:10px"><img src="../m-69136f9e/mark.png" alt="" style="width:22px;height:22px;border-radius:6px">Autoscuola Valenti</a><div class="me">${DEMO?"Prova: i dati restano su questo telefono":esc(SES&&SES.user&&SES.user.email||"")}<br><button id="out">${DEMO?"Esci dalla prova":"Esci"}</button></div></aside>
    <main>${inner}</main></div>
    <nav class="mob">${TABS.map(t=>`<button class="${S.tab===t[0]?"on":""}" data-t="${t[0]}">${t[2]}${t[1]}${t[0]==="req"&&p?`<span class="pip">${p}</span>`:""}</button>`).join("")}</nav>`}
 function render(){const V={oggi:oggiView,req:reqView,cal:calView,altro:altroView,prz:przView,cnt:cntView,web:webView}[S.tab];
@@ -268,7 +268,7 @@ function render(){const V={oggi:oggiView,req:reqView,cal:calView,altro:altroView
   (BIND[S.tab==="altro"?S.sub:S.tab]||(()=>{}))();if(S.tab==="altro")$$("[data-sub]").forEach(b=>b.onclick=()=>{S.sub=b.dataset.sub;render()});
   syncDot()}
 function syncDot(){const d=$("#sync");if(!d)return;const m=Math.round((Date.now()-(S.at||Date.now()))/60e3);d.className="sync "+(S.err?"off":"on");d.textContent=S.err?"Senza connessione":m<1?"Aggiornato ora":"Aggiornato "+m+" min fa"}
-function altroView(){const v=S.sub==="web"?webView():przView();return `<div class="seg" style="margin-bottom:14px"><button data-sub="prz" class="${S.sub==="prz"?"on":""}">Prezzi</button><button data-sub="web" class="${S.sub==="web"?"on":""}">Foto e recensioni</button></div>`+v}
+function altroView(){const v=S.sub==="web"?webView():przView();return `<a class="card pad" href="../m-69136f9e/" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin-bottom:14px"><img src="../m-69136f9e/mark.png" alt="" style="width:40px;height:40px;border-radius:12px"><span><b style="display:block">Autoscuola Valenti</b><small style="color:var(--mute);font-weight:700">Apri DriveDar Gestione con lo stesso accesso</small></span></a><div class="seg" style="margin-bottom:14px"><button data-sub="prz" class="${S.sub==="prz"?"on":""}">Prezzi</button><button data-sub="web" class="${S.sub==="web"?"on":""}">Foto e recensioni</button></div>`+v}
 const BIND={};
 /* Oggi */
 const STL={pulita:["Pulita","ok"],sporca:["Da pulire","no"],in_corso:["In pulizia","mid"]};
