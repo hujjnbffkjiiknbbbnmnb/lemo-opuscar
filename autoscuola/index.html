@@ -365,6 +365,27 @@ html.app #rinnovo{padding-top:20px}html.app #rinnovo .sh h2{font-size:30px}
 .phone .isl{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:30%;height:22px;border-radius:99px;background:#000}
 .phone:after{content:"";position:absolute;inset:0;border-radius:46px;background:linear-gradient(120deg,rgba(255,255,255,.18),transparent 40%);pointer-events:none}
 @media (max-width:860px){.ddg{grid-template-columns:1fr}.ph3{order:-1}}
+.gph{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;align-items:start}
+.gph figure{margin:0;background:#fff;border-radius:22px;padding:8px;box-shadow:0 10px 30px rgba(11,27,58,.08);cursor:zoom-in;transition:transform .25s}
+.gph figure:hover{transform:translateY(-4px) rotate(-.4deg)}
+.gph img{display:block;width:100%;height:auto;border-radius:16px}
+.gph figcaption{font-weight:800;font-size:14px;padding:10px 6px 4px;color:#0B1B3A}
+@media(max-width:700px){.gph{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin-inline:-20px;padding:0 20px 8px}.gph figure{scroll-snap-align:start}}
+.lbx{position:fixed;inset:0;z-index:300;background:rgba(6,14,30,.92);display:flex;align-items:center;justify-content:center;padding:20px;animation:lbf .2s}
+@keyframes lbf{from{opacity:0}}
+.lbx img{max-width:100%;max-height:82vh;border-radius:14px;object-fit:contain}
+.lbx b{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#fff;font-size:16px}
+.lbx button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer}
+.road{position:relative}
+.road .car{position:absolute;z-index:2;width:64px;left:0;top:16px;transform:translateX(-50%);transition:left .15s linear,top .15s linear;filter:drop-shadow(0 6px 10px rgba(11,27,58,.25))}
+.road .car svg{display:block;width:64px;height:40px}
+.road .st .n{transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,box-shadow .3s}
+.road .st:not(.lit) .n{background:#EEF2F8;box-shadow:none;color:#9AA7BD}
+.road .st.lit .n{transform:scale(1.08)}
+@media(max-width:760px){.road{display:block!important;padding-left:70px}.road .line{display:none}
+ .road:before{content:"";position:absolute;left:33px;top:10px;bottom:10px;border-left:6px dashed #39B2F2;border-radius:3px}
+ .road .st{text-align:left;padding:4px 0 26px;min-height:70px}.road .st .n{position:absolute;left:-70px;top:0;margin:0;width:60px;height:60px;font-size:24px;border-radius:18px}
+ .road .car{left:36px!important;transform:translate(-50%,-50%) rotate(90deg);top:0}}
 </style>
 </head>
 <body>
@@ -432,7 +453,7 @@ html.app #rinnovo{padding-top:20px}html.app #rinnovo .sh h2{font-size:30px}
   <div class="sh"><span class="k">Il rinnovo Valenti</span><h2>Quattro tappe, zero pensieri</h2><p>Segui la strada: ogni tappa la vedi anche in "La mia prenotazione", aggiornata dalla segreteria.</p></div>
   <div class="rv road">
     <svg class="line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C250 0 500 40 750 15 S1000 20 1000 20" fill="none" stroke="#39B2F2" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/></svg>
-    <div class="st"><div class="n">1</div><b>Prenoti online</b><span>Scegli giorno e orario della visita. Ti arriva un codice.</span></div>
+    <div class="car" id="car" aria-hidden="true"><svg viewBox="0 0 64 40"><rect x="4" y="10" width="56" height="22" rx="9" fill="#FECA04" stroke="#0B1B3A" stroke-width="3"/><path d="M16 10l6-8h20l6 8" fill="#39B2F2" stroke="#0B1B3A" stroke-width="3" stroke-linejoin="round"/><circle cx="17" cy="33" r="6" fill="#0B1B3A"/><circle cx="47" cy="33" r="6" fill="#0B1B3A"/><path d="M44 21h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div><div class="st"><div class="n">1</div><b>Prenoti online</b><span>Scegli giorno e orario della visita. Ti arriva un codice.</span></div>
     <div class="st"><div class="n">2</div><b>Porti i documenti</b><span>In segreteria, almeno 2 giorni prima. Prepariamo noi la pratica.</span></div>
     <div class="st"><div class="n">3</div><b>Visita in sede</b><span>Il medico viene da noi: pochi minuti e hai finito.</span></div>
     <div class="st"><div class="n">4</div><b>Patente a casa</b><span>La patente nuova te la porta il postino.</span></div>
@@ -497,7 +518,7 @@ html.app #rinnovo{padding-top:20px}html.app #rinnovo .sh h2{font-size:30px}
   <div class="sh"><span class="k">Chi siamo</span><h2>Un'autoscuola di famiglia</h2><p>Aperta nel 2007 a Marsala, in Contrada Berbaro 204. Al timone c'è Giacomo Glen Valenti, nel mondo della guida da quasi 30 anni, insieme alla sua famiglia.</p></div>
   <div class="tl rv"><div><b>Da quasi 30 anni</b>Giacomo Glen Valenti insegna a guidare ai ragazzi di Marsala.</div><div><b>2007</b>Apre l'Autoscuola Valenti in Contrada Berbaro 204.</div><div><b>Oggi</b>Il rinnovo si prenota online e gli allievi hanno l'app DriveDar per quiz, guide e messaggi.</div></div>
   <div class="stats"><div><b>2007</b>l'apertura</div><div><b>30</b>anni di esperienza</div><div><b>100%</b>di famiglia</div></div>
-  <div class="rv ph"><img src="img/foto-reception.webp" alt="La segreteria" loading="lazy"><img src="img/foto-aula.webp" alt="L'aula quiz" loading="lazy"><img src="img/foto-flotta.webp" alt="L'auto della scuola" loading="lazy"></div>
+  <div class="rv gph" id="gph"><figure><img src="img/foto-reception.webp" alt="La segreteria" loading="lazy" width="900" height="810"><figcaption>La segreteria</figcaption></figure><figure><img src="img/foto-aula.webp" alt="L'aula quiz" loading="lazy" width="900" height="757"><figcaption>L'aula quiz</figcaption></figure><figure><img src="img/foto-flotta.webp" alt="L'auto della scuola" loading="lazy" width="900" height="810"><figcaption>L'auto della scuola</figcaption></figure></div>
 </div></section>
 
 <section id="contatti"><div class="wrap">
@@ -508,7 +529,7 @@ html.app #rinnovo{padding-top:20px}html.app #rinnovo .sh h2{font-size:30px}
     <a href="https://www.google.com/maps/search/?api=1&query=Autoscuola+Valenti+Contrada+Berbaro+204+Marsala" target="_blank" rel="noopener"><b>Contrada Berbaro 204</b>Marsala (TP) · Apri la mappa</a>
     <div><b>Lun – Gio</b>17:00 – 20:00</div>
   </div>
-  <a class="sponsor" href="../eolo-2c07a44f/" target="_blank" rel="noopener"><img src="img/eolo.jpg" alt="" loading="lazy"><div><b>Le Stanze di Eolo</b><br><span style="font-size:14px;color:var(--m)">Il nostro sponsor: case vacanza a 500 m dal mare</span></div></a>
+  <a class="sponsor" href="../stanze-di-eolo/" target="_blank" rel="noopener"><img src="img/eolo.jpg" alt="" loading="lazy"><div><b>Le Stanze di Eolo</b><br><span style="font-size:14px;color:var(--m)">Il nostro sponsor: case vacanza a 500 m dal mare</span></div></a>
 </div></section>
 
 <footer><div class="wrap">Autoscuola Valenti · Contrada Berbaro 204, Marsala (TP) · <a href="../drivedar/privacy.html">Privacy</a></div></footer>
@@ -737,5 +758,15 @@ if($("#age"))$("#age").oninput=()=>{const a=+$("#age").value;$("#res").textConte
  box.addEventListener("pointerleave",()=>ph.style.transform="");let t=0;const idle=()=>{if(!matchMedia("(hover:hover)").matches){t+=.015;ph.style.transform=`rotateY(${-18+Math.sin(t)*16}deg) rotateX(${6+Math.cos(t)*3}deg)`}requestAnimationFrame(idle)};idle()})();
 })();
 </script>
+<script>(()=>{const F=[...document.querySelectorAll("#gph figure")];F.forEach((f,i)=>f.onclick=()=>{let k=i;const d=document.createElement("div");d.className="lbx";
+ const sh=()=>{const im=F[k].querySelector("img");d.innerHTML=`<img src="${im.src}" alt="${im.alt}"><b>${im.alt}</b><button style="top:16px;right:16px" data-x aria-label="Chiudi">×</button><button style="left:10px" data-k="-1" aria-label="Precedente">‹</button><button style="right:10px" data-k="1" aria-label="Successiva">›</button>`};
+ sh();d.onclick=e=>{const b=e.target.closest("button");if(b&&b.dataset.k){k=(k+ +b.dataset.k+F.length)%F.length;sh()}else if(!e.target.closest("img"))d.remove()};
+ let x0=null;d.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});d.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){k=(k+(dx<0?1:-1)+F.length)%F.length;sh()}x0=null});
+ document.body.appendChild(d)})})();</script>
+<script>(()=>{const r=document.querySelector("#come .road"),car=document.getElementById("car");if(!r||!car)return;const S=[...r.querySelectorAll(".st")];
+ const f=()=>{const b=r.getBoundingClientRect(),vh=innerHeight,mob=innerWidth<=760;let p=(vh*.62-b.top)/(b.height||1);p=Math.max(0,Math.min(1,p));
+  if(mob){car.style.top=(p*b.height)+"px";car.style.left=""}else{car.style.left=(p*100)+"%";car.style.top="16px"}
+  S.forEach((e,i)=>e.classList.toggle("lit",p>=(i+.15)/S.length||p>=.98))};
+ addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f()})();</script>
 </body>
 </html>
