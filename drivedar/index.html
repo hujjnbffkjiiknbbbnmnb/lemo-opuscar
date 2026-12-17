@@ -7779,7 +7779,7 @@ profileView=function(){let h=_pv();const u=me();if(!u||isStaff(u))return h;
 @keyframes v5sh{to{background-position:-120% 0}}
 @media (prefers-reduced-motion:reduce){#splash.v4s *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
 </style>
-<script id="dd-ver">window.DD_VER="17 dicembre · 19:30";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="17 dicembre · 22:10";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-drive-css">
 #ddg{position:fixed;inset:0;z-index:420;background:linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%);color:#12294F;font-family:inherit;-webkit-user-select:none;user-select:none;touch-action:none;overflow:hidden}
 #ddg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -8697,7 +8697,7 @@ window.ddTrasporti=()=>{open("C");trHome()};
 window.ddDrive=open;
 window.ddDriveStats=()=>{const S=sv();return{xp:S.xp,best:S.best,lic:S.lic,unl:S.unl}};
 window.ddGames=function(){
-  const c=(typeof ddCfg==="function")?ddCfg(mySchool(me())):{incroci:true,guida:true};
+  const c=(typeof ddCfg==="function")?ddCfg(mySchool(me())):{incroci:true,guida:false};
   const items=[];
   if(c.guida!==false)items.push(`<button class="dgm" id="dg1"><i style="background:linear-gradient(180deg,#FFE766,#FFC800)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#12294F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M3.8 11H10M14 11h6.2M12 14v6.4"/></svg></i><div><b>Guida a Marsala</b><small>Guidi tu con il volante. AM, B, C, CQC, D: sblocca tutti i veicoli.</small></div></button>`);
   if(c.incroci!==false)items.push(`<button class="dgm" id="dg2"><i style="background:#2F6BFF;color:#fff">✚</i><div><b>Incroci</b><small>Chi passa per primo? Tocca le auto nell'ordine giusto.</small></div></button>`);
@@ -8758,7 +8758,7 @@ html[data-nc] #ht4{display:none!important}
 </style>
 <script id="dd-cfg">
 (()=>{
-const CFGD={quiz:true,incroci:true,guida:true,compagni:true};
+const CFGD={quiz:true,incroci:true,guida:false,compagni:true};
 window.ddCfg=s=>Object.assign({},CFGD,(s&&s.cfg)||{});
 const setAttrs=()=>{try{const u=me();const s=u&&mySchool(u);const c=ddCfg(s);const h=document.documentElement;
   h.toggleAttribute("data-nq",u&&u.role==="allievo"&&!c.quiz);h.toggleAttribute("data-ni",u&&u.role==="allievo"&&!c.incroci);h.toggleAttribute("data-nd",u&&u.role==="allievo"&&!c.guida);h.toggleAttribute("data-nc",u&&u.role==="allievo"&&!c.compagni)}catch(e){}};

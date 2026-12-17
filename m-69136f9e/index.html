@@ -6950,7 +6950,7 @@ html[data-nc] #ht4{display:none!important}
 </style>
 <script id="dd-cfg">
 (()=>{
-const CFGD={quiz:true,incroci:true,guida:true,compagni:true};
+const CFGD={quiz:true,incroci:true,guida:false,compagni:true};
 window.ddCfg=s=>Object.assign({},CFGD,(s&&s.cfg)||{});
 const setAttrs=()=>{try{const u=me();const s=u&&mySchool(u);const c=ddCfg(s);const h=document.documentElement;
   h.toggleAttribute("data-nq",u&&u.role==="allievo"&&!c.quiz);h.toggleAttribute("data-ni",u&&u.role==="allievo"&&!c.incroci);h.toggleAttribute("data-nd",u&&u.role==="allievo"&&!c.guida);h.toggleAttribute("data-nc",u&&u.role==="allievo"&&!c.compagni)}catch(e){}};
