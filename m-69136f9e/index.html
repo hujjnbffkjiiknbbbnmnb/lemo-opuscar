@@ -7086,7 +7086,7 @@ if(typeof DD_GEST==="undefined"){
       <button class="btn y full" id="psv" style="margin-top:14px">Salva</button>`;
     const one=(list,i,kind)=>{const x=i==null?{t:"",p:"",n:"",until:""}:list[i];
       sheet(kind==="p"?(i==null?"Nuovo prezzo":"Modifica prezzo"):(i==null?"Nuova offerta":"Modifica offerta"),`<label class="vl">Titolo<input class="inp" id="xt" value="${esc(x.t)}" placeholder="${kind==="p"?"Es. Patente A2":"Es. Natale: patente B scontata"}"></label>
-        ${kind==="p"?`<label class="vl">Prezzo<input class="inp" id="xp" value="${esc(x.p)}" placeholder="Es. 80 €"></label>`:`<label class="vl">Valida fino al (facoltativo)<input class="inp" type="date" id="xu" value="${esc(x.until||"")}"></label>`}
+        ${kind==="p"?`<label class="vl">Prezzo<input class="inp" id="xp" value="${esc(x.p)}" placeholder="Es. 85 €"></label>`:`<label class="vl">Valida fino al (facoltativo)<input class="inp" type="date" id="xu" value="${esc(x.until||"")}"></label>`}
         <label class="vl">Cosa comprende<textarea class="inp" id="xn" rows="3">${esc(x.n||"")}</textarea></label>
         <button class="btn y full" id="xok" style="margin-top:10px">Fatto</button>${i==null?"":`<button class="btn g full" id="xdel" style="margin-top:8px;color:#C0392B">Togli</button>`}`,()=>{
         $("#xok").onclick=()=>{const o={t:$("#xt").value.trim(),n:$("#xn").value.trim()};if(!o.t)return toast("Scrivi il titolo");

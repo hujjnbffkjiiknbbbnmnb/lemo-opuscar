@@ -8875,7 +8875,7 @@ if(typeof DD_GEST==="undefined"){
       ${R.days.length?R.days.map((x,i)=>`<div class="gdy"><div class="grow"><b>${esc(rfd(x.d))}</b><small>dalle ${esc(x.t0)} alle ${esc(x.t1)}</small></div><button class="btn g" data-dx="${i}" style="color:#C0392B;padding:8px 12px">Togli</button></div>`).join(""):`<div class="gdy"><div class="grow"><b>Nessun giorno segnato</b><small>Il sito usa i martedì dalle 18:15.</small></div></div>`}
       <div class="row3"><label class="vl">Giorno<input class="inp" type="date" id="gd"></label><label class="vl">Dalle<input class="inp" type="time" id="g0" value="18:15" step="300"></label><label class="vl">Alle<input class="inp" type="time" id="g1" value="19:10" step="300"></label></div>
       <button class="btn y full" id="gadd" style="margin-top:10px">Aggiungi il giorno</button>
-      <label class="vl" style="margin-top:16px">Importo da mostrare dopo la prenotazione (facoltativo)<input class="inp" id="gp" placeholder="Es. 80 €" value="${esc(R.price||"")}"></label>
+      <label class="vl" style="margin-top:16px">Importo da mostrare dopo la prenotazione (facoltativo)<input class="inp" id="gp" placeholder="Es. 85 €" value="${esc(R.price||"")}"></label>
       <button class="btn g full" id="gsv" style="margin-top:10px">Salva l'importo</button>`;
     const bind=()=>{
       $$("[data-dx]").forEach(b=>b.onclick=()=>{R.days.splice(+b.dataset.dx,1);save();renDays(s)});

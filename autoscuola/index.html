@@ -619,7 +619,7 @@ const fd=(s,o)=>new Date(s+"T12:00:00").toLocaleDateString("it-IT",o||{weekday:"
 const docsBy=d=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()-2);while(x.getDay()<1||x.getDay()>4)x.setDate(x.getDate()-1);return iso(x)};
 const rpc=async(fn,body)=>{const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:H,body:JSON.stringify(body)});let j=null;try{j=await r.json()}catch(e){}if(!r.ok)throw new Error((j&&(j.message||j.msg))||"Errore");return j};
 const TICK='<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#0E64CF"/><path d="M6.5 12.5l3.6 3.6L17.5 8" stroke="#FECA04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const DOCS=["La patente da rinnovare","Un documento d'identità valido","Codice fiscale o tessera sanitaria","Una foto tessera recente","Occhiali o lenti, se li usi per guidare","Eventuali certificati medici"];
+const DOCS=["La patente da rinnovare","Una foto tessera recente","Il codice fiscale"];
 $("#docs").innerHTML=DOCS.map(d=>`<li>${TICK}<span>${esc(d)}</span></li>`).join("");
 const S={lic:"B",exp:"",d:"",t:"",days:[],taken:new Set(),price:""};
 const TITLES={1:"1 · La tua patente",2:"2 · Il giorno",3:"3 · I tuoi dati",4:"Fatto"};
@@ -716,7 +716,7 @@ function done(fn,ph,j){
     <div class="ln"><span>Giorno</span><b>${esc(fd(S.d,{weekday:"short",day:"numeric",month:"short"}))}</b></div>
     <div class="ln"><span>Orario</span><b>${esc(S.t)}</b></div>
     <div class="ln hi"><span>Documenti entro</span><b>${esc(fd(docsBy(S.d),{weekday:"short",day:"numeric",month:"short"}))}</b></div>
-    <div class="ln col"><span>Cosa portare</span><b>Patente, foto tessera, documento d'identità e codice fiscale</b></div>
+    <div class="ln col"><span>Cosa portare</span><b>La patente, una foto tessera e il codice fiscale</b></div>
     <div class="ln"><span>Prezzo</span><b>${S.price&&S.lic==="B"?esc(S.price)+" tutto compreso · in sede":"Da valutare in sede"}</b></div>${S.lic==="B"&&S.price?`<div class="ln"><span>Spedizione</span><b>circa 7 € al postino</b></div>`:""}
     ${code?`<div class="ln"><span>Codice</span><b>${esc(code)}</b></div>`:""}
     <div class="vld"><b>Vale solo se passi in sede</b>Porta i documenti entro la data indicata: se non passi, questo scontrino non vale.</div><div class="ft">Contrada Berbaro 204 · Marsala · 327 694 3462</div></div>
@@ -777,7 +777,7 @@ if($("#age"))$("#age").oninput=()=>{const a=+$("#age").value;$("#res").textConte
   requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 /* tu cosa devi fare */
 (()=>{const R=[
- ["Rinnovo in 4 passi",["Prenota qui sotto giorno e ora della visita.","Ricevi il tuo bigliettino con il numero.","Passa in sede 2-3 giorni prima con patente, foto, documento e codice fiscale.","Fai la visita col medico: la patente nuova arriva a casa."],'<a class="btn by" href="#rinnovo" style="background:#FECA04;color:#0A0A0A">Prenota il rinnovo</a>'],
+ ["Rinnovo in 4 passi",["Prenota qui sotto giorno e ora della visita.","Ricevi il tuo bigliettino con il numero.","Passa in sede 2-3 giorni prima con patente, foto e codice fiscale.","Fai la visita col medico: la patente nuova arriva a casa."],'<a class="btn by" href="#rinnovo" style="background:#FECA04;color:#0A0A0A">Prenota il rinnovo</a>'],
  ["Prendere la patente",["Scegli la patente che ti serve qui sotto.","Scrivici su WhatsApp: ti diciamo prezzi e tempi.","Iscrizione in segreteria, poi lezioni di teoria e quiz sull'app.","Guide con l'istruttore e l'esame."],'<a class="btn" style="background:#FECA04;color:#0A0A0A" href="https://wa.me/'+WA+'?text='+encodeURIComponent("Ciao, vorrei informazioni per prendere la patente.")+'" target="_blank" rel="noopener">Chiedi su WhatsApp</a>'],
  ["Per gli allievi",["Apri DriveDar dal telefono, senza scaricare niente.","Entra con il tuo account.","Vedi la prossima guida, allenati ai quiz e scrivi alla segreteria."],'<a class="btn" style="background:#FECA04;color:#0A0A0A" href="../drivedar/">Apri DriveDar</a>']];
  $$(".role").forEach(b=>b.onclick=()=>{$$(".role").forEach(x=>x.classList.toggle("on",x===b));const r=R[+b.dataset.r];const p=$("#rp");
@@ -828,7 +828,7 @@ if($("#age"))$("#age").oninput=()=>{const a=+$("#age").value;$("#res").textConte
  const WAB=t=>`<br><a class="btn bg" href="https://wa.me/${WA}?text=${encodeURIComponent(t||"Ciao, avrei una domanda.")}" target="_blank" rel="noopener">Scrivi alla segreteria</a>`;
  const K=[
   [/rinnov|scad|scade/,()=>`Il rinnovo lo fai tutto da noi: <b>prenoti online</b> giorno e ora della visita, porti i documenti in sede 2 giorni prima, fai la visita col medico in sede e la patente nuova arriva a casa col postino.<br><a class="btn bb" href="#rinnovo" data-close>Prenota il rinnovo</a>`],
-  [/document|cosa (devo |bisogna )?portare|cosa serve|cosa servono|foto tessera/,()=>`Per il rinnovo porta: la patente, un documento d'identità, il codice fiscale o la tessera sanitaria, una foto tessera recente e, se li usi, occhiali o lenti. Vanno consegnati in sede almeno 2 giorni prima della visita.`],
+  [/document|cosa (devo |bisogna )?portare|cosa serve|cosa servono|foto tessera/,()=>`Per il rinnovo porta solo tre cose: la patente, una foto tessera recente e il codice fiscale. La carta d'identità non serve. Vanno consegnati in sede almeno 2 giorni prima della visita.`],
   [/cost|prezz|quanto (si )?paga|euro|€/,()=>{const P=window._PRICES||[];return (P.length?P.map(p=>`<b>${esc(p.t)}</b>: ${esc(p.p)}. ${esc(p.n||"")}`).join("<br>")+"<br>Per le altre patenti e le offerte chiedi in sede.":"I prezzi te li dice subito la segreteria.")+WAB("Ciao, vorrei sapere i prezzi.")}],
   [/orar|aper|chius|quando siete/,()=>`Siamo aperti dal <b>lunedì al giovedì, dalle 17 alle 20</b>.`],
   [/dove|indirizz|arriv|mappa/,()=>`Siamo in <b>Contrada Berbaro 204, Marsala</b>.<br><a class="btn bw" href="https://www.google.com/maps/search/?api=1&query=Autoscuola+Valenti+Contrada+Berbaro+204+Marsala" target="_blank" rel="noopener">Apri la mappa</a>`],
