@@ -306,26 +306,6 @@ footer a{color:#fff}
 .gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(13,42,69,.6);color:#fff;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:700}
 [dir=rtl] .galnav{direction:ltr}
 @media(max-width:520px){.hd .nm small{display:none}.hd .nm{font-size:17px;line-height:1.1}.hd .btn{padding:11px 15px}}
-/* viaggio 3D */
-#viaggio{position:relative;height:520vh;background:#0D2A45}
-#viaggio .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff}
-#c3d{position:absolute;inset:0;width:100%;height:100%;display:block}
-#viaggio .fb{position:absolute;inset:0;background:url(img/eolo-giardino-relax.webp) center/cover}#viaggio .fb[hidden]{display:none}
-#viaggio .veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,42,69,.35),rgba(13,42,69,0) 22%,rgba(13,42,69,0) 40%,rgba(13,42,69,.82))}
-@media(max-width:700px){#viaggio .veil{background:linear-gradient(180deg,rgba(13,42,69,.3),rgba(13,42,69,0) 18%,rgba(13,42,69,.25) 38%,rgba(13,42,69,.88) 70%)}#viaggio .ch .pills{display:none}}
-#viaggio .ch{position:absolute;left:0;right:0;bottom:0;padding-bottom:96px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;pointer-events:none}
-#viaggio .ch.on{opacity:1;transform:none;pointer-events:auto}
-#viaggio .ch h1{font-size:clamp(44px,8.5vw,100px);margin:6px 0 0;text-shadow:0 6px 30px rgba(0,0,0,.3)}
-#viaggio .ch h1 em{font-style:italic;color:var(--gold)}
-#viaggio .ch h2{font:400 clamp(38px,6.5vw,76px) DMSerif,Georgia,serif;margin:6px 0 10px;text-shadow:0 6px 30px rgba(0,0,0,.3);line-height:1.02}
-#viaggio .ch p{font-size:clamp(17px,2.1vw,21px);max-width:600px;margin:12px 0 22px;opacity:.96;text-shadow:0 2px 14px rgba(0,0,0,.35)}
-#viaggio .ch .k{color:#FFE9B0}
-.jbar{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;align-items:center;gap:16px;z-index:4}
-.jdots{display:flex;gap:8px}.jdots button{width:28px;height:6px;border-radius:99px;border:0;background:rgba(255,255,255,.4);cursor:pointer;padding:0;transition:width .3s,background .3s}
-.jdots button.on{width:46px;background:linear-gradient(90deg,var(--sun2),var(--gold))}
-.jbar .hint{font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;opacity:.9;transition:opacity .4s;animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(4px)}}
-.jnote{position:absolute;right:14px;bottom:8px;font-size:11px;opacity:.6;z-index:4}
 /* stanze */
 .rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 @media(max-width:1100px){.rooms{grid-template-columns:repeat(3,1fr)}}
@@ -349,6 +329,22 @@ footer a{color:#fff}
 .gbox .ctas{display:flex;gap:10px;flex-wrap:wrap}.gbox .bp{background:#fff;color:var(--sky2)}.gbox .bo{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
 .rvc .st i{font-style:normal;color:#D9E2EC}
 #hdr.ov3:not(.solid){background:transparent}
+
+/* apertura con foto vere */
+.hero2{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:#0D2A45}
+.hero2 .sl{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.6s ease}
+.hero2 .sl.on{opacity:1}
+.hero2 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,42,69,.45) 0%,rgba(13,42,69,.05) 30%,rgba(13,42,69,.25) 55%,rgba(13,42,69,.85) 100%)}
+.hero2 .hin{position:absolute;left:0;right:0;bottom:0;padding-bottom:70px}
+.hero2 .hlogo{width:84px;height:84px;border-radius:50%;background:#fff;padding:3px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:block;margin-bottom:14px}
+.hero2 h1{font-size:clamp(42px,8vw,92px);margin:6px 0 0;text-shadow:0 6px 30px rgba(0,0,0,.3)}
+.hero2 h1 em{font-style:italic;color:var(--gold)}
+.hero2 p{font-size:clamp(17px,2vw,20px);max-width:620px;margin:12px 0 22px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero2 .k{color:#FFE9B0}
+.sdots{position:absolute;left:max(20px,calc((100vw - 1200px)/2 + 20px));bottom:26px;display:flex;gap:7px;z-index:3}
+.sdots button{width:22px;height:5px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer}
+.sdots button.on{width:38px;background:linear-gradient(90deg,var(--sun2),var(--gold))}
+@media(max-width:700px){.hero2 .pills{display:none}.hero2 .hlogo{width:66px;height:66px}.sdots{left:20px;right:auto;bottom:22px}.hero2 .hin{padding-bottom:58px}}
 </style>
 </head>
 <body>
@@ -359,20 +355,16 @@ footer a{color:#fff}
 <button class="lang" id="lang" aria-label="Lingua">IT</button><a class="btn bs" href="#richiedi" data-i="cta">Richiedi</a></div></header>
 <div class="lsheet" id="lsheet" hidden><div class="lbox" id="lbox"></div></div>
 
-<section id="viaggio" aria-label="Il territorio"><div class="stage">
-  <canvas id="c3d"></canvas><div class="fb" id="fb"></div><div class="veil"></div>
+<section id="top" class="hero2" aria-label="Le Stanze di Eolo">
+  <div class="slides"><div class="sl on" style="background-image:url(img/eolo-giardino-relax.webp)"></div><div class="sl" style="background-image:url(img/eolo-door.webp)"></div><div class="sl" style="background-image:url(img/eolo-bbq.webp)"></div><div class="sl" style="background-image:url(img/eolo-giardino-giochi.webp)"></div></div>
+  <div class="veil"></div>
   <div class="wx" id="wx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="wxa"><path d="M12 3v18M12 3l-5 5M12 3l5 5"/></svg><div><span id="wxt">—</span><small id="wxs"></small></div></div>
-  <div class="ch on" data-c="0"><div class="wrap"><span class="k" data-i="hero_k">Marsala · Sicilia</span>
+  <div class="hin"><div class="wrap"><img class="hlogo" src="img/logo.png" alt="Le Stanze di Eolo"><span class="k" data-i="hero_k">Marsala · Sicilia</span>
     <h1 data-ih="hero_h">Cinque stanze,<br><em>a 500 metri dal mare.</em></h1><p data-i="hero_p"></p>
     <div class="ctas"><a class="btn bs" href="#richiedi" data-i="hero_b1">Richiedi la tua stanza</a><a class="btn bw" href="#stanze" data-i="nav_rooms">Le stanze</a></div>
     <div class="pills"><span data-i="pill1"></span><span data-i="pill2"></span><span data-i="pill3"></span></div></div></div>
-  <div class="ch" data-c="1"><div class="wrap"><span class="k">01</span><h2 data-i="j1t"></h2><p data-i="j1"></p></div></div>
-  <div class="ch" data-c="2"><div class="wrap"><span class="k">02</span><h2 data-i="j2t"></h2><p data-i="j2"></p></div></div>
-  <div class="ch" data-c="3"><div class="wrap"><span class="k">03</span><h2 data-i="j3t"></h2><p data-i="j3"></p></div></div>
-  <div class="ch" data-c="4"><div class="wrap"><span class="k">04</span><h2 data-i="j4t"></h2><p data-i="j4"></p><a class="btn bs" href="#richiedi" data-i="hero_b1">Richiedi la tua stanza</a></div></div>
-  <div class="jbar"><div class="jdots" id="jdots"></div><span class="hint" id="hint" data-i="scroll">Scorri</span></div>
-  <small class="jnote" data-i="j_note"></small>
-</div></section>
+  <div class="sdots" id="sdots"></div>
+</section>
 <section id="stanze"><div class="wrap">
   <div class="sh rv"><span class="k" data-i="r_k">Le stanze</span><h2 data-i="r_h2"></h2><p data-i="r_p2"></p></div>
   <div class="rooms rv" id="rooms"></div>
@@ -491,20 +483,12 @@ const hdr=$("#hdr");const sc=()=>hdr.classList.toggle("solid",scrollY>innerHeigh
 let WDIR=300,WSPD=14;
 fetch("https://api.open-meteo.com/v1/forecast?latitude=37.80&longitude=12.44&current=temperature_2m,wind_speed_10m,wind_direction_10m&timezone=Europe%2FRome").then(r=>r.json()).then(j=>{const c=j&&j.current;if(!c)return;WDIR=c.wind_direction_10m;WSPD=c.wind_speed_10m;
  $("#wxt").textContent=`${Math.round(c.temperature_2m)}° · ${t("wind")} ${Math.round(WSPD)} km/h`;$("#wxa").style.transform=`rotate(${WDIR+180}deg)`;$("#wx").classList.add("on")}).catch(()=>{});
-/* viaggio nel territorio in 3D, guidato dallo scorrimento */
-let T3=null;
-(()=>{const sec=$("#viaggio"),chs=$$("#viaggio .ch"),n=chs.length;
- $("#jdots").innerHTML=chs.map((_,k)=>`<button data-k="${k}" aria-label="${k+1}"></button>`).join("");
- $$("#jdots button").forEach(b=>b.onclick=()=>{const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;scrollTo({top:scrollY+r.top+tot*(+b.dataset.k)/(n-1)+2,behavior:"smooth"})});
- let curC=-1;const upd=()=>{const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/tot));
-  if(T3)T3.setProgress(p);const c=Math.min(n-1,Math.round(p*(n-1)));
-  if(c!==curC){curC=c;chs.forEach((e,k)=>e.classList.toggle("on",k===c));$$("#jdots button").forEach((e,k)=>e.classList.toggle("on",k===c))}
-  $("#hint").style.opacity=p>.02?0:1};
- addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
- addEventListener("pointermove",e=>{if(T3)T3.setPointer(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)},{passive:true});
- const go=()=>{if(T3||!window.initTerritorio)return;try{const c=$("#c3d"),gl=c.getContext("webgl2")||c.getContext("webgl");if(!gl)throw 0;T3=window.initTerritorio(c);$("#fb").hidden=true;upd()}catch(e){$("#fb").hidden=false}};
- addEventListener("territorio-ready",go);go();
- setTimeout(()=>{if(!T3)$("#fb").hidden=false},6000)})();
+/* apertura: foto vere della casa, una dopo l'altra */
+(()=>{const S=$$(".hero2 .sl"),D=$("#sdots");if(!S.length)return;let k=0,tm;
+ D.innerHTML=S.map((_,i)=>`<button aria-label="Foto ${i+1}" class="${i?"":"on"}"></button>`).join("");const B=$$("#sdots button");
+ const go=n=>{S[k].classList.remove("on");B[k].classList.remove("on");k=(n+S.length)%S.length;S[k].classList.add("on");B[k].classList.add("on")};
+ B.forEach((b,i)=>b.onclick=()=>{go(i);clearInterval(tm);tm=setInterval(()=>go(k+1),6500)});
+ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)tm=setInterval(()=>go(k+1),6500)})();
 /* le stanze, con le foto vere quando ci sono */
 function rooms(){$("#rooms").innerHTML=ROOMS.map(n=>{const key="Stanza "+n,ph=(PUB.rooms[key]&&PUB.rooms[key].photos)||[],fr=PUB.from&&PUB.from[key];
   return `<article class="rc"><div class="pi" data-n="${n}" style="background-image:url('${esc(ph[0]||"img/"+GENERIC[n-1]+".webp")}')"><b>${n}</b>${ph.length?"":`<small>${t("ph_generic")}</small>`}${ph.length>1?`<small>1 / ${ph.length}</small>`:""}</div>
@@ -616,10 +600,17 @@ function sent(code,nm){const until=Date.now()+6*3600e3;
  const tick=()=>{const l=Math.max(0,until-Date.now());if(!$("#ch"))return;$("#ch").textContent=Math.floor(l/3600e3);$("#cm").textContent=pad(Math.floor(l%3600e3/60e3))};tick();setInterval(tick,30e3);$("#bx").scrollIntoView({behavior:"smooth"})}
 /* comparsa */
 (()=>{const Lr=$$(".rv, .mare");if(!("IntersectionObserver" in window)){Lr.forEach(e=>e.classList.add("vis"));return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");o.unobserve(e.target)}}),{threshold:.12});Lr.forEach(e=>o.observe(e))})();
+(function rt(){let ws,hb,ref=0,t=null;const open=()=>{try{ws=new WebSocket(SB.replace("https","wss")+"/realtime/v1/websocket?apikey="+encodeURIComponent(KEY)+"&vsn=1.0.0")}catch(e){return}
+  ws.onopen=()=>{ws.send(JSON.stringify({topic:"realtime:eolo-sync",event:"phx_join",payload:{config:{broadcast:{self:false},presence:{key:""},private:false}},ref:String(++ref)}));
+   clearInterval(hb);hb=setInterval(()=>{if(ws.readyState===1)ws.send(JSON.stringify({topic:"phoenix",event:"heartbeat",payload:{},ref:String(++ref)}))},25e3)};
+  ws.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==="broadcast"){clearTimeout(t);t=setTimeout(()=>{
+    fetch(`${SB}/rest/v1/rpc/eolo_busy`,{method:"POST",headers:H,body:JSON.stringify({p_from:first,p_to:"2028-12-31"})}).then(r=>r.json()).then(j=>{if(Array.isArray(j)){S.busy=j;drawCal()}}).catch(()=>{});
+    fetch(`${SB}/rest/v1/rpc/eolo_public`,{method:"POST",headers:H,body:"{}"}).then(r=>r.json()).then(j=>{if(j&&j.rooms){Object.assign(PUB,j);rooms();reviews()}}).catch(()=>{})},300)}}catch(x){}};
+  ws.onclose=()=>{clearInterval(hb);setTimeout(open,3000)}};open()})();
 try{const fab=$(".fab");new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle("hide",e.isIntersecting))).observe($("#richiedi"))}catch(e){}
 applyLang();
 })();
 </script>
-<script src="territorio.min.js" defer></script>
+
 </body>
 </html>
