@@ -565,7 +565,6 @@ function around(){const FP=n=>"https://commons.wikimedia.org/wiki/Special:FilePa
  const P=[["sale","a2","Stagnone di Marsala.jpg","Rapidash95","pubblico dominio"],["mozia","a3","Mozia-hauptgebäude.JPG","Mboesch","CC BY-SA 3.0"],["centro","a4","Marsala-porta-garibaldi.JPG","Mboesch","CC BY-SA 3.0"],["egadi","a6","Favignana Cala Rossa.JPG","Pizzodaniele","CC BY-SA 3.0"]];
  const sea=`<div class="pc pcsea"><div class="art"><div class="seam"><span>500<small>m</small></span><i></i><em>${t("a1t")}</em></div></div><div class="bd"><span class="dist">${t("a1t")}</span><b>${t("a1")}</b><p>${t("a1d")}</p></div></div>`;
  $("#pl").innerHTML=sea+P.map(p=>`<div class="pc"><div class="art"><img src="${FP(p[2])}" alt="${esc(t(p[1]))}" loading="lazy" referrerpolicy="no-referrer"><a class="cred" href="${FL(p[2])}" target="_blank" rel="noopener">Foto: ${esc(p[3])} · ${esc(p[4])} · Wikimedia Commons</a></div><div class="bd"><span class="dist">${t(p[1]+"t")}</span><b>${t(p[1])}</b><p>${t(p[1]+"d")}</p></div></div>`).join("")}
- $("#pl").innerHTML=P.map(p=>`<div class="pc"><div class="art">${ART[p[0]]}</div><div class="bd"><span class="dist">${t(p[1]+"t")}</span><b>${t(p[1])}</b><p>${t(p[1]+"d")}</p></div></div>`).join("")}
 /* storia */
 const ERA=[["VIII sec. a.C.","s1"],["397 a.C.","s2"],["1773","s3"],["1860","s4"],["2022","s5"]];let EI=0;
 function era(i){EI=i;$("#tl").innerHTML=ERA.map((e,k)=>`<button data-i="${k}" class="${k===i?"on":""}">${e[0]}</button>`).join("");$$("#tl button").forEach(b=>b.onclick=()=>era(+b.dataset.i));
