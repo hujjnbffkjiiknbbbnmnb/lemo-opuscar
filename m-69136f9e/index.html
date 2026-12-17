@@ -7058,7 +7058,7 @@ if(typeof DD_GEST==="undefined"){
   }
   function renSub(){if(!RN)return "Le patenti dei clienti in scadenza, con promemoria WhatsApp";const n=RN.filter(r=>{const d=rdl(r.data.exp);return d!==null&&d<=60}).length;return n?`${n} da avvisare nei prossimi 60 giorni`:"Nessuna patente in scadenza a breve"}
   function waLink(s,r){let p=String(r.data.phone||"").replace(/\D/g,"");if(p.length===10&&p[0]==="3")p="39"+p;
-    const t=`Ciao ${r.data.first||""}, ti scriviamo da ${s.name}. La tua patente ${r.data.lic||""} scade il ${rfd(r.data.exp)}. Vuoi rinnovarla con noi? Ti aiutiamo con visita medica e pratica. Rispondi a questo messaggio e ti diamo un appuntamento.`;
+    const t=`Ciao ${r.data.first||""}, ti scriviamo da ${s.name}. La tua patente ${r.data.lic||""} scade il ${rfd(r.data.exp)}. Vuoi rinnovarla con noi? Ti aiutiamo con visita medica e pratica. Rispondi a questo messaggio, oppure scegli tu il giorno qui: https://hujjnbffkjiiknbbbnmnb.github.io/lemo-opuscar/autoscuola/#rinnovo`;
     return "https://wa.me/"+p+"?text="+encodeURIComponent(t)}
 
   function renDays(s){
@@ -7117,7 +7117,7 @@ if(typeof DD_GEST==="undefined"){
       const L=(RN||[]).filter(r=>!q||((r.data.first||"")+" "+(r.data.last||"")+" "+(r.data.phone||"")).toLowerCase().includes(q))
         .sort((a,b)=>{const x=rdl(a.data.exp),y=rdl(b.data.exp);return (x===null?9e9:x)-(y===null?9e9:y)});
       const n60=(RN||[]).filter(r=>{const d=rdl(r.data.exp);return d!==null&&d>=0&&d<=60}).length,nko=(RN||[]).filter(r=>{const d=rdl(r.data.exp);return d!==null&&d<0}).length;
-      $("#rnk").innerHTML=`<div><b>${(RN||[]).length}</b><small>clienti</small></div><div class="wa"><b>${n60}</b><small>entro 60 giorni</small></div><div class="ko"><b>${nko}</b><small>già scadute</small></div>`;
+      $("#rnk").innerHTML=`<div><b>${(RN||[]).length}</b><small>clienti</small></div><div class="ko"><b>${(RN||[]).filter(r=>{const d=rdl(r.data.exp);return d!==null&&d>=0&&d<=7&&!r.data.sent}).length}</b><small>da avvisare ora</small></div><div class="wa"><b>${n60}</b><small>entro 60 giorni</small></div><div class="ko"><b>${nko}</b><small>già scadute</small></div>`;
       const td=new Date().toISOString().slice(0,10),BK=(RN||[]).filter(r=>r.data.book&&r.data.book.status!=="annullato"&&r.data.book.d>=td).sort((a,b)=>(a.data.book.d+a.data.book.t)<(b.data.book.d+b.data.book.t)?-1:1);
       const pb=$("#rnp");if(pb)pb.innerHTML=BK.length?`<div class="rns">Prenotazioni dal sito</div>`+BK.map(r=>{const k=r.data.book,late=!k.docs&&k.docs_by<td;
         return `<button class="glass tg rnbk" data-rid="${esc(r.id)}"><div class="rnd"><b>${esc(new Date(k.d+"T12:00:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"}))}</b><span>${esc(k.t)}</span></div><div class="grow" style="text-align:left"><b>${k.n?`<span style="background:#12294F;color:#FFD60A;border-radius:8px;padding:1px 7px;margin-right:6px;font-size:13px">N. ${esc(k.n)}</span>`:""}${esc((r.data.first||"")+" "+(r.data.last||""))}</b><small>Patente ${esc(r.data.lic||"")}${k.status==="visitato"?" · visita fatta":""}${k.note?" · "+esc(k.note):""}</small><span class="vb ${k.docs?"ok":late?"ko":"wa"}">${k.docs?"Documenti ricevuti":late?"Documenti non arrivati":"Documenti entro "+esc(rfd(k.docs_by))}</span></div></button>`}).join(""):"";
