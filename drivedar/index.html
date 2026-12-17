@@ -7734,7 +7734,7 @@ profileView=function(){let h=_pv();const u=me();if(!u||isStaff(u))return h;
   return h.replace('<div class="wrap">',`<div class="wrap"><button class="v3c v3mode" id="v3rn" style="margin-top:6px"><span class="ic k1">${I.card}</span><div><b>Rinnova la patente</b><small>Per te o per i tuoi genitori: il medico viene in sede.</small></div></button>`)};
 })();
 </script>
-<script id="dd-ver">window.DD_VER="17 dicembre · 09:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="17 dicembre · 16:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-drive-css">
 #ddg{position:fixed;inset:0;z-index:420;background:linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%);color:#12294F;font-family:inherit;-webkit-user-select:none;user-select:none;touch-action:none;overflow:hidden}
 #ddg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -8661,7 +8661,11 @@ window.ddGames=function(){
 window.__ddg={get G(){return G},FLAGS,LEVELS,VEH,vehImg,vehOf,buildRoute,at,begin,KMH,sig,intro,menu,garage,sv,sw,vehOf,steer};
 })();
 </script>
-<style id="dd-cfg-css">.lesson.guida.prog .top2::after,.lesson.teoria.prog .top2::after{display:none!important}
+<style id="dd-cfg-css">.rcpt{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(18,41,79,.08);border:1px dashed #C9D4E6;color:#12294F}
+.rcpt .rch{display:flex;align-items:center;gap:8px;margin-bottom:6px}.rcpt .rch img{width:26px;height:26px;border-radius:7px}.rcpt .rch b{font-size:17px}.rcpt .rch span{margin-left:auto;font-family:ui-monospace,monospace;font-size:12px;color:#5A6E8F}
+.rcpt .rcr{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:2px 0}.rcpt .rcr span{color:#5A6E8F}.rcpt small{display:block;color:#8A9AB4;font-size:11.5px;margin-top:4px}
+.rnbt{grid-template-columns:1fr 1fr!important}
+.lesson.guida.prog .top2::after,.lesson.teoria.prog .top2::after{display:none!important}
 .lesson .pay{width:auto;height:auto;border-radius:99px;padding:3px 9px;font-size:11.5px;font-weight:800;line-height:1.2;background:none!important}
 .lesson .pay.no{color:#B42318;background:#FDECEA!important}.lesson .pay.no::before{content:"Da pagare"}
 .lesson .pay.ok{color:#0F7A3A;background:#E3F7EA!important}.lesson .pay.ok::before{content:"Pagata"}
@@ -8902,6 +8906,14 @@ if(typeof DD_GEST==="undefined"){
   }
 }
 })();
+/* aggiornamento lampo: il database avvisa sito, app e gestione appena cambia qualcosa */
+(function(){let ch=null,sid=null,tm=null;
+ const go=()=>{try{const u=me&&me();const sc=u&&(typeof mySchool==="function"?mySchool(u):null);const id=sc&&sc.id;
+   if(!id||id===sid||typeof SB==="undefined"||!SB||!SB.channel)return;if(ch)try{SB.removeChannel(ch)}catch(e){}sid=id;
+   ch=SB.channel("dd-sync-"+id,{config:{broadcast:{self:false}}}).on("broadcast",{event:"change"},m=>{clearTimeout(tm);tm=setTimeout(()=>{
+     const t=m&&m.payload&&m.payload.t;if((t==="dd_renewals"||t==="dd_ren_receipts")&&window._renRefresh)window._renRefresh();
+     if(typeof tick==="function")tick();if(window._ddPriceRefresh)window._ddPriceRefresh()},200)}).subscribe()}catch(e){}};
+ setInterval(go,3000);setTimeout(go,1200)})();
 </script>
 <style id="dd-glass">/* ===== LIQUID GLASS · un solo tema: giallo → azzurro, vetro ===== */
 html{color-scheme:light;background:#DDEFFB}

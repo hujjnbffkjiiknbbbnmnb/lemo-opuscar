@@ -6897,8 +6897,12 @@ const _r=render;render=function(){const x=_r.apply(this,arguments);try{
 }catch(e){}return x};
 })();
 </script>
-<script id="dd-ver">window.DD_VER="17 dicembre · 09:30";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
-<style id="dd-cfg-css">.lesson.guida.prog .top2::after,.lesson.teoria.prog .top2::after{display:none!important}
+<script id="dd-ver">window.DD_VER="17 dicembre · 16:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<style id="dd-cfg-css">.rcpt{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(18,41,79,.08);border:1px dashed #C9D4E6;color:#12294F}
+.rcpt .rch{display:flex;align-items:center;gap:8px;margin-bottom:6px}.rcpt .rch img{width:26px;height:26px;border-radius:7px}.rcpt .rch b{font-size:17px}.rcpt .rch span{margin-left:auto;font-family:ui-monospace,monospace;font-size:12px;color:#5A6E8F}
+.rcpt .rcr{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:2px 0}.rcpt .rcr span{color:#5A6E8F}.rcpt small{display:block;color:#8A9AB4;font-size:11.5px;margin-top:4px}
+.rnbt{grid-template-columns:1fr 1fr!important}
+.lesson.guida.prog .top2::after,.lesson.teoria.prog .top2::after{display:none!important}
 .lesson .pay{width:auto;height:auto;border-radius:99px;padding:3px 9px;font-size:11.5px;font-weight:800;line-height:1.2;background:none!important}
 .lesson .pay.no{color:#B42318;background:#FDECEA!important}.lesson .pay.no::before{content:"Da pagare"}
 .lesson .pay.ok{color:#0F7A3A;background:#E3F7EA!important}.lesson .pay.ok::before{content:"Pagata"}
@@ -7058,20 +7062,55 @@ if(typeof DD_GEST==="undefined"){
     return "https://wa.me/"+p+"?text="+encodeURIComponent(t)}
 
   function renDays(s){
-    s.cfg=s.cfg||{};const R=s.cfg.ren=s.cfg.ren||{days:[],price:""};R.days=(R.days||[]).filter(x=>x.d>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.d<b.d?-1:1);
-    const draw=()=>`<p class="nt" style="margin-top:0">Segna i giorni in cui il medico è in sede: il sito mostra solo questi, con turni da 5 minuti. Se non ne segni nessuno, il sito propone i prossimi martedì dalle 18:15.</p>
-      ${R.days.length?R.days.map((x,i)=>`<div class="gdy"><div class="grow"><b>${esc(rfd(x.d))}</b><small>dalle ${esc(x.t0)} alle ${esc(x.t1)}</small></div><button class="btn g" data-dx="${i}" style="color:#C0392B;padding:8px 12px">Togli</button></div>`).join(""):`<div class="gdy"><div class="grow"><b>Nessun giorno segnato</b><small>Il sito usa i martedì dalle 18:15.</small></div></div>`}
-      <div class="row3"><label class="vl">Giorno<input class="inp" type="date" id="gd"></label><label class="vl">Dalle<input class="inp" type="time" id="g0" value="18:15" step="300"></label><label class="vl">Alle<input class="inp" type="time" id="g1" value="19:10" step="300"></label></div>
-      <button class="btn y full" id="gadd" style="margin-top:10px">Aggiungi il giorno</button>
-      <label class="vl" style="margin-top:16px">Importo da mostrare dopo la prenotazione (facoltativo)<input class="inp" id="gp" placeholder="Es. 80 €" value="${esc(R.price||"")}"></label>
-      <button class="btn g full" id="gsv" style="margin-top:10px">Salva l'importo</button>`;
+    s.cfg=s.cfg||{};const R=s.cfg.ren=s.cfg.ren||{days:[]};R.days=(R.days||[]).filter(x=>x.d>=new Date().toISOString().slice(0,10)).map(x=>({d:x.d,t:x.t||x.t0})).sort((a,b)=>a.d<b.d?-1:1);
+    const draw=()=>`<p class="nt" style="margin-top:0">Scrivi il giorno e l'ora del medico. Il sito e l'app DriveDar mostrano solo questi giorni, subito. Chi prenota riceve lo scontrino con quell'ora: arrivano tutti all'ora indicata.</p>
+      ${R.days.length?R.days.map((x,i)=>`<div class="gdy"><div class="grow"><b>${esc(rfd(x.d))}</b><small>tutti alle ${esc(x.t)}</small></div><button class="btn g" data-dx="${i}" style="color:#C0392B;padding:8px 12px">Togli</button></div>`).join(""):`<div class="gdy"><div class="grow"><b>Nessun giorno</b><small>Finché non ne aggiungi uno, sul sito si legge "Le prossime date arrivano a breve".</small></div></div>`}
+      <div class="row3" style="grid-template-columns:1.4fr 1fr"><label class="vl">Giorno<input class="inp" type="date" id="gd"></label><label class="vl">Ora per tutti<input class="inp" type="time" id="g0" step="300"></label></div>
+      <button class="btn y full" id="gadd" style="margin-top:10px">Aggiungi il giorno</button>`;
     const bind=()=>{
       $$("[data-dx]").forEach(b=>b.onclick=()=>{R.days.splice(+b.dataset.dx,1);save();renDays(s)});
-      $("#gadd").onclick=()=>{const d=$("#gd").value,t0=$("#g0").value,t1=$("#g1").value;if(!d)return toast("Scegli il giorno");if(!(t0<t1))return toast("Controlla gli orari");
-        R.days=R.days.filter(x=>x.d!==d);R.days.push({d,t0,t1,step:5});save();toast("Giorno aggiunto: il sito lo mostra subito");renDays(s)};
-      $("#gsv").onclick=()=>{R.price=$("#gp").value.trim();save();toast("Importo salvato")};
+      $("#gadd").onclick=()=>{const d=$("#gd").value,t=$("#g0").value;if(!d)return toast("Scegli il giorno");if(!t)return toast("Scrivi l'ora");
+        R.days=R.days.filter(x=>x.d!==d);R.days.push({d,t});save();toast("Fatto: sito e app lo mostrano subito");renDays(s)};
     };
     sheet("Giorni del medico",draw(),bind);
+  }
+  /* prezzi e offerte: si vedono subito sul sito e nell'app, in giallo */
+  function pricesEdit(s){
+    s.cfg=s.cfg||{};const P=s.cfg.prices=s.cfg.prices||[],O=s.cfg.offers=s.cfg.offers||[];
+    const draw=()=>`<p class="nt" style="margin-top:0">Quello che scrivi qui compare sul sito e nell'app dei ragazzi, nei riquadri gialli.</p>
+      <div class="rns">Prezzi</div>${P.map((x,i)=>`<div class="gdy"><div class="grow"><b>${esc(x.t)} · ${esc(x.p)}</b><small>${esc(x.n||"")}</small></div><button class="btn g" data-pe="${i}" style="padding:8px 12px">Modifica</button></div>`).join("")}
+      <button class="btn g full" id="pad" style="margin-top:6px">Aggiungi un prezzo</button>
+      <label class="vl" style="margin-top:12px">Nota sotto i prezzi<input class="inp" id="pnt" value="${esc(s.cfg.price_note||"")}" placeholder="Es. Altre patenti: chiedi in sede"></label>
+      <div class="rns" style="margin-top:16px">Offerte</div>${O.length?O.map((x,i)=>`<div class="gdy"><div class="grow"><b>${esc(x.t)}</b><small>${esc(x.n||"")}${x.until?` · fino al ${esc(rfd(x.until))}`:""}</small></div><button class="btn g" data-oe="${i}" style="padding:8px 12px">Modifica</button></div>`).join(""):`<div class="gdy"><div class="grow"><b>Nessuna offerta</b><small>Le offerte compaiono in cima, sul sito e nell'app.</small></div></div>`}
+      <button class="btn g full" id="oad" style="margin-top:6px">Aggiungi un'offerta</button>
+      <button class="btn y full" id="psv" style="margin-top:14px">Salva</button>`;
+    const one=(list,i,kind)=>{const x=i==null?{t:"",p:"",n:"",until:""}:list[i];
+      sheet(kind==="p"?(i==null?"Nuovo prezzo":"Modifica prezzo"):(i==null?"Nuova offerta":"Modifica offerta"),`<label class="vl">Titolo<input class="inp" id="xt" value="${esc(x.t)}" placeholder="${kind==="p"?"Es. Patente A2":"Es. Natale: patente B scontata"}"></label>
+        ${kind==="p"?`<label class="vl">Prezzo<input class="inp" id="xp" value="${esc(x.p)}" placeholder="Es. 80 €"></label>`:`<label class="vl">Valida fino al (facoltativo)<input class="inp" type="date" id="xu" value="${esc(x.until||"")}"></label>`}
+        <label class="vl">Cosa comprende<textarea class="inp" id="xn" rows="3">${esc(x.n||"")}</textarea></label>
+        <button class="btn y full" id="xok" style="margin-top:10px">Fatto</button>${i==null?"":`<button class="btn g full" id="xdel" style="margin-top:8px;color:#C0392B">Togli</button>`}`,()=>{
+        $("#xok").onclick=()=>{const o={t:$("#xt").value.trim(),n:$("#xn").value.trim()};if(!o.t)return toast("Scrivi il titolo");
+          if(kind==="p"){o.p=$("#xp").value.trim();if(!o.p)return toast("Scrivi il prezzo")}else o.until=$("#xu").value;
+          if(i==null)list.push(o);else list[i]=Object.assign(list[i],o);save();toast("Salvato: sito e app aggiornati");pricesEdit(s)};
+        const d=$("#xdel");if(d)d.onclick=()=>{list.splice(i,1);save();pricesEdit(s)}})};
+    const bind=()=>{$$("[data-pe]").forEach(b=>b.onclick=()=>one(P,+b.dataset.pe,"p"));$$("[data-oe]").forEach(b=>b.onclick=()=>one(O,+b.dataset.oe,"o"));
+      $("#pad").onclick=()=>one(P,null,"p");$("#oad").onclick=()=>one(O,null,"o");
+      $("#psv").onclick=()=>{s.cfg.price_note=$("#pnt").value.trim();save();toast("Salvato: sito e app aggiornati");closeSheet()}};
+    sheet("Prezzi e offerte",draw(),bind);
+  }
+  /* archivio degli scontrini dei rinnovi */
+  async function receiptsView(s){
+    sheet("Archivio scontrini",`<div id="rcl"><p class="nt">Carico…</p></div>`,()=>{});
+    let L=[];
+    if(typeof onl==="function"&&!onl()){L=[]}
+    else try{const {data,error}=await SB.from("dd_ren_receipts").select("*").eq("school_id",s.id).order("created_at",{ascending:false}).limit(300);if(error)throw error;L=data||[]}
+    catch(e){const b=$("#rcl");if(b)b.innerHTML=`<p class="nt">Non riesco a caricare l'archivio. Controlla la connessione.</p>`;return}
+    const b=$("#rcl");if(!b)return;
+    b.innerHTML=L.length?L.map(r=>`<div class="rcpt"><div class="rch"><img src="mark.png?v=4" alt=""><b>N. ${esc(r.n)}</b><span>${esc(r.code)}</span></div>
+      <div class="rcr"><span>Nome</span><b>${esc((r.first||"")+" "+(r.last||""))}</b></div><div class="rcr"><span>Telefono</span><b>${esc(r.phone||"")}</b></div>
+      <div class="rcr"><span>Patente</span><b>${esc(r.lic||"")}</b></div><div class="rcr"><span>Visita</span><b>${esc(rfd(r.d))} · ${esc(r.t)}</b></div>
+      <div class="rcr"><span>Documenti entro</span><b>${esc(r.docs_by?rfd(r.docs_by):"")}</b></div><small>Emesso il ${esc(new Date(r.created_at).toLocaleString("it-IT",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}))}</small></div>`).join("")
+      :`<p class="nt">Ancora nessuno scontrino. Appena qualcuno prenota un rinnovo dal sito o dall'app, lo trovi qui.</p>`;
   }
   function renView(s){
     const draw=()=>{const box=$("#rnl");if(!box)return;const q=(($("#rnq")||{}).value||"").toLowerCase();
@@ -7089,12 +7128,12 @@ if(typeof DD_GEST==="undefined"){
       $$("[data-rid]").forEach(b=>b.onclick=()=>renEdit(s,b.dataset.rid));
       $$("[data-wa]").forEach(a=>a.addEventListener("click",()=>{const r=RN.find(x=>x.id===a.dataset.wa);if(r){r.data.sent=new Date().toISOString().slice(0,10);renSave(s,r).then(draw)}}));
     };
-    then(()=>{$("#bk").onclick=()=>go("scopri");$("#rna").onclick=()=>renEdit(s,null);$("#rng").onclick=()=>renDays(s);$("#rnq").oninput=draw;
+    then(()=>{$("#bk").onclick=()=>go("scopri");$("#rna").onclick=()=>renEdit(s,null);$("#rng").onclick=()=>renDays(s);$("#rnpr").onclick=()=>pricesEdit(s);$("#rnsc").onclick=()=>receiptsView(s);$("#rnq").oninput=draw;window._renRefresh=()=>{if($("#rnl"))renLoad(s).then(draw)};
       if(RN)draw();renLoad(s).then(draw)});
     return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Rinnovi patente</h2>
       <p class="sub">I clienti che hanno rinnovato o preso la patente da voi. Due mesi prima della scadenza mandi il promemoria su WhatsApp con un tocco: il messaggio è già scritto.</p>
       <div class="rnk" id="rnk"></div>
-      <div class="rnbt"><button class="btn y" id="rna">Aggiungi un cliente</button><button class="btn g" id="rng">Giorni del medico</button></div>
+      <div class="rnbt"><button class="btn y" id="rna">Aggiungi un cliente</button><button class="btn g" id="rng">Giorni del medico</button><button class="btn g" id="rnpr">Prezzi e offerte</button><button class="btn g" id="rnsc">Archivio scontrini</button></div>
       <input class="inp" id="rnq" placeholder="Cerca per nome o telefono" style="width:100%;margin-bottom:10px">
       <div id="rnp"></div><div class="rns">Tutti i clienti</div>
       <div id="rnl"><p class="nt">Carico…</p></div>
@@ -7139,6 +7178,14 @@ if(typeof DD_GEST==="undefined"){
   }
 }
 })();
+/* aggiornamento lampo: il database avvisa sito, app e gestione appena cambia qualcosa */
+(function(){let ch=null,sid=null,tm=null;
+ const go=()=>{try{const u=me&&me();const sc=u&&(typeof mySchool==="function"?mySchool(u):null);const id=sc&&sc.id;
+   if(!id||id===sid||typeof SB==="undefined"||!SB||!SB.channel)return;if(ch)try{SB.removeChannel(ch)}catch(e){}sid=id;
+   ch=SB.channel("dd-sync-"+id,{config:{broadcast:{self:false}}}).on("broadcast",{event:"change"},m=>{clearTimeout(tm);tm=setTimeout(()=>{
+     const t=m&&m.payload&&m.payload.t;if((t==="dd_renewals"||t==="dd_ren_receipts")&&window._renRefresh)window._renRefresh();
+     if(typeof tick==="function")tick();if(window._ddPriceRefresh)window._ddPriceRefresh()},200)}).subscribe()}catch(e){}};
+ setInterval(go,3000);setTimeout(go,1200)})();
 </script>
 <style id="dd-conti-css">
 .ct3{padding-bottom:110px}
