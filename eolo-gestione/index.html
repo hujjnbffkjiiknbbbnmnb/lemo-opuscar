@@ -13,7 +13,7 @@
 <style>
 @font-face{font-family:Jak;src:url(../stanze-di-eolo/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Jak;src:url(../stanze-di-eolo/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2");font-weight:700 900;font-display:swap}
-@font-face{font-family:Serif;src:url(../stanze-di-eolo/fonts/dm-serif-display-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DMSerif;src:url(../stanze-di-eolo/fonts/dm-serif-display-latin-400-normal.woff2) format("woff2");font-display:swap}
 :root{--ink:#0D2A45;--mute:#5B6F86;--line:#E6ECF3;--bg:#F2F5F9;--sky:#1AA3DD;--sky2:#0E7FB8;--sun:#F7931E;--sun2:#F15A24;--gold:#FBB03B;--ok:#16A34A;--no:#E5484D}
 *{box-sizing:border-box}
 body{margin:0;font:500 15px/1.5 Jak,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
@@ -22,7 +22,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 aside{background:var(--ink);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
 aside .br{display:flex;align-items:center;gap:10px;margin:0 6px 22px}
 aside .br img{width:44px;height:44px}
-aside .br b{display:block;font:400 21px Serif,serif;line-height:1}
+aside .br b{display:block;font:400 21px DMSerif,serif;line-height:1}
 aside .br small{font-size:11.5px;font-weight:700;letter-spacing:1px;color:#9FC6E6;text-transform:uppercase}
 .nb{display:flex;align-items:center;gap:12px;border:0;background:none;color:#C9D7E6;padding:11px 12px;border-radius:12px;cursor:pointer;font-weight:700;text-align:left;width:100%}
 .nb svg{width:21px;height:21px;flex:none}
@@ -32,7 +32,7 @@ aside .me{margin-top:auto;font-size:13px;color:#9FB3C8;padding:8px 12px}
 aside .me button{background:none;border:0;color:#fff;font-weight:800;cursor:pointer;padding:0;margin-top:4px}
 main{min-width:0;padding:22px 26px 110px}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.top h1{margin:0;font:400 34px Serif,serif;flex:1;min-width:0}
+.top h1{margin:0;font:400 34px DMSerif,serif;flex:1;min-width:0}
 .top .sub{width:100%;color:var(--mute);margin-top:-8px;font-size:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap}
 .bp{background:var(--ink);color:#fff}.bo{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -45,6 +45,24 @@ main{min-width:0;padding:22px 26px 110px}
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .kpi .card{padding:14px 16px}.kpi small{display:block;color:var(--mute);font-weight:700;font-size:12.5px}.kpi b{display:block;font-size:24px;font-weight:900;letter-spacing:-.4px}
 .pos{color:#0F7A3A}.neg{color:#B42318}
+/* oggi */
+.hero{display:flex;gap:14px;align-items:center;margin:4px 0 16px}.hero img{width:58px;height:58px;filter:drop-shadow(0 6px 14px rgba(13,42,69,.18))}
+.hero small{color:var(--mute);font-weight:800}.hero h1{margin:0;font:400 30px DMSerif,serif;text-transform:capitalize;line-height:1.1}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mute);margin-top:4px}.sync:before{content:"";width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.18)}.sync.off:before{background:var(--no);box-shadow:0 0 0 3px rgba(229,72,77,.18)}
+.kpi em{display:block;font-style:normal;font-size:12px;color:var(--mute);font-weight:700}.kpi i{font-style:normal;font-size:15px;color:var(--mute)}
+.kpi .warnc{background:linear-gradient(135deg,#FFF4E5,#fff)}.kpi .warnc b{color:#C2410C}
+.alert{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;text-align:left;padding:14px 18px;margin-bottom:14px;cursor:pointer;background:linear-gradient(135deg,var(--sun2),var(--sun));color:#fff}.alert span{opacity:.9;font-size:13.5px;font-weight:700}
+.hd2{font-weight:900;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);margin:6px 0 10px}
+.hd3{font-weight:900;margin-bottom:8px}.pad{padding:16px 18px}.mut{color:var(--mute);margin:0}
+.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:700px){.rooms{grid-template-columns:repeat(3,1fr)}}
+.rm{position:relative;border:0;border-radius:18px;padding:14px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;background:#fff;box-shadow:0 1px 2px rgba(13,42,69,.05),0 6px 20px rgba(13,42,69,.05);border-top:5px solid #22C55E;transition:transform .12s}
+.rm:active{transform:scale(.97)}.rm .n{font:400 30px DMSerif,serif;line-height:1}.rm b{font-size:14.5px}.rm small{color:var(--mute);font-weight:700;font-size:12px}.rm i{font-style:normal;font-size:11px;font-weight:800;color:#C2410C}
+.rm.ok b{color:#0F7A3A}.rm.no{border-top-color:var(--no)}.rm.no b{color:#B42318}.rm.mid{border-top-color:var(--sun)}.rm.mid b{color:#B45309}
+.cl3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cl3 .rm{align-items:center;padding:18px 8px}.cl3 .rm.sel{outline:3px solid var(--ink)}
+.who{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.who:first-of-type{border-top:0}.who .gc{flex:none;width:44px;height:44px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900}
+.who div{flex:1;min-width:0}.who b{display:block}.who small{color:var(--mute);font-size:12.5px;font-weight:700}.btn.sm{padding:7px 10px;font-size:13px}
+@media(max-width:700px){.k4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
 /* richieste */
 .rq{padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:10px 16px}
 .rq h3{margin:0;font-size:18px}
@@ -89,7 +107,7 @@ table.t tr:last-child td{border-bottom:0}
 @keyframes fi{from{opacity:0}}
 .sh{background:#fff;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));animation:up .25s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(40px)}}
-.sh h2{margin:0 0 12px;font:400 26px Serif,serif}
+.sh h2{margin:0 0 12px;font:400 26px DMSerif,serif}
 label.f{display:block;font-weight:800;font-size:13px;margin:12px 0 5px}
 .in{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700}
 .in:focus{outline:0;border-color:var(--sky)}
@@ -111,7 +129,7 @@ label.f{display:block;font-weight:800;font-size:13px;margin:12px 0 5px}
 .login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,#F15A24 0%,#F7931E 30%,#FBB03B 49%,#FFE7A3 50%,#BFD9F2 50.4%,#7FB2E5 100%)}
 .login .card{width:min(400px,100%);padding:28px 24px;text-align:center}
 .login img{width:110px;margin:-80px auto 6px;display:block;filter:drop-shadow(0 10px 20px rgba(13,42,69,.3))}
-.login h1{font:400 30px Serif,serif;margin:0}
+.login h1{font:400 30px DMSerif,serif;margin:0}
 .login p{color:var(--mute);margin:6px 0 16px}
 .demo{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:90;background:var(--sun2);color:#fff;font-size:11px;font-weight:900;letter-spacing:1px;border-radius:99px;padding:3px 10px}
 nav.mob{display:none}
@@ -155,7 +173,7 @@ const eur=n=>"€ "+(+n||0).toLocaleString("it-IT",{minimumFractionDigits:(+n)%1
 const seur=n=>(n<0?"− ":n>0?"+ ":"")+eur(Math.abs(n));
 const SVG=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const IC={req:SVG('<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'),cal:SVG('<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>'),
- eur:SVG('<path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/>'),tag:SVG('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>'),web:SVG('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')};
+ eur:SVG('<path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/>'),tag:SVG('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>'),home:SVG('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),more:SVG('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),broom:SVG('<path d="M14 3l-4 8M6 12h9l2 9H4z"/><path d="M9 16v5M12.5 16v5"/>'),web:SVG('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')};
 const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
 const DEMO=/[?&]demo=1/.test(location.search)||localStorage.getItem("eg_demo")==="1";
 
@@ -175,17 +193,18 @@ async function rest(path,opt={}){const r=await fetch(`${SB}/rest/v1/${path}`,Obj
 const rpc=(fn,b)=>rest("rpc/"+fn,{method:"POST",body:JSON.stringify(b||{})});
 
 /* ---------- dati (in prova: solo su questo telefono) ---------- */
-const DK="eg_demo_db2";
+const DK="eg_demo_db3";
 function demoDb(){let d=null;try{d=JSON.parse(localStorage.getItem(DK))}catch(e){}if(d)return d;
   const t=new Date(),a=k=>{const x=new Date(t);x.setDate(x.getDate()+k);return iso(x)},h=k=>new Date(Date.now()-k*3600e3).toISOString();
   d={eolo_requests:[
    {id:"r1",created_at:h(1.2),room:"Stanza 4",d_from:"2027-03-12",d_to:"2027-03-16",guests:2,name:"Anna Bianchi",phone:"+39 333 1234567",email:"anna@email.it",note:"Arriviamo verso sera",status:"nuova",code:"E-7F3A2",price:null,reply:""},
    {id:"r2",created_at:h(4.6),room:"Qualsiasi",d_from:"2027-04-02",d_to:"2027-04-06",guests:4,name:"Thomas Müller",phone:"+49 151 2345678",email:"thomas@mail.de",note:"Due bambini piccoli",status:"nuova",code:"E-K29PL",price:null,reply:""},
-   {id:"r3",created_at:h(30),room:"Stanza 1",d_from:"2027-03-20",d_to:"2027-03-24",guests:2,name:"Marco Rossi",phone:"+39 320 9876543",email:"marco@email.it",note:"",status:"accettata",code:"E-Q8W1Z",price:280,reply:"",guest_code:"A1"}],
+   {id:"r3",created_at:h(30),room:"Stanza 1",d_from:"2027-03-20",d_to:"2027-03-24",guests:2,name:"Marco Rossi",phone:"+39 320 9876543",email:"marco@email.it",note:"",status:"accettata",code:"E-Q8W1Z",price:280,reply:"",guest_code:"A1"},
+   {id:"r4",created_at:h(50),room:"Stanza 2",d_from:a(0),d_to:a(3),guests:3,name:"Giulia Ferro",phone:"+39 347 5551234",email:"giulia@email.it",note:"Arrivo alle 15",status:"accettata",code:"E-T5M2X",price:210,reply:"",guest_code:"B1"}],
    eolo_blocks:[{id:"b1",room:"Stanza 2",d_from:"2027-03-08",d_to:"2027-03-13",label:"Booking"}],
    eolo_prices:[{id:"p1",room:"Stanza 1",d_from:"2027-03-01",d_to:"2027-05-31",night:65,min_nights:2},{id:"p2",room:"Stanza 1",d_from:"2027-06-01",d_to:"2027-09-15",night:90,min_nights:3}],
    eolo_conti:[{id:"c1",d:"2026-12-05",kind:"out",amount:180,cat:"Manutenzione",note:"Condizionatori",room:""},{id:"c2",d:"2026-12-10",kind:"out",amount:95,cat:"Bollette",note:"Luce",room:""},{id:"c3",d:"2026-11-20",kind:"in",amount:240,cat:"Caparra",note:"Rossi",room:"Stanza 1"}],
-   eolo_reviews:[],eolo_rooms:[],eolo_seasons:[{id:"s0",name:"Estate 2026 (esempio)",closed_at:"2026-11-30T10:00:00Z",gross:9840,costs:2310,guests:118,bookings:41,nights:173,first_code:"A1",last_code:"O2"}]};
+   eolo_room_status:[1,2,3,4,5].map(n=>({room:"Stanza "+n,status:n===3?"sporca":n===5?"in_corso":"pulita",updated_at:new Date(Date.now()-864e5).toISOString()})),eolo_reviews:[],eolo_rooms:[],eolo_seasons:[{id:"s0",name:"Estate 2026 (esempio)",closed_at:"2026-11-30T10:00:00Z",gross:9840,costs:2310,guests:118,bookings:41,nights:173,first_code:"A1",last_code:"O2"}]};
   localStorage.setItem(DK,JSON.stringify(d));return d}
 const dsave=d=>localStorage.setItem(DK,JSON.stringify(d));
 const DB={
@@ -198,10 +217,25 @@ const DB={
  async del(t,id){if(DEMO){const d=demoDb();d[t]=d[t].filter(x=>x.id!==id);dsave(d);return}return rest(`${t}?id=eq.${encodeURIComponent(id)}`,{method:"DELETE"})}};
 
 /* ---------- stato ---------- */
-const S={tab:"req",reqF:"nuova",R:[],B:[],P:[],C:[],V:[],M:[],cal:new Date(),per:"mese",ref:new Date(),loaded:false};
+const S={tab:"oggi",sub:"prz",reqF:"nuova",R:[],B:[],P:[],C:[],V:[],M:[],cal:new Date(),per:"mese",ref:new Date(),loaded:false};
 async function loadAll(){
-  const [R,B,P,C,V,M,Z]=await Promise.all([DB.list("eolo_requests","&season_id=is.null&order=created_at.desc"),DB.list("eolo_blocks"),DB.list("eolo_prices","&order=room,d_from"),DB.list("eolo_conti","&season_id=is.null&order=d.desc"),DB.list("eolo_reviews","&order=created_at.desc"),DB.list("eolo_rooms"),DB.list("eolo_seasons","&order=closed_at.desc").catch(()=>[])]);
-  const cur=x=>!x.season_id;Object.assign(S,{R:(R||[]).filter(cur),B:B||[],P:P||[],C:(C||[]).filter(cur),V:V||[],M:M||[],Z:Z||[],loaded:true})}
+  const [R,B,P,C,V,M,Z,RS]=await Promise.all([DB.list("eolo_requests","&season_id=is.null&order=created_at.desc"),DB.list("eolo_blocks"),DB.list("eolo_prices","&order=room,d_from"),DB.list("eolo_conti","&season_id=is.null&order=d.desc"),DB.list("eolo_reviews","&order=created_at.desc"),DB.list("eolo_rooms"),DB.list("eolo_seasons","&order=closed_at.desc").catch(()=>[]),DB.list("eolo_room_status").catch(()=>[])]);
+  const cur=x=>!x.season_id;Object.assign(S,{R:(R||[]).filter(cur),B:B||[],P:P||[],C:(C||[]).filter(cur),V:V||[],M:M||[],Z:Z||[],RS:RS||[],loaded:true,at:Date.now()});
+  if(!DEMO)try{localStorage.setItem(CK,JSON.stringify({R:S.R,B:S.B,P:S.P,C:S.C,V:S.V,M:S.M,Z:S.Z,RS:S.RS,at:S.at}))}catch(e){}}
+const CK="eg_cache_v1";
+function fromCache(){try{const j=JSON.parse(localStorage.getItem(CK));if(j&&j.R){Object.assign(S,j,{loaded:true});return true}}catch(e){}return false}
+const sig=()=>JSON.stringify([S.R,S.B,S.P,S.C,S.V,S.M,S.Z,S.RS]);
+/* stanze: pulizia */
+const today=()=>iso(new Date());
+function roomState(room,day){day=day||today();const st=(S.RS||[]).find(x=>x.room===room)||{status:"pulita",updated_at:"2000-01-01T00:00:00Z"};
+  const A=S.R.filter(r=>r.status==="accettata"&&r.room===room);
+  const left=A.filter(r=>r.d_to<=day&&new Date(r.d_to+"T10:00:00").getTime()>new Date(st.updated_at).getTime());
+  const stay=A.find(r=>day>=r.d_from&&day<r.d_to);
+  return {status:st.status==="pulita"&&left.length?"sporca":st.status,auto:st.status==="pulita"&&left.length>0,updated_at:st.updated_at,stay,arr:A.find(r=>r.d_from===day),dep:A.find(r=>r.d_to===day)}}
+async function setClean(room,status){const o={status,updated_at:new Date().toISOString()};const i=(S.RS||[]).findIndex(x=>x.room===room);
+  if(i>=0)Object.assign(S.RS[i],o);else (S.RS=S.RS||[]).push(Object.assign({room},o));
+  if(DEMO){DB.upd("eolo_room_status",room,o,"room");return}
+  await rest(`eolo_room_status?room=eq.${encodeURIComponent(room)}`,{method:"PATCH",body:JSON.stringify(o)})}
 /* codice ospite: A1…Z1, poi A2…Z2 (si riparte a ogni stagione) */
 const codeAt=n=>String.fromCharCode(65+n%26)+(Math.floor(n/26)+1);
 async function guestCode(id){if(DEMO){const d=demoDb();const r=d.eolo_requests.find(x=>x.id===id);if(r.guest_code)return r.guest_code;const n=d.eolo_requests.filter(x=>!x.season_id&&x.guest_code).length;r.guest_code=codeAt(n);dsave(d);return r.guest_code}
@@ -220,19 +254,41 @@ function sheet(title,html,bind){const o=document.createElement("div");o.classNam
   o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);if(bind)bind(o);return o}
 
 /* ---------- viste ---------- */
-const TABS=[["req","Richieste",IC.req],["cal","Calendario",IC.cal],["prz","Prezzi",IC.tag],["cnt","Conti",IC.eur],["web","Sito",IC.web]];
+const TABS=[["oggi","Oggi",IC.home],["req","Richieste",IC.req],["cal","Calendario",IC.cal],["cnt","Conti",IC.eur],["altro","Altro",IC.more]];
 function shell(inner){const p=pending();
   return `${DEMO?'<div class="demo">VERSIONE DI PROVA</div>':""}<div class="app"><aside><div class="br"><img src="../stanze-di-eolo/img/logo.png" alt=""><div><b>EoloGestione</b><small>Le Stanze di Eolo</small></div></div>
    ${TABS.map(t=>`<button class="nb ${S.tab===t[0]?"on":""}" data-t="${t[0]}">${t[2]}${t[1]}${t[0]==="req"&&p?`<span class="pip">${p}</span>`:""}</button>`).join("")}
    <div class="me">${DEMO?"Prova: i dati restano su questo telefono":esc(SES&&SES.user&&SES.user.email||"")}<br><button id="out">${DEMO?"Esci dalla prova":"Esci"}</button></div></aside>
    <main>${inner}</main></div>
    <nav class="mob">${TABS.map(t=>`<button class="${S.tab===t[0]?"on":""}" data-t="${t[0]}">${t[2]}${t[1]}${t[0]==="req"&&p?`<span class="pip">${p}</span>`:""}</button>`).join("")}</nav>`}
-function render(){const V={req:reqView,cal:calView,prz:przView,cnt:cntView,web:webView}[S.tab];
+function render(){const V={oggi:oggiView,req:reqView,cal:calView,altro:altroView,prz:przView,cnt:cntView,web:webView}[S.tab];
   $("#root").innerHTML=shell(V());
   $$("[data-t]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();scrollTo(0,0)});
   $("#out").onclick=()=>{if(DEMO){localStorage.removeItem("eg_demo");location.href=location.pathname}else{localStorage.removeItem(AK);location.reload()}};
-  (BIND[S.tab]||(()=>{}))()}
+  (BIND[S.tab==="altro"?S.sub:S.tab]||(()=>{}))();if(S.tab==="altro")$$("[data-sub]").forEach(b=>b.onclick=()=>{S.sub=b.dataset.sub;render()});
+  syncDot()}
+function syncDot(){const d=$("#sync");if(!d)return;const m=Math.round((Date.now()-(S.at||Date.now()))/60e3);d.className="sync "+(S.err?"off":"on");d.textContent=S.err?"Senza connessione":m<1?"Aggiornato ora":"Aggiornato "+m+" min fa"}
+function altroView(){const v=S.sub==="web"?webView():przView();return `<div class="seg" style="margin-bottom:14px"><button data-sub="prz" class="${S.sub==="prz"?"on":""}">Prezzi</button><button data-sub="web" class="${S.sub==="web"?"on":""}">Foto e recensioni</button></div>`+v}
 const BIND={};
+/* Oggi */
+const STL={pulita:["Pulita","ok"],sporca:["Da pulire","no"],in_corso:["In pulizia","mid"]};
+function oggiView(){const d=today(),tm=iso(new Date(Date.now()+864e5)),A=S.R.filter(r=>r.status==="accettata");
+  const arr=A.filter(r=>r.d_from===d),dep=A.filter(r=>r.d_to===d),inn=A.filter(r=>d>=r.d_from&&d<r.d_to),arT=A.filter(r=>r.d_from===tm);
+  const nx=A.filter(r=>r.d_from>d).sort((a,b)=>a.d_from.localeCompare(b.d_from))[0];
+  const st=ROOMS.map(r=>[r,roomState(r,d)]),dirty=st.filter(x=>x[1].status!=="pulita").length;
+  const h=new Date().getHours(),sal=h<13?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera";
+  const who=r=>`<div class="who"><span class="gc">${esc(r.guest_code||"—")}</span><div><b>${esc(r.name)}</b><small>${esc(r.room)} · ${r.guests} ospiti · ${nights(r.d_from,r.d_to)} notti</small></div>${r.phone?`<a class="btn bo sm" href="https://wa.me/${esc(r.phone.replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a>`:""}</div>`;
+  return `<div class="hero"><img src="../stanze-di-eolo/img/logo.png" alt=""><div><small>${sal}</small><h1>${esc(new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}))}</h1><span id="sync" class="sync on"></span></div></div>
+   <div class="kpi k4"><div class="card"><small>Arrivi oggi</small><b>${arr.length}</b><em>${arr.reduce((a,r)=>a+(+r.guests||0),0)} ospiti</em></div><div class="card"><small>Partenze oggi</small><b>${dep.length}</b></div><div class="card"><small>Stanze occupate</small><b>${inn.length}<i>/5</i></b></div><div class="card ${dirty?"warnc":""}"><small>Da pulire</small><b>${dirty}</b></div></div>
+   ${pending()?`<button class="card alert" data-t="req"><b>${pending()} ${pending()===1?"richiesta da rispondere":"richieste da rispondere"}</b><span>Rispondi entro 6 ore</span></button>`:""}
+   <div class="hd2">Le stanze</div>
+   <div class="rooms">${st.map(([r,x])=>`<button class="rm ${STL[x.status][1]}" data-rm="${esc(r)}"><span class="n">${r.slice(-1)}</span><b>${STL[x.status][0]}</b><small>${x.stay?"Occupata"+(x.stay.guest_code?" · "+esc(x.stay.guest_code):""):x.arr?"Arriva oggi":"Libera"}</small>${x.auto?`<i>ospite partito</i>`:""}</button>`).join("")}</div>
+   <div class="g2" style="margin-top:14px"><div class="card pad"><div class="hd3">Arrivano oggi</div>${arr.length?arr.map(who).join(""):`<p class="mut">Nessun arrivo oggi.${arT.length?` Domani: ${arT.length}.`:nx?` Prossimo arrivo: ${esc(fd(nx.d_from,{weekday:"long",day:"numeric",month:"long"}))}.`:""}</p>`}</div>
+   <div class="card pad"><div class="hd3">Partono oggi</div>${dep.length?dep.map(who).join(""):`<p class="mut">Nessuna partenza oggi.</p>`}</div></div>`}
+BIND.oggi=()=>{$$("[data-rm]").forEach(b=>b.onclick=()=>{const r=b.dataset.rm,x=roomState(r);
+  sheet(esc(r),`<p class="mut" style="margin:0 0 12px">Ultimo aggiornamento: ${esc(new Date(x.updated_at).toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))}${x.auto?". Un ospite è partito dopo l'ultima pulizia.":""}</p>
+   <div class="cl3">${Object.entries(STL).map(([k,v])=>`<button class="rm ${v[1]} ${x.status===k?"sel":""}" data-cs="${k}"><b>${v[0]}</b></button>`).join("")}</div>`,o=>o.querySelectorAll("[data-cs]").forEach(c=>c.onclick=async()=>{try{await setClean(r,c.dataset.cs);o.remove();render();toast(r+": "+STL[c.dataset.cs][0].toLowerCase())}catch(e){toast(e.message)}}))})};
+
 
 /* Richieste */
 function timer(r){const lim=new Date(r.created_at).getTime()+6*3600e3,l=lim-Date.now();
@@ -381,7 +437,7 @@ BIND.cnt=()=>{
 function webView(){const ph=r=>{const m=S.M.find(x=>x.room===r);return m&&Array.isArray(m.photos)?m.photos:[]};
   return `<div class="top"><h1>Sito</h1><a class="btn bo" href="../stanze-di-eolo/" target="_blank" rel="noopener">Apri il sito</a><div class="sub">Quello che carichi qui compare subito sul sito delle Stanze di Eolo.</div></div>
    <div class="g2">${ROOMS.map(r=>{const P=ph(r);return `<div class="card" style="padding:14px 16px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">${r}</b><label class="btn bo" style="padding:8px 12px">+ Foto<input type="file" accept="image/*" multiple hidden data-up="${r}"></label></div>
-    ${P.length?`<div class="ph">${P.map((u,i)=>`<div><img src="${esc(u)}" alt=""><button data-pd="${r}|${i}" aria-label="Togli">×</button></div>`).join("")}</div>`:`<p style="color:var(--mute);margin:10px 0 0">Nessuna foto: sul sito questa stanza si vede senza foto.</p>`}</div>`}).join("")}</div>
+    ${P.length?`<div class="ph">${P.map((u,i)=>`<div><img src="${esc(u)}" alt=""><button data-pd="${r}|${i}" aria-label="Togli">×</button></div>`).join("")}</div>`:`<p style="color:var(--mute);margin:10px 0 0">Nessuna foto: sul sito per ora si vede una foto generica delle camere.</p>`}</div>`}).join("")}</div>
    <div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px"><b style="font-size:17px">Recensioni sul sito</b><button class="btn bp" id="radd">+ Aggiungi</button></div>
    ${S.V.length?S.V.map(v=>`<div class="rv" style="display:flex;gap:10px"><div style="flex:1"><span class="stars">${"★".repeat(v.stars)}${"☆".repeat(5-v.stars)}</span> <b>${esc(v.name)}</b> <small style="color:var(--mute)">${esc(v.src||"")}</small><div>${esc(v.text)}</div></div><button class="x" data-vdel="${v.id}" aria-label="Togli">×</button></div>`).join("")
    :`<p style="color:var(--mute);padding:0 16px 16px;margin:0">Copia qui le recensioni vere dei vostri ospiti (da Booking o scritte da loro): sul sito compaiono con nome e stelle. Solo recensioni vere.</p>`}</div>`}
@@ -410,22 +466,34 @@ BIND.web=()=>{
   $$("[data-vdel]").forEach(b=>b.onclick=async()=>{await DB.del("eolo_reviews",b.dataset.vdel);await loadAll();render()})};
 
 /* ---------- avvio ---------- */
-function loginView(msg){$("#root").innerHTML=`<div class="login"><div class="card"><img src="../stanze-di-eolo/img/logo.png" alt=""><h1>EoloGestione</h1><p>Entra con lo stesso account di DriveDar.</p>
+function loginView(msg){$("#root").innerHTML=`<div class="login"><div class="card"><img src="../stanze-di-eolo/img/logo.png" alt=""><h1>EoloGestione</h1><p>Entra con la password dell'autoscuola, come in DriveDar Gestione.</p>
+  <input class="in" id="gp" type="password" placeholder="Password" autocomplete="current-password" style="margin-bottom:8px"><input class="in" id="gm" placeholder="Mese e anno di apertura (es. settembre 2007)">
+  <div class="err" id="ger">${esc(msg||"")}</div><button class="btn bp" id="ggo" style="width:100%">Entra</button>
+  <details style="margin-top:12px;text-align:left"><summary style="cursor:pointer;font-weight:800;color:var(--mute)">Entra con email</summary><div style="margin-top:8px">
   <input class="in" id="le" type="email" placeholder="Email" autocomplete="username" style="margin-bottom:8px"><input class="in" id="lp" type="password" placeholder="Password" autocomplete="current-password">
-  <div class="err" id="ler">${esc(msg||"")}</div><button class="btn bp" id="lgo" style="width:100%">Entra</button>
+  <div class="err" id="ler"></div><button class="btn bo" id="lgo" style="width:100%">Entra con email</button></div></details>
   <button class="btn bo" id="ldemo" style="width:100%;margin-top:8px">Prova senza account</button></div></div>`;
   const go=async()=>{const b=$("#lgo");b.disabled=true;b.textContent="Entro…";try{SES=await login($("#le").value.trim(),$("#lp").value);await boot()}catch(e){$("#ler").textContent=e.message;b.disabled=false;b.textContent="Entra"}};
+  const MS=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+  const ym=v=>{v=(v||"").toLowerCase().trim();let m=v.match(/(\d{1,2})\s*[\/\-.\s]\s*(\d{4})/);if(m)return m[2]+"-"+pad(+m[1]);const i=MS.findIndex(x=>v.includes(x)||v.includes(x.slice(0,3)));const y=(v.match(/\d{4}/)||[])[0];return i>=0&&y?y+"-"+pad(i+1):null};
+  const gg=async()=>{const b=$("#ggo"),y=ym($("#gm").value),pw=$("#gp").value;if(!pw||!y){$("#ger").textContent="Scrivi password, mese e anno";return}b.disabled=true;b.textContent="Entro…";
+   try{SES=await login("gestione-valenti@drivedar.app",pw+"#"+y);await boot()}catch(e){$("#ger").textContent=/fetch|network|Failed/i.test(e.message)?"Connessione assente":"Password o data sbagliate";b.disabled=false;b.textContent="Entra"}};
+  $("#ggo").onclick=gg;$("#gm").onkeydown=e=>{if(e.key==="Enter")gg()};
   $("#lgo").onclick=go;$("#lp").onkeydown=e=>{if(e.key==="Enter")go()};
   $("#ldemo").onclick=()=>{localStorage.setItem("eg_demo","1");location.reload()}}
 async function boot(){
   if(DEMO){await loadAll();render();return}
   SES=await refresh();if(!SES){loginView();return}
-  $("#root").innerHTML=`<div class="empty">Carico…</div>`;
-  try{const ok=await rpc("eolo_can");if(!ok){loginView("Questo account non può gestire Le Stanze di Eolo.");return}await loadAll();render()}
+  if(fromCache())render();else $("#root").innerHTML=`<div class="empty">Carico…</div>`;
+  try{const [ok]=await Promise.all([rpc("eolo_can"),loadAll()]);if(!ok){localStorage.removeItem(CK);loginView("Questo account non può gestire Le Stanze di Eolo.");return}S.err=0;render()}
   catch(e){loginView(/fetch|network|Failed/i.test(e.message)?"Connessione assente, riprova.":e.message)}
 }
-setInterval(()=>{if(S.loaded&&S.tab==="req"&&!document.querySelector(".ov"))render()},60e3);
-document.addEventListener("visibilitychange",async()=>{if(!document.hidden&&S.loaded){try{await loadAll();if(!document.querySelector(".ov"))render()}catch(e){}}});
+/* sincronizzazione: ogni 20 secondi e quando torni sull'app */
+async function sync(){if(!S.loaded||document.hidden)return;const before=sig();try{if(!DEMO)SES=await refresh()||SES;await loadAll();S.err=0}catch(e){S.err=1}
+  if(document.querySelector(".ov")||document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){syncDot();return}
+  if(sig()!==before)render();else syncDot()}
+setInterval(sync,20e3);setInterval(syncDot,30e3);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});addEventListener("online",sync);
 boot();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
