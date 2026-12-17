@@ -4127,12 +4127,13 @@ splash=function(){
   const el=document.createElement("div");el.id="splash";
   {el.className="vsplash";
     el.className="vsplash v4s";
-    el.innerHTML=`<div class="v4bg"></div>
-      <svg class="v4v" viewBox="0 0 170 140" aria-hidden="true"><path class="p1" d="M16 70 L64 124 L156 22" fill="none" stroke="#0E64CF" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path class="p2" d="M68 104 C98 58 124 34 158 18" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-      <g class="car"><rect x="-17" y="-8" width="34" height="13" rx="5" fill="#FECA04" stroke="#0A0A0A" stroke-width="2"/><path d="M-11 -8l4-7h14l5 7" fill="#39B2F2" stroke="#0A0A0A" stroke-width="2" stroke-linejoin="round"/><circle cx="-9" cy="6" r="3.6" fill="#0A0A0A"/><circle cx="9" cy="6" r="3.6" fill="#0A0A0A"/></g></svg>
-      <div class="v4w">${"DriveDar".split("").map((c,i)=>`<span style="animation-delay:${.55+i*.045}s">${c}</span>`).join("")}${GEST?`<em>Gestione</em>`:""}</div>
-      <div class="v4s2">${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div><div class="v4bar"><i></i></div>`;
-    document.body.appendChild(el);setTimeout(()=>el.classList.add("out"),1900);setTimeout(()=>el.remove(),2500);return}
+    const L=[...Array(12)].map((_,k)=>`<img class="l" src="logo.png" alt="" style="transform:translateZ(-${(k+1)*1.5}px)">`).join("");
+    el.innerHTML=`<svg class="v5road" viewBox="0 0 1400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C400 0 900 70 1400 20" fill="none" stroke="#0E64CF" stroke-width="12" stroke-linecap="round"/><path class="w" d="M0 50 C400 0 900 70 1400 20" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="24 18" stroke-linecap="round"/></svg>
+      <div class="v5sc"><div class="v5coin">${L}<img src="logo.png" alt=""><i class="sh"></i></div>
+      <div class="v5w">${"DriveDar".split("").map((c,i)=>`<span class="${i==0||i==5?"b":""}" style="animation-delay:${.85+i*.07}s">${c}</span>`).join("")}</div>
+      <div class="v5s2">${GEST?"Gestione · ":""}${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div></div>`;
+    document.body.appendChild(el);let done=false;const end=()=>{if(done)return;done=true;el.classList.add("out");setTimeout(()=>el.remove(),750)};
+    el.onclick=end;setTimeout(end,2500);return}
 };
 const MAPS_LINK=`https://www.google.com/maps/search/?api=1&query=${SINGLE.lat},${SINGLE.lng}&query_place_id=${SINGLE.pid}`;
 const MAPS_EMB=`https://www.google.com/maps?q=${SINGLE.lat},${SINGLE.lng}&z=16&output=embed`;
@@ -7756,28 +7757,28 @@ profileView=function(){let h=_pv();const u=me();if(!u||isStaff(u))return h;
 })();
 </script>
 <style id="dd-v4splash">
-#splash.v4s{background:radial-gradient(120% 70% at 50% 35%,#FFE55A 0%,#FECA04 55%,#F2B200 100%)!important;gap:10px;overflow:hidden}
-#splash.v4s>*:not(.v4bg){position:relative}
-#splash.v4s .v4bg{position:absolute;inset:-20%;background:repeating-linear-gradient(115deg,rgba(255,255,255,.0) 0 40px,rgba(255,255,255,.12) 40px 42px);animation:v4pan 2.4s linear both}
-@keyframes v4pan{from{transform:translateX(-60px)}to{transform:translateX(0)}}
-#splash.v4s .v4v{width:150px;height:124px;filter:drop-shadow(0 16px 24px rgba(14,60,140,.35))}
-#splash.v4s .p1{stroke-dasharray:300;stroke-dashoffset:300;animation:v4d .6s .05s cubic-bezier(.65,0,.35,1) forwards}
-#splash.v4s .p2{stroke-dasharray:130;stroke-dashoffset:130;animation:v4d .45s .45s ease-out forwards;opacity:.9}
-@keyframes v4d{to{stroke-dashoffset:0}}
-#splash.v4s .car{offset-path:path("M68 104 C98 58 124 34 158 18");offset-rotate:auto;offset-distance:0%;opacity:0;animation:v4car .7s .55s cubic-bezier(.3,0,.2,1) forwards}
-@keyframes v4car{0%{opacity:1;offset-distance:0%}100%{opacity:1;offset-distance:100%}}
-#splash.v4s .v4w{font-size:40px;font-weight:900;letter-spacing:-1.6px;color:#0B1B3A;display:flex;align-items:baseline;gap:0}
-#splash.v4s .v4w span{display:inline-block;opacity:0;transform:translateY(18px);animation:v4l .4s cubic-bezier(.2,.9,.3,1.3) forwards}
-#splash.v4s .v4w em{font-style:normal;font-size:16px;font-weight:800;margin-left:8px;color:#0E64CF;opacity:0;animation:v4l .4s 1s forwards}
-@keyframes v4l{to{opacity:1;transform:none}}
-#splash.v4s .v4s2{font-size:13px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:rgba(11,27,58,.65);opacity:0;animation:v4l .4s 1s forwards}
-#splash.v4s .v4bar{width:120px;height:4px;border-radius:4px;background:rgba(11,27,58,.15);overflow:hidden;margin-top:14px}
-#splash.v4s .v4bar i{display:block;height:100%;width:0;background:#0B1B3A;border-radius:4px;animation:v4b 1.7s .1s ease-in-out forwards}
-@keyframes v4b{to{width:100%}}
-#splash.v4s.out{opacity:0;transform:scale(1.06)}
+#splash.v4s{background:radial-gradient(900px 600px at 50% 40%,#FFE15A,#FECA04 55%,#F2B800)!important;display:grid!important;place-items:center;overflow:hidden;cursor:pointer}
+#splash.v4s .v5sc{position:relative;perspective:900px;display:grid;justify-items:center;gap:16px;z-index:2}
+#splash.v4s .v5road{position:absolute;left:-10%;right:-10%;bottom:13%;height:70px;transform:rotate(-4deg);z-index:1}
+#splash.v4s .v5road path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:v5draw 1.5s .25s ease-out forwards}
+#splash.v4s .v5road .w{animation-delay:.45s}
+#splash.v4s .v5coin{position:relative;width:min(190px,48vw);aspect-ratio:1;transform-style:preserve-3d;animation:v5coin 1.7s cubic-bezier(.2,.8,.2,1) both}
+#splash.v4s .v5coin img{position:absolute;inset:0;width:100%;height:100%;border-radius:23%;backface-visibility:hidden;box-shadow:0 30px 50px rgba(11,27,58,.35)}
+#splash.v4s .v5coin img.l{filter:brightness(.55) saturate(1.2);backface-visibility:visible;box-shadow:none}
+#splash.v4s .v5coin .sh{position:absolute;inset:0;border-radius:23%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;animation:v5sh 1s 1.5s ease-out forwards;transform:translateZ(1px)}
+#splash.v4s .v5w{display:flex;font:900 clamp(36px,10vw,58px)/1 system-ui,-apple-system,sans-serif;letter-spacing:-1.5px;color:#0A0A0A;perspective:400px}
+#splash.v4s .v5w span{display:inline-block;opacity:0;transform:translateY(50px) rotateX(-90deg);animation:v5let .55s cubic-bezier(.2,.9,.3,1.3) forwards}
+#splash.v4s .v5w span.b{color:#0E64CF}
+#splash.v4s .v5s2{font:800 13px system-ui,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#0A4FA8;opacity:0;animation:v5in .5s 1.6s forwards}
+#splash.v4s.out{opacity:0;transform:translateY(-100%);transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .7s}
+@keyframes v5coin{0%{transform:rotateY(-560deg) rotateX(18deg) scale(.25);opacity:0}25%{opacity:1}100%{transform:none}}
+@keyframes v5let{to{opacity:1;transform:none}}
+@keyframes v5in{to{opacity:1}}
+@keyframes v5draw{to{stroke-dashoffset:0}}
+@keyframes v5sh{to{background-position:-120% 0}}
 @media (prefers-reduced-motion:reduce){#splash.v4s *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
 </style>
-<script id="dd-ver">window.DD_VER="17 dicembre · 18:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="17 dicembre · 19:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-drive-css">
 #ddg{position:fixed;inset:0;z-index:420;background:linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%);color:#12294F;font-family:inherit;-webkit-user-select:none;user-select:none;touch-action:none;overflow:hidden}
 #ddg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}

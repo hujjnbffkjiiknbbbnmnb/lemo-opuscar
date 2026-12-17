@@ -352,6 +352,51 @@ footer a{color:#fff}
 .pcsea .seam span{font:400 64px DMSerif,serif;line-height:1}.pcsea .seam small{font-size:26px;margin-left:4px}
 .pcsea .seam i{width:60%;height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,#fff 0 12px,transparent 12px 20px)}
 .pcsea .seam em{font-style:normal;font-weight:700;font-size:13px;opacity:.9}
+
+.gtabs{display:flex;gap:8px;margin:6px 0 16px;flex-wrap:wrap}
+.gtabs button{border:0;border-radius:99px;padding:10px 18px;font:700 15px Jak,sans-serif;background:#EAF4FB;color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center}
+.gtabs button small{font-size:12px;opacity:.6}
+.gtabs button.on{background:var(--ink);color:#fff}
+.gg{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;grid-auto-flow:dense;gap:12px}
+.gg figure{position:relative;margin:0;border-radius:22px;overflow:hidden;cursor:zoom-in;box-shadow:0 14px 34px rgba(13,42,69,.14);animation:gin .5s ease both}
+.gg figure.big{grid-column:span 2;grid-row:span 2}.gg figure.tall{grid-row:span 2}
+.gg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.gg figure:hover img{transform:scale(1.04)}
+.gg figcaption{position:absolute;left:10px;bottom:10px;background:rgba(13,42,69,.62);color:#fff;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:700}
+@keyframes gin{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:760px){.gg{grid-template-columns:1fr 1fr;grid-auto-rows:130px;gap:8px}.gg figure{border-radius:16px}}
+.pi.nop{background:linear-gradient(150deg,#7CC6EE,#1AA3DD 60%,#0E7FB8)!important;display:grid;place-items:center}
+.pi.nop.b{background:linear-gradient(150deg,#FBB03B,#F7931E 55%,#C2557A)!important}
+.pi.nop svg{width:42%;height:auto;opacity:.9}
+.pi.nop em{position:absolute;right:14px;top:14px;font-style:normal;background:rgba(255,255,255,.88);color:var(--ink);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700}
+#sponsor{padding-top:10px}
+.spon{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:#fff;border-radius:30px;padding:26px 30px;box-shadow:0 24px 60px rgba(13,42,69,.12);text-decoration:none;color:var(--ink);border:3px solid #FECA04;position:relative;overflow:hidden}
+.spon:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#FECA04,#0E64CF)}
+.spon img{width:min(240px,40vw);height:auto}
+.spon .k{display:inline-block;background:#FECA04;color:#0A0A0A;border-radius:99px;padding:5px 12px;font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.spon h3{font:400 30px DMSerif,serif;margin:10px 0 6px}.spon p{margin:0 0 14px;color:var(--mute)}
+.spon .go{display:inline-flex;background:#0E64CF;color:#fff;border-radius:99px;padding:11px 18px;font-weight:800;font-size:14.5px}
+@media(max-width:640px){.spon{grid-template-columns:1fr;text-align:center;padding:22px}.spon img{margin:auto}}
+.aib{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:31;display:flex;align-items:center;gap:9px;border:0;border-radius:99px;padding:7px 16px 7px 7px;background:var(--ink);color:#fff;font:800 15px Jak,sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.28);cursor:pointer}
+.aib img{width:42px;height:42px;border-radius:50%;background:#fff}
+.eai{position:fixed;z-index:60;left:16px;bottom:16px;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100svh - 32px));background:#fff;border-radius:28px;box-shadow:0 30px 80px rgba(13,42,69,.35);display:flex;flex-direction:column;overflow:hidden;transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:.25s cubic-bezier(.2,.8,.2,1)}
+.eai.on{transform:none;opacity:1;pointer-events:auto}
+.eai .top{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#1AA3DD,#0E7FB8);color:#fff}
+.eai .top img{width:44px;height:44px;border-radius:50%;background:#fff}
+.eai .top b{display:block;font:800 17px Jak,sans-serif}.eai .top small{font-size:12.5px;opacity:.9;font-weight:600}
+.eai .top button{margin-inline-start:auto;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:20px;cursor:pointer}
+.eai .msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#F4F9FD}
+.eai .m{max-width:86%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.45}
+.eai .m.b{background:#fff;border-bottom-left-radius:6px;box-shadow:0 2px 8px rgba(13,42,69,.06)}
+.eai .m.u{align-self:flex-end;background:#0E7FB8;color:#fff;border-bottom-right-radius:6px}
+.eai .m a.go{display:inline-flex;margin-top:9px;background:var(--ink);color:#fff;border-radius:99px;padding:9px 14px;font-weight:800;font-size:14px;text-decoration:none}
+.eai .m a.go.wa{background:#1E9E55}
+.eai .sug{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 0;scrollbar-width:none}
+.eai .sug button{flex:none;border:2px solid #D8E7F2;background:#fff;border-radius:99px;padding:7px 12px;font:700 13.5px Jak,sans-serif;cursor:pointer;color:var(--ink)}
+.eai form{display:flex;gap:8px;padding:12px}
+.eai input{flex:1;font:600 16px Jak,sans-serif;padding:13px 15px;border:2px solid #D8E7F2;border-radius:16px;min-width:0}
+.eai form button{width:50px;border:0;border-radius:16px;background:#0E7FB8;color:#fff;cursor:pointer;font-size:20px}
+@media(max-width:640px){.eai{left:0;bottom:0;width:100vw;height:100svh;border-radius:0}}
 </style>
 </head>
 <body>
@@ -372,6 +417,11 @@ footer a{color:#fff}
     <div class="pills"><span data-i="pill1"></span><span data-i="pill2"></span><span data-i="pill3"></span></div></div></div>
   <div class="sdots" id="sdots"></div>
 </section>
+<section id="galleria"><div class="wrap">
+  <div class="sh rv"><span class="k" data-i="gal_k">Le foto</span><h2 data-i="gal_h">Com'è davvero</h2><p data-i="gal_p"></p></div>
+  <div class="gtabs" id="gtabs"></div>
+  <div class="gg" id="gal"></div>
+</div></section>
 <section id="stanze"><div class="wrap">
   <div class="sh rv"><span class="k" data-i="r_k">Le stanze</span><h2 data-i="r_h2"></h2><p data-i="r_p2"></p></div>
   <div class="rooms rv" id="rooms"></div>
@@ -387,11 +437,6 @@ footer a{color:#fff}
   <div class="game rv"><div class="gtxt"><h3 data-i="g_h">Soffia come Eolo</h3><p data-i="g_p"></p><div class="gwin" id="gwin" hidden><b data-i="g_win"></b><button class="btn bw" id="gagain" data-i="g_again">Ancora</button></div></div>
     <div class="gsea" id="gsea"><svg viewBox="0 0 600 260" id="gsvg"></svg><button class="otre" id="otre" aria-label="Otre dei venti"><svg viewBox="0 0 80 90"><path d="M40 8c-6 0-9 4-9 8 0 3 2 5 2 7-14 6-25 20-25 37 0 17 14 26 32 26s32-9 32-26c0-17-11-31-25-37 0-2 2-4 2-7 0-4-3-8-9-8z" fill="#B8742F" stroke="#5A3412" stroke-width="3"/><path d="M30 22h20" stroke="#5A3412" stroke-width="4" stroke-linecap="round"/><path d="M22 52c8-4 28-4 36 0" stroke="#E8B074" stroke-width="3" fill="none" opacity=".7"/></svg><span data-i="g_btn">Tieni premuto</span></button></div></div>
 </div><div class="meander b"></div></section>
-
-<section id="galleria"><div class="sh wrap rv" style="margin-bottom:16px"><span class="k" data-i="gal_k">Le foto</span><h2 data-i="gal_h">Com'è davvero</h2><p data-i="gal_p"></p></div>
-  <div class="galnav"><button id="gp" aria-label="‹">‹</button><button id="gn" aria-label="›">›</button></div>
-  <div class="gal" id="gal"></div>
-</section>
 
 <section id="casa"><div class="wrap">
   <div class="sh rv"><span class="k" data-i="c_k">La casa</span><h2 data-i="c_h"></h2><p data-i="c_p"></p></div>
@@ -442,6 +487,7 @@ footer a{color:#fff}
   </div>
 </div></section>
 
+<section id="sponsor"><div class="wrap"><a class="spon rv" href="../autoscuola/" target="_blank" rel="noopener"><img src="img/logo-valenti.png" alt="Autoscuola Valenti" width="812" height="490" loading="lazy"><div><span class="k" id="spk">Sponsor principale</span><h3>Autoscuola Valenti</h3><p id="spp">Patenti, rinnovi e quiz a Marsala, dal 2007. Contrada Berbaro 204.</p><span class="go" id="spg">Visita il sito</span></div></a></div></section>
 <section id="contatti"><div class="wrap">
   <div class="sh rv"><span class="k" data-i="ct_k"></span><h2 data-i="ct_h"></h2><p data-i="ct_p"></p></div>
   <div class="ct rv">
@@ -455,6 +501,10 @@ footer a{color:#fff}
 <footer><div class="wrap">Le Stanze di Eolo · Marsala (TP) · CIN IT081011C2RSEIN515 · CIR 19081011C214040<br><span data-i="family"></span> · <a href="mailto:lestanzedieolo@gmail.com">lestanzedieolo@gmail.com</a></div></footer>
 <a class="fab" href="https://wa.me/393522771353" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
 
+<button class="aib" id="aib"><img src="img/logo.png" alt=""><span id="aibt">Chiedi a Eolo</span></button>
+<div class="eai" id="eai" role="dialog" aria-label="Eolo"><div class="top"><img src="img/logo.png" alt=""><div><b id="ait">Assistente Eolo</b><small id="ais2">Risponde subito alle domande più comuni</small></div><button id="aix" aria-label="×">×</button></div>
+<div class="msgs" id="aim"></div><div class="sug" id="ais"></div>
+<form id="aif"><input id="aii" autocomplete="off"><button aria-label="→">→</button></form></div>
 <script src="i18n.js"></script>
 <script>(()=>{
 const SB="https://zukyunsdujbohfitiocg.supabase.co",KEY="sb_publishable_kwRar7n6xyJJ3LGWL6Wz9A_VL39Tttr",WA="393522771353",OPEN="2027-03-01";
@@ -476,7 +526,7 @@ function applyLang(){
   $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));$$("[data-ih]").forEach(e=>e.innerHTML=t(e.dataset.ih));
   $("#lang").textContent=LG.toUpperCase();$("#wab").href=`https://wa.me/${WA}?text=${encodeURIComponent(t("wa_msg"))}`;
   renderAll()}
-function renderAll(){rooms();feat();around();myth();era(EI);dayTexts();drawCal();nts();reviews();gallery();if(window._dayset)window._dayset();
+function renderAll(){rooms();feat();around();myth();era(EI);dayTexts();drawCal();nts();reviews();gallery();try{aiLang()}catch(e){}if(window._dayset)window._dayset();
   $("#wxs").textContent=t("wx_now")}
 /* lingua */
 $("#lang").onclick=()=>{const s=$("#lsheet");s.hidden=false;$("#lbox").innerHTML=LANGS.map(k=>`<button data-l="${k}" class="${k===LG?"on":""}">${L[k].name}</button>`).join("");
@@ -498,7 +548,7 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=37.80&longitude=12.44&cur
  if(!matchMedia("(prefers-reduced-motion:reduce)").matches)tm=setInterval(()=>go(k+1),6500)})();
 /* le stanze, con le foto vere quando ci sono */
 function rooms(){$("#rooms").innerHTML=ROOMS.map(n=>{const key="Stanza "+n,ph=(PUB.rooms[key]&&PUB.rooms[key].photos)||[],fr=PUB.from&&PUB.from[key];
-  return `<article class="rc"><div class="pi" data-n="${n}" style="background-image:url('${esc(ph[0]||"img/"+GENERIC[n-1]+".webp")}')"><b>${n}</b>${ph.length?"":`<small>${t("ph_generic")}</small>`}${ph.length>1?`<small>1 / ${ph.length}</small>`:""}</div>
+  return `<article class="rc"><div class="pi${ph.length?"":" nop"+(FRONT(n)?"":" b")}" data-n="${n}" ${ph.length?`style="background-image:url('${esc(ph[0])}')"`:""}${ph.length?"":" data-np"}><b>${n}</b>${ph.length?"":(FRONT(n)?'<svg viewBox="0 0 64 64"><circle cx="32" cy="22" r="15" fill="#fff"/><circle cx="21" cy="30" r="9" fill="#fff"/><circle cx="43" cy="30" r="9" fill="#fff"/><rect x="29" y="34" width="6" height="20" rx="3" fill="#fff"/><path d="M14 56h36" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M44 40a20 20 0 0 1-20-28 20 20 0 1 0 28 28 20 20 0 0 1-8 0z"/><path d="M48 12v6M45 15h6"/></svg>')}${ph.length>1?`<small>1 / ${ph.length}</small>`:""}</div>
    <div class="bd"><h3>${t("room")} ${n}</h3><div class="wf"><span class="dot ${FRONT(n)?"f":"b"}"></span>${t(FRONT(n)?"front":"back")}</div>
    <div class="feat">${["f_air","f_kitch","f_park"].map(f=>`<span>${t(f)}</span>`).join("")}</div>
    <div class="rf">${fr?`<span class="rfrom">${t("from_night",{p:Math.round(fr)})}</span>`:"<span></span>"}<button class="btn bs bsm" data-ask="${n}">${t("cta")}</button></div></div></article>`}).join("");
@@ -548,8 +598,14 @@ function myth(){$("#myth").innerHTML=["e1","e2","e3"].map((k,i)=>`<div class="mc
 /* galleria */
 const GAL=[["eolo-giardino-relax"],["eolo-door"],["eolo-camera-2","ph_generic"],["eolo-bbq"],["eolo-giardino-giochi"],["eolo-pitch"],["eolo-camera-1","ph_generic"],["eolo-cucina"],["eolo-bath"],["eolo-twin1","ph_generic"],["eolo-garden"],["eolo-kitchen2"],["eolo-play"]];
 const CAP={"eolo-giardino-relax":"f_garden","eolo-door":"room","eolo-bbq":"c5","eolo-giardino-giochi":"c4","eolo-pitch":"c6","eolo-cucina":"f_kitch","eolo-bath":"","eolo-garden":"f_garden","eolo-kitchen2":"f_kitch","eolo-play":"c4"};
-function gallery(){$("#gal").innerHTML=GAL.map(g=>{const c=g[1]?t(g[1]):CAP[g[0]]?t(CAP[g[0]]):"";return `<figure><img src="img/${g[0]}.webp" alt="${esc(c)}" loading="lazy" width="1000" height="750">${c&&CAP[g[0]]!=="room"?`<figcaption>${esc(c)}</figcaption>`:""}</figure>`}).join("")}
-const gs=k=>{const g=$("#gal");g.scrollBy({left:k*(g.querySelector("figure").offsetWidth+14),behavior:"smooth"})};$("#gp").onclick=()=>gs(-1);$("#gn").onclick=()=>gs(1);
+const GOUT=["eolo-giardino-relax","eolo-garden","eolo-bbq","eolo-giardino-giochi","eolo-pitch","eolo-play","eolo-door"],GIN=["eolo-camera-2","eolo-studio","eolo-camera-1","eolo-twin1","eolo-camera-3","eolo-cucina","eolo-kitchen2","eolo-bath"];
+const GT={it:["Tutte","Esterni","Interni"],en:["All","Outside","Inside"],de:["Alle","Außen","Innen"],fr:["Toutes","Extérieur","Intérieur"],es:["Todas","Exterior","Interior"],pt:["Todas","Exterior","Interior"],ru:["Все","Снаружи","Внутри"],zh:["全部","室外","室内"],ja:["すべて","屋外","屋内"],ar:["الكل","الخارج","الداخل"]};
+let GTAB=0;const GCAP=n=>/camera|studio|twin/.test(n)?t("room"):/bath/.test(n)?"":CAP[n]&&CAP[n]!=="room"?t(CAP[n]):"";
+function gallery(){const g=GT[LG]||GT.en;$("#gtabs").innerHTML=g.map((x,k)=>`<button class="${k==GTAB?"on":""}" data-k="${k}">${x}<small>${k==0?GOUT.length+GIN.length:k==1?GOUT.length:GIN.length}</small></button>`).join("");
+ const L0=GTAB==1?GOUT:GTAB==2?GIN:[GOUT[0],GIN[0],GOUT[2],GIN[1],GOUT[3],GIN[2],GOUT[1],GIN[5],GOUT[4],GIN[3],GOUT[5],GIN[4],GOUT[6],GIN[6],GIN[7]];
+ $("#gal").innerHTML=L0.map((n,k)=>{const c=GCAP(n);return `<figure class="${k==0?"big":""}${n=="eolo-camera-3"?" tall":""}" data-k="${k}"><img src="img/${n}.webp" alt="${esc(c||"Le Stanze di Eolo")}" loading="lazy">${c?`<figcaption>${esc(c)}</figcaption>`:""}</figure>`}).join("");
+ $$("#gtabs button").forEach(b=>b.onclick=()=>{GTAB=+b.dataset.k;gallery()});
+ $$("#gal figure").forEach(fg=>fg.onclick=()=>lightbox(L0.map(n=>"img/"+n+".webp"),+fg.dataset.k))}
 /* la casa */
 const IC={snow:'<path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5"/>',pan:'<path d="M3 11h14a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM17 12h4"/>',car:'<path d="M5 17h14l-1.5-5.5A2 2 0 0 0 15.6 10H8.4a2 2 0 0 0-1.9 1.5zM7.5 19.5v-2M16.5 19.5v-2"/>',kid:'<circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 11l4-2 4 2M9 21l3-6 3 6"/>',fire:'<path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-9z"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/>',moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>'};
 function feat(){const F=[["snow","c1"],["pan","c2"],["car","c3"],["kid","c4"],["fire","c5"],["ball","c6"],["moon","c7"],["key","c8"]];
@@ -617,6 +673,43 @@ function sent(code,nm){const until=Date.now()+6*3600e3;
     fetch(`${SB}/rest/v1/rpc/eolo_public`,{method:"POST",headers:H,body:"{}"}).then(r=>r.json()).then(j=>{if(j&&j.rooms){Object.assign(PUB,j);rooms();reviews()}}).catch(()=>{})},300)}}catch(x){}};
   ws.onclose=()=>{clearInterval(hb);setTimeout(open,3000)}};open()})();
 try{const fab=$(".fab");new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle("hide",e.isIntersecting))).observe($("#richiedi"))}catch(e){}
+/* assistente Eolo: risposte fisse e vere, niente invenzioni */
+const AIT={it:{b:"Chiedi a Eolo",t:"Assistente Eolo",s:"Risponde subito alle domande più comuni",ph:"Scrivi una domanda…",hi:"Ciao! Sono l'assistente delle Stanze di Eolo. Chiedimi di stanze, mare, prenotazioni o parcheggio.",sp:["Sponsor principale","Patenti, rinnovi e quiz a Marsala, dal 2007. Contrada Berbaro 204.","Visita il sito"],sug:["Come prenoto?","Quanto dista il mare?","Quando aprite?","C'è il parcheggio?","Com'è per i bambini?","Quanto costa?"]},
+ en:{b:"Ask Eolo",t:"Eolo assistant",s:"Instant answers to common questions",ph:"Type a question…",hi:"Hi! I'm the assistant of Le Stanze di Eolo. Ask me about rooms, the sea, booking or parking.",sp:["Main sponsor","Driving licences, renewals and quizzes in Marsala since 2007. Contrada Berbaro 204.","Visit the website"],sug:["How do I book?","How far is the sea?","When do you open?","Is there parking?","Is it good for kids?","How much is it?"]}};
+const AL=()=>LG==="it"?"it":"en";
+function aiLang(){const a=AIT[AL()];$("#aibt").textContent=a.b;$("#ait").textContent=a.t;$("#ais2").textContent=a.s;$("#aii").placeholder=a.ph;
+ $("#spk").textContent=a.sp[0];$("#spp").textContent=a.sp[1];$("#spg").textContent=a.sp[2];
+ $("#ais").innerHTML=a.sug.map(x=>`<button type="button">${esc(x)}</button>`).join("");$$("#ais button").forEach(b=>b.onclick=()=>aiAsk(b.textContent))}
+const AM=$("#aim"),AW=q=>`<br><a class="go wa" href="https://wa.me/${WA}?text=${encodeURIComponent(q)}" target="_blank" rel="noopener">WhatsApp</a>`;
+const AG=(h,l)=>`<br><a class="go" href="${h}" data-close>${l}</a>`;
+const asay=(h,c="b")=>{const d=document.createElement("div");d.className="m "+c;d.innerHTML=h;AM.appendChild(d);AM.scrollTop=AM.scrollHeight;return d};
+function aiAnswer(q){const x=q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),it=AL()==="it",T=(a,b)=>it?a:b;
+ const open=fd(OPEN,{day:"numeric",month:"long",year:"numeric"});
+ const R=[
+ [/mare|spiaggia|beach|sea|lido/,()=>T("Il Lido Signorino è a circa <b>500 metri</b>: una strada sola, sempre dritto.","Lido Signorino is about <b>500 metres</b> away: one road, straight ahead.")],
+ [/prenot|book|reserv|disponib|availab|liber|free|date/,()=>T("Scegli stanza e date nel modulo qui sopra e lascia telefono ed email: ti rispondiamo entro 6 ore.","Pick your room and dates in the form above and leave your phone and email: we reply within 6 hours.")+AG("#richiedi",T("Richiedi ora","Request now"))],
+ [/prezz|cost|price|tariff|euro|€|quanto viene|how much/,()=>{const p=Object.entries(PUB.from||{}).filter(e=>e[1]);if(p.length){const m=Math.round(Math.min(...p.map(e=>e[1])));return T(`Le stanze partono da <b>${m} € a notte</b>. Il prezzo esatto dipende da stanza e date: te lo confermiamo nella risposta.`,`Rooms start from <b>€${m} a night</b>. The exact price depends on room and dates: we confirm it in our reply.`)+AG("#stanze",T("Vedi le stanze","See the rooms"))}
+   return T("Il prezzo dipende da stanza e date: fai una richiesta e te lo diciamo entro 6 ore.","The price depends on room and dates: send a request and we'll tell you within 6 hours.")+AG("#richiedi",T("Richiedi","Request"))}],
+ [/apr|open|quando|when|stagion|season|marzo|march|chius|closed/,()=>T(`Accogliamo ospiti dal <b>${open}</b>. Le richieste puoi già mandarle adesso.`,`We welcome guests from <b>${open}</b>. You can already send your request now.`)],
+ [/parchegg|park|auto\b|macchina|\bcar\b/,()=>T("Sì: c'è un <b>parcheggio privato</b> dentro la struttura, compreso nel prezzo.","Yes: there is <b>private parking</b> inside the property, included in the price.")],
+ [/bambin|figli|famigl|kid|child|famil|giochi|play/,()=>T("In giardino ci sono il <b>parco giochi</b> e il <b>campetto</b>. Le due stanze davanti danno sul giardino: comode per chi ha bambini.","The garden has a <b>playground</b> and a <b>small pitch</b>. The two front rooms face the garden: handy for families.")],
+ [/stanz|camer|room|letto|bed/,()=>T("Sono <b>5 stanze</b>: 2 davanti, sul giardino, e 3 dietro, nella parte più tranquilla. Tutte con aria condizionata e angolo cottura.","There are <b>5 rooms</b>: 2 at the front facing the garden and 3 at the back, in the quietest part. All with air conditioning and a kitchenette.")+AG("#stanze",T("Vedi le stanze","See the rooms"))],
+ [/cucin|kitchen|cucinare|cook|barbecue|bbq|grill/,()=>T("Ogni stanza ha l'<b>angolo cottura</b>, e in giardino c'è il <b>barbecue</b>.","Every room has a <b>kitchenette</b>, and there's a <b>barbecue</b> in the garden.")],
+ [/aria|condiz|air|clima|caldo|hot/,()=>T("Sì, tutte le stanze hanno l'<b>aria condizionata</b>.","Yes, all rooms have <b>air conditioning</b>.")],
+ [/foto|photo|pictur|immagin/,()=>T("Qui sopra trovi le foto vere di esterni e interni.","Above you'll find real photos of the outside and inside.")+AG("#galleria",T("Vedi le foto","See the photos"))],
+ [/dove|where|indirizz|address|posizion|location|mappa|map/,()=>T("Siamo a Marsala (TP), nella punta più a ovest della Sicilia.","We're in Marsala (TP), on the westernmost tip of Sicily.")+`<br><a class="go" href="https://www.google.com/maps/search/?api=1&query=Le+Stanze+di+Eolo+Marsala" target="_blank" rel="noopener">${T("Apri la mappa","Open the map")}</a>`],
+ [/telefon|phone|chiam|call|whatsapp|email|mail|contatt|contact/,()=>T("Telefono e WhatsApp: <b>+39 352 277 1353</b>. Email: <b>lestanzedieolo@gmail.com</b>.","Phone and WhatsApp: <b>+39 352 277 1353</b>. Email: <b>lestanzedieolo@gmail.com</b>.")+AW(T("Ciao, vorrei informazioni.","Hi, I'd like some information."))],
+ [/mozia|motya|stagnone|salin|salt|egadi|favignana|centro|town|visit|vedere|see/,()=>T("Saline, Mozia, centro storico ed Egadi: li trovi, con foto vere, nella sezione «Intorno a te».","Salt pans, Motya, the old town and the Egadi islands: you'll find them, with real photos, under «Around you».")+AG("#intorno",T("Intorno a te","Around you"))],
+ [/eolo|mito|myth|nome|name|vento|wind/,()=>T("Eolo, nel mito greco, è il signore dei venti. Ti raccontiamo la sua storia più giù nella pagina.","In Greek myth, Aeolus is the keeper of the winds. His story is further down the page.")+AG("#eolo",T("Il mito","The myth"))],
+ [/autoscuola|valenti|patent|licen|sponsor/,()=>T("Il nostro sponsor principale è l'<b>Autoscuola Valenti</b> di Marsala.","Our main sponsor is <b>Autoscuola Valenti</b> in Marsala.")+`<br><a class="go" href="../autoscuola/" target="_blank" rel="noopener">${T("Visita il sito","Visit the website")}</a>`],
+ [/ciao|salve|buongiorno|buonasera|hello|\bhi\b|hey/,()=>AIT[AL()].hi],
+ [/grazi|thank/,()=>T("Di niente! Ti aspettiamo a Marsala.","You're welcome! See you in Marsala.")]];
+ for(const [re,f] of R)if(re.test(x))return f();
+ return T("Questa non la so con certezza, e preferisco non inventare. Scrivici: ti rispondiamo noi.","I'm not sure about this one, and I'd rather not make things up. Message us and we'll answer.")+AW(q)}
+function aiAsk(q){if(!q.trim())return;asay(esc(q),"u");const w=asay("…");setTimeout(()=>{w.innerHTML=aiAnswer(q);AM.scrollTop=AM.scrollHeight;w.querySelectorAll("[data-close]").forEach(a=>a.addEventListener("click",()=>$("#eai").classList.remove("on")))},500)}
+let aiFirst=true;$("#aib").onclick=()=>{$("#eai").classList.add("on");if(aiFirst){aiFirst=false;asay(AIT[AL()].hi)}};
+$("#aix").onclick=()=>$("#eai").classList.remove("on");
+$("#aif").onsubmit=e=>{e.preventDefault();const v=$("#aii").value;$("#aii").value="";aiAsk(v)};
 applyLang();
 })();
 </script>

@@ -365,12 +365,15 @@ html.app #rinnovo{padding-top:20px}html.app #rinnovo .sh h2{font-size:30px}
 .phone .isl{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:30%;height:22px;border-radius:99px;background:#000}
 .phone:after{content:"";position:absolute;inset:0;border-radius:46px;background:linear-gradient(120deg,rgba(255,255,255,.18),transparent 40%);pointer-events:none}
 @media (max-width:860px){.ddg{grid-template-columns:1fr}.ph3{order:-1}}
-.gph{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;align-items:start}
-.gph figure{margin:0;background:#fff;border-radius:22px;padding:8px;box-shadow:0 10px 30px rgba(11,27,58,.08);cursor:zoom-in;transition:transform .25s}
-.gph figure:hover{transform:translateY(-4px) rotate(-.4deg)}
-.gph img{display:block;width:100%;height:auto;border-radius:16px}
-.gph figcaption{font-weight:800;font-size:14px;padding:10px 6px 4px;color:#0B1B3A}
-@media(max-width:700px){.gph{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin-inline:-20px;padding:0 20px 8px}.gph figure{scroll-snap-align:start}}
+.gph{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.gph figure{position:relative;margin:0;border-radius:26px;overflow:hidden;cursor:zoom-in;box-shadow:0 24px 60px rgba(11,27,58,.18);background:#0B1B3A}
+.gph figure.big{grid-column:1/-1}
+.gph img{display:block;width:100%;height:auto;aspect-ratio:900/352;object-fit:cover;transition:transform .6s ease}
+.gph figure:hover img{transform:scale(1.03)}
+.gph figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;background:linear-gradient(transparent,rgba(5,15,35,.78));color:#fff;display:flex;flex-direction:column;gap:2px}
+.gph figcaption b{font-size:20px;font-weight:800}.gph figure.big figcaption b{font-size:26px}
+.gph figcaption span{font-size:12.5px;font-weight:600;opacity:.85}
+@media(max-width:700px){.gph{grid-template-columns:1fr;gap:12px}.gph figure{border-radius:20px}.gph figcaption{padding:30px 14px 12px}.gph figcaption b,.gph figure.big figcaption b{font-size:18px}}
 .lbx{position:fixed;inset:0;z-index:300;background:rgba(6,14,30,.92);display:flex;align-items:center;justify-content:center;padding:20px;animation:lbf .2s}
 @keyframes lbf{from{opacity:0}}
 .lbx img{max-width:100%;max-height:82vh;border-radius:14px;object-fit:contain}
@@ -422,7 +425,7 @@ section,header,footer,.band{max-width:100vw}
 <div class="sc"><div class="coin"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-2px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-4px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-6px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-8px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-10px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-12px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-14px)"><img src="stemma.webp" alt=""></div>
 <div class="iw"><span class="b" style="animation-delay:1.00s">V</span><span class="" style="animation-delay:1.08s">A</span><span class="" style="animation-delay:1.16s">L</span><span class="" style="animation-delay:1.24s">E</span><span class="" style="animation-delay:1.32s">N</span><span class="" style="animation-delay:1.40s">T</span><span class="" style="animation-delay:1.48s">I</span></div><div class="isub">Autoscuola · Marsala · dal 2007</div></div></div>
 <header><div class="wrap hd"><img src="stemma-64.png" alt=""><div class="nm">Valenti<small>Autoscuola · Marsala</small></div>
-<nav><a href="#rinnovo">Rinnovo</a><a href="#prezzi">Prezzi</a><a href="#mia">La mia prenotazione</a><a href="#patenti">Patenti</a><a href="#contatti">Contatti</a></nav>
+<nav><a href="#rinnovo">Rinnovo</a><a href="#prezzi">Prezzi</a><a href="#sede">Sede</a><a href="#mia">La mia prenotazione</a><a href="#patenti">Patenti</a><a href="#contatti">Contatti</a></nav>
 <a class="btn bk" href="#rinnovo">Prenota</a></div></header>
 
 <div class="hero"><div class="wrap hg">
@@ -444,6 +447,10 @@ section,header,footer,.band{max-width:100vw}
 </div>
 
 <div class="band" aria-hidden="true"><div class="tr"><span>RINNOVO PATENTE ONLINE</span><i>●</i><span>MEDICO IN SEDE</span><i>●</i><span>PATENTE AM · A · B · C · D</span><i>●</i><span>CQC</span><i>●</i><span>MARSALA DAL 2007</span><i>●</i><span>APP DRIVEDAR</span><i>●</i><span>RINNOVO PATENTE ONLINE</span><i>●</i><span>MEDICO IN SEDE</span><i>●</i><span>PATENTE AM · A · B · C · D</span><i>●</i><span>CQC</span><i>●</i><span>MARSALA DAL 2007</span><i>●</i><span>APP DRIVEDAR</span><i>●</i></div></div>
+<section id="sede"><div class="wrap">
+  <div class="sh rv"><span class="k">Dal vero</span><h2>Ecco dove ti aspettiamo</h2><p>Niente immagini di repertorio: queste sono le foto della nostra sede a Marsala.</p></div>
+  <div class="gph" id="gph"><figure class="big"><img src="img/vera-reception.webp" alt="La segreteria" loading="lazy" width="900" height="352"><figcaption><b>La segreteria</b><span>Foto vera · Contrada Berbaro 204</span></figcaption></figure><figure class=""><img src="img/vera-aula.webp" alt="L'aula quiz" loading="lazy" width="900" height="352"><figcaption><b>L'aula quiz</b><span>Foto vera · Contrada Berbaro 204</span></figcaption></figure><figure class=""><img src="img/vera-flotta.webp" alt="Davanti alla sede" loading="lazy" width="900" height="352"><figcaption><b>Davanti alla sede</b><span>Foto vera · Contrada Berbaro 204</span></figcaption></figure></div>
+</div></section>
 <section id="chi"><div class="wrap">
   <div class="sh rv"><span class="k">Inizia da qui</span><h2>Tu cosa devi fare?</h2><p>Tocca la tua situazione: ti diciamo esattamente cosa fare, passo per passo.</p></div>
   <div class="roles rv">
@@ -554,7 +561,6 @@ section,header,footer,.band{max-width:100vw}
   <div class="sh"><span class="k">Chi siamo</span><h2>Un'autoscuola di famiglia</h2><p>Aperta nel 2007 a Marsala, in Contrada Berbaro 204. Al timone c'è Giacomo Glen Valenti, insieme alla sua famiglia.</p></div>
   <div class="tl rv"><div><b>Fino a 30 anni</b>di esperienza: è quella del nostro personale, al servizio dei ragazzi di Marsala.</div><div><b>2007</b>Apre l'Autoscuola Valenti in Contrada Berbaro 204.</div><div><b>Oggi</b>Il rinnovo si prenota online e gli allievi hanno l'app DriveDar per quiz, guide e messaggi.</div></div>
   <div class="stats"><div><b>2007</b>l'apertura</div><div><b>30</b>anni di esperienza, al massimo, nel nostro personale</div><div><b>100%</b>di famiglia</div></div>
-  <div class="rv gph" id="gph"><figure><img src="img/foto-reception.webp" alt="La segreteria" loading="lazy" width="900" height="810"><figcaption>La segreteria</figcaption></figure><figure><img src="img/foto-aula.webp" alt="L'aula quiz" loading="lazy" width="900" height="757"><figcaption>L'aula quiz</figcaption></figure><figure><img src="img/foto-flotta.webp" alt="L'auto della scuola" loading="lazy" width="900" height="810"><figcaption>L'auto della scuola</figcaption></figure></div>
 </div></section>
 
 <section id="contatti"><div class="wrap">
