@@ -135,7 +135,7 @@ label.f{display:block;font-weight:800;font-size:13px;margin:12px 0 5px}
 nav.mob{display:none}
 @media (max-width:900px){
  .app{grid-template-columns:1fr}aside{display:none}
- main{padding:calc(14px + env(safe-area-inset-top,0px)) 14px 110px}
+ main{padding:14px 14px 110px}
  .top h1{font-size:30px;flex:1 1 100%;padding-right:110px}
  .demo{top:calc(6px + env(safe-area-inset-top,0px));left:auto;right:10px;transform:none;font-size:10px;opacity:.9}
  .kpi{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}
@@ -154,6 +154,36 @@ nav.mob{display:none}
 .season .sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.season .sgrid div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px}.season .sgrid small{display:block;opacity:.8;font-size:12px}.season .sgrid b{font-size:20px}
 .season .pos{color:#7CE3A2}.season .neg{color:#FFB4A8}
 @media(max-width:600px){.season .sgrid{grid-template-columns:1fr 1fr}}
+
+/* tema azzurro con il logo */
+:root{--ink:#0B2F4E;--mute:#5E7891;--line:#DCEBF5;--bg:#EEF7FC}
+body{background:linear-gradient(180deg,#E3F3FC 0,#F4FAFD 320px,#F4FAFD)}
+aside{background:linear-gradient(180deg,#0E7FB8 0%,#1494D2 55%,#1AA3DD 100%);box-shadow:4px 0 30px rgba(14,127,184,.18)}
+aside .br{flex-direction:column;align-items:flex-start;gap:10px;margin:4px 8px 26px}
+aside .br img{width:84px;height:84px;background:#fff;border-radius:50%;padding:4px;box-shadow:0 8px 24px rgba(6,40,70,.25)}
+aside .br b{font-size:24px}aside .br small{color:#D6EEFB}
+.nb{color:#E6F5FD}.nb.on{background:#fff;color:#0E7FB8;box-shadow:0 6px 16px rgba(6,40,70,.18)}.nb:hover:not(.on){background:rgba(255,255,255,.14)}
+aside .me button{color:#fff;opacity:.85}
+.card{border-radius:20px;box-shadow:0 1px 2px rgba(14,127,184,.06),0 10px 28px rgba(14,127,184,.08);border:1px solid #E3F1FA}
+.bp{background:#0E7FB8;color:#fff}.bk{background:linear-gradient(135deg,#0E7FB8,#1AA3DD);color:#fff;box-shadow:0 8px 18px rgba(14,127,184,.3)}
+.seg{background:#DDEFF9}.seg button.on{color:#0E7FB8}
+.kpi .card{position:relative;overflow:hidden}.kpi .card:after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#1AA3DD,#0E7FB8)}
+.kpi .warnc:after{background:linear-gradient(#FBB03B,#F15A24)}
+.hero{background:linear-gradient(135deg,#0E7FB8,#1AA3DD);color:#fff;border-radius:24px;padding:18px 20px;box-shadow:0 14px 34px rgba(14,127,184,.25)}
+.hero img{width:64px;height:64px;background:#fff;border-radius:50%;padding:3px;filter:none}.hero small{color:#D6EEFB}.hero h1{color:#fff}.hero .sync{color:#E6F5FD}
+.who .gc{background:linear-gradient(135deg,#0E7FB8,#1AA3DD)}
+.mtop{display:none}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(1200px 600px at 50% -10%,#BFE6F8,transparent),linear-gradient(180deg,#E3F3FC,#F4FAFD)}
+.lcard{width:min(380px,100%);background:#fff;border-radius:28px;padding:30px 26px;text-align:center;box-shadow:0 24px 60px rgba(14,127,184,.18);border:1px solid #E3F1FA}
+.lcard img{width:112px;height:112px;border-radius:50%;box-shadow:0 10px 26px rgba(14,127,184,.25);margin-top:-80px;background:#fff;padding:4px}
+.lcard h1{font:400 30px DMSerif,serif;margin:12px 0 2px;color:#0B2F4E}.lcard p{color:var(--mute);margin:0 0 18px;font-weight:700}
+.lcard .in{text-align:center;font-size:17px;margin-bottom:10px}
+.lcard details{margin-top:16px;text-align:left}.lcard summary{cursor:pointer;font-weight:800;color:var(--mute);font-size:13.5px;text-align:center;list-style:none}
+@media(max-width:900px){.mtop{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:linear-gradient(135deg,#0E7FB8,#1AA3DD);color:#fff;box-shadow:0 6px 18px rgba(14,127,184,.25)}
+ .mtop img{width:40px;height:40px;background:#fff;border-radius:50%;padding:2px}.mtop b{display:block;font:400 19px DMSerif,serif;line-height:1.1}.mtop small{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#D6EEFB}
+ .mtop .sync{margin-left:auto;font-size:0;margin-top:0}.mtop .sync:before{background:#7CF0B0}
+ nav.mob{background:rgba(255,255,255,.97)!important;box-shadow:0 10px 30px rgba(14,127,184,.22);border:1px solid #DCEBF5}nav.mob button{color:#6B86A0!important}nav.mob button.on{color:#0E7FB8!important;background:#E3F3FC!important}
+ .hero{padding:16px}.hero img{display:none}.hero h1{font-size:26px}}
 </style>
 </head>
 <body>
@@ -175,7 +205,7 @@ const SVG=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const IC={req:SVG('<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'),cal:SVG('<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>'),
  eur:SVG('<path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/>'),tag:SVG('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>'),home:SVG('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'),more:SVG('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),broom:SVG('<path d="M14 3l-4 8M6 12h9l2 9H4z"/><path d="M9 16v5M12.5 16v5"/>'),web:SVG('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>')};
 const toast=t=>{const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
-const DEMO=/[?&]demo=1/.test(location.search)||localStorage.getItem("eg_demo")==="1";
+const DEMO=false;try{["eg_demo","eg_demo_db","eg_demo_db2","eg_demo_db3"].forEach(k=>localStorage.removeItem(k))}catch(e){}
 
 /* ---------- accesso: stesso account di DriveDar ---------- */
 let SES=null;
@@ -194,18 +224,7 @@ const rpc=(fn,b)=>rest("rpc/"+fn,{method:"POST",body:JSON.stringify(b||{})});
 
 /* ---------- dati (in prova: solo su questo telefono) ---------- */
 const DK="eg_demo_db3";
-function demoDb(){let d=null;try{d=JSON.parse(localStorage.getItem(DK))}catch(e){}if(d)return d;
-  const t=new Date(),a=k=>{const x=new Date(t);x.setDate(x.getDate()+k);return iso(x)},h=k=>new Date(Date.now()-k*3600e3).toISOString();
-  d={eolo_requests:[
-   {id:"r1",created_at:h(1.2),room:"Stanza 4",d_from:"2027-03-12",d_to:"2027-03-16",guests:2,name:"Anna Bianchi",phone:"+39 333 1234567",email:"anna@email.it",note:"Arriviamo verso sera",status:"nuova",code:"E-7F3A2",price:null,reply:""},
-   {id:"r2",created_at:h(4.6),room:"Qualsiasi",d_from:"2027-04-02",d_to:"2027-04-06",guests:4,name:"Thomas Müller",phone:"+49 151 2345678",email:"thomas@mail.de",note:"Due bambini piccoli",status:"nuova",code:"E-K29PL",price:null,reply:""},
-   {id:"r3",created_at:h(30),room:"Stanza 1",d_from:"2027-03-20",d_to:"2027-03-24",guests:2,name:"Marco Rossi",phone:"+39 320 9876543",email:"marco@email.it",note:"",status:"accettata",code:"E-Q8W1Z",price:280,reply:"",guest_code:"A1"},
-   {id:"r4",created_at:h(50),room:"Stanza 2",d_from:a(0),d_to:a(3),guests:3,name:"Giulia Ferro",phone:"+39 347 5551234",email:"giulia@email.it",note:"Arrivo alle 15",status:"accettata",code:"E-T5M2X",price:210,reply:"",guest_code:"B1"}],
-   eolo_blocks:[{id:"b1",room:"Stanza 2",d_from:"2027-03-08",d_to:"2027-03-13",label:"Booking"}],
-   eolo_prices:[{id:"p1",room:"Stanza 1",d_from:"2027-03-01",d_to:"2027-05-31",night:65,min_nights:2},{id:"p2",room:"Stanza 1",d_from:"2027-06-01",d_to:"2027-09-15",night:90,min_nights:3}],
-   eolo_conti:[{id:"c1",d:"2026-12-05",kind:"out",amount:180,cat:"Manutenzione",note:"Condizionatori",room:""},{id:"c2",d:"2026-12-10",kind:"out",amount:95,cat:"Bollette",note:"Luce",room:""},{id:"c3",d:"2026-11-20",kind:"in",amount:240,cat:"Caparra",note:"Rossi",room:"Stanza 1"}],
-   eolo_room_status:[1,2,3,4,5].map(n=>({room:"Stanza "+n,status:n===3?"sporca":n===5?"in_corso":"pulita",updated_at:new Date(Date.now()-864e5).toISOString()})),eolo_reviews:[],eolo_rooms:[],eolo_seasons:[{id:"s0",name:"Estate 2026 (esempio)",closed_at:"2026-11-30T10:00:00Z",gross:9840,costs:2310,guests:118,bookings:41,nights:173,first_code:"A1",last_code:"O2"}]};
-  localStorage.setItem(DK,JSON.stringify(d));return d}
+function demoDb(){return {eolo_requests:[],eolo_blocks:[],eolo_prices:[],eolo_conti:[],eolo_room_status:[],eolo_reviews:[],eolo_rooms:[],eolo_seasons:[]}}
 const dsave=d=>localStorage.setItem(DK,JSON.stringify(d));
 const DB={
  async list(t,q){if(DEMO)return demoDb()[t].slice();return rest(`${t}?select=*${q||""}`)},
@@ -256,18 +275,18 @@ function sheet(title,html,bind){const o=document.createElement("div");o.classNam
 /* ---------- viste ---------- */
 const TABS=[["oggi","Oggi",IC.home],["req","Richieste",IC.req],["cal","Calendario",IC.cal],["cnt","Conti",IC.eur],["altro","Altro",IC.more]];
 function shell(inner){const p=pending();
-  return `${DEMO?'<div class="demo">VERSIONE DI PROVA</div>':""}<div class="app"><aside><div class="br"><img src="../stanze-di-eolo/img/logo.png" alt=""><div><b>EoloGestione</b><small>Le Stanze di Eolo</small></div></div>
+  return `<div class="app"><header class="mtop"><img src="../stanze-di-eolo/img/logo.png" alt=""><div><b>Le Stanze di Eolo</b><small>Gestione</small></div><span id="sync2" class="sync on"></span></header><aside><div class="br"><img src="../stanze-di-eolo/img/logo.png" alt=""><div><b>Le Stanze di Eolo</b><small>Gestione</small></div></div>
    ${TABS.map(t=>`<button class="nb ${S.tab===t[0]?"on":""}" data-t="${t[0]}">${t[2]}${t[1]}${t[0]==="req"&&p?`<span class="pip">${p}</span>`:""}</button>`).join("")}
-   <a class="nb" href="../m-69136f9e/" style="text-decoration:none;margin-top:10px"><img src="../m-69136f9e/mark.png" alt="" style="width:22px;height:22px;border-radius:6px">Autoscuola Valenti</a><div class="me">${DEMO?"Prova: i dati restano su questo telefono":esc(SES&&SES.user&&SES.user.email||"")}<br><button id="out">${DEMO?"Esci dalla prova":"Esci"}</button></div></aside>
+   <a class="nb" href="../m-69136f9e/" style="text-decoration:none;margin-top:10px"><img src="../m-69136f9e/mark.png" alt="" style="width:22px;height:22px;border-radius:6px">Autoscuola Valenti</a><div class="me"><button id="out">Esci</button></div></aside>
    <main>${inner}</main></div>
    <nav class="mob">${TABS.map(t=>`<button class="${S.tab===t[0]?"on":""}" data-t="${t[0]}">${t[2]}${t[1]}${t[0]==="req"&&p?`<span class="pip">${p}</span>`:""}</button>`).join("")}</nav>`}
 function render(){const V={oggi:oggiView,req:reqView,cal:calView,altro:altroView,prz:przView,cnt:cntView,web:webView}[S.tab];
   $("#root").innerHTML=shell(V());
   $$("[data-t]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;render();scrollTo(0,0)});
-  $("#out").onclick=()=>{if(DEMO){localStorage.removeItem("eg_demo");location.href=location.pathname}else{localStorage.removeItem(AK);location.reload()}};
+  $("#out").onclick=()=>{localStorage.removeItem(AK);localStorage.removeItem(CK);location.reload()};
   (BIND[S.tab==="altro"?S.sub:S.tab]||(()=>{}))();if(S.tab==="altro")$$("[data-sub]").forEach(b=>b.onclick=()=>{S.sub=b.dataset.sub;render()});
   syncDot()}
-function syncDot(){const d=$("#sync");if(!d)return;const m=Math.round((Date.now()-(S.at||Date.now()))/60e3);d.className="sync "+(S.err?"off":"on");d.textContent=S.err?"Senza connessione":m<1?"Aggiornato ora":"Aggiornato "+m+" min fa"}
+function syncDot(){const d2=$("#sync2");if(d2){d2.className="sync "+(S.err?"off":"on");d2.title=S.err?"Senza connessione":"Collegato"}const d=$("#sync");if(!d)return;const m=Math.round((Date.now()-(S.at||Date.now()))/60e3);d.className="sync "+(S.err?"off":"on");d.textContent=S.err?"Senza connessione":m<1?"Aggiornato ora":"Aggiornato "+m+" min fa"}
 function altroView(){const v=S.sub==="web"?webView():przView();return `<a class="card pad" href="../m-69136f9e/" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin-bottom:14px"><img src="../m-69136f9e/mark.png" alt="" style="width:40px;height:40px;border-radius:12px"><span><b style="display:block">Autoscuola Valenti</b><small style="color:var(--mute);font-weight:700">Apri DriveDar Gestione con lo stesso accesso</small></span></a><div class="seg" style="margin-bottom:14px"><button data-sub="prz" class="${S.sub==="prz"?"on":""}">Prezzi</button><button data-sub="web" class="${S.sub==="web"?"on":""}">Foto e recensioni</button></div>`+v}
 const BIND={};
 /* Oggi */
@@ -466,23 +485,23 @@ BIND.web=()=>{
   $$("[data-vdel]").forEach(b=>b.onclick=async()=>{await DB.del("eolo_reviews",b.dataset.vdel);await loadAll();render()})};
 
 /* ---------- avvio ---------- */
-function loginView(msg){$("#root").innerHTML=`<div class="login"><div class="card"><img src="../stanze-di-eolo/img/logo.png" alt=""><h1>EoloGestione</h1><p>Entra con la password dell'autoscuola, come in DriveDar Gestione.</p>
-  <input class="in" id="gp" type="password" placeholder="Password" autocomplete="current-password" style="margin-bottom:8px"><input class="in" id="gm" placeholder="Mese e anno di apertura (es. settembre 2007)">
-  <div class="err" id="ger">${esc(msg||"")}</div><button class="btn bp" id="ggo" style="width:100%">Entra</button>
-  <details style="margin-top:12px;text-align:left"><summary style="cursor:pointer;font-weight:800;color:var(--mute)">Entra con email</summary><div style="margin-top:8px">
-  <input class="in" id="le" type="email" placeholder="Email" autocomplete="username" style="margin-bottom:8px"><input class="in" id="lp" type="password" placeholder="Password" autocomplete="current-password">
-  <div class="err" id="ler"></div><button class="btn bo" id="lgo" style="width:100%">Entra con email</button></div></details>
-  <button class="btn bo" id="ldemo" style="width:100%;margin-top:8px">Prova senza account</button></div></div>`;
-  const go=async()=>{const b=$("#lgo");b.disabled=true;b.textContent="Entro…";try{SES=await login($("#le").value.trim(),$("#lp").value);await boot()}catch(e){$("#ler").textContent=e.message;b.disabled=false;b.textContent="Entra"}};
+function loginView(msg){$("#root").innerHTML=`<div class="login"><div class="lcard"><img src="../stanze-di-eolo/img/logo.png" alt="Le Stanze di Eolo"><h1>Le Stanze di Eolo</h1><p>Gestione della casa vacanze</p>
+  <input class="in" id="ep" type="password" placeholder="Password" autocomplete="current-password" autofocus>
+  <div class="err" id="eer">${esc(msg||"")}</div><button class="btn bk" id="ego" style="width:100%">Entra</button>
+  <details><summary>Entra con l'accesso dell'autoscuola</summary><div style="margin-top:10px">
+  <input class="in" id="gp" type="password" placeholder="Password dell'autoscuola" autocomplete="off" style="margin-bottom:8px"><input class="in" id="gm" placeholder="Mese e anno di apertura">
+  <div class="err" id="ger"></div><button class="btn bo" id="ggo" style="width:100%">Entra</button></div></details></div></div>`;
+  const eg=async()=>{const b=$("#ego"),pw=$("#ep").value;if(!pw){$("#eer").textContent="Scrivi la password";return}b.disabled=true;b.textContent="Entro…";
+   const tries=pw.endsWith(".")?[pw]:[pw,pw+"."];let ok=false,net=false;
+   for(const p of tries){try{SES=await login("eolo-gestione@drivedar.app",p);ok=true;break}catch(e){if(/fetch|network|Failed/i.test(e.message))net=true}}
+   if(ok)return boot();$("#eer").textContent=net?"Connessione assente":"Password sbagliata";b.disabled=false;b.textContent="Entra"};
+  $("#ego").onclick=eg;$("#ep").onkeydown=e=>{if(e.key==="Enter")eg()};
   const MS=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
   const ym=v=>{v=(v||"").toLowerCase().trim();let m=v.match(/(\d{1,2})\s*[\/\-.\s]\s*(\d{4})/);if(m)return m[2]+"-"+pad(+m[1]);const i=MS.findIndex(x=>v.includes(x)||v.includes(x.slice(0,3)));const y=(v.match(/\d{4}/)||[])[0];return i>=0&&y?y+"-"+pad(i+1):null};
   const gg=async()=>{const b=$("#ggo"),y=ym($("#gm").value),pw=$("#gp").value;if(!pw||!y){$("#ger").textContent="Scrivi password, mese e anno";return}b.disabled=true;b.textContent="Entro…";
    try{SES=await login("gestione-valenti@drivedar.app",pw+"#"+y);await boot()}catch(e){$("#ger").textContent=/fetch|network|Failed/i.test(e.message)?"Connessione assente":"Password o data sbagliate";b.disabled=false;b.textContent="Entra"}};
-  $("#ggo").onclick=gg;$("#gm").onkeydown=e=>{if(e.key==="Enter")gg()};
-  $("#lgo").onclick=go;$("#lp").onkeydown=e=>{if(e.key==="Enter")go()};
-  $("#ldemo").onclick=()=>{localStorage.setItem("eg_demo","1");location.reload()}}
+  $("#ggo").onclick=gg;$("#gm").onkeydown=e=>{if(e.key==="Enter")gg()}}
 async function boot(){
-  if(DEMO){await loadAll();render();return}
   SES=await refresh();if(!SES){loginView();return}
   if(fromCache())render();else $("#root").innerHTML=`<div class="empty">Carico…</div>`;
   try{const [ok]=await Promise.all([rpc("eolo_can"),loadAll()]);if(!ok){localStorage.removeItem(CK);loginView("Questo account non può gestire Le Stanze di Eolo.");return}S.err=0;render()}
@@ -492,7 +511,13 @@ async function boot(){
 async function sync(){if(!S.loaded||document.hidden)return;const before=sig();try{if(!DEMO)SES=await refresh()||SES;await loadAll();S.err=0}catch(e){S.err=1}
   if(document.querySelector(".ov")||document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){syncDot();return}
   if(sig()!==before)render();else syncDot()}
-setInterval(sync,20e3);setInterval(syncDot,30e3);
+setInterval(sync,30e3);
+/* aggiornamento lampo: il database avvisa subito quando cambia qualcosa */
+(function rt(){let ws,hb,ref=0,t=null;const open=()=>{try{ws=new WebSocket(SB.replace("https","wss")+"/realtime/v1/websocket?apikey="+KEY+"&vsn=1.0.0")}catch(e){return}
+  ws.onopen=()=>{ws.send(JSON.stringify({topic:"realtime:eolo-sync",event:"phx_join",payload:{config:{broadcast:{self:false},presence:{key:""},private:false}},ref:String(++ref)}));
+   clearInterval(hb);hb=setInterval(()=>{if(ws.readyState===1)ws.send(JSON.stringify({topic:"phoenix",event:"heartbeat",payload:{},ref:String(++ref)}))},25e3)};
+  ws.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==="broadcast"){clearTimeout(t);t=setTimeout(sync,250)}}catch(x){}};
+  ws.onclose=()=>{clearInterval(hb);setTimeout(open,3000)}};open()})();setInterval(syncDot,30e3);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});addEventListener("online",sync);
 boot();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
