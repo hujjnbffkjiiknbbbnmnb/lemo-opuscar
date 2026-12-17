@@ -7112,6 +7112,31 @@ if(typeof DD_GEST==="undefined"){
       <div class="rcr"><span>Documenti entro</span><b>${esc(r.docs_by?rfd(r.docs_by):"")}</b></div><small>Emesso il ${esc(new Date(r.created_at).toLocaleString("it-IT",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}))}</small></div>`).join("")
       :`<p class="nt">Ancora nessuno scontrino. Appena qualcuno prenota un rinnovo dal sito o dall'app, lo trovi qui.</p>`;
   }
+  async function promView(s){
+    const mm=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"}).slice(0,7),mlab=new Date(mm+"-15").toLocaleDateString("it-IT",{month:"long",year:"numeric"});
+    sheet("Promossi del mese",`<p class="nt" style="margin-top:0">Escono sul sito e nell'app nella sezione "Promossi di ${esc(mlab)}". Metti foto e nome <b>solo con il consenso firmato</b> (per i minorenni, dei genitori).</p>
+      <label class="f" for="pmn">Nome e cognome</label><input class="inp" id="pmn" maxlength="60" autocomplete="off">
+      <label class="f" for="pml">Patente</label><select class="inp" id="pml"><option>B</option><option>AM</option><option>A1</option><option>A2</option><option>A</option></select>
+      <label class="f" for="pmf">Foto (facoltativa)</label><input class="inp" id="pmf" type="file" accept="image/*">
+      <label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-weight:700"><input type="checkbox" id="pmc" style="width:22px;height:22px;flex:none"><span>Ho il consenso scritto per pubblicare nome e foto</span></label>
+      <p class="nt" id="pme" style="color:#C0392B;font-weight:800"></p><button class="btn y full" id="pmg">Pubblica</button><div id="pmlst" style="margin-top:18px"><p class="nt">Carico…</p></div>`,()=>{});
+    const shrink=f=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ko(new Error("foto")),"image/jpeg",.82)};im.onerror=()=>ko(new Error("Foto non leggibile"));im.src=u});
+    const load=async()=>{const b=$("#pmlst");if(!b)return;try{const {data,error}=await SB.from("dd_promossi").select("*").eq("school_id",s.id).order("created_at",{ascending:false}).limit(60);if(error)throw error;
+      b.innerHTML=(data||[]).length?data.map(p=>`<div class="glass tg" style="display:flex;align-items:center;gap:12px">${p.photo?`<img src="${esc(p.photo)}" alt="" style="width:52px;height:52px;border-radius:14px;object-fit:cover">`:`<div style="width:52px;height:52px;border-radius:14px;background:#FECA04;display:grid;place-items:center;font-weight:900">${esc(p.lic)}</div>`}<div class="grow"><b>${esc(p.name)}</b><small>Patente ${esc(p.lic)} · ${esc(new Date(p.month+"-15").toLocaleDateString("it-IT",{month:"long",year:"numeric"}))}</small></div><button class="btn g" data-pdel="${esc(p.id)}" style="padding:8px 12px">Togli</button></div>`).join(""):`<p class="nt">Ancora nessun promosso pubblicato.</p>`;
+      $$("[data-pdel]").forEach(x=>x.onclick=async()=>{if(!confirm("Togliere questo promosso dal sito e dall'app?"))return;await SB.from("dd_promossi").delete().eq("id",x.dataset.pdel);load()})}
+      catch(e){b.innerHTML=`<p class="nt">Non riesco a caricare. Controlla la connessione.</p>`}};
+    load();
+    $("#pmg").onclick=async()=>{const n=$("#pmn").value.trim(),er=$("#pme"),g=$("#pmg");er.textContent="";
+      if(n.length<2){er.textContent="Scrivi nome e cognome";return}if(!$("#pmc").checked){er.textContent="Senza consenso scritto non si pubblica";return}
+      g.disabled=true;g.textContent="Pubblico…";
+      try{let photo=null;const f=$("#pmf").files[0];
+        if(f){const b=await shrink(f),path=s.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";
+          const {error}=await SB.storage.from("promossi").upload(path,b,{contentType:"image/jpeg"});if(error)throw error;photo=SB.storage.from("promossi").getPublicUrl(path).data.publicUrl}
+        const {error}=await SB.from("dd_promossi").insert({school_id:s.id,name:n,lic:$("#pml").value,photo,month:mm,consent:true});if(error)throw error;
+        $("#pmn").value="";$("#pmf").value="";$("#pmc").checked=false;toast("Pubblicato");load()}
+      catch(e){er.textContent="Non riesco a pubblicare. Riprova."}
+      g.disabled=false;g.textContent="Pubblica"}
+  }
   function renView(s){
     const draw=()=>{const box=$("#rnl");if(!box)return;const q=(($("#rnq")||{}).value||"").toLowerCase();
       const L=(RN||[]).filter(r=>!q||((r.data.first||"")+" "+(r.data.last||"")+" "+(r.data.phone||"")).toLowerCase().includes(q))
@@ -7128,12 +7153,12 @@ if(typeof DD_GEST==="undefined"){
       $$("[data-rid]").forEach(b=>b.onclick=()=>renEdit(s,b.dataset.rid));
       $$("[data-wa]").forEach(a=>a.addEventListener("click",()=>{const r=RN.find(x=>x.id===a.dataset.wa);if(r){r.data.sent=new Date().toISOString().slice(0,10);renSave(s,r).then(draw)}}));
     };
-    then(()=>{$("#bk").onclick=()=>go("scopri");$("#rna").onclick=()=>renEdit(s,null);$("#rng").onclick=()=>renDays(s);$("#rnpr").onclick=()=>pricesEdit(s);$("#rnsc").onclick=()=>receiptsView(s);$("#rnq").oninput=draw;window._renRefresh=()=>{if($("#rnl"))renLoad(s).then(draw)};
+    then(()=>{$("#bk").onclick=()=>go("scopri");$("#rna").onclick=()=>renEdit(s,null);$("#rng").onclick=()=>renDays(s);$("#rnpr").onclick=()=>pricesEdit(s);$("#rnsc").onclick=()=>receiptsView(s);$("#rnpm").onclick=()=>promView(s);$("#rnq").oninput=draw;window._renRefresh=()=>{if($("#rnl"))renLoad(s).then(draw)};
       if(RN)draw();renLoad(s).then(draw)});
     return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Rinnovi patente</h2>
       <p class="sub">I clienti che hanno rinnovato o preso la patente da voi. Due mesi prima della scadenza mandi il promemoria su WhatsApp con un tocco: il messaggio è già scritto.</p>
       <div class="rnk" id="rnk"></div>
-      <div class="rnbt"><button class="btn y" id="rna">Aggiungi un cliente</button><button class="btn g" id="rng">Giorni del medico</button><button class="btn g" id="rnpr">Prezzi e offerte</button><button class="btn g" id="rnsc">Archivio scontrini</button></div>
+      <div class="rnbt"><button class="btn y" id="rna">Aggiungi un cliente</button><button class="btn g" id="rng">Giorni del medico</button><button class="btn g" id="rnpr">Prezzi e offerte</button><button class="btn g" id="rnsc">Archivio scontrini</button><button class="btn y" id="rnpm">Promossi del mese</button></div>
       <input class="inp" id="rnq" placeholder="Cerca per nome o telefono" style="width:100%;margin-bottom:10px">
       <div id="rnp"></div><div class="rns">Tutti i clienti</div>
       <div id="rnl"><p class="nt">Carico…</p></div>

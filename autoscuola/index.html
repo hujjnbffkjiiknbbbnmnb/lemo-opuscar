@@ -417,6 +417,18 @@ section,header,footer,.band{max-width:100vw}
 .pznote{margin:16px 0 0;font-weight:700;color:#3A4A66}
 .sess{display:flex;gap:10px;align-items:center;background:#FFF7D1;border-radius:16px;padding:12px 14px;margin-top:12px;font-weight:700}
 .nodays{background:#F3F6FB;border-radius:18px;padding:18px;text-align:center}.nodays b{display:block;font-size:17px;margin-bottom:4px}
+.gzt{background:#FFFDF5;border:3px solid var(--n);border-radius:26px;padding:26px;box-shadow:8px 8px 0 var(--y)}
+.gzh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:3px double var(--n);padding-bottom:12px}
+.gzh span{font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--b)}
+.gzh b{font:800 clamp(34px,6vw,58px)/1 Syne,sans-serif;letter-spacing:-1px;color:var(--n);width:100%;order:-1}
+.gzs{margin:12px 0 18px;color:var(--m);font-size:16px}
+.gzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px}
+.gzc{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(11,27,58,.1)}
+.gzc .ph{aspect-ratio:1;background:var(--y);display:flex;align-items:center;justify-content:center;text-align:center;font:800 42px Syne,sans-serif;color:var(--n)}
+.gzc img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.gzc div.t{padding:10px 12px}.gzc b{display:block;font-size:15.5px;color:var(--n)}.gzc small{color:var(--m);font-weight:700;font-size:12.5px}
+@media(max-width:600px){.gzt{padding:18px;box-shadow:6px 6px 0 var(--y)}}
+.gze{grid-column:1/-1;margin:0;padding:22px;border:2px dashed #C9D3E3;border-radius:16px;text-align:center;color:var(--m);font-weight:700}
 </style>
 </head>
 <body>
@@ -425,7 +437,7 @@ section,header,footer,.band{max-width:100vw}
 <div class="sc"><div class="coin"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-2px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-4px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-6px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-8px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-10px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-12px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-14px)"><img src="stemma.webp" alt=""></div>
 <div class="iw"><span class="b" style="animation-delay:1.00s">V</span><span class="" style="animation-delay:1.08s">A</span><span class="" style="animation-delay:1.16s">L</span><span class="" style="animation-delay:1.24s">E</span><span class="" style="animation-delay:1.32s">N</span><span class="" style="animation-delay:1.40s">T</span><span class="" style="animation-delay:1.48s">I</span></div><div class="isub">Autoscuola · Marsala · dal 2007</div></div></div>
 <header><div class="wrap hd"><img src="stemma-64.png" alt=""><div class="nm">Valenti<small>Autoscuola · Marsala</small></div>
-<nav><a href="#rinnovo">Rinnovo</a><a href="#prezzi">Prezzi</a><a href="#sede">Sede</a><a href="#mia">La mia prenotazione</a><a href="#patenti">Patenti</a><a href="#contatti">Contatti</a></nav>
+<nav><a href="#rinnovo">Rinnovo</a><a href="#prezzi">Prezzi</a><a href="#sede">Sede</a><a href="#promossi">Promossi</a><a href="#mia">La mia prenotazione</a><a href="#patenti">Patenti</a><a href="#contatti">Contatti</a></nav>
 <a class="btn bk" href="#rinnovo">Prenota</a></div></header>
 
 <div class="hero"><div class="wrap hg">
@@ -450,6 +462,11 @@ section,header,footer,.band{max-width:100vw}
 <section id="sede"><div class="wrap">
   <div class="sh rv"><span class="k">Dal vero</span><h2>Ecco dove ti aspettiamo</h2><p>Niente immagini di repertorio: queste sono le foto della nostra sede a Marsala.</p></div>
   <div class="gph" id="gph"><figure class="big"><img src="img/vera-reception.webp" alt="La segreteria" loading="lazy" width="900" height="352"><figcaption><b>La segreteria</b><span>Foto vera · Contrada Berbaro 204</span></figcaption></figure><figure class=""><img src="img/vera-aula.webp" alt="L'aula quiz" loading="lazy" width="900" height="352"><figcaption><b>L'aula quiz</b><span>Foto vera · Contrada Berbaro 204</span></figcaption></figure><figure class=""><img src="img/vera-flotta.webp" alt="Davanti alla sede" loading="lazy" width="900" height="352"><figcaption><b>Davanti alla sede</b><span>Foto vera · Contrada Berbaro 204</span></figcaption></figure></div>
+</div></section>
+<section id="promossi"><div class="wrap">
+  <div class="gzt rv"><div class="gzh"><span>Il giornale della scuola</span><b>Promossi del mese</b><span id="pzm"></span></div>
+  <p class="gzs">Ogni mese, con il loro permesso, i ragazzi che hanno preso la patente con noi.</p>
+  <div class="gzg" id="pzg"><p class="gze">I promossi del mese arrivano a breve.</p></div></div>
 </div></section>
 <section id="chi"><div class="wrap">
   <div class="sh rv"><span class="k">Inizia da qui</span><h2>Tu cosa devi fare?</h2><p>Tocca la tua situazione: ti diciamo esattamente cosa fare, passo per passo.</p></div>
@@ -630,7 +647,7 @@ function drawPrices(cfg){const P=cfg&&Array.isArray(cfg.prices)?cfg.prices:[],O=
   $("#pzof").innerHTML=O.map(o=>`<div class="pzof"><span class="tg">OFFERTA</span><div><b>${esc(o.t)}</b><p>${esc(o.n||"")}${o.until?` · fino al ${esc(fd(o.until,{day:"numeric",month:"long"}))}`:""}</p></div></div>`).join("");
   $("#pznote").textContent=cfg&&cfg.price_note||"";window._PRICES=P;
   const hp=$("#hpz");if(hp){hp.hidden=!P.length;hp.innerHTML=P.slice(0,3).map(p=>`<span><small>${esc(p.t)}</small><b>${esc(p.p)}</b></span>`).join("")+`<i>Tutti i prezzi ›</i>`}}
-async function refreshAll(){const cfg=await loadCfg();drawPrices(cfg);await loadDays(cfg)}
+async function refreshAll(){const cfg=await loadCfg();drawPrices(cfg);await loadDays(cfg);loadProm()}
 /* aggiornamento lampo: appena la segreteria cambia qualcosa, il sito lo mostra */
 (function rt(){let ws,hb,ref=0,t=null;const open=()=>{try{ws=new WebSocket(SB.replace("https","wss")+"/realtime/v1/websocket?apikey="+encodeURIComponent(KEY)+"&vsn=1.0.0")}catch(e){return}
   ws.onopen=()=>{ws.send(JSON.stringify({topic:"realtime:dd-sync-"+SCHOOL,event:"phx_join",payload:{config:{broadcast:{self:false},presence:{key:""},private:false}},ref:String(++ref)}));
@@ -670,6 +687,10 @@ const VSVG='<svg class="v" viewBox="0 0 170 140" aria-hidden="true"><path class=
     const u=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
     $("#scf").innerHTML=`<p style="font-size:17px;font-weight:800;margin:12px 0 6px">Fatto, ${esc(fn)}.</p><p style="color:var(--m);margin:0 0 14px">Una settimana prima del ${esc(d.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"}))} ti scriviamo su WhatsApp. Se vuoi, mettilo anche nel tuo calendario.</p><a class="btn bk" style="width:100%" href="${u}" download="scadenza-patente.ics">Aggiungi al calendario</a>`}
   catch(e){b.disabled=false;b.textContent="Avvisami";er.textContent=(e&&e.message)||"Non riesco a salvare. Riprova."}}})();
+async function loadProm(){try{const j=await rpc("dd_promossi_public",{p_school:SCHOOL});if(!j)return;
+  const m=new Date(j.month+"-15").toLocaleDateString("it-IT",{month:"long",year:"numeric"});$("#pzm").textContent=m;
+  const L=j.list||[];$("#pzg").innerHTML=L.length?L.map(p=>`<div class="gzc">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="ph">${esc(p.lic)}</div>`}<div class="t"><b>${esc(p.name)}</b><small>Patente ${esc(p.lic)}</small></div></div>`).join(""):`<p class="gze">I promossi di ${esc(m)} arrivano a breve.</p>`}catch(e){}}
+loadProm();
 function done(fn,ph,j){
   const code=j&&j.code||"";
   try{localStorage.setItem("valenti_pren",JSON.stringify({c:code,p:ph}))}catch(e){}
