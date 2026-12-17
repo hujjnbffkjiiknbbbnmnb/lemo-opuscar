@@ -7726,21 +7726,29 @@ authView=function(){
   const lg=(document.querySelector('link[rel="apple-touch-icon"]')||{}).href||"mark.png";
   const box=G.step===1?`<div class="st"><i class="on"></i><i></i></div><h1>DriveDar Gestione</h1><p>Autoscuola Valenti · scrivi la password</p>
      <input id="gp" type="password" autocomplete="current-password" placeholder="Password" value="">
-     <div class="er">${esc(G.msg)}</div><button class="go" id="gg">Avanti</button>`
+     <div class="er">${esc(G.msg)}</div><button class="go" id="gg">Entra</button>`
    :`<div class="st"><i class="on"></i><i class="on"></i></div><h1>Un'ultima cosa</h1><p>In che mese e anno ha aperto l'autoscuola?</p>
      <input id="gd" placeholder="es. gennaio 2000" autocomplete="off" autocapitalize="off">
      <div class="er">${esc(G.msg)}</div><button class="go" id="gg">Entra</button><button class="bk" id="gb">‹ Indietro</button>`;
   $("#app").innerHTML=`<div class="gate"><div class="gc"><img src="${lg}" alt="">${box}</div></div>`;
   const i=$("#gp")||$("#gd");setTimeout(()=>i&&i.focus(),60);
-  const enter=async()=>{
-    if(G.step===1){const v=$("#gp").value;if(!v){G.msg="Scrivi la password";return authView()}G.pw=v;G.step=2;G.msg="";return authView()}
-    const d=ym($("#gd").value);if(!d){G.msg="Scrivi mese e anno, per esempio: marzo 2010";return authView()}
-    const b=$("#gg");b.disabled=true;b.textContent="Entro…";
-    const {data,error}=await SB.auth.signInWithPassword({email:EM,password:G.pw+"#"+d});
-    if(error){G={step:1,pw:"",msg:/rate|too many/i.test(error.message||"")?"Troppi tentativi: aspetta qualche minuto.":/fetch|network/i.test(error.message||"")?"Connessione assente, riprova.":"Password o data sbagliate. Riprova."};return authView()}
-    SBX.connecting=true;_av();const u=await afterLogin(data.user);SBX.connecting=false;G={step:1,pw:"",msg:""};
+  const login=async(pw)=>{const {data,error}=await SB.auth.signInWithPassword({email:EM,password:pw});return {data,error}};
+  const inside=async(data)=>{SBX.connecting=true;_av();const u=await afterLogin(data.user);SBX.connecting=false;G={step:1,pw:"",msg:""};
     if(!u){await SB.auth.signOut();G.msg="Non riesco ad aprire la gestione. Riprova.";return authView()}
     resetAlerts();V={tab:"home"};R={};_enter=true;go("home")};
+  const bad=e=>/rate|too many/i.test(e.message||"")?"Troppi tentativi: aspetta qualche minuto.":/fetch|network/i.test(e.message||"")?"Connessione assente, riprova.":"";
+  const enter=async()=>{
+    const b=$("#gg");
+    if(G.step===1){const v=$("#gp").value;if(!v){G.msg="Scrivi la password";return authView()}
+      b.disabled=true;b.textContent="Entro…";G.pw=v;
+      const r=await login(v+"#2007-09");if(!r.error)return inside(r.data);
+      const m=bad(r.error);if(m){G={step:1,pw:"",msg:m};return authView()}
+      G.step=2;G.msg="";return authView()}
+    const d=ym($("#gd").value);if(!d){G.msg="Scrivi mese e anno, per esempio: marzo 2010";return authView()}
+    b.disabled=true;b.textContent="Entro…";
+    const r=await login(G.pw+"#"+d);
+    if(r.error){G={step:1,pw:"",msg:bad(r.error)||"Password sbagliata. Riprova."};return authView()}
+    return inside(r.data)};
   $("#gg").onclick=enter;i.onkeydown=e=>{if(e.key==="Enter")enter()};const bk=$("#gb");if(bk)bk.onclick=()=>{G={step:1,pw:"",msg:""};authView()};
 };
 })();

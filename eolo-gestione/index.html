@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0D2A45">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="../stanze-di-eolo/img/icon-192.png">
-<link rel="apple-touch-icon" href="../stanze-di-eolo/img/icon-180.png">
+<link rel="icon" href="../stanze-di-eolo/img/gest-192.png">
+<link rel="apple-touch-icon" href="../stanze-di-eolo/img/gest-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 @font-face{font-family:Jak;src:url(../stanze-di-eolo/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -184,6 +184,7 @@ aside .me button{color:#fff;opacity:.85}
  .mtop .sync{margin-left:auto;font-size:0;margin-top:0}.mtop .sync:before{background:#7CF0B0}
  nav.mob{background:rgba(255,255,255,.97)!important;box-shadow:0 10px 30px rgba(14,127,184,.22);border:1px solid #DCEBF5}nav.mob button{color:#6B86A0!important}nav.mob button.on{color:#0E7FB8!important;background:#E3F3FC!important}
  .hero{padding:16px}.hero img{display:none}.hero h1{font-size:26px}}
+img.eti{border-radius:23%!important;background:none!important;padding:0!important;box-shadow:0 10px 26px rgba(6,40,70,.28)!important;object-fit:cover}
 </style>
 </head>
 <body>
@@ -275,7 +276,7 @@ function sheet(title,html,bind){const o=document.createElement("div");o.classNam
 /* ---------- viste ---------- */
 const TABS=[["oggi","Oggi",IC.home],["req","Richieste",IC.req],["cal","Calendario",IC.cal],["cnt","Conti",IC.eur],["altro","Altro",IC.more]];
 function shell(inner){const p=pending();
-  return `<div class="app"><header class="mtop"><img src="../stanze-di-eolo/img/logo.png" alt=""><div><b>Le Stanze di Eolo</b><small>Gestione</small></div><span id="sync2" class="sync on"></span></header><aside><div class="br"><img src="../stanze-di-eolo/img/logo.png" alt=""><div><b>Le Stanze di Eolo</b><small>Gestione</small></div></div>
+  return `<div class="app"><header class="mtop"><img class="eti" src="../stanze-di-eolo/img/app-192.png" alt=""><div><b>Le Stanze di Eolo</b><small>Gestione</small></div><span id="sync2" class="sync on"></span></header><aside><div class="br"><img class="eti" src="../stanze-di-eolo/img/app-192.png" alt=""><div><b>Le Stanze di Eolo</b><small>Gestione</small></div></div>
    ${TABS.map(t=>`<button class="nb ${S.tab===t[0]?"on":""}" data-t="${t[0]}">${t[2]}${t[1]}${t[0]==="req"&&p?`<span class="pip">${p}</span>`:""}</button>`).join("")}
    <a class="nb" href="../m-69136f9e/" style="text-decoration:none;margin-top:10px"><img src="../m-69136f9e/mark.png" alt="" style="width:22px;height:22px;border-radius:6px">Autoscuola Valenti</a><div class="me"><button id="out">Esci</button></div></aside>
    <main>${inner}</main></div>
@@ -297,7 +298,7 @@ function oggiView(){const d=today(),tm=iso(new Date(Date.now()+864e5)),A=S.R.fil
   const st=ROOMS.map(r=>[r,roomState(r,d)]),dirty=st.filter(x=>x[1].status!=="pulita").length;
   const h=new Date().getHours(),sal=h<13?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera";
   const who=r=>`<div class="who"><span class="gc">${esc(r.guest_code||"—")}</span><div><b>${esc(r.name)}</b><small>${esc(r.room)} · ${r.guests} ospiti · ${nights(r.d_from,r.d_to)} notti</small></div>${r.phone?`<a class="btn bo sm" href="https://wa.me/${esc(r.phone.replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a>`:""}</div>`;
-  return `<div class="hero"><img src="../stanze-di-eolo/img/logo.png" alt=""><div><small>${sal}</small><h1>${esc(new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}))}</h1><span id="sync" class="sync on"></span></div></div>
+  return `<div class="hero"><img class="eti" src="../stanze-di-eolo/img/gest-512.png" alt=""><div><small>${sal}</small><h1>${esc(new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}))}</h1><span id="sync" class="sync on"></span></div></div>
    <div class="kpi k4"><div class="card"><small>Arrivi oggi</small><b>${arr.length}</b><em>${arr.reduce((a,r)=>a+(+r.guests||0),0)} ospiti</em></div><div class="card"><small>Partenze oggi</small><b>${dep.length}</b></div><div class="card"><small>Stanze occupate</small><b>${inn.length}<i>/5</i></b></div><div class="card ${dirty?"warnc":""}"><small>Da pulire</small><b>${dirty}</b></div></div>
    ${pending()?`<button class="card alert" data-t="req"><b>${pending()} ${pending()===1?"richiesta da rispondere":"richieste da rispondere"}</b><span>Rispondi entro 6 ore</span></button>`:""}
    <div class="hd2">Le stanze</div>
@@ -485,7 +486,7 @@ BIND.web=()=>{
   $$("[data-vdel]").forEach(b=>b.onclick=async()=>{await DB.del("eolo_reviews",b.dataset.vdel);await loadAll();render()})};
 
 /* ---------- avvio ---------- */
-function loginView(msg){$("#root").innerHTML=`<div class="login"><div class="lcard"><img src="../stanze-di-eolo/img/logo.png" alt="Le Stanze di Eolo"><h1>Le Stanze di Eolo</h1><p>Gestione della casa vacanze</p>
+function loginView(msg){$("#root").innerHTML=`<div class="login"><div class="lcard"><img class="eti" src="../stanze-di-eolo/img/gest-512.png" alt="Le Stanze di Eolo"><h1>Le Stanze di Eolo</h1><p>Gestione della casa vacanze</p>
   <input class="in" id="ep" type="password" placeholder="Password" autocomplete="current-password" autofocus>
   <div class="err" id="eer">${esc(msg||"")}</div><button class="btn bk" id="ego" style="width:100%">Entra</button>
   <details><summary>Entra con l'accesso dell'autoscuola</summary><div style="margin-top:10px">
