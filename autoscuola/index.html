@@ -387,14 +387,19 @@ html.app #rinnovo{padding-top:20px}html.app #rinnovo .sh h2{font-size:30px}
  .road .st{text-align:left;padding:4px 0 26px;min-height:70px}.road .st .n{position:absolute;left:-70px;top:0;margin:0;width:60px;height:60px;font-size:24px;border-radius:18px}
  .road .car{left:36px!important;transform:translate(-50%,-50%) rotate(90deg);top:0}}
 
-/* sito più fermo e ordinato */
-#intro{display:none!important}
-.emb img{animation:none!important}.emb .glow{display:none}
-.tilt{transform:none!important;transition:none!important}.tilt img.l{display:none}
-.rv{opacity:1!important;transform:none!important;transition:none!important}
-#phone{transform:none!important}
-.road .st:not(.lit) .n{background:inherit!important;color:inherit!important}
-.gph figure:hover{transform:none}
+/* la pagina sta ferma come un'app: niente scorrimento di lato */
+html,body{overflow-x:hidden;overscroll-behavior-x:none;max-width:100%}
+body{touch-action:pan-y pinch-zoom}
+section,header,footer,.band{max-width:100vw}
+.tilt{cursor:grab;touch-action:pan-y;transform-style:preserve-3d}
+.tilt img{user-select:none;-webkit-user-drag:none}
+.tilt .shine{position:absolute;inset:0;border-radius:22%;pointer-events:none;mix-blend-mode:screen;transform:translateZ(1px)}
+.eshadow{position:absolute;left:18%;right:18%;bottom:-8%;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,27,58,.35),transparent);z-index:-3;filter:blur(4px)}
+.hpz{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:16px;text-decoration:none}
+.hpz span{background:#0B1B3A;color:#fff;border-radius:16px;padding:9px 14px;display:flex;flex-direction:column;line-height:1.1;box-shadow:0 8px 18px rgba(11,27,58,.25)}
+.hpz small{font-size:11px;font-weight:800;opacity:.7;text-transform:uppercase;letter-spacing:.5px}.hpz b{font:800 22px Syne,Jak,sans-serif;color:#FECA04}
+.hpz i{font-style:normal;align-self:center;font-weight:800;color:#0B1B3A;text-decoration:underline;text-underline-offset:3px}
+#prezzi{background:linear-gradient(180deg,#fff,#FFF8D6)}
 /* prezzi in giallo */
 #prezzi .pz{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 @media(max-width:820px){#prezzi .pz{grid-template-columns:1fr}}
@@ -426,17 +431,19 @@ html.app #rinnovo{padding-top:20px}html.app #rinnovo .sh h2{font-size:30px}
     <h1>La tua patente, <span class="v">da Valenti.</span></h1>
     <p class="lead">Tutte le patenti, dalla AM ai camion. Il rinnovo con il medico in sede. E DriveDar, la nostra app per allenarti ai quiz dal telefono. Una famiglia che insegna a guidare a Marsala dal 2007.</p>
     <div class="ctas"><a class="btn bb" href="#patenti">Prendi la patente</a><a class="btn bk" href="#rinnovo">Rinnova la patente</a><a class="btn bo" href="#drivedar">Allenati con DriveDar</a></div>
+    <a class="hpz" id="hpz" href="#prezzi" hidden></a>
     <div class="trust">
       <span><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#0E64CF"/><path d="M6.5 12.5l3.6 3.6L17.5 8" stroke="#FECA04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Medico in sede</span>
       <span><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#0E64CF"/><path d="M6.5 12.5l3.6 3.6L17.5 8" stroke="#FECA04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>App DriveDar per i quiz</span>
       <span><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#0E64CF"/><path d="M6.5 12.5l3.6 3.6L17.5 8" stroke="#FECA04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Dal 2007</span>
     </div>
   </div>
-  <div class="emb"><div class="glow"></div><div class="tilt" id="tilt"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-3px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-6px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-9px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-12px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-15px)"><img src="stemma.webp" width="380" height="380" alt="Stemma Autoscuola Valenti"></div></div>
+  <div class="emb"><div class="glow"></div><div class="tilt" id="tilt"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-1.6px);filter:brightness(0.61)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-3.2px);filter:brightness(0.60)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-4.8px);filter:brightness(0.58)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-6.4px);filter:brightness(0.57)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-8.0px);filter:brightness(0.56)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-9.6px);filter:brightness(0.55)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-11.2px);filter:brightness(0.54)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-12.8px);filter:brightness(0.52)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-14.4px);filter:brightness(0.51)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-16.0px);filter:brightness(0.50)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-17.6px);filter:brightness(0.49)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-19.2px);filter:brightness(0.48)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-20.8px);filter:brightness(0.46)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-22.4px);filter:brightness(0.45)"><img src="stemma.webp" width="380" height="380" alt="Stemma Autoscuola Valenti" draggable="false"><div class="shine" id="shine"></div></div><div class="eshadow" id="eshadow"></div></div>
 </div>
 <svg class="swoosh" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 L0 60 C300 10 700 0 1200 40 L1200 90 Z" fill="#fff"/><path d="M0 62 C300 12 700 2 1200 42" fill="none" stroke="#0E64CF" stroke-width="10"/><path d="M0 50 C320 4 720 -6 1200 30" fill="none" stroke="#39B2F2" stroke-width="5"/></svg>
 </div>
 
+<div class="band" aria-hidden="true"><div class="tr"><span>RINNOVO PATENTE ONLINE</span><i>●</i><span>MEDICO IN SEDE</span><i>●</i><span>PATENTE AM · A · B · C · D</span><i>●</i><span>CQC</span><i>●</i><span>MARSALA DAL 2007</span><i>●</i><span>APP DRIVEDAR</span><i>●</i><span>RINNOVO PATENTE ONLINE</span><i>●</i><span>MEDICO IN SEDE</span><i>●</i><span>PATENTE AM · A · B · C · D</span><i>●</i><span>CQC</span><i>●</i><span>MARSALA DAL 2007</span><i>●</i><span>APP DRIVEDAR</span><i>●</i></div></div>
 <section id="chi"><div class="wrap">
   <div class="sh rv"><span class="k">Inizia da qui</span><h2>Tu cosa devi fare?</h2><p>Tocca la tua situazione: ti diciamo esattamente cosa fare, passo per passo.</p></div>
   <div class="roles rv">
@@ -586,7 +593,7 @@ $("#lic").innerHTML=["AM","A","B","C","D","CQC"].map(l=>`<button class="chip${l=
 $$("#lic .chip").forEach(b=>b.onclick=()=>{$$("#lic .chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");S.lic=b.dataset.l});
 function slots(t0,t1,step){const r=[];let [h,m]=t0.split(":").map(Number);const [H1,M1]=t1.split(":").map(Number);while(h*60+m<=H1*60+M1){r.push(String(h).padStart(2,"0")+":"+String(m).padStart(2,"0"));m+=step;if(m>=60){h++;m-=60}}return r}
 const WA_RN="https://wa.me/393276943462?text="+encodeURIComponent("Ciao, vorrei rinnovare la patente: quando c'è il prossimo giorno del medico?");
-async function loadCfg(){let cfg=null;try{const r=await fetch(`${SB}/rest/v1/dd_schools?id=eq.${SCHOOL}&select=data`,{headers:H,cache:"no-store"});const j=await r.json();cfg=j&&j[0]&&j[0].data&&j[0].data.cfg||null}catch(e){}return cfg}
+async function loadCfg(){try{const r=await fetch(`${SB}/rest/v1/rpc/dd_school_public`,{method:"POST",headers:H,cache:"no-store",body:JSON.stringify({p_school:SCHOOL})});if(!r.ok)return null;return await r.json()}catch(e){return null}}
 async function loadDays(cfg){
   if(cfg===undefined)cfg=await loadCfg();const ren=cfg&&cfg.ren;const td=iso(new Date());
   S.days=(ren&&Array.isArray(ren.days)?ren.days.slice().sort((a,b)=>a.d<b.d?-1:1):[]).map(x=>({d:x.d,t:x.t||x.t0})).filter(x=>x.t&&x.d>=td&&docsBy(x.d)>=td).slice(0,8);
@@ -606,7 +613,8 @@ const VT='<svg class="vt" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12
 function drawPrices(cfg){const P=cfg&&Array.isArray(cfg.prices)?cfg.prices:[],O=(cfg&&Array.isArray(cfg.offers)?cfg.offers:[]).filter(o=>!o.until||o.until>=iso(new Date()));
   $("#pz").innerHTML=P.length?P.map(p=>`<div class="pzc"><div class="t">${esc(p.t)}</div><div class="p">${esc(p.p)}</div><p class="n">${esc(p.n||"")}</p>${VT}</div>`).join(""):`<div class="pzc"><div class="t">Prezzi</div><p class="n">Chiedi in segreteria: ti diciamo tutto subito.</p></div>`;
   $("#pzof").innerHTML=O.map(o=>`<div class="pzof"><span class="tg">OFFERTA</span><div><b>${esc(o.t)}</b><p>${esc(o.n||"")}${o.until?` · fino al ${esc(fd(o.until,{day:"numeric",month:"long"}))}`:""}</p></div></div>`).join("");
-  $("#pznote").textContent=cfg&&cfg.price_note||"";window._PRICES=P}
+  $("#pznote").textContent=cfg&&cfg.price_note||"";window._PRICES=P;
+  const hp=$("#hpz");if(hp){hp.hidden=!P.length;hp.innerHTML=P.slice(0,3).map(p=>`<span><small>${esc(p.t)}</small><b>${esc(p.p)}</b></span>`).join("")+`<i>Tutti i prezzi ›</i>`}}
 async function refreshAll(){const cfg=await loadCfg();drawPrices(cfg);await loadDays(cfg)}
 /* aggiornamento lampo: appena la segreteria cambia qualcosa, il sito lo mostra */
 (function rt(){let ws,hb,ref=0,t=null;const open=()=>{try{ws=new WebSocket(SB.replace("https","wss")+"/realtime/v1/websocket?apikey="+encodeURIComponent(KEY)+"&vsn=1.0.0")}catch(e){return}
@@ -694,10 +702,21 @@ if($("#age"))$("#age").oninput=()=>{const a=+$("#age").value;$("#res").textConte
  if(seen||matchMedia("(prefers-reduced-motion:reduce)").matches){I.remove();return}
  $("#skip").onclick=end;I.onclick=end;setTimeout(end,2900)})();
 /* stemma che segue il dito */
-(()=>{const t=$("#tilt");if(!t)return;let a=0,raf;
- const set=(x,y)=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>t.style.transform=`rotateY(${x*22}deg) rotateX(${-y*18}deg)`)};
- addEventListener("pointermove",e=>{set(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)},{passive:true});
- const idle=()=>{a+=.012;if(!matchMedia("(hover:hover)").matches)t.style.transform=`rotateY(${Math.sin(a)*16}deg) rotateX(${Math.cos(a*.7)*6}deg)`;requestAnimationFrame(idle)};idle()})();
+(()=>{const t=$("#tilt"),sh=$("#shine"),sd=$("#eshadow");if(!t)return;
+ let rx=0,ry=-14,vx=0,vy=0,drag=false,px=0,py=0,a=0,last=performance.now(),idleW=0;const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ t.addEventListener("pointerdown",e=>{drag=true;px=e.clientX;py=e.clientY;vx=vy=0;t.setPointerCapture(e.pointerId);t.style.cursor="grabbing"});
+ t.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;ry+=dx*.5;rx-=dy*.35;vy=dx*.5;vx=-dy*.35});
+ const up=()=>{drag=false;t.style.cursor="grab"};t.addEventListener("pointerup",up);t.addEventListener("pointercancel",up);
+ addEventListener("pointermove",e=>{if(drag||e.pointerType!=="mouse")return;idleW=1},{passive:true});
+ const loop=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;a+=dt;
+  if(!drag){ry+=vy;rx+=vx;vy*=.94;vx*=.9;
+   if(Math.abs(vy)<.15&&!red){const k=Math.round(ry/360)*360,tgt=k+Math.sin(a*.6)*18;ry+=(tgt-ry)*.04;rx+=((Math.cos(a*.45)*7)-rx)*.04}}
+  rx=Math.max(-35,Math.min(35,rx));
+  t.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+  const f=((ry%360)+360)%360,face=f>90&&f<270;
+  sh.style.background=`linear-gradient(${105+ry*.6}deg,rgba(255,255,255,0) 30%,rgba(255,255,255,${face?0:.38}) 48%,rgba(255,255,255,0) 62%)`;
+  sd.style.transform=`translateX(${Math.sin(ry*Math.PI/180)*18}px) scaleX(${.75+Math.abs(Math.cos(ry*Math.PI/180))*.25})`;
+  requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 /* tu cosa devi fare */
 (()=>{const R=[
  ["Rinnovo in 4 passi",["Prenota qui sotto giorno e ora della visita.","Ricevi il tuo bigliettino con il numero.","Passa in sede 2-3 giorni prima con patente, foto, documento e codice fiscale.","Fai la visita col medico: la patente nuova arriva a casa."],'<a class="btn by" href="#rinnovo" style="background:#FECA04;color:#0A0A0A">Prenota il rinnovo</a>'],
