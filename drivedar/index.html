@@ -4145,8 +4145,8 @@ function welcomeView(){
       <div class="vw-bot">${kn.length?`<div class="vw-kn"><button data-k="${esc(kn[0].k)}">Continua come <b>${esc(kn[0].n)}</b></button></div>`:""}<button class="vw-b y" id="log">Accedi</button><button class="vw-b g" id="reg">Crea un account</button><div class="vw-f">${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div></div></div>`;
   }else{
     const k0=kn.length?kn[0]:null;
-    $("#app").innerHTML=`<div class="vy vz vq">${WROAD}<div class="vq-top">${stemma(true)}<h1>La tua patente,<br><em>un passo alla volta</em></h1><p>Quiz per l'esame, guide e messaggi con la scuola. Tutto in un'app.</p></div>
-      <div class="vq-bot">${k0?`<button class="vq-b y" data-k="${esc(k0.k)}">Continua come ${esc(k0.n)}</button>`:`<button class="vq-b y" id="reg">Sono un allievo della scuola</button><small class="vq-sm">Guide, chat, promemoria e classifica dell'autoscuola</small><button class="vq-b o" id="qk">Voglio solo allenarmi</button><small class="vq-sm">Quiz e giochi gratis, classifica di tutta Italia</small>`}
+    $("#app").innerHTML=`<div class="vy vz vq">${WROAD}<div class="vq-top">${stemma(true)}<h1>La tua patente,<br><em>un passo alla volta</em></h1><p>Quiz d'esame, le tue guide e le novità dell'Autoscuola Valenti. In un'unica app.</p></div>
+      <div class="vq-bot">${k0?`<button class="vq-b y" data-k="${esc(k0.k)}">Continua come ${esc(k0.n)}</button>`:`<button class="vq-b y" id="reg">Sono un allievo della scuola</button><small class="vq-sm">Le tue guide, i quiz e i prezzi dell'autoscuola</small><button class="vq-b o" id="qk">Voglio solo allenarmi</button><small class="vq-sm">Quiz d'esame gratis, senza iscrizione</small>`}
       <div class="vq-lk">${k0?`<button id="log">Usa un altro account</button><button id="reg" style="display:none"></button>`:`<button id="log">Ho già un account</button>`}</div></div></div>`;
   }
   $("#reg").onclick=()=>{R=GEST?{step:"role"}:{step:"account",role:"allievo"};authView()};$("#log").onclick=()=>{R={step:"login"};authView()};
@@ -7544,6 +7544,38 @@ body.v3 .shell{background:#F3F5F9}
 .v3row .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}.v3row .ic svg{width:20px;height:20px}
 .v3row b{font-size:14.5px;font-weight:800;line-height:1.2}.v3row em{font-style:normal;margin-left:auto;font-size:12px;font-weight:800;color:#1565C0;background:#E3F0FF;border-radius:99px;padding:3px 8px;white-space:nowrap}
 .v3news .slg{width:26px;height:26px;border-radius:8px;object-fit:cover}
+.v3pz{margin-top:12px;background:linear-gradient(160deg,#FFE45C,#FECA04 60%,#F7B500);border-radius:24px;padding:16px;color:#0B1B3A;box-shadow:0 12px 28px rgba(247,181,0,.3)}
+.v3pzh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}.v3pzh b{font-size:19px;font-weight:900}.v3pzh span{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;opacity:.75}
+.v3of{display:flex;gap:10px;align-items:center;background:#0B1B3A;color:#fff;border-radius:16px;padding:10px 12px;margin-bottom:10px}.v3of i{font-style:normal;background:#FECA04;color:#0B1B3A;border-radius:99px;font-size:10.5px;font-weight:900;padding:3px 8px;letter-spacing:1px;flex:none}.v3of b{display:block;color:#FECA04}.v3of small{opacity:.85}
+.v3pzl{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px}
+.v3pc{scroll-snap-align:start;background:rgba(255,255,255,.55);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.v3pc small{font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;opacity:.8}.v3pc b{font-size:30px;font-weight:900;letter-spacing:-1px}.v3pc span{font-size:13px;font-weight:600;line-height:1.35}
+.v3pzn{margin:10px 0 0;font-size:12.5px;font-weight:700;opacity:.8}
+/* ingresso professionale */
+html:has(.vq),body:has(.vq),html:has(.consent),body:has(.consent){background:#0B1B3A!important}
+body:has(.vq)::before,body:has(.vq)::after,body:has(.consent)::before,body:has(.consent)::after{display:none!important}
+body:has(.vq) .bg,body:has(.vq) .blob,body:has(.vq) .orb,body:has(.consent) .bg,body:has(.consent) .orb{display:none!important}
+#app .vy.vz.vq{background:radial-gradient(900px 520px at 50% -8%,#1F4FA0 0%,rgba(31,79,160,0) 60%),linear-gradient(180deg,#0B1B3A 0%,#0A1530 100%)!important;min-height:100svh}
+
+.vq,.consent{background:radial-gradient(900px 520px at 50% -8%,#1F4FA0 0%,rgba(31,79,160,0) 60%),linear-gradient(180deg,#0B1B3A 0%,#0A1530 100%)!important;color:#fff!important;min-height:100vh}
+.vq svg.wroad,.vq .wroad,.vq>svg{opacity:.08!important}
+.vq .vq-top{padding-top:9vh!important}
+.vq .vq-top img,.consent .c-top img{width:96px!important;height:96px!important;border-radius:26px!important;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)!important;animation:none!important}
+.vq h1{color:#fff!important;font-size:34px!important;letter-spacing:-.8px!important;line-height:1.1!important}
+.vq h1 em{font-style:normal!important;color:#FECA04!important;background:none!important;-webkit-text-fill-color:#FECA04!important}
+.vq .vq-top p,.consent .c-top p{color:rgba(255,255,255,.72)!important;font-size:16px!important}
+.vq .vq-b{border-radius:16px!important;font-size:17px!important;padding:17px!important;box-shadow:none!important;letter-spacing:.1px}
+.vq .vq-b.y{background:#FECA04!important;color:#0B1B3A!important}
+.vq .vq-b.o{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important}
+.vq .vq-sm{color:rgba(255,255,255,.55)!important}
+.vq .vq-lk button{color:#FECA04!important}
+.consent h1{color:#fff!important}
+.consent .c-card{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:none!important;backdrop-filter:blur(10px)}
+.consent .c-row b{color:#fff!important}.consent .c-row span{color:rgba(255,255,255,.6)!important}.consent .c-row svg{stroke:#FECA04!important;color:#FECA04!important}
+.consent .tick{color:rgba(255,255,255,.85)!important}
+.consent .btn.y{background:#FECA04!important;color:#0B1B3A!important}.consent .btn.g{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important}
+.consent .btn:disabled{opacity:.4!important}
+.vq .vq-foot,.vq-pw{color:rgba(255,255,255,.45);font-size:12px;text-align:center;margin-top:14px}
 /* logo in ogni schermata e quiz più grande */
 body.v3 .main>.bar:not(:has(img)) h1::before{content:"";display:inline-block;width:34px;height:34px;background:url(mark.png?v=4) center/cover;border-radius:10px;vertical-align:-7px;margin-right:10px;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 body.v3 #d14 .tp::after{content:"";flex:none;width:36px;height:36px;background:url(mark.png?v=4) center/cover;border-radius:11px;box-shadow:0 3px 10px rgba(0,0,0,.12)}
@@ -7669,6 +7701,14 @@ function readyCard(st){const r=st.n?Math.max(0,Math.min(100,Math.round(.6*(st.pc
   const C=2*Math.PI*42,off=C*(1-r/100);
   return `<div class="v3ready"><svg viewBox="0 0 100 100"><defs><linearGradient id="v3rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC107"/><stop offset="1" stop-color="#1565C0"/></linearGradient></defs><circle cx="50" cy="50" r="42" stroke="#EEF2F8" stroke-width="10" fill="none"/><circle cx="50" cy="50" r="42" stroke="url(#v3rg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle">${r}%</text></svg>
    <div class="tx"><small>PRONTO PER L'ESAME</small><b>${lvl}</b><div class="pl"><span class="fl">${I.fire||'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-2.5 1.2-4 2.5-5.2.2 2 1 3.2 2.2 3.2C10.5 8 10 5 12 2z"/></svg>'}${sk} ${sk===1?"giorno":"giorni"} di fila</span><span class="${dn?"ok":""}">${dn?"Allenamento di oggi fatto":"Oggi non ti sei ancora allenato"}</span></div></div></div>`}
+/* prezzi e offerte della scuola, in giallo */
+function priceCard(s){const c=s&&s.cfg||{},P=Array.isArray(c.prices)?c.prices:[],td=new Date().toISOString().slice(0,10),O=(Array.isArray(c.offers)?c.offers:[]).filter(o=>!o.until||o.until>=td);
+  if(!P.length&&!O.length)return "";
+  return `<div class="v3pz"><div class="v3pzh"><b>Prezzi</b><span>Tutto compreso</span></div>
+   ${O.map(o=>`<div class="v3of"><i>OFFERTA</i><div><b>${esc(o.t)}</b><small>${esc(o.n||"")}</small></div></div>`).join("")}
+   <div class="v3pzl">${P.map(p=>`<div class="v3pc"><small>${esc(p.t)}</small><b>${esc(p.p)}</b><span>${esc(p.n||"")}</span></div>`).join("")}</div>
+   ${c.price_note?`<p class="v3pzn">${esc(c.price_note)}</p>`:""}</div>`}
+window._ddPriceRefresh=()=>{try{const b=document.querySelector(".v3pz");if(b){const s=mySchool(me());const h=priceCard(s);if(h)b.outerHTML=h}}catch(e){}};
 studentHome=function(){const u=me(),s=mySchool(u),st=stats();
   const [nc,up,nx]=nextCard(u);
   const done=db.lessons.filter(l=>l.student===u.id&&l.type==="guida"&&l.status==="fatta").length;
@@ -7677,6 +7717,7 @@ studentHome=function(){const u=me(),s=mySchool(u),st=stats();
   return `${hdr(sal,esc(u.first),u)}<div class="v3w">
    ${nc}
    ${readyCard(st)}
+   ${priceCard(s)}
    <div class="v3big">
     <button id="v3q1" class="v3yb"><span class="ic">${I.bolt}</span><b>Quiz veloce</b><small>10 domande · 2 minuti</small></button>
     <button id="v3q2" class="v3bb"><span class="ic">${I.flag}</span><b>Simulazione</b><small>Come l'esame vero</small></button>
@@ -7734,7 +7775,7 @@ profileView=function(){let h=_pv();const u=me();if(!u||isStaff(u))return h;
   return h.replace('<div class="wrap">',`<div class="wrap"><button class="v3c v3mode" id="v3rn" style="margin-top:6px"><span class="ic k1">${I.card}</span><div><b>Rinnova la patente</b><small>Per te o per i tuoi genitori: il medico viene in sede.</small></div></button>`)};
 })();
 </script>
-<script id="dd-ver">window.DD_VER="17 dicembre · 16:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="17 dicembre · 17:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-drive-css">
 #ddg{position:fixed;inset:0;z-index:420;background:linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%);color:#12294F;font-family:inherit;-webkit-user-select:none;user-select:none;touch-action:none;overflow:hidden}
 #ddg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
