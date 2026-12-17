@@ -2602,7 +2602,7 @@ profileView=function(){
     <div class="glass card">${u.role==="allievo"?`<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><b>Lo stato patente</b><div class="note">"In teoria", "Foglio rosa"…</div></div><button class="sw ${u.priv.showStep?"on":""}" data-pv="showStep" aria-label="Mostra stato"></button></div>`:""}
       <div class="row" style="justify-content:space-between"><div><b>La mia autoscuola</b><div class="note">Visibile a chi non è della tua autoscuola</div></div><button class="sw ${u.priv.showSchool?"on":""}" data-pv="showSchool" aria-label="Mostra autoscuola"></button></div></div>`:""}
     <div class="sec">Notifiche</div>
-    <div class="glass card"><div class="note" style="margin-bottom:12px">Guide (2 giorni prima, il giorno prima, 30 minuti prima), messaggi, chiamate e richieste di amicizia.</div><button class="btn g full" id="nt">${IC.bell} Attiva le notifiche del telefono</button></div>
+    <div class="glass card"><div class="note" style="margin-bottom:12px">Guide (2 giorni prima, il giorno prima, 30 minuti prima), novità della scuola e richieste di amicizia.</div><button class="btn g full" id="nt">${IC.bell} Attiva le notifiche del telefono</button></div>
     <div class="sec">Account</div>
     <div class="glass list"><div class="li click" id="sw">${IC.swap}<b class="grow">Cambia account</b></div><div class="li click" id="rg">${IC.shield}<b class="grow">Regolamento, privacy e cookie</b></div><div class="li click" id="lo">${IC.out}<b class="grow">Esci</b></div></div>
     ${s&&u.role!=="titolare"?`<button class="btn g full" style="margin-top:12px;color:var(--red)" id="lv">Lascia ${esc(s.name)}</button>`:""}
@@ -7544,6 +7544,19 @@ body.v3 .shell{background:#F3F5F9}
 .v3row .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}.v3row .ic svg{width:20px;height:20px}
 .v3row b{font-size:14.5px;font-weight:800;line-height:1.2}.v3row em{font-style:normal;margin-left:auto;font-size:12px;font-weight:800;color:#1565C0;background:#E3F0FF;border-radius:99px;padding:3px 8px;white-space:nowrap}
 .v3news .slg{width:26px;height:26px;border-radius:8px;object-fit:cover}
+/* logo in ogni schermata e quiz più grande */
+body.v3 .main>.bar:not(:has(img)) h1::before{content:"";display:inline-block;width:34px;height:34px;background:url(mark.png?v=4) center/cover;border-radius:10px;vertical-align:-7px;margin-right:10px;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+body.v3 #d14 .tp::after{content:"";flex:none;width:36px;height:36px;background:url(mark.png?v=4) center/cover;border-radius:11px;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+body.v3 #d14 .vf{gap:12px;margin-top:18px}
+body.v3 #d14 .vf button{font-size:22px;padding:28px 0;border-radius:22px;border:0;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.12)}
+body.v3 #d14 .vf button[data-v="1"]{background:linear-gradient(150deg,#34D27B,#159A55)}
+body.v3 #d14 .vf button[data-v="0"]{background:linear-gradient(150deg,#FF7A7E,#D93A40)}
+body.v3 #d14 .vf button:disabled{opacity:.45}
+body.v3 #d14 .vf button.ok{opacity:1;outline:4px solid #0F7A3A;outline-offset:3px}
+body.v3 #d14 .vf button.no{opacity:1;outline:4px solid #B42318;outline-offset:3px}
+body.v3 #d14 .vf button.sel{outline:4px solid #0B1B3A;outline-offset:3px}
+body.v3 #d14 .qt{font-size:20px;line-height:1.35}
+body.v3 #d14 .bar{height:12px;border-radius:99px}body.v3 #d14 .bar i{background:linear-gradient(90deg,#FFC107,#1565C0);border-radius:99px}
 .v3qa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .v3qa button{border:0;text-align:left;padding:16px;cursor:pointer;font:inherit;color:#0B1B3A;display:flex;flex-direction:column;gap:10px;min-height:118px}
 .v3qa .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
@@ -7714,14 +7727,14 @@ feedView=function(){const u=me();if(!u||isStaff(u))return _fv();const s=mySchool
   return `${hdr(s?esc(s.name):"La tua autoscuola","Novità",isGuest(u)?null:u)}<div class="v3w" style="padding-top:8px">
    ${ps.length?ps.map(p=>{const a=user(p.author);return `<div class="v3c v3news" style="cursor:default"><div class="h"><img src="mark.png?v=4" alt="" style="width:34px;height:34px;border-radius:10px"><div><b>${esc(s.name)}</b><br><span style="font-weight:600">${esc(a?fullname(a):"")}</span></div></div>${p.kind==="promo"||p.promo?`<span class="tg" style="display:inline-block;margin:4px 0 8px;font-size:12px;font-weight:800;border-radius:99px;padding:4px 10px;background:#0B1B3A;color:#FECA04">OFFERTA</span>`:""}<p style="-webkit-line-clamp:unset;display:block">${esc(p.text||"")}</p>${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy" style="max-height:none">`:""}</div>`}).join(""):`<div class="v3c v3empty">Quando la scuola pubblica un avviso o un'offerta, lo trovi qui.</div>`}
   </div>`};
-/* Profilo: in cima il rinnovo */
+/* Profilo: il rinnovo in fondo */
 const _pv=profileView;
 profileView=function(){let h=_pv();const u=me();if(!u||isStaff(u))return h;
-  then(()=>{const b=$("#v3rn");if(b)b.onclick=()=>window.ddRinnovo();document.body.classList.add("v3")});
-  return h.replace('<div class="wrap">',`<div class="wrap"><button class="v3c v3mode" id="v3rn" style="margin-top:6px"><span class="ic k1">${I.card}</span><div><b>Rinnova la patente</b><small>Scegli il giorno della visita: il medico viene in sede. Ti diamo il numero.</small></div></button>`)};
+  then(()=>{const b=$("#v3rn");if(b){b.onclick=()=>window.ddRinnovo();b.parentElement.appendChild(b);b.style.margin="16px 0 0"}document.body.classList.add("v3")});
+  return h.replace('<div class="wrap">',`<div class="wrap"><button class="v3c v3mode" id="v3rn" style="margin-top:6px"><span class="ic k1">${I.card}</span><div><b>Rinnova la patente</b><small>Per te o per i tuoi genitori: il medico viene in sede.</small></div></button>`)};
 })();
 </script>
-<script id="dd-ver">window.DD_VER="17 dicembre · 01:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="17 dicembre · 09:00";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-drive-css">
 #ddg{position:fixed;inset:0;z-index:420;background:linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%);color:#12294F;font-family:inherit;-webkit-user-select:none;user-select:none;touch-action:none;overflow:hidden}
 #ddg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
