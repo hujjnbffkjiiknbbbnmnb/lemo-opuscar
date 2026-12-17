@@ -306,33 +306,76 @@ footer a{color:#fff}
 .gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(13,42,69,.6);color:#fff;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:700}
 [dir=rtl] .galnav{direction:ltr}
 @media(max-width:520px){.hd .nm small{display:none}.hd .nm{font-size:17px;line-height:1.1}.hd .btn{padding:11px 15px}}
+/* viaggio 3D */
+#viaggio{position:relative;height:520vh;background:#0D2A45}
+#viaggio .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff}
+#c3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+#viaggio .fb{position:absolute;inset:0;background:url(img/eolo-giardino-relax.webp) center/cover}#viaggio .fb[hidden]{display:none}
+#viaggio .veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,42,69,.35),rgba(13,42,69,0) 22%,rgba(13,42,69,0) 40%,rgba(13,42,69,.82))}
+@media(max-width:700px){#viaggio .veil{background:linear-gradient(180deg,rgba(13,42,69,.3),rgba(13,42,69,0) 18%,rgba(13,42,69,.25) 38%,rgba(13,42,69,.88) 70%)}#viaggio .ch .pills{display:none}}
+#viaggio .ch{position:absolute;left:0;right:0;bottom:0;padding-bottom:96px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;pointer-events:none}
+#viaggio .ch.on{opacity:1;transform:none;pointer-events:auto}
+#viaggio .ch h1{font-size:clamp(44px,8.5vw,100px);margin:6px 0 0;text-shadow:0 6px 30px rgba(0,0,0,.3)}
+#viaggio .ch h1 em{font-style:italic;color:var(--gold)}
+#viaggio .ch h2{font:400 clamp(38px,6.5vw,76px) DMSerif,Georgia,serif;margin:6px 0 10px;text-shadow:0 6px 30px rgba(0,0,0,.3);line-height:1.02}
+#viaggio .ch p{font-size:clamp(17px,2.1vw,21px);max-width:600px;margin:12px 0 22px;opacity:.96;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+#viaggio .ch .k{color:#FFE9B0}
+.jbar{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;align-items:center;gap:16px;z-index:4}
+.jdots{display:flex;gap:8px}.jdots button{width:28px;height:6px;border-radius:99px;border:0;background:rgba(255,255,255,.4);cursor:pointer;padding:0;transition:width .3s,background .3s}
+.jdots button.on{width:46px;background:linear-gradient(90deg,var(--sun2),var(--gold))}
+.jbar .hint{font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;opacity:.9;transition:opacity .4s;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.jnote{position:absolute;right:14px;bottom:8px;font-size:11px;opacity:.6;z-index:4}
+/* stanze */
+.rooms{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media(max-width:1100px){.rooms{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.rooms{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding-bottom:10px;margin:0 -20px;padding-inline:20px}.rooms .rc{scroll-snap-align:start}}
+.rc{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 18px 44px rgba(13,42,69,.1);display:flex;flex-direction:column;transition:transform .25s}
+.rc:hover{transform:translateY(-4px)}
+.rc .pi{position:relative;aspect-ratio:4/3;background:#ddd center/cover}
+.rc .pi b{position:absolute;left:16px;bottom:8px;font:400 54px DMSerif,serif;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.4)}
+.rc .pi small{position:absolute;right:10px;top:10px;background:rgba(13,42,69,.6);color:#fff;border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:700}
+.rc .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rc h3{margin:0;font:400 26px DMSerif,serif}
+.rc .wf{display:flex;gap:8px;align-items:center;color:var(--mute);font-weight:700;font-size:14px}
+.rc .dot{width:10px;height:10px;border-radius:50%;flex:none}.rc .dot.f{background:#5BAA4A}.rc .dot.b{background:var(--sky)}
+.rc .feat{display:flex;flex-wrap:wrap;gap:6px}.rc .feat span{background:var(--sea0);color:var(--sky2);border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.rc .rf{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
+.rc .rfrom{color:#B45309;font-weight:800;font-size:14px}
+.btn.bsm{padding:10px 16px;font-size:14px;margin:0}
+/* recensioni */
+.gbox{margin-top:18px;background:linear-gradient(135deg,var(--sky2),var(--sky));color:#fff;border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.gbox .gst{color:var(--gold);font-size:22px;letter-spacing:3px}.gbox p{margin:0 0 8px;max-width:640px;font-weight:600}
+.gbox .ctas{display:flex;gap:10px;flex-wrap:wrap}.gbox .bp{background:#fff;color:var(--sky2)}.gbox .bo{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.rvc .st i{font-style:normal;color:#D9E2EC}
+#hdr.ov3:not(.solid){background:transparent}
 </style>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><button id="skip" data-i="skip">Salta</button><div class="sun"></div><div class="rose"><img src="img/logo.png" alt=""></div><div class="ln" data-i="intro">Cinque stanze, a un passo dal mare</div></div>
 
-<header id="hdr"><div class="wrap hd"><img src="img/logo.png" alt="Le Stanze di Eolo"><div class="nm">Le Stanze di Eolo<small data-i="sub">Casa vacanze · Marsala</small></div>
+<header id="hdr" class="ov3"><div class="wrap hd"><img src="img/logo.png" alt="Le Stanze di Eolo"><div class="nm">Le Stanze di Eolo<small data-i="sub">Casa vacanze · Marsala</small></div>
 <nav><a href="#stanze" data-i="nav_rooms">Le stanze</a><a href="#giorno" data-i="nav_day">La giornata</a><a href="#eolo" data-i="nav_eolo">Eolo</a><a href="#intorno" data-i="nav_around">Intorno</a><a href="#contatti" data-i="nav_contact">Contatti</a></nav>
 <button class="lang" id="lang" aria-label="Lingua">IT</button><a class="btn bs" href="#richiedi" data-i="cta">Richiedi</a></div></header>
 <div class="lsheet" id="lsheet" hidden><div class="lbox" id="lbox"></div></div>
 
-<div class="hero"><div class="ph"></div><canvas id="wind"></canvas>
+<section id="viaggio" aria-label="Il territorio"><div class="stage">
+  <canvas id="c3d"></canvas><div class="fb" id="fb"></div><div class="veil"></div>
   <div class="wx" id="wx"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="wxa"><path d="M12 3v18M12 3l-5 5M12 3l5 5"/></svg><div><span id="wxt">—</span><small id="wxs"></small></div></div>
-  <div class="wrap in">
-    <span class="k" style="color:#FFE9B0" data-i="hero_k">Marsala · Sicilia</span>
-    <h1 data-ih="hero_h">Cinque stanze,<br><em>a 500 metri dal mare.</em></h1>
-    <p data-i="hero_p"></p>
-    <div class="ctas"><a class="btn bs" href="#richiedi" data-i="hero_b1">Richiedi la tua stanza</a><a class="btn bw" href="#stanze" data-i="hero_b2">Esplora la casa in 3D</a></div>
-    <div class="pills"><span data-i="pill1"></span><span data-i="pill2"></span><span data-i="pill3"></span></div>
-  </div>
-</div>
-
+  <div class="ch on" data-c="0"><div class="wrap"><span class="k" data-i="hero_k">Marsala · Sicilia</span>
+    <h1 data-ih="hero_h">Cinque stanze,<br><em>a 500 metri dal mare.</em></h1><p data-i="hero_p"></p>
+    <div class="ctas"><a class="btn bs" href="#richiedi" data-i="hero_b1">Richiedi la tua stanza</a><a class="btn bw" href="#stanze" data-i="nav_rooms">Le stanze</a></div>
+    <div class="pills"><span data-i="pill1"></span><span data-i="pill2"></span><span data-i="pill3"></span></div></div></div>
+  <div class="ch" data-c="1"><div class="wrap"><span class="k">01</span><h2 data-i="j1t"></h2><p data-i="j1"></p></div></div>
+  <div class="ch" data-c="2"><div class="wrap"><span class="k">02</span><h2 data-i="j2t"></h2><p data-i="j2"></p></div></div>
+  <div class="ch" data-c="3"><div class="wrap"><span class="k">03</span><h2 data-i="j3t"></h2><p data-i="j3"></p></div></div>
+  <div class="ch" data-c="4"><div class="wrap"><span class="k">04</span><h2 data-i="j4t"></h2><p data-i="j4"></p><a class="btn bs" href="#richiedi" data-i="hero_b1">Richiedi la tua stanza</a></div></div>
+  <div class="jbar"><div class="jdots" id="jdots"></div><span class="hint" id="hint" data-i="scroll">Scorri</span></div>
+  <small class="jnote" data-i="j_note"></small>
+</div></section>
 <section id="stanze"><div class="wrap">
-  <div class="sh rv"><span class="k" data-i="r_k">Le stanze</span><h2 data-i="r_h">Esplora la casa</h2><p data-i="r_p"></p></div>
-  <div class="rg3">
-    <div class="m3 rv"><canvas id="c3d"></canvas><div class="m3fb" id="m3fb"><img src="img/eolo-giardino-relax.webp" alt=""></div><div class="rch" id="rch3"></div><small class="m3n" data-i="r_note"></small></div>
-    <div class="room rv" id="room"></div>
-  </div>
+  <div class="sh rv"><span class="k" data-i="r_k">Le stanze</span><h2 data-i="r_h2"></h2><p data-i="r_p2"></p></div>
+  <div class="rooms rv" id="rooms"></div>
 </div></section>
 
 <section id="giorno"><div class="sky" id="sky"><canvas id="stars"></canvas><div class="sunm" id="sunm"></div><div class="hz"></div>
@@ -364,7 +407,7 @@ footer a{color:#fff}
   <div class="pl rv" id="pl"></div>
 </div></section>
 
-<section id="recensioni" hidden><div class="wrap"><div class="sh rv"><span class="k" data-i="rv_k"></span><h2 data-i="rv_h"></h2></div><div class="rvw" id="rvw"></div></div></section>
+<section id="recensioni"><div class="wrap"><div class="sh rv"><span class="k" data-i="rv_k"></span><h2 data-i="rv_h"></h2></div><div class="rvw" id="rvw"></div><div class="gbox rv"><div class="gst" aria-hidden="true">★★★★★</div><p data-i="rv_g"></p><div class="ctas"><a class="btn bp" id="grd" target="_blank" rel="noopener" data-i="rv_read"></a></div></div></div></section>
 
 <section id="storia"><div class="wrap">
   <div class="sh rv"><span class="k" data-i="s_k"></span><h2 data-i="s_h"></h2><p data-i="s_p"></p></div>
@@ -434,7 +477,7 @@ function applyLang(){
   $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));$$("[data-ih]").forEach(e=>e.innerHTML=t(e.dataset.ih));
   $("#lang").textContent=LG.toUpperCase();$("#wab").href=`https://wa.me/${WA}?text=${encodeURIComponent(t("wa_msg"))}`;
   renderAll()}
-function renderAll(){roomPanel();roomChips();feat();around();myth();era(EI);dayTexts();drawCal();nts();reviews();gallery();if(window._dayset)window._dayset();
+function renderAll(){rooms();feat();around();myth();era(EI);dayTexts();drawCal();nts();reviews();gallery();if(window._dayset)window._dayset();
   $("#wxs").textContent=t("wx_now")}
 /* lingua */
 $("#lang").onclick=()=>{const s=$("#lsheet");s.hidden=false;$("#lbox").innerHTML=LANGS.map(k=>`<button data-l="${k}" class="${k===LG?"on":""}">${L[k].name}</button>`).join("");
@@ -445,31 +488,31 @@ $("#lsheet").onclick=e=>{if(e.target.id==="lsheet")e.currentTarget.hidden=true};
  const end=()=>{if(!I.isConnected)return;I.classList.add("out");setTimeout(()=>I.remove(),900);try{sessionStorage.setItem("eintro",1)}catch(e){}};
  if(seen||matchMedia("(prefers-reduced-motion:reduce)").matches){I.remove();return}$("#skip").onclick=end;I.onclick=end;setTimeout(end,2900)})();
 const hdr=$("#hdr");const sc=()=>hdr.classList.toggle("solid",scrollY>innerHeight*.6);addEventListener("scroll",sc,{passive:true});sc();
-/* vento sulla foto */
 let WDIR=300,WSPD=14;
-(()=>{const c=$("#wind"),x=c.getContext("2d");let W,Hh,P=[];const rs=()=>{const r=devicePixelRatio>1?1.5:1;W=c.width=c.offsetWidth*r;Hh=c.height=c.offsetHeight*r};rs();addEventListener("resize",rs);
- const mk=()=>({x:Math.random()*W,y:Math.random()*Hh*.8,l:40+Math.random()*120,life:120+Math.random()*120,t:0,w:.6+Math.random()*1.6});for(let i=0;i<46;i++){const p=mk();p.t=Math.random()*p.life;P.push(p)}
- let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
- const f=()=>{requestAnimationFrame(f);if(!vis)return;x.clearRect(0,0,W,Hh);const ang=(WDIR+180)*Math.PI/180,vx=Math.sin(ang),vy=-Math.cos(ang),sp=.8+WSPD/8;
-  for(const p of P){p.t++;p.x+=vx*sp*2;p.y+=vy*sp*2;if(p.t>p.life||p.x<-200||p.x>W+200||p.y<-200||p.y>Hh+200)Object.assign(p,mk());const k=Math.sin(Math.PI*p.t/p.life);
-   const g=x.createLinearGradient(p.x,p.y,p.x-vx*p.l,p.y-vy*p.l);g.addColorStop(0,`rgba(255,255,255,${.55*k})`);g.addColorStop(1,"rgba(255,255,255,0)");x.strokeStyle=g;x.lineWidth=p.w;x.lineCap="round";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-vx*p.l,p.y-vy*p.l);x.stroke()}};f()})();
 fetch("https://api.open-meteo.com/v1/forecast?latitude=37.80&longitude=12.44&current=temperature_2m,wind_speed_10m,wind_direction_10m&timezone=Europe%2FRome").then(r=>r.json()).then(j=>{const c=j&&j.current;if(!c)return;WDIR=c.wind_direction_10m;WSPD=c.wind_speed_10m;
  $("#wxt").textContent=`${Math.round(c.temperature_2m)}° · ${t("wind")} ${Math.round(WSPD)} km/h`;$("#wxa").style.transform=`rotate(${WDIR+180}deg)`;$("#wx").classList.add("on")}).catch(()=>{});
-/* modellino 3D */
-let E3=null;
-function start3d(){if(E3||!window.initEolo)return;try{const c=$("#c3d");const gl=c.getContext("webgl2")||c.getContext("webgl");if(!gl)throw 0;
-  E3=window.initEolo(c,{seaLabel:(LG==="it"?"MARE 500 m":"SEA 500 m"),onPick:n=>{RI=n;roomPanel();roomChips()}});$("#m3fb").hidden=true}catch(e){$("#m3fb").hidden=false}}
-window.addEventListener("eolo3d-ready",()=>{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){start3d();io.disconnect()}},{rootMargin:"300px"});io.observe($("#c3d"))});
-if(window.initEolo)window.dispatchEvent(new Event("eolo3d-ready"));
-function roomChips(){$("#rch3").innerHTML=ROOMS.map(n=>`<button class="${n===RI?"on":""}" data-n="${n}">${n}</button>`).join("");$$("#rch3 button").forEach(b=>b.onclick=()=>{RI=+b.dataset.n;if(E3)E3.pick(RI);roomPanel();roomChips()})}
-function roomPanel(){const key="Stanza "+RI,ph=(PUB.rooms[key]&&PUB.rooms[key].photos)||[],fr=PUB.from&&PUB.from[key];
-  const img=ph.length?ph[0]:`img/${GENERIC[RI-1]}.webp`;
-  $("#room").innerHTML=`<div class="pi" style="background-image:url('${esc(img)}')"><b>${t("room")} ${RI}</b><small>${ph.length?(ph.length>1?"1 / "+ph.length:""):t("ph_generic")}</small></div>
-   <div class="bd"><div class="wf"><span class="dot ${FRONT(RI)?"f":"b"}"></span>${t(FRONT(RI)?"front":"back")}${fr?`<span class="from">${t("from_night",{p:Math.round(fr)})}</span>`:""}</div>
-   <div class="feat">${["f_air","f_kitch","f_garden","f_park","f_sea"].map(f=>`<span>${t(f)}</span>`).join("")}</div>
-   <button class="btn bs" id="rgo" style="width:100%">${t("ask_room",{n:RI})}</button></div>`;
-  $("#rgo").onclick=()=>{setRoom(key);$("#bx").scrollIntoView({behavior:"smooth"})};
-  if(ph.length>1)$("#room .pi").onclick=()=>lightbox(ph,0)}
+/* viaggio nel territorio in 3D, guidato dallo scorrimento */
+let T3=null;
+(()=>{const sec=$("#viaggio"),chs=$$("#viaggio .ch"),n=chs.length;
+ $("#jdots").innerHTML=chs.map((_,k)=>`<button data-k="${k}" aria-label="${k+1}"></button>`).join("");
+ $$("#jdots button").forEach(b=>b.onclick=()=>{const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;scrollTo({top:scrollY+r.top+tot*(+b.dataset.k)/(n-1)+2,behavior:"smooth"})});
+ let curC=-1;const upd=()=>{const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/tot));
+  if(T3)T3.setProgress(p);const c=Math.min(n-1,Math.round(p*(n-1)));
+  if(c!==curC){curC=c;chs.forEach((e,k)=>e.classList.toggle("on",k===c));$$("#jdots button").forEach((e,k)=>e.classList.toggle("on",k===c))}
+  $("#hint").style.opacity=p>.02?0:1};
+ addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+ addEventListener("pointermove",e=>{if(T3)T3.setPointer(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)},{passive:true});
+ const go=()=>{if(T3||!window.initTerritorio)return;try{const c=$("#c3d"),gl=c.getContext("webgl2")||c.getContext("webgl");if(!gl)throw 0;T3=window.initTerritorio(c);$("#fb").hidden=true;upd()}catch(e){$("#fb").hidden=false}};
+ addEventListener("territorio-ready",go);go();
+ setTimeout(()=>{if(!T3)$("#fb").hidden=false},6000)})();
+/* le stanze, con le foto vere quando ci sono */
+function rooms(){$("#rooms").innerHTML=ROOMS.map(n=>{const key="Stanza "+n,ph=(PUB.rooms[key]&&PUB.rooms[key].photos)||[],fr=PUB.from&&PUB.from[key];
+  return `<article class="rc"><div class="pi" data-n="${n}" style="background-image:url('${esc(ph[0]||"img/"+GENERIC[n-1]+".webp")}')"><b>${n}</b>${ph.length?"":`<small>${t("ph_generic")}</small>`}${ph.length>1?`<small>1 / ${ph.length}</small>`:""}</div>
+   <div class="bd"><h3>${t("room")} ${n}</h3><div class="wf"><span class="dot ${FRONT(n)?"f":"b"}"></span>${t(FRONT(n)?"front":"back")}</div>
+   <div class="feat">${["f_air","f_kitch","f_park"].map(f=>`<span>${t(f)}</span>`).join("")}</div>
+   <div class="rf">${fr?`<span class="rfrom">${t("from_night",{p:Math.round(fr)})}</span>`:"<span></span>"}<button class="btn bs bsm" data-ask="${n}">${t("cta")}</button></div></div></article>`}).join("");
+  $$("#rooms [data-ask]").forEach(b=>b.onclick=()=>{setRoom("Stanza "+b.dataset.ask);$("#bx").scrollIntoView({behavior:"smooth"})});
+  $$("#rooms .pi").forEach(p=>{const key="Stanza "+p.dataset.n,ph=(PUB.rooms[key]&&PUB.rooms[key].photos)||[];if(ph.length)p.onclick=()=>lightbox(ph,0)})}
 function lightbox(Lp,i){const d=document.createElement("div");d.className="lb";const sh=()=>d.innerHTML=`<img src="${esc(Lp[i])}" alt=""><button style="top:16px;right:16px">×</button>${Lp.length>1?`<button style="left:12px" data-k="-1">‹</button><button style="right:12px" data-k="1">›</button>`:""}`;
   sh();d.onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){i=(i+ +k+Lp.length)%Lp.length;sh()}else if(e.target===d||e.target.textContent==="×")d.remove()};document.body.appendChild(d)}
 /* una giornata */
@@ -533,8 +576,10 @@ function around(){const P=[["mare","a1"],["sale","a2"],["mozia","a3"],["centro",
 const ERA=[["VIII sec. a.C.","s1"],["397 a.C.","s2"],["1773","s3"],["1860","s4"],["2022","s5"]];let EI=0;
 function era(i){EI=i;$("#tl").innerHTML=ERA.map((e,k)=>`<button data-i="${k}" class="${k===i?"on":""}">${e[0]}</button>`).join("");$$("#tl button").forEach(b=>b.onclick=()=>era(+b.dataset.i));
  const e=ERA[i];$("#era").innerHTML=`<div class="yr">${e[0]}</div><div><h3>${t(e[1])}</h3><p>${t(e[1]+"d")}</p></div>`}
-function reviews(){const R=PUB.reviews||[];$("#recensioni").hidden=!R.length;$("#rvw").innerHTML=R.slice(0,9).map(v=>`<div class="rvc"><div class="st">${"★".repeat(v.stars)}</div><p>“${esc(v.text)}”</p><small>${esc(v.name)}${v.src?" · "+esc(v.src):""}</small></div>`).join("")}
-fetch(`${SB}/rest/v1/rpc/eolo_public`,{method:"POST",headers:H,body:"{}"}).then(r=>r.json()).then(j=>{if(j&&j.rooms){Object.assign(PUB,j);roomPanel();reviews()}}).catch(()=>{});
+function reviews(){const R=(PUB.reviews||[]).slice(0,9),G="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Le Stanze di Eolo Marsala");
+ $("#grd").href=G;
+ $("#rvw").innerHTML=R.map(v=>`<div class="rvc"><div class="st">${"★".repeat(v.stars)}<i>${"★".repeat(5-v.stars)}</i></div><p>“${esc(v.text)}”</p><small>${esc(v.name)}${v.src?" · "+esc(v.src):""}</small></div>`).join("")}
+fetch(`${SB}/rest/v1/rpc/eolo_public`,{method:"POST",headers:H,body:"{}"}).then(r=>r.json()).then(j=>{if(j&&j.rooms){Object.assign(PUB,j);rooms();reviews()}}).catch(()=>{});
 /* richiesta */
 const S={room:"",a:"",z:"",g:2,busy:[],m:null};
 function roomChipsForm(){$("#rch").innerHTML=[...ROOMS.map(n=>"Stanza "+n),"Qualsiasi"].map(r=>`<button class="chip ${S.room===r?"on":""}" data-r="${r}">${r==="Qualsiasi"?t("any"):t("room")+" "+r.slice(-1)}</button>`).join("");$$("#rch .chip").forEach(b=>b.onclick=()=>setRoom(b.dataset.r))}
@@ -575,6 +620,6 @@ try{const fab=$(".fab");new IntersectionObserver(es=>es.forEach(e=>fab.classList
 applyLang();
 })();
 </script>
-<script src="eolo3d.min.js" defer></script>
+<script src="territorio.min.js" defer></script>
 </body>
 </html>
