@@ -739,10 +739,10 @@ async function check(quiet){
 const OKI='<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function drawTrack(r,c,p){
   if(r.status==="annullato"){$("#mt").innerHTML=`<h3>Prenotazione annullata</h3><p style="color:var(--m)">Se vuoi, prenota un nuovo turno qui sopra.</p><a class="btn bb" href="#rinnovo">Prenota di nuovo</a>`;return}
-  const lvl=r.status==="visitato"?3:r.docs?2:1,late=!r.docs&&r.docs_by<iso(new Date());
+  const lvl=r.status==="inviata"?4:r.status==="visitato"?3:r.docs?2:1,late=!r.docs&&r.docs_by<iso(new Date());
   $("#mt").innerHTML=`<h3>Ciao ${esc(r.first||"")}!</h3><p style="color:var(--m);margin:2px 0 16px">Patente ${esc(r.lic||"")} · visita ${esc(fd(r.d))} alle ${esc(r.t)}</p>
-   <ol class="trk">${STEPS.map((s,i)=>{const st=i<lvl||(lvl===3&&i===3)?"done":i===lvl?"now":"";
-     const txt=i===1&&!r.docs?(late?"<b style='color:#C42B1C;display:inline'>Il termine è passato: chiama la segreteria.</b>":"Entro "+esc(fd(r.docs_by))+"."):esc(s[1]);
+   <ol class="trk">${STEPS.map((s,i)=>{const st=i<lvl?"done":i===lvl?"now":"";
+     const txt=i===1&&!r.docs?(late?"<b style='color:#C42B1C;display:inline'>Il termine è passato: chiama la segreteria.</b>":"Entro "+esc(fd(r.docs_by))+"."):i===3?(lvl===4?"La pratica è stata inviata: la patente nuova arriva a casa col postino.":"Appena la pratica è inviata, lo vedi qui."):esc(s[1]);
      return `<li class="${st}"><div class="dot">${st==="done"?OKI:i+1}</div><div><b>${esc(s[0])}</b><span>${txt}</span></div></li>`}).join("")}</ol>
    ${r.status==="prenotato"?`<button class="btn bo" id="mx" style="width:100%">Annulla la prenotazione</button>`:""}`;
   const x=$("#mx");if(x)x.onclick=async()=>{if(!x.dataset.c){x.dataset.c=1;x.textContent="Tocca di nuovo per annullare";return}
