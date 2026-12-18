@@ -6897,7 +6897,7 @@ const _r=render;render=function(){const x=_r.apply(this,arguments);try{
 }catch(e){}return x};
 })();
 </script>
-<script id="dd-ver">window.DD_VER="18 dicembre · 16:10";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="18 dicembre · 17:20";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-cfg-css">.rcpt{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(18,41,79,.08);border:1px dashed #C9D4E6;color:#12294F}
 .rcpt .rch{display:flex;align-items:center;gap:8px;margin-bottom:6px}.rcpt .rch img{width:26px;height:26px;border-radius:7px}.rcpt .rch b{font-size:17px}.rcpt .rch span{margin-left:auto;font-family:ui-monospace,monospace;font-size:12px;color:#5A6E8F}
 .rcpt .rcr{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:2px 0}.rcpt .rcr span{color:#5A6E8F}.rcpt small{display:block;color:#8A9AB4;font-size:11.5px;margin-top:4px}
@@ -7045,6 +7045,7 @@ if(typeof DD_GEST==="undefined"){
     }catch(e){RN=RN||[];RNe="Non riesco a caricare i rinnovi. Controlla la connessione."}
     return RN;
   }
+  window.DDR={load:renLoad,get:()=>RN};
   async function renSave(s,row,del){
     if(onl()){
       const q=del?SB.from("dd_renewals").delete().eq("id",row.id):SB.from("dd_renewals").upsert({id:row.id,school_id:s.id,data:row.data,updated_at:new Date().toISOString()});
@@ -7170,13 +7171,16 @@ if(typeof DD_GEST==="undefined"){
     then(()=>{$("#bk").onclick=()=>go("scopri");$("#rna").onclick=()=>renEdit(s,null);$("#rng").onclick=()=>renDays(s);$("#rnpr").onclick=()=>pricesEdit(s);$("#rnsc").onclick=()=>receiptsView(s);$("#rnpm").onclick=()=>promView(s);$("#rnq").oninput=draw;window._renRefresh=()=>{if($("#rnl"))renLoad(s).then(draw)};
       if(RN)draw();renLoad(s).then(draw)});
     return `<div class="wrap alt"><button class="bk" id="bk">‹ Indietro</button><h2>Rinnovi patente</h2>
-      <p class="sub">I clienti che hanno rinnovato o preso la patente da voi. Due mesi prima e una settimana prima della scadenza, qui in alto trovi chi va avvisato: tocchi "Avvisa" e WhatsApp si apre col messaggio già scritto.</p>
+      <p class="sub">Chi sta per scadere e va avvisato su WhatsApp.</p>
       <div class="rnk" id="rnk"></div>
-      <div class="rnbt"><button class="btn y" id="rna">Aggiungi un cliente</button><button class="btn g" id="rng">Giorni del medico</button><button class="btn g" id="rnpr">Prezzi e offerte</button><button class="btn g" id="rnsc">Archivio scontrini</button><button class="btn y" id="rnpm">Promossi del mese</button></div>
+      <div id="rnt"></div><div id="rnv"></div><div id="rnp"></div>
+      <button class="btn y full" id="rna" style="margin:6px 0 10px">Aggiungi un cliente</button>
+      <div class="rns">Strumenti</div>
+      <div class="rnbt2"><button class="btn g" id="rng">Giorni del medico</button><button class="btn g" id="rnpr">Prezzi e offerte</button><button class="btn g" id="rnsc">Archivio scontrini</button><button class="btn g" id="rnpm">Promossi del mese</button></div>
+      <div class="rns">Tutti i clienti</div>
       <input class="inp" id="rnq" placeholder="Cerca per nome o telefono" style="width:100%;margin-bottom:10px">
-      <div id="rnt"></div><div id="rnv"></div><div id="rnp"></div><div class="rns">Tutti i clienti</div>
       <div id="rnl"><p class="nt">Carico…</p></div>
-      <p class="nt">Solo titolare e segreteria vedono questo elenco. Il promemoria si manda solo a chi ha dato il consenso.</p></div>`;
+      <p class="nt">Due mesi prima e una settimana prima della scadenza, chi va avvisato compare in alto: tocchi "Avvisa" e WhatsApp si apre col messaggio già scritto. Solo titolare e segreteria vedono questo elenco. Il promemoria si manda solo a chi ha dato il consenso.</p></div>`;
   }
   function renEdit(s,id){
     const r=id?(RN||[]).find(x=>x.id===id):{id:"rn"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),data:{lic:"B",ok:false}},isNew=!id;if(!r)return;const D=r.data;
@@ -7605,10 +7609,107 @@ const _st=staffToday;
 staffToday=function(){let h=_st();const u=me();
   const un=typeof unreadCount==="function"?unreadCount(u):0;const s=mySchool(u);
   const pend=canManage(u)&&s?db.members.filter(m=>m.school===s.id&&m.status==="pending").length:0;const n=un+pend;
-  const btn=`<button class="mn" id="gmn">Menu${n?`<span class="pip">${n}</span>`:""}</button>`;
+  const btn=`<button class="ib g" id="gmn" aria-label="Cerca">${IKX.search}</button>`;
   h=h.replace('<button class="ib g" id="td"',btn+'<button class="ib g" id="td"');
   h=h.replace(/(<div class="wrap\s*"[^>]*>)/,`$1<div class="gq"><button class="glass card" id="gtr"><b>Andamento</b><small>Come va la scuola · consigli</small></button><button class="glass card" id="gpb"><b>Pubblica novità</b><small>Arriva come notifica ai ragazzi</small></button><a class="glass card geo" href="../eolo-gestione/"><img src="../stanze-di-eolo/img/logo.png" alt=""><span><b>Le Stanze di Eolo</b><small>Arrivi, pulizie e richieste: stesso accesso</small></span></a></div>${notesBox()}`);
-  then(()=>{const b=$("#gmn");if(b)b.onclick=()=>go({tab:"scopri"});const t=$("#gtr");if(t)t.onclick=()=>go({tab:"scopri",sub:"trend"});const p=$("#gpb");if(p)p.onclick=()=>go("feed")});return h};
+  then(()=>{const b=$("#gmn");if(b)b.onclick=()=>{go({tab:"scopri"});setTimeout(()=>{const q=$("#gsq");if(q)q.focus()},350)};const t=$("#gtr");if(t)t.onclick=()=>go({tab:"scopri",sub:"trend"});const p=$("#gpb");if(p)p.onclick=()=>go("feed")});return h};
+
+/* ===== ordine: Oggi · Allievi · Rinnovi · Conti · Altro, con ricerca unica ===== */
+const IKX={
+ users:SV('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.7-3.4 3-5.2 6-5.2s5.3 1.8 6 5.2"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.1 4.1 1.7 4.6 4.4"/>'),
+ more:SV('<circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>'),
+ search:SV('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'),
+ chart:SV('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+ car:SV('<path d="M5 16V11l2-4.5h10L19 11v5"/><path d="M3 16h18v2.5H3z"/>'),
+ cfg:SV('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),
+ spark:SV('<path d="M12 3l1.8 4.6L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.9z"/>'),
+ user:SV('<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'),
+ home:SV('<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>')};
+const _tf3=tabsFor;
+tabsFor=function(u){const t=_tf3(u);if(!isStaff(u)||isGuest(u))return t;
+  let pend=0,un=0;try{const s=mySchool(u);pend=canManage(u)&&s?db.members.filter(m=>m.school===s.id&&m.status==="pending").length:0;un=typeof unreadCount==="function"?unreadCount(u):0}catch(e){}
+  return [["home","Oggi",IK.cal],["people","Allievi",IKX.users,pend||0],["ren","Rinnovi",IK.card],["conti","Conti",IK.eur],["scopri","Altro",IKX.more,un||0]]};
+ACT2.feed=ACT2.chat=ACT2.thread="scopri";
+const nz=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const via=(v,sel)=>{go(v);setTimeout(()=>{const b=$(sel);if(b)b.click()},500)};
+const gsSecs=mg=>[
+ ["Oggi: guide e appuntamenti","calendario agenda guide fissare appunti appuntamenti",()=>go("home")],
+ ["Allievi","iscritti schede richieste confermare studenti ragazzi",()=>go("people")],
+ ["Rinnovi patente","clienti scadenze avvisi whatsapp rinnovo promemoria",()=>go("ren")],
+ ["Aggiungi un cliente ai rinnovi","nuovo cliente rinnovo aggiungere inserire",()=>via("ren","#rna")],
+ ["Giorni del medico","medico giorni visita disponibilita calendario",()=>via("ren","#rng")],
+ ["Prezzi e offerte","prezzi offerte rinnovo costo",()=>via("ren","#rnpr")],
+ ["Archivio scontrini","scontrini ricevute archivio",()=>via("ren","#rnsc")],
+ ["Promossi del mese","promossi patentati foto mese sito giornale",()=>via("ren","#rnpm")],
+ ["Conti","incassi pagamenti bilancio soldi entrate uscite excel",()=>go("conti")],
+ ["Guide da incassare","guide da pagare incassare debiti soldi",()=>go("community")],
+ ["Andamento della scuola","andamento numeri consigli statistiche settimana",()=>go({tab:"scopri",sub:"trend"})],
+ ["Classifica dei ragazzi","classifica quiz simulazioni errori",()=>go("board")],
+ ["Chat","messaggi scrivere whatsapp chat",()=>go("chat")],
+ ["Annunci e novità","annunci pubblica novita avvisi offerte notifica",()=>go("feed")],
+ ...(mg?[["Quiz e premi","quiz premi ragazzi da confermare",()=>{if(typeof gestione==="function")gestione()}]]:[]),
+ ["Veicoli e scadenze","veicoli auto moto camion revisione assicurazione bollo targa",()=>go({tab:"scopri",sub:"veh"})],
+ ["La mia autoscuola","profilo scuola logo orari nome sede",()=>go("school")],
+ ...(mg?[["Impostazioni dell'app","impostazioni cosa vedono gli allievi app",()=>go({tab:"scopri",sub:"imp"})]]:[]),
+ ["Assistente","assistente ai aiuto scrivere messaggi",()=>go("ai")],
+ ["Il mio profilo","profilo password esci account notifiche",()=>go("me")]];
+function gsFind(q){
+  const u=me(),s=mySchool(u),mg=canManage(u);const tk=nz(q).split(/\s+/).filter(Boolean);
+  const all=(h)=>tk.every(t=>nz(h).includes(t));
+  const out=[];
+  const sec=gsSecs(mg).filter(r=>all(r[0]+" "+r[1])).slice(0,6).map(r=>({t:r[0],sub:"Apri",run:r[2],ic:IKX.home}));
+  if(sec.length)out.push(["Sezioni",sec]);
+  if(s){
+    const al=membersOf(s.id,"allievo").filter(x=>all(fullname(x))).slice(0,6).map(x=>({t:fullname(x),sub:"Allievo",run:()=>go({tab:"student",id:x.id}),ic:IKX.user}));
+    if(al.length)out.push(["Allievi",al]);
+    const R=(window.DDR&&DDR.get())||[];
+    const cl=R.filter(r=>all(((r.data.first||"")+" "+(r.data.last||"")+" "+(r.data.phone||"")))).slice(0,6).map(r=>({t:((r.data.first||"")+" "+(r.data.last||"")).trim()||"Cliente",sub:"Cliente rinnovi"+(r.data.phone?" · "+r.data.phone:""),run:()=>{go("ren");setTimeout(()=>{const i=$("#rnq");if(i){i.value=((r.data.first||"")+" "+(r.data.last||"")).trim();i.dispatchEvent(new Event("input"))}},600)},ic:IKX.users}));
+    if(cl.length)out.push(["Clienti dei rinnovi",cl]);
+    const ve=(s.veh||[]).filter(v=>all((v.name||"")+" "+(v.plate||"")+" "+(v.note||""))).slice(0,6).map(v=>({t:(v.name||"Veicolo")+(v.plate?" · "+v.plate:""),sub:"Veicolo",run:()=>go({tab:"scopri",sub:"veh"}),ic:IKX.car}));
+    if(ve.length)out.push(["Veicoli",ve]);
+  }
+  return out;
+}
+const _sv3=scopriView;
+scopriView=function(){const u=me();if(!u||!isStaff(u)||isGuest(u))return _sv3();
+  if(V.sub==="conti"||V.sub==="board"||V.sub==="ren"||V.sub==="trend")return _sv3();
+  if(V.sub==="imp"||V.sub==="veh"){const h=_sv3();mark("scopri");return h}
+  const s=mySchool(u),mg=canManage(u);
+  const un=typeof unreadCount==="function"?unreadCount(u):0;
+  const it=(id,ic,t,sub)=>`<button class="glass it" id="${id}"><span class="ic">${ic}</span><div><b>${t}</b><small>${sub}</small></div><span class="ch">›</span></button>`;
+  const draw=()=>{const q=(($("#gsq")||{}).value||"").trim();const box=$("#gsr"),menu=$("#gsm");if(!box||!menu)return;
+    if(!q){box.innerHTML="";menu.style.display="";return}
+    menu.style.display="none";const res=gsFind(q);
+    box.innerHTML=res.length?res.map(([h,L],gi)=>`<div class="grp">${h}</div>${L.map((r,i)=>`<button class="glass it" data-gr="${gi}.${i}"><span class="ic">${r.ic}</span><div><b>${esc(r.t)}</b><small>${esc(r.sub)}</small></div><span class="ch">›</span></button>`).join("")}`).join(""):`<div class="glass card empty" style="margin-top:10px"><b>Non trovo niente</b>Prova con un nome, un numero di telefono o una parola come "conti" o "medico".</div>`;
+    $$("[data-gr]",box).forEach(b=>b.onclick=()=>{const [g,i]=b.dataset.gr.split(".").map(Number);res[g][1][i].run()})};
+  mark("scopri");
+  then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+    const q=$("#gsq");if(q){q.oninput=draw;if(s&&window.DDR&&!DDR.get())DDR.load(s).then(()=>{if(($("#gsq")||{}).value)draw()})}
+    f("#o1",()=>go("chat"));f("#o2",()=>go("feed"));f("#o3",()=>{if(typeof gestione==="function")gestione()});f("#o4",()=>go("board"));
+    f("#p1",()=>go("community"));f("#p2",()=>go({tab:"scopri",sub:"trend"}));
+    f("#q1",()=>go("school"));f("#q2",()=>go({tab:"scopri",sub:"veh"}));f("#q3",()=>go({tab:"scopri",sub:"imp"}));
+    f("#r1",()=>go("ai"));f("#r2",()=>{location.href="../eolo-gestione/"});f("#r3",()=>go("me"))});
+  return `<div class="bar"><h1 class="dt">Altro</h1></div><div class="wrap alt">
+    <label class="gs glass"><span>${IKX.search}</span><input id="gsq" type="search" placeholder="Cerca allievo, cliente, funzione" autocomplete="off"></label>
+    <div id="gsr"></div>
+    <div id="gsm">
+      <div class="grp">Messaggi e novità</div>
+      ${it("o1",IC.chat||IKX.users,"Chat",un?`${un} da leggere`:"Messaggi con allievi e istruttori")}
+      ${it("o2",IC.board||IKX.more,"Annunci e novità","Avvisi e offerte che vedono i ragazzi")}
+      ${mg?it("o3",IK.cup,"Quiz e premi","Ragazzi da confermare"):""}
+      ${it("o4",IK.cup,"Classifica dei ragazzi","Simulazioni d'esame: meno errori, più in alto")}
+      <div class="grp">Soldi e numeri</div>
+      ${it("p1",IK.eur,"Guide da incassare","Chi deve ancora pagare le guide")}
+      ${it("p2",IKX.chart,"Andamento della scuola","Come va, settimana per settimana")}
+      <div class="grp">La scuola</div>
+      ${it("q1",IC.school,"La mia autoscuola","Nome, logo, orari che vedono gli allievi")}
+      ${it("q2",IKX.car,"Veicoli e scadenze","Auto, moto e camion con revisione, assicurazione, bollo")}
+      ${mg?it("q3",IKX.cfg,"Impostazioni dell'app","Scegli cosa vedono gli allievi nella loro app"):""}
+      <div class="grp">Altro</div>
+      ${it("r1",IKX.spark,"Assistente","Ti aiuta a scrivere messaggi")}
+      ${it("r2",IKX.home,"Le Stanze di Eolo","Arrivi, pulizie e richieste: stesso accesso")}
+      ${it("r3",IKX.user,"Il mio profilo","I tuoi dati, notifiche, esci")}
+    </div></div>`};
 })();
 </script>
 <style id="dd-glass">/* ===== LIQUID GLASS · un solo tema: giallo → azzurro, vetro ===== */
@@ -7640,6 +7741,14 @@ div#d14 .glass,div#d14 .c14,div#d14 .tiles>*,div#d14 .rows>*,div#d14 .stk2>*{bac
 #splash.vsplash{background:radial-gradient(70% 38% at 8% 2%,#FFE35A 0%,rgba(255,227,90,0) 70%),linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 20%,#E4F3FC 60%,#BFE2F8 100%);color:#12294F}
 #splash.vsplash *{color:#12294F}
 </style>
+<style id="dd-order">
+.gs{display:flex;align-items:center;gap:10px;padding:0 14px;height:52px;border-radius:16px;margin:4px 0 6px}
+.gs span{display:flex;color:#4D6285}.gs svg{width:22px;height:22px}
+.gs input{flex:1;min-width:0;border:0;background:transparent;font:600 16px/1.2 inherit;color:#12294F;outline:0;height:100%}
+.rnbt2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.rnbt2 .btn{width:100%;min-height:46px;padding:8px 10px;font-size:14.5px}
+</style>
+
 <script id="dd-icons">(function(){
 const S={
 car:'<path d="M5 17h14M6 17v2M18 17v2M4 13l2-5a2 2 0 0 1 2-1.3h8a2 2 0 0 1 2 1.3l2 5v4H4z"/><path d="M7.5 14h.01M16.5 14h.01"/>',
