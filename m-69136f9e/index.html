@@ -7069,28 +7069,30 @@ if(typeof DD_GEST==="undefined"){
     return "https://wa.me/"+p+"?text="+encodeURIComponent(t)}
 
   function renDays(s){
-    s.cfg=s.cfg||{};const R=s.cfg.ren=s.cfg.ren||{days:[]};R.days=(R.days||[]).filter(x=>x.d>=new Date().toISOString().slice(0,10)).map(x=>({d:x.d,t:x.t||x.t0})).sort((a,b)=>a.d<b.d?-1:1);
-    const draw=()=>`<p class="nt" style="margin-top:0">Scrivi il giorno e l'ora del medico. Il sito e l'app DriveDar mostrano solo questi giorni, subito. Chi prenota riceve lo scontrino con quell'ora: arrivano tutti all'ora indicata.</p>
+    /* s.cfg può essere sostituito da un aggiornamento dal server mentre il foglio è aperto: lo rileggo sempre al momento */
+    const gR=()=>{s.cfg=s.cfg||{};const R=s.cfg.ren=s.cfg.ren||{days:[]};R.days=(R.days||[]).filter(x=>x.d>=new Date().toISOString().slice(0,10)).map(x=>({d:x.d,t:x.t||x.t0})).sort((a,b)=>a.d<b.d?-1:1);return R};
+    const draw=()=>{const R=gR();return `<p class="nt" style="margin-top:0">Scrivi il giorno e l'ora del medico. Il sito e l'app DriveDar mostrano solo questi giorni, subito. Chi prenota riceve lo scontrino con quell'ora: arrivano tutti all'ora indicata.</p>
       ${R.days.length?R.days.map((x,i)=>`<div class="gdy"><div class="grow"><b>${esc(rfd(x.d))}</b><small>tutti alle ${esc(x.t)}</small></div><button class="btn g" data-dx="${i}" style="color:#C0392B;padding:8px 12px">Togli</button></div>`).join(""):`<div class="gdy"><div class="grow"><b>Nessun giorno</b><small>Finché non ne aggiungi uno, sul sito si legge "Le prossime date arrivano a breve".</small></div></div>`}
       <div class="row3" style="grid-template-columns:1.4fr 1fr"><label class="vl">Giorno<input class="inp" type="date" id="gd"></label><label class="vl">Ora per tutti<input class="inp" type="time" id="g0" step="300"></label></div>
-      <button class="btn y full" id="gadd" style="margin-top:10px">Aggiungi il giorno</button>`;
+      <button class="btn y full" id="gadd" style="margin-top:10px">Aggiungi il giorno</button>`};
     const bind=()=>{
-      $$("[data-dx]").forEach(b=>b.onclick=()=>{R.days.splice(+b.dataset.dx,1);save();renDays(s)});
+      $$("[data-dx]").forEach(b=>b.onclick=()=>{const R=gR();R.days.splice(+b.dataset.dx,1);save();renDays(s)});
       $("#gadd").onclick=()=>{const d=$("#gd").value,t=$("#g0").value;if(!d)return toast("Scegli il giorno");if(!t)return toast("Scrivi l'ora");
-        R.days=R.days.filter(x=>x.d!==d);R.days.push({d,t});save();toast("Fatto: sito e app lo mostrano subito");renDays(s)};
+        const R=gR();R.days=R.days.filter(x=>x.d!==d);R.days.push({d,t});save();toast("Fatto: sito e app lo mostrano subito");renDays(s)};
     };
     sheet("Giorni del medico",draw(),bind);
   }
   /* prezzi e offerte: si vedono subito sul sito e nell'app, in giallo */
   function pricesEdit(s){
-    s.cfg=s.cfg||{};const P=s.cfg.prices=s.cfg.prices||[],O=s.cfg.offers=s.cfg.offers||[];
-    const draw=()=>`<p class="nt" style="margin-top:0">Quello che scrivi qui compare sul sito e nell'app dei ragazzi, nei riquadri gialli.</p>
+    s.cfg=s.cfg||{};let P=s.cfg.prices=s.cfg.prices||[],O=s.cfg.offers=s.cfg.offers||[];
+    const rf=()=>{s.cfg=s.cfg||{};P=s.cfg.prices=s.cfg.prices||[];O=s.cfg.offers=s.cfg.offers||[]};
+    const draw=()=>{rf();return `<p class="nt" style="margin-top:0">Quello che scrivi qui compare sul sito e nell'app dei ragazzi, nei riquadri gialli.</p>
       <div class="rns">Prezzi</div>${P.map((x,i)=>`<div class="gdy"><div class="grow"><b>${esc(x.t)} · ${esc(x.p)}</b><small>${esc(x.n||"")}</small></div><button class="btn g" data-pe="${i}" style="padding:8px 12px">Modifica</button></div>`).join("")}
       <button class="btn g full" id="pad" style="margin-top:6px">Aggiungi un prezzo</button>
       <label class="vl" style="margin-top:12px">Nota sotto i prezzi<input class="inp" id="pnt" value="${esc(s.cfg.price_note||"")}" placeholder="Es. Altre patenti: chiedi in sede"></label>
       <div class="rns" style="margin-top:16px">Offerte</div>${O.length?O.map((x,i)=>`<div class="gdy"><div class="grow"><b>${esc(x.t)}</b><small>${esc(x.n||"")}${x.until?` · fino al ${esc(rfd(x.until))}`:""}</small></div><button class="btn g" data-oe="${i}" style="padding:8px 12px">Modifica</button></div>`).join(""):`<div class="gdy"><div class="grow"><b>Nessuna offerta</b><small>Le offerte compaiono in cima, sul sito e nell'app.</small></div></div>`}
       <button class="btn g full" id="oad" style="margin-top:6px">Aggiungi un'offerta</button>
-      <button class="btn y full" id="psv" style="margin-top:14px">Salva</button>`;
+      <button class="btn y full" id="psv" style="margin-top:14px">Salva</button>`};
     const one=(list,i,kind)=>{const x=i==null?{t:"",p:"",n:"",until:""}:list[i];
       sheet(kind==="p"?(i==null?"Nuovo prezzo":"Modifica prezzo"):(i==null?"Nuova offerta":"Modifica offerta"),`<label class="vl">Titolo<input class="inp" id="xt" value="${esc(x.t)}" placeholder="${kind==="p"?"Es. Patente A2":"Es. Natale: patente B scontata"}"></label>
         ${kind==="p"?`<label class="vl">Prezzo<input class="inp" id="xp" value="${esc(x.p)}" placeholder="Es. 85 €"></label>`:`<label class="vl">Valida fino al (facoltativo)<input class="inp" type="date" id="xu" value="${esc(x.until||"")}"></label>`}
@@ -7098,11 +7100,11 @@ if(typeof DD_GEST==="undefined"){
         <button class="btn y full" id="xok" style="margin-top:10px">Fatto</button>${i==null?"":`<button class="btn g full" id="xdel" style="margin-top:8px;color:#C0392B">Togli</button>`}`,()=>{
         $("#xok").onclick=()=>{const o={t:$("#xt").value.trim(),n:$("#xn").value.trim()};if(!o.t)return toast("Scrivi il titolo");
           if(kind==="p"){o.p=$("#xp").value.trim();if(!o.p)return toast("Scrivi il prezzo")}else o.until=$("#xu").value;
-          if(i==null)list.push(o);else list[i]=Object.assign(list[i],o);save();toast("Salvato: sito e app aggiornati");pricesEdit(s)};
-        const d=$("#xdel");if(d)d.onclick=()=>{list.splice(i,1);save();pricesEdit(s)}})};
-    const bind=()=>{$$("[data-pe]").forEach(b=>b.onclick=()=>one(P,+b.dataset.pe,"p"));$$("[data-oe]").forEach(b=>b.onclick=()=>one(O,+b.dataset.oe,"o"));
-      $("#pad").onclick=()=>one(P,null,"p");$("#oad").onclick=()=>one(O,null,"o");
-      $("#psv").onclick=()=>{s.cfg.price_note=$("#pnt").value.trim();save();toast("Salvato: sito e app aggiornati");closeSheet()}};
+          rf();const lst=kind==="p"?P:O;if(i==null)lst.push(o);else lst[i]=Object.assign(lst[i]||{},o);save();toast("Salvato: sito e app aggiornati");pricesEdit(s)};
+        const d=$("#xdel");if(d)d.onclick=()=>{rf();(kind==="p"?P:O).splice(i,1);save();pricesEdit(s)}})};
+    const bind=()=>{$$("[data-pe]").forEach(b=>b.onclick=()=>{rf();one(P,+b.dataset.pe,"p")});$$("[data-oe]").forEach(b=>b.onclick=()=>{rf();one(O,+b.dataset.oe,"o")});
+      $("#pad").onclick=()=>{rf();one(P,null,"p")};$("#oad").onclick=()=>{rf();one(O,null,"o")};
+      $("#psv").onclick=()=>{rf();s.cfg.price_note=$("#pnt").value.trim();save();toast("Salvato: sito e app aggiornati");closeSheet()}};
     sheet("Prezzi e offerte",draw(),bind);
   }
   /* archivio degli scontrini dei rinnovi */
