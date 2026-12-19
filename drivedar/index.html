@@ -5331,7 +5331,7 @@ const mem=()=>{
 };
 const memW=m=>LW(MK,m);
 const today=()=>iso(new Date());
-const used=()=>{const m=mem();return m.day.d===today()?m.day.n:0};
+const used=()=>{const m=mem(),l=m.day.d===today()?m.day.n:0,sv=PF&&PF.tdd===today()&&PF.td?PF.td:0;return Math.max(l,sv)};
 const bump=()=>{const m=mem();if(m.day.d!==today())m.day={d:today(),n:0};m.day.n++;memW(m)};
 
 
@@ -5402,10 +5402,17 @@ const newTK=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);return[...
 let PF=null;
 const online=()=>!!sb();
 const errMsg=e=>(e&&(e.message||e.details))||"Errore";
+/* quello che il server sa già (schede di oggi e ultime simulazioni) si riporta sul telefono: cambiando browser o aprendo l'app non riparti da zero */
+function pfMerge(){try{if(!PF)return;const m=mem();let ch=false;
+  if(PF.tdd&&PF.td>0&&(m.day.d!==PF.tdd||m.day.n<PF.td)){m.day={d:PF.tdd,n:PF.td};ch=true}
+  if(Array.isArray(PF.ex))PF.ex.forEach(x=>{if(x&&x.t&&!m.ex.some(y=>(y.l||"B")===x.l&&Math.abs(y.t-x.t)<180000)){m.ex.push({t:x.t,e:x.e,s:x.s,l:x.l,n:30});ch=true}});
+  if(ch){m.ex.sort((a,b)=>a.t-b.t);m.ex=m.ex.slice(-60);memW(m)}}catch(e){}}
 function pfLoad(cb){
   if(!online()||!TK()){PF=null;return cb()}
-  T(sb().rpc("qp_me",{p_tok:TK()}),6000).then(r=>{PF=(r&&r.data)||null;cb()},()=>{cb()});
+  T(sb().rpc("qp_me",{p_tok:TK()}),6000).then(r=>{PF=(r&&r.data)||null;pfMerge();cb()},()=>{cb()});
 }
+const pfBoot=()=>{try{if(ov||!online()||!TK())return;const a=used()+"|"+mem().ex.length;pfLoad(()=>{try{if(a!==used()+"|"+mem().ex.length&&!ov&&typeof V!=="undefined"&&(V.tab==="community"||V.tab==="home")&&typeof window.go==="function")window.go(V.tab)}catch(e){}})}catch(e){}};
+setTimeout(pfBoot,2500);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(pfBoot,300)});
 
 /* ---------- filtro parolacce (stessa logica del server) ---------- */
 const norm=t=>String(t||"").toLowerCase().replace(/[0134578@$àáâèéêìíîòóôùúû!]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","8":"b","@":"a","$":"s","à":"a","á":"a","â":"a","è":"e","é":"e","ê":"e","ì":"i","í":"i","î":"i","ò":"o","ó":"o","ô":"o","ù":"u","ú":"u","û":"u","!":"i"}[c]||c)).replace(/[^a-z]/g,"").replace(/(.)\1+/g,"$1");
@@ -5574,7 +5581,8 @@ function goBack(){
   if(!ov)return;
   if(ADLOCK)return false;
   if(SCR==="home")return close();
-  if(SCR==="run"){if(!confirm("Esci dalla scheda? Le risposte di questa scheda si perdono."))return false;stop();hush();return home()}
+  if(SCR==="run"){if(!confirm("Esci dalla scheda? Le risposte di questa scheda si perdono."))return false;stop();hush();return close()}
+  if(ov.querySelector("#shr"))return close();   /* risultato: la × riporta alla pagina Quiz, "Torna ai quiz" alla scelta della patente */
   const b=ov.querySelector("#bk")||ov.querySelector("#hm");
   if(b)return b.click();
   close();   /* schermata di caricamento, senza altro dove tornare */
@@ -5591,7 +5599,7 @@ window.addEventListener("popstate",()=>{
   try{history.pushState({d14:1},"");HP=true}catch(e){}   /* resto dentro: la prossima volta torno ancora di un passo */
   goBack();
 });
-function close(){ADLOCK=false;rmStrip();if(HP){HP=false;SKIPPOP=true;setTimeout(()=>{SKIPPOP=false},600);try{history.back()}catch(e){SKIPPOP=false}}stop();hush();try{clearInterval(adT);adT=0;clearInterval(phT);phT=0}catch(e){}if(ov){ov.remove();ov=null}try{if(/[?&](sfida|quiz)=?/.test(location.search))history.replaceState(null,"",location.pathname)}catch(e){}}
+function close(){ADLOCK=false;rmStrip();if(HP){HP=false;SKIPPOP=true;setTimeout(()=>{SKIPPOP=false},600);try{history.back()}catch(e){SKIPPOP=false}}stop();hush();try{clearInterval(adT);adT=0;clearInterval(phT);phT=0}catch(e){}if(ov){ov.remove();ov=null}try{if(/[?&](sfida|quiz)=?/.test(location.search))history.replaceState(null,"",location.pathname)}catch(e){}try{if(typeof V!=="undefined"&&(V.tab==="community"||V.tab==="home")&&typeof window.go==="function")window.go(V.tab)}catch(e){}}
 const need=fn=>{
   open("Quiz patente",`<div class="glass card c14"><b>Carico le domande…</b></div>`);
   if(!LICS[LIC])LIC="B";
@@ -6412,6 +6420,8 @@ function patente(bk){
 const quiz=()=>start(home);
 window.dd14=quiz;
 window.dd14exam=()=>start(startExam);
+window.dd14lics=()=>Object.keys(LICS).map(k=>[k,LICS[k].s]);
+window.dd14setLic=k=>{if(!LICS[k])return;const m=mem();m.lic=k;memW(m);LIC=k};
 window.dd14stats=()=>{try{const m=mem(),L=m.lic||"B",ex=m.ex.filter(x=>(x.l||"B")===L),P=(LICS[L]||LICS.B).pass;
   const last=ex.slice(-10),pct=last.length?Math.round(last.reduce((a,x)=>a+(1-x.e/(x.n||30)),0)/last.length*100):null;
   return {lic:L,n:ex.length,pass:P,ok:ex.filter(x=>x.e<=P).length,pct,last:last.map(x=>({t:x.t,e:x.e,n:x.n||30})),errs:Object.keys(m.errs[L]||{}).length}}catch(e){return {n:0,pct:null,last:[],ok:0,errs:0,pass:3,lic:"B"}}};
@@ -7721,17 +7731,20 @@ const KB=[["Limiti di velocità","Se non ci sono cartelli diversi: 50 km/h in ci
  ["L'esame di teoria","Per la patente B sono 30 domande vero/falso in 20 minuti. Passi con al massimo 3 errori."],
  ["Cinture e seggiolini","Le cinture vanno allacciate davanti e dietro. I bambini sotto i 150 cm viaggiano sul seggiolino adatto al loro peso e altezza."]];
 const _gv=typeof gamesView==="function"?gamesView:null;
+(()=>{const c=document.createElement("style");c.textContent=".v3seg{display:flex;gap:6px;margin:14px 0 4px;overflow-x:auto;padding:2px}.v3seg button{flex:none;font:inherit;font-weight:800;font-size:13.5px;padding:9px 14px;border-radius:20px;border:2px solid rgba(18,41,79,.16);background:#fff;color:#12294F;cursor:pointer}.v3seg button.on{background:#12294F;border-color:#12294F;color:#fff}";document.head.appendChild(c)})();
 gamesView=function(){const u=me(),st=stats();
   const pct=st.pct,R=44,C=2*Math.PI*R,off=pct==null?C:C*(1-pct/100);
   const col=pct==null?"#DCE4F2":pct>=90?"#16A34A":pct>=75?"#FECA04":"#E5484D";
   then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
    f("#qv1",()=>{markDay();window.dd14q()});f("#qv2",()=>{markDay();window.dd14exam?window.dd14exam():window.dd14()});f("#qv3",()=>window.dd14());
+   $$("[data-ql]").forEach(b=>b.onclick=()=>{window.dd14setLic(b.dataset.ql);go("community")});
    const sr=$("#v3sr");if(sr)sr.oninput=()=>{const q=sr.value.toLowerCase();$$("#v3kb details").forEach(d=>d.hidden=q&&!d.textContent.toLowerCase().includes(q))};
    $$("[data-go]").forEach(b=>{if(!b.onclick)b.onclick=()=>go(b.dataset.go)});document.body.classList.add("v3")});
   const bars=st.last.length?st.last.map(x=>{const h=Math.max(8,Math.round((1-x.e/x.n)*100));return `<div class="${x.e<=st.pass?"":"no"}" style="height:${h}%"><span>${x.e}</span></div>`}).join(""):"";
-  return `${hdr("Patente "+esc(st.lic||"B"),"Quiz",u&&!isGuest(u)?u:null)}<div class="v3w">
+  return `${hdr("Patente "+esc(((window.dd14lics?window.dd14lics():[]).find(x=>x[0]===(st.lic||"B"))||[0,st.lic||"B"])[1]),"Quiz",u&&!isGuest(u)?u:null)}<div class="v3w">
    <div class="v3c v3avg"><div class="v3ring"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="${R}" fill="none" stroke="#EEF1F6" stroke-width="12"/><circle cx="52" cy="52" r="${R}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${pct==null?"—":pct+"%"}</b></div>
     <div class="t"><b>${pct==null?"Ancora nessuna media":pct>=90?"Sei pronto per l'esame":pct>=75?"Ci sei quasi":"Continua ad allenarti"}</b><small>${st.n?`Media delle ultime ${st.last.length} simulazioni. Superate ${st.ok} su ${st.n}.`:"La media la fanno solo le simulazioni d'esame. Fai la prima!"}</small></div></div>
+   <div class="v3seg" id="v3lic">${(window.dd14lics?window.dd14lics():[]).map(([k,n])=>`<button data-ql="${k}" class="${k===(st.lic||"B")?"on":""}">${n}</button>`).join("")}</div>
    <div class="v3s">Scegli</div>
    <button class="v3c v3mode" id="qv1"><span class="ic y1">${I.bolt}</span><div><b>Quiz veloce</b><small>10 domande a caso, ti dice subito se è giusto.</small><span class="pill" style="background:#FFF3C4;color:#7A5A00">Non conta nella media</span></div></button>
    <button class="v3c v3mode" id="qv2"><span class="ic b1">${I.flag}</span><div><b>Simulazione d'esame</b><small>30 domande in 20 minuti, come all'esame vero.</small><span class="pill" style="background:#E3F4FF;color:#0E64CF">Conta nella media</span></div></button>
@@ -7780,7 +7793,7 @@ profileView=function(){let h=_pv();const u=me();if(!u||isStaff(u))return h;
 @keyframes v5sh{to{background-position:-120% 0}}
 @media (prefers-reduced-motion:reduce){#splash.v4s *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
 </style>
-<script id="dd-ver">window.DD_VER="19 dicembre · 14:40";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
+<script id="dd-ver">window.DD_VER="19 dicembre · 15:20";(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
 <style id="dd-drive-css">
 #ddg{position:fixed;inset:0;z-index:420;background:linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 14%,#E4F3FC 52%,#BFE2F8 100%);color:#12294F;font-family:inherit;-webkit-user-select:none;user-select:none;touch-action:none;overflow:hidden}
 #ddg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
