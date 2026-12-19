@@ -4162,7 +4162,7 @@ function faqList(s){
   return [
    {k:/rinnov|duplicat|medic|visita|scadut/,q:"Come rinnovo la patente?",a:"Il rinnovo si fa in sede, in autoscuola: il medico viene una volta a settimana. Per prenotare la visita devi passare in sede (non si prenota online né in app). La patente nuova poi te la porta a casa il postino."},
    {k:/iscri|inizi|comincia|cosa serve|documenti|come si entra/,q:"Come mi iscrivo?",a:`Passa in sede o scrivi alla segreteria${ph?" al "+prettyPhone(ph):""}. Nell'app tocca “Entra come allievo”: la scuola ti conferma e da lì vedi guide, promemoria e messaggi.`},
-   {k:/cqc|camion|autobus|autotrasport|professional/,q:"Fate il corso CQC?",a:"Sì: l'autoscuola fa il corso CQC, sia per conseguirla sia per rinnovarla. Per date e prezzi chiedi in segreteria."},
+   {k:/cqc|camion|autobus|autotrasport|professional/,q:"Fate il corso CQC?",a:"Sì: l'autoscuola fa il corso CQC per conseguirla. Per il rinnovo della CQC, per date e prezzi, passa in segreteria."},
    {k:/patent|corsi|servizi|cosa fate|moto|motorin|scooter|\bam\b|\ba1\b|\ba2\b/,q:"Quali patenti fate?",a:`Patenti ${s.lic.join(", ")}. In più rinnovo patente e corso CQC.`},
    {k:/dove|indirizzo|sede|orari|aperto|apert|segreteria/,q:"Dove siete e quando siete aperti?",a:`${s.addr?"Siamo in "+s.addr+", "+s.city+". ":"Siamo a "+s.city+". "}${s.hours?"Orari: "+s.hours+". ":"Gli orari te li dà la segreteria. "}${ph?"Telefono "+prettyPhone(ph)+".":""}`},
    {k:/prezz|cost[ao]|tariff|pacchett|quanto (costa|si paga|viene|pago|pagare)/,q:"Quanto costa?",a:`${s.price?"Una guida costa "+euro(s.price)+". ":""}Ogni patente e ogni servizio ha il suo prezzo: per un preventivo preciso scrivi alla segreteria${ph?" al "+prettyPhone(ph):""}.`},
@@ -6866,7 +6866,7 @@ function banner(){
     const dis=+LS("dd_push_no")||0;if(Date.now()-dis<3*864e5)return;
     const need=ios&&!standalone();
     const el=document.createElement("div");el.id="dd-pb";
-    el.innerHTML=BELL+`<div class="t"><b>Attiva le notifiche</b><small>${need?"Su iPhone: tocca Condividi e poi “Aggiungi a Home”, poi riapri l'app da lì.":GEST?"Ti avvisiamo di nuovi messaggi e richieste degli allievi.":"Ti avvisiamo delle guide, dei messaggi e delle novità della scuola."}</small></div>${need||!ok()?"":`<button id="dd-pby">Attiva</button>`}<button class="l" id="dd-pbn">Dopo</button>`;
+    el.innerHTML=BELL+`<div class="t"><b>Attiva le notifiche</b><small>${need?"Su iPhone: tocca Condividi e poi “Aggiungi a Home”, poi riapri l'app da lì.":GEST?"Ti avvisiamo di nuovi messaggi, richieste degli allievi e patenti in scadenza (30 e 7 giorni prima).":"Ti avvisiamo delle guide, dei messaggi e delle novità della scuola."}</small></div>${need||!ok()?"":`<button id="dd-pby">Attiva</button>`}<button class="l" id="dd-pbn">Dopo</button>`;
     w.insertBefore(el,w.firstChild);
     const y=el.querySelector("#dd-pby");if(y)y.onclick=async()=>{const r=await sync(true);el.remove();if(typeof toast==="function")toast(r?"Notifiche attive":"Non sono riuscito ad attivarle")};
     el.querySelector("#dd-pbn").onclick=()=>{LS("dd_push_no",String(Date.now()));el.remove()};
@@ -7036,8 +7036,8 @@ if(typeof DD_GEST==="undefined"){
   const onl=()=>typeof SB!=="undefined"&&SB&&typeof SBX!=="undefined"&&SBX.user;
   const rdl=d=>d?Math.ceil((new Date(d+"T12:00:00")-Date.now())/864e5):null;
   const rfd=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
-  const rtx=n=>n===null?"Senza data":n<0?`Scaduta da ${-n} ${-n===1?"giorno":"giorni"}`:n===0?"Scade oggi":n<=60?`Scade tra ${n} ${n===1?"giorno":"giorni"}`:`Scade il `;
-  const rcl=n=>n===null?"ok":n<0?"ko":n<=60?"wa":"ok";
+  const rtx=n=>n===null?"Senza data":n<0?`Scaduta da ${-n} ${-n===1?"giorno":"giorni"}`:n===0?"Scade oggi":n<=30?`Scade tra ${n} ${n===1?"giorno":"giorni"}`:`Scade il `;
+  const rcl=n=>n===null?"ok":n<0?"ko":n<=30?"wa":"ok";
   async function renLoad(s){
     try{
       if(onl()){const {data,error}=await SB.from("dd_renewals").select("id,data").eq("school_id",s.id);if(error)throw error;RN=data||[];RNe=""}
@@ -7055,9 +7055,9 @@ if(typeof DD_GEST==="undefined"){
     if(!onl())try{localStorage.setItem(RLS,JSON.stringify(RN))}catch(e){}
     return true;
   }
-  function renSub(){if(!RN)return "Le patenti dei clienti in scadenza, con promemoria WhatsApp";const n=RN.filter(r=>{const d=rdl(r.data.exp);return d!==null&&d<=60}).length;return n?`${n} da avvisare nei prossimi 60 giorni`:"Nessuna patente in scadenza a breve"}
-  /* chi va avvisato: primo avviso a 60 giorni, ultimo a 7 giorni. Solo con consenso e telefono */
-  function renNeed(r){const D=r.data;if(!D.ok||!D.phone)return null;const d=rdl(D.exp);if(d===null||d<0||d>60)return null;
+  function renSub(){if(!RN)return "Le patenti dei clienti in scadenza, con promemoria WhatsApp";const n=RN.filter(r=>{const d=rdl(r.data.exp);return d!==null&&d<=30}).length;return n?`${n} da avvisare nei prossimi 30 giorni`:"Nessuna patente in scadenza a breve"}
+  /* chi va avvisato: primo avviso a 30 giorni, ultimo a 7 giorni. Solo con consenso e telefono */
+  function renNeed(r){const D=r.data;if(!D.ok||!D.phone)return null;const d=rdl(D.exp);if(d===null||d<0||d>30)return null;
     if(!D.sent)return d<=7?"last":"first";
     if(d<=7&&!D.sent2){const left=Math.round((new Date(D.exp+"T12:00:00")-new Date(D.sent+"T12:00:00"))/864e5);if(left>7)return "last"}
     return null}
@@ -7148,13 +7148,13 @@ if(typeof DD_GEST==="undefined"){
     const draw=()=>{const box=$("#rnl");if(!box)return;const q=(($("#rnq")||{}).value||"").toLowerCase();
       const L=(RN||[]).filter(r=>!q||((r.data.first||"")+" "+(r.data.last||"")+" "+(r.data.phone||"")).toLowerCase().includes(q))
         .sort((a,b)=>{const x=rdl(a.data.exp),y=rdl(b.data.exp);return (x===null?9e9:x)-(y===null?9e9:y)});
-      const n60=(RN||[]).filter(r=>{const d=rdl(r.data.exp);return d!==null&&d>=0&&d<=60}).length,nko=(RN||[]).filter(r=>{const d=rdl(r.data.exp);return d!==null&&d<0}).length;
-      $("#rnk").innerHTML=`<div><b>${(RN||[]).length}</b><small>clienti</small></div><div class="ko"><b>${(RN||[]).filter(r=>renNeed(r)).length}</b><small>da avvisare oggi</small></div><div class="wa"><b>${n60}</b><small>entro 60 giorni</small></div><div class="ko"><b>${nko}</b><small>già scadute</small></div>`;
+      const n60=(RN||[]).filter(r=>{const d=rdl(r.data.exp);return d!==null&&d>=0&&d<=30}).length,nko=(RN||[]).filter(r=>{const d=rdl(r.data.exp);return d!==null&&d<0}).length;
+      $("#rnk").innerHTML=`<div><b>${(RN||[]).length}</b><small>clienti</small></div><div class="ko"><b>${(RN||[]).filter(r=>renNeed(r)).length}</b><small>da avvisare oggi</small></div><div class="wa"><b>${n60}</b><small>entro 30 giorni</small></div><div class="ko"><b>${nko}</b><small>già scadute</small></div>`;
       const td=new Date().toISOString().slice(0,10),BK=(RN||[]).filter(r=>r.data.book&&r.data.book.status!=="annullato"&&r.data.book.d>=td).sort((a,b)=>(a.data.book.d+a.data.book.t)<(b.data.book.d+b.data.book.t)?-1:1);
       const NT=(RN||[]).filter(r=>renNeed(r)).sort((a,b)=>rdl(a.data.exp)-rdl(b.data.exp));
       const tb=$("#rnt");if(tb)tb.innerHTML=`<div class="rns">Da avvisare oggi</div>`+(NT.length?NT.map(r=>{const d=rdl(r.data.exp),k=renNeed(r);
         return `<div class="glass tg rn"><button class="grow rnb" data-rid="${esc(r.id)}"><b>${esc((r.data.first||"")+" "+(r.data.last||"")+(r.data.rel?" ("+r.data.rel.toLowerCase()+")":""))}</b><small>Patente ${esc(r.data.lic||"")} · scade il ${esc(rfd(r.data.exp))}${r.data.sent?` · primo avviso il ${esc(rfd(r.data.sent))}`:""}</small><span class="vb ${d<=7?"ko":"wa"}">${k==="last"?"Ultimo avviso":"Primo avviso"} · ${d===0?"scade oggi":"scade tra "+d+(d===1?" giorno":" giorni")}</span></button>
-          <a class="rnw" data-wa="${esc(r.id)}" href="${waLink(s,r,k)}" target="_blank" rel="noopener" aria-label="Avvisa su WhatsApp">Avvisa</a></div>`}).join(""):`<div class="glass tg"><div class="grow"><b>Nessuno da avvisare oggi</b><small>Chi ha dato il consenso e sta per scadere compare qui, a 60 e a 7 giorni dalla scadenza.</small></div></div>`);
+          <a class="rnw" data-wa="${esc(r.id)}" href="${waLink(s,r,k)}" target="_blank" rel="noopener" aria-label="Avvisa su WhatsApp">Avvisa</a></div>`}).join(""):`<div class="glass tg"><div class="grow"><b>Nessuno da avvisare oggi</b><small>Chi ha dato il consenso e sta per scadere compare qui, a 30 e a 7 giorni dalla scadenza.</small></div></div>`);
       const SV=(RN||[]).filter(r=>r.data.book&&r.data.book.status==="visitato");
       const sb=$("#rnv");if(sb)sb.innerHTML=SV.length?`<div class="rns">Visita fatta: manca da segnare la pratica inviata</div>`+SV.map(r=>`<button class="glass tg rnbk" data-rid="${esc(r.id)}"><div class="grow" style="text-align:left"><b>${esc((r.data.first||"")+" "+(r.data.last||"")+(r.data.rel?" ("+r.data.rel.toLowerCase()+")":""))}</b><small>Patente ${esc(r.data.lic||"")} · visita del ${esc(rfd(r.data.book.d))}</small><span class="vb wa">Tocca e segna "Pratica inviata"</span></div></button>`).join(""):"";
       $$("#rnv [data-rid]").forEach(b=>b.onclick=()=>renEdit(s,b.dataset.rid));
@@ -7163,8 +7163,8 @@ if(typeof DD_GEST==="undefined"){
         return `<button class="glass tg rnbk" data-rid="${esc(r.id)}"><div class="rnd"><b>${esc(new Date(k.d+"T12:00:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"}))}</b><span>${esc(k.t)}</span></div><div class="grow" style="text-align:left"><b>${k.n?`<span style="background:#12294F;color:#FFD60A;border-radius:8px;padding:1px 7px;margin-right:6px;font-size:13px">N. ${esc(k.n)}</span>`:""}${esc((r.data.first||"")+" "+(r.data.last||"")+(r.data.rel?" ("+r.data.rel.toLowerCase()+")":""))}</b><small>Patente ${esc(r.data.lic||"")}${k.status==="visitato"?" · visita fatta":k.status==="inviata"?" · patente in arrivo":""}${k.note?" · "+esc(k.note):""}</small><span class="vb ${k.docs?"ok":late?"ko":"wa"}">${k.docs?"Documenti ricevuti":late?"Documenti non arrivati":"Documenti entro "+esc(rfd(k.docs_by))}</span></div></button>`}).join(""):"";
       $$("#rnp [data-rid]").forEach(b=>b.onclick=()=>renEdit(s,b.dataset.rid));
       box.innerHTML=RNe?`<p class="nt">${esc(RNe)}</p>`:L.length?L.map(r=>{const d=rdl(r.data.exp),can=r.data.ok&&r.data.phone;
-        return `<div class="glass tg rn"><button class="grow rnb" data-rid="${esc(r.id)}"><b>${esc((r.data.first||"")+" "+(r.data.last||"")+(r.data.rel?" ("+r.data.rel.toLowerCase()+")":""))}</b><small>Patente ${esc(r.data.lic||"")} · ${d===null?"senza data":rfd(r.data.exp)}${r.data.sent?` · avvisato il ${esc(rfd(r.data.sent))}`:""}</small><span class="vb ${rcl(d)}">${d!==null&&d>60?"In regola":rtx(d)}</span></button>
-          ${can?`<a class="rnw" data-wa="${esc(r.id)}" href="${waLink(s,r,renNeed(r)||"first")}" target="_blank" rel="noopener" aria-label="Manda il promemoria su WhatsApp">WhatsApp</a>`:`<span class="rnn">${r.data.phone?"Senza consenso":"Senza telefono"}</span>`}</div>`}).join(""):`<div class="glass tg"><div class="grow"><b>${q?"Nessun risultato":"Ancora nessun cliente"}</b><small>${q?"Prova con un altro nome.":"Quando qualcuno rinnova o prende la patente, segnalo qui: due mesi prima della scadenza ti ricordo di avvisarlo."}</small></div></div>`;
+        return `<div class="glass tg rn"><button class="grow rnb" data-rid="${esc(r.id)}"><b>${esc((r.data.first||"")+" "+(r.data.last||"")+(r.data.rel?" ("+r.data.rel.toLowerCase()+")":""))}</b><small>Patente ${esc(r.data.lic||"")} · ${d===null?"senza data":rfd(r.data.exp)}${r.data.sent?` · avvisato il ${esc(rfd(r.data.sent))}`:""}</small><span class="vb ${rcl(d)}">${d!==null&&d>30?"In regola":rtx(d)}</span></button>
+          ${can?`<a class="rnw" data-wa="${esc(r.id)}" href="${waLink(s,r,renNeed(r)||"first")}" target="_blank" rel="noopener" aria-label="Manda il promemoria su WhatsApp">WhatsApp</a>`:`<span class="rnn">${r.data.phone?"Senza consenso":"Senza telefono"}</span>`}</div>`}).join(""):`<div class="glass tg"><div class="grow"><b>${q?"Nessun risultato":"Ancora nessun cliente"}</b><small>${q?"Prova con un altro nome.":"Quando qualcuno rinnova o prende la patente, segnalo qui: 30 giorni prima della scadenza ti ricordo di avvisarlo."}</small></div></div>`;
       $$("[data-rid]").forEach(b=>b.onclick=()=>renEdit(s,b.dataset.rid));
       $$("[data-wa]").forEach(a=>a.addEventListener("click",()=>{const r=RN.find(x=>x.id===a.dataset.wa);if(r){const k=renNeed(r),td=new Date().toISOString().slice(0,10);
         if(k==="last"){r.data.sent2=td;if(!r.data.sent)r.data.sent=td}else r.data.sent=td;renSave(s,r).then(draw)}}));

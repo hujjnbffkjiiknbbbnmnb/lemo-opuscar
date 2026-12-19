@@ -4214,7 +4214,7 @@ function faqList(s){
   return [
    {k:/rinnov|duplicat|medic|visita|scadut/,q:"Come rinnovo la patente?",a:"Il rinnovo si fa in sede, in autoscuola: il medico viene una volta a settimana. Per prenotare la visita devi passare in sede (non si prenota online né in app). La patente nuova poi te la porta a casa il postino."},
    {k:/iscri|inizi|comincia|cosa serve|documenti|come si entra/,q:"Come mi iscrivo?",a:`Passa in sede o scrivi alla segreteria${ph?" al "+prettyPhone(ph):""}. Nell'app tocca “Entra come allievo”: la scuola ti conferma e da lì vedi guide, promemoria e messaggi.`},
-   {k:/cqc|camion|autobus|autotrasport|professional/,q:"Fate il corso CQC?",a:"Sì: l'autoscuola fa il corso CQC, sia per conseguirla sia per rinnovarla. Per date e prezzi chiedi in segreteria."},
+   {k:/cqc|camion|autobus|autotrasport|professional/,q:"Fate il corso CQC?",a:"Sì: l'autoscuola fa il corso CQC per conseguirla. Per il rinnovo della CQC, per date e prezzi, passa in segreteria."},
    {k:/patent|corsi|servizi|cosa fate|moto|motorin|scooter|\bam\b|\ba1\b|\ba2\b/,q:"Quali patenti fate?",a:`Patenti ${s.lic.join(", ")}. In più rinnovo patente e corso CQC.`},
    {k:/dove|indirizzo|sede|orari|aperto|apert|segreteria/,q:"Dove siete e quando siete aperti?",a:`${s.addr?"Siamo in "+s.addr+", "+s.city+". ":"Siamo a "+s.city+". "}${s.hours?"Orari: "+s.hours+". ":"Gli orari te li dà la segreteria. "}${ph?"Telefono "+prettyPhone(ph)+".":""}`},
    {k:/prezz|cost[ao]|tariff|pacchett|quanto (costa|si paga|viene|pago|pagare)/,q:"Quanto costa?",a:`${s.price?"Una guida costa "+euro(s.price)+". ":""}Ogni patente e ogni servizio ha il suo prezzo: per un preventivo preciso scrivi alla segreteria${ph?" al "+prettyPhone(ph):""}.`},

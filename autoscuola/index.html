@@ -438,7 +438,7 @@ section,header,footer,.band{max-width:100vw}
 .pzof b{color:#FECA04;font-size:17px}.pzof p{margin:2px 0 0;opacity:.9}.pzof .tg{flex:none;background:#FECA04;color:#0B1B3A;border-radius:99px;font-weight:900;font-size:12px;padding:5px 10px;letter-spacing:1px}
 .pznote{margin:16px 0 0;font-weight:700;color:#3A4A66}
 .sess{display:flex;gap:10px;align-items:center;background:#FFF7D1;border-radius:16px;padding:12px 14px;margin-top:12px;font-weight:700}
-.nodays{background:#F3F6FB;border-radius:18px;padding:18px;text-align:center}.nodays b{display:block;font-size:17px;margin-bottom:4px}
+.blk{background:#FFF1EE;border:3px solid #C42B1C;border-radius:18px;padding:16px;margin-top:14px}.blk b{display:block;font-size:18px;margin-bottom:6px;color:#8E1A10}.blk p{margin:0 0 12px;color:#333;font-size:15.5px}.nodays{background:#F3F6FB;border-radius:18px;padding:18px;text-align:center}.nodays b{display:block;font-size:17px;margin-bottom:4px}
 .gzt{background:#FFFDF5;border:3px solid var(--n);border-radius:26px;padding:26px;box-shadow:8px 8px 0 var(--y)}
 .gzh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:3px double var(--n);padding-bottom:12px}
 .gzh span{font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--b)}
@@ -522,8 +522,11 @@ section,header,footer,.band{max-width:100vw}
       <div class="pane on" data-p="1">
         <h3>Che patente rinnovi?</h3><p class="q">Tocca la categoria scritta sulla tua patente.</p>
         <div class="chips" id="lic"></div>
-        <label class="f" for="exp">Quando scade? <small>(è scritto sulla patente)</small></label>
+        <p class="note" id="lp" style="margin:4px 0 0;font-weight:800"></p>
+        <div id="agew" style="display:none"><label class="f" for="rage">Quanti anni hai? <small>(se li compi prima della visita, scrivi quelli nuovi)</small></label><input class="in" type="number" id="rage" inputmode="numeric" min="18" max="110" placeholder="Es. 52"></div>
+        <label class="f" for="exp">Quando scade? <small>(è scritto sulla patente · obbligatorio)</small></label>
         <input class="in" type="date" id="exp">
+        <div class="blk" id="blk" hidden></div>
         <div class="err" id="e1"></div>
         <div class="nav"><button class="btn bb" data-n="2">Avanti</button></div>
       </div>
@@ -550,7 +553,7 @@ section,header,footer,.band{max-width:100vw}
     <div class="side">
       <div class="card"><h3>Cosa portare</h3><p style="color:var(--m);margin:0 0 6px;font-size:15px">Passa in sede e portali <b>2-3 giorni prima</b> della visita (segreteria aperta Lun–Gio, 17–20). Senza documenti la prenotazione non è valida.</p><ul class="docs" id="docs"></ul></div>
       <div class="card" id="scad" style="margin-top:16px;border:3px solid #FECA04"><h3>Ti avvisiamo noi prima della scadenza</h3>
-        <p style="color:var(--m);margin:0 0 4px;font-size:15px">Scrivi quando scade la patente: una settimana prima ti mandiamo un messaggio su WhatsApp con la data. Gratis. <b>Puoi aggiungere anche la scadenza dei tuoi genitori: ti avvisiamo noi!</b></p>
+        <p style="color:var(--m);margin:0 0 4px;font-size:15px">Scrivi quando scade la patente: 30 giorni prima e poi una settimana prima ti mandiamo un messaggio su WhatsApp con la data. Gratis. <b>Puoi aggiungere anche la scadenza dei tuoi genitori: ti avvisiamo noi!</b></p>
         <div class="chips" id="swho" style="margin:12px 0 2px"><button type="button" class="chip on" data-w="me">Per me</button><button type="button" class="chip" data-w="fam">Per un genitore o familiare</button></div>
         <div id="scf"><div id="srelw" style="display:none"><label class="f" for="srel">Chi è?</label><select class="in" id="srel"><option>Mamma</option><option>Papà</option><option>Nonno o nonna</option><option>Altro familiare</option></select></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="f" for="sfn" id="sfnl">Nome</label><input class="in" id="sfn" autocomplete="given-name"></div><div><label class="f" for="sln">Cognome</label><input class="in" id="sln" autocomplete="family-name"></div></div>
         <label class="f" for="sph" id="sphl">Telefono (WhatsApp)</label><input class="in" id="sph" type="tel" inputmode="tel" autocomplete="tel">
@@ -577,7 +580,7 @@ section,header,footer,.band{max-width:100vw}
 </div></section>
 
 <section id="prezzi"><div class="wrap">
-  <div class="sh"><span class="k">Prezzi</span><h2>Il rinnovo, tutto compreso.</h2><p>Il rinnovo della patente B ha un prezzo fisso. Per tutto il resto passa in sede: ti diamo il prezzo esatto per il tuo caso.</p></div>
+  <div class="sh"><span class="k">Prezzi</span><h2>Il rinnovo, tutto compreso.</h2><p>Il rinnovo online ha un prezzo fisso: AM e A 85 €, C e D 150 €, B come indicato qui sotto. La C dopo i 65 anni e la D dopo i 60 si rinnovano in commissione: passa in sede.</p></div>
   <div id="pzof"></div>
   <div class="pz" id="pz"><div class="pzc"><div class="t">Prezzi</div><p class="n">Carico i prezzi…</p></div></div>
   <p class="pznote" id="pznote"></p>
@@ -659,8 +662,14 @@ const DOCS=["La patente da rinnovare","Una foto tessera recente","Il codice fisc
 $("#docs").innerHTML=DOCS.map(d=>`<li>${TICK}<span>${esc(d)}</span></li>`).join("");
 const S={lic:"B",exp:"",d:"",t:"",days:[],taken:new Set(),price:""};
 const TITLES={1:"1 · La tua patente",2:"2 · Il giorno",3:"3 · I tuoi dati",4:"Fatto"};
-$("#lic").innerHTML=["AM","A","B","C","D","CQC"].map(l=>`<button class="chip${l==="B"?" on":""}" data-l="${l}">${l}</button>`).join("");
-$$("#lic .chip").forEach(b=>b.onclick=()=>{$$("#lic .chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");S.lic=b.dataset.l});
+$("#lic").innerHTML=["AM","A","B","C","D"].map(l=>`<button class="chip${l==="B"?" on":""}" data-l="${l}">${l}</button>`).join("");
+/* prezzi del rinnovo online e limiti d'età: sopra il limite il rinnovo si fa in commissione, quindi solo in sede */
+const FIXP={AM:"85 €",A:"85 €",C:"150 €",D:"150 €"},MAXAGE={C:65,D:60};
+const priceOf=l=>l==="B"?S.price:FIXP[l]||"";
+function agePrice(){const l=S.lic,m=MAXAGE[l];$("#agew").style.display=m?"":"none";
+  const p=priceOf(l);$("#lp").textContent=p?`Rinnovo ${l}: ${p}${l==="AM"||l==="A"?" · nessun limite d'età":m?` · online solo sotto i ${m} anni`:""}`:"";$("#blk").hidden=true}
+$$("#lic .chip").forEach(b=>b.onclick=()=>{$$("#lic .chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");S.lic=b.dataset.l;$("#e1").textContent="";agePrice()});
+agePrice();
 function slots(t0,t1,step){const r=[];let [h,m]=t0.split(":").map(Number);const [H1,M1]=t1.split(":").map(Number);while(h*60+m<=H1*60+M1){r.push(String(h).padStart(2,"0")+":"+String(m).padStart(2,"0"));m+=step;if(m>=60){h++;m-=60}}return r}
 const WA_RN="https://wa.me/393276943462?text="+encodeURIComponent("Ciao, vorrei rinnovare la patente: quando c'è il prossimo giorno del medico?");
 async function loadCfg(){try{const r=await fetch(`${SB}/rest/v1/rpc/dd_school_public`,{method:"POST",headers:H,cache:"no-store",body:JSON.stringify({p_school:SCHOOL})});if(!r.ok)return null;return await r.json()}catch(e){return null}}
@@ -668,7 +677,7 @@ async function loadDays(cfg){
   if(cfg===undefined)cfg=await loadCfg();const ren=cfg&&cfg.ren;const td=iso(new Date());
   S.days=(ren&&Array.isArray(ren.days)?ren.days.slice().sort((a,b)=>a.d<b.d?-1:1):[]).map(x=>({d:x.d,t:x.t||x.t0})).filter(x=>x.t&&x.d>=td&&docsBy(x.d)>=td).slice(0,8);
   if(S.d&&!S.days.some(x=>x.d===S.d)){S.d="";S.t=""}
-  const rp=cfg&&Array.isArray(cfg.prices)&&cfg.prices.find(p=>p.k==="rinnovo");S.price=rp?rp.p:"";
+  const rp=cfg&&Array.isArray(cfg.prices)&&cfg.prices.find(p=>p.k==="rinnovo");S.price=rp?rp.p:"";agePrice();
   drawDays();
 }
 function drawDays(){
@@ -697,7 +706,14 @@ function show(n){$$(".pane").forEach(p=>p.classList.toggle("on",p.dataset.p==n))
   if(n==3)$("#sum").innerHTML=`<div><span>Patente</span><b>${esc(S.lic)}</b></div><div><span>Visita</span><b>${esc(fd(S.d))}, ore ${esc(S.t)}</b></div><div><span>Documenti entro</span><b>${esc(fd(docsBy(S.d)))}</b></div>`;
   $("#bk").scrollIntoView({behavior:"smooth",block:"start"})}
 $$("[data-b]").forEach(b=>b.onclick=()=>show(b.dataset.b));
-$('[data-n="2"]').onclick=()=>{S.exp=$("#exp").value;show(2)};
+$('[data-n="2"]').onclick=()=>{const e=$("#e1"),m=MAXAGE[S.lic],blk=$("#blk");blk.hidden=true;e.textContent="";
+  if(m){const a=parseInt($("#rage").value,10);
+    if(!a||a<18||a>110){e.textContent="Scrivi quanti anni hai";return}
+    if(a>=m){const t=encodeURIComponent(`Ciao, ho ${a} anni e vorrei rinnovare la patente ${S.lic}: quando posso passare in sede?`);
+      blk.innerHTML=`<b>Ops, da qui non puoi prenotare</b><p>La patente ${esc(S.lic)} dai ${m} anni in su si rinnova davanti alla commissione medica, quindi non si può fare dal sito. Passa in sede: ti diamo informazioni e prezzo.</p><a class="btn bb" href="https://wa.me/393276943462?text=${t}" target="_blank" rel="noopener">Scrivici su WhatsApp</a><p style="margin:12px 0 0;font-size:14px">Contrada Berbaro 204, Marsala · segreteria aperta Lun–Gio, 17–20 · 327 694 3462</p>`;
+      blk.hidden=false;blk.scrollIntoView({behavior:"smooth",block:"center"});return}}
+  if(!$("#exp").value){e.textContent="Scrivi quando scade la patente";return}
+  S.exp=$("#exp").value;show(2)};
 $('[data-n="3"]').onclick=()=>{if(!S.d||!S.t){$("#e2").textContent=S.days.length?"Scegli il giorno":"Per ora non ci sono date: chiedi su WhatsApp";return}$("#e2").textContent="";show(3)};
 $("#go").onclick=async()=>{
   const fn=$("#fn").value.trim(),ln=$("#ln").value.trim(),ph=$("#ph").value.trim(),e=$("#e3");
@@ -742,7 +758,7 @@ const VSVG='<svg class="v" viewBox="0 0 170 140" aria-hidden="true"><path class=
   try{if(fam)await rpc("dd_add_family_expiry",{p_school:SCHOOL,p_first:fn,p_last:ln,p_phone:ph,p_exp:ex,p_rel:rel,p_lic:"B",p_consent:true});
     else await rpc("dd_add_expiry",{p_school:SCHOOL,p_first:fn,p_last:ln,p_phone:ph,p_exp:ex,p_lic:"B",p_consent:true});
     const d=new Date(ex+"T12:00:00"),ds=d.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
-    $("#scf").innerHTML=`<p style="font-size:17px;font-weight:800;margin:12px 0 6px">Fatto, ${esc(fn)}.</p><p style="color:var(--m);margin:0 0 14px">Una settimana prima del ${esc(ds)} ${fam?"scriviamo su WhatsApp al numero che ci hai lasciato":"ti scriviamo su WhatsApp"}. Se vuoi, mettilo anche nel tuo calendario.</p>${calBtn({title:fam?"Scade la patente di "+fn+" - rinnovala all'Autoscuola Valenti":"Scade la patente - rinnovala all'Autoscuola Valenti",d:ex,t:null,loc:"Contrada Berbaro 204, Marsala",desc:"Prenota il rinnovo: https://hujjnbffkjiiknbbbnmnb.github.io/lemo-opuscar/autoscuola/#rinnovo",alarm:"-P7D"},"btn bk calw")}<button type="button" class="btn bw" id="sagain" style="width:100%;margin-top:10px">Aggiungi un'altra scadenza (genitori, nonni…)</button>`;
+    $("#scf").innerHTML=`<p style="font-size:17px;font-weight:800;margin:12px 0 6px">Fatto, ${esc(fn)}.</p><p style="color:var(--m);margin:0 0 14px">30 giorni prima e una settimana prima del ${esc(ds)} ${fam?"scriviamo su WhatsApp al numero che ci hai lasciato":"ti scriviamo su WhatsApp"}. Se vuoi, mettilo anche nel tuo calendario.</p>${calBtn({title:fam?"Scade la patente di "+fn+" - rinnovala all'Autoscuola Valenti":"Scade la patente - rinnovala all'Autoscuola Valenti",d:ex,t:null,loc:"Contrada Berbaro 204, Marsala",desc:"Prenota il rinnovo: https://hujjnbffkjiiknbbbnmnb.github.io/lemo-opuscar/autoscuola/#rinnovo",alarm:"-P7D"},"btn bk calw")}<button type="button" class="btn bw" id="sagain" style="width:100%;margin-top:10px">Aggiungi un'altra scadenza (genitori, nonni…)</button>`;
     $("#sagain").onclick=()=>{$("#scf").innerHTML=FORM;rebind()}}
   catch(e){b.disabled=false;b.textContent="Avvisami";er.textContent=(e&&e.message)||"Non riesco a salvare. Riprova."}};
  function rebind(){setW(true);$("#sgo").onclick=go}
@@ -766,7 +782,7 @@ function done(fn,ph,j){
     <div class="ln"><span>Orario</span><b>${esc(S.t)}</b></div>
     <div class="ln hi"><span>Documenti entro</span><b>${esc(fd(docsBy(S.d),{weekday:"short",day:"numeric",month:"short"}))}</b></div>
     <div class="ln col"><span>Cosa portare</span><b>La patente, una foto tessera e il codice fiscale</b></div>
-    <div class="ln"><span>Prezzo</span><b>${S.price&&S.lic==="B"?esc(S.price)+" tutto compreso · in sede":"Da valutare in sede"}</b></div>${S.lic==="B"&&S.price?`<div class="ln"><span>Spedizione</span><b>circa 7 € al postino</b></div>`:""}
+    <div class="ln"><span>Prezzo</span><b>${priceOf(S.lic)?esc(priceOf(S.lic))+(S.lic==="B"?" tutto compreso":"")+" · in sede":"Da valutare in sede"}</b></div>${S.lic==="B"&&S.price?`<div class="ln"><span>Spedizione</span><b>circa 7 € al postino</b></div>`:""}
     ${code?`<div class="ln"><span>Codice</span><b>${esc(code)}</b></div>`:""}
     <div class="vld"><b>Vale solo se passi in sede</b>Porta i documenti entro la data indicata: se non passi, questo scontrino non vale.</div><div class="ft">Contrada Berbaro 204 · Marsala · 327 694 3462</div></div>
    <p class="note" style="margin-top:14px">Fai uno screenshot: con il codice vedi a che punto è il tuo rinnovo.</p>
@@ -890,7 +906,7 @@ if($("#age"))$("#age").oninput=()=>{const a=+$("#age").value;$("#res").textConte
   [/punt/,()=>`Il saldo punti lo controlli sul Portale dell'automobilista. Per i corsi di recupero punti chiedi in segreteria.`+WAB("Ciao, vorrei informazioni sul recupero punti.")],
   [/\bam\b|motorin|scooter|14 anni|microcar|minicar/,()=>catTxt(0)],[/\ba1\b|125|16 anni/,()=>catTxt(1)],[/\ba2\b/,()=>catTxt(2)],[/\bb\b|macchina|\bauto\b|patente normale/,()=>catTxt(4)],[/\bmoto|patente a\b/,()=>catTxt(3)],
   [/\beta\b|anni/,()=>`Le età minime: AM 14 anni, A1 16, A2 e B 18, C 21, A e D 24. Tocca una categoria sulla patente qui sopra per i dettagli.<br><a class="btn bw" href="#patenti" data-close>Vedi le patenti</a>`],[/accompagnat|17 anni/,()=>`Dai 17 anni, con il foglio rosa, puoi guidare accompagnato da un adulto con la patente da almeno 10 anni. Chiedi in segreteria come si inizia.`],
-  [/camion|\bc1?\b/,()=>catTxt(6)],[/autobus|pullman|\bd1?\b/,()=>catTxt(8)],[/cqc/,()=>`La CQC serve a chi guida camion o autobus per lavoro. Facciamo sia il corso per prenderla sia quello di rinnovo.`],
+  [/camion|\bc1?\b/,()=>catTxt(6)],[/autobus|pullman|\bd1?\b/,()=>catTxt(8)],[/cqc/,()=>`La CQC serve a chi guida camion o autobus per lavoro. Facciamo il corso per prenderla. Per il rinnovo della CQC passa in sede: ti diamo informazioni e prezzo.`],
   [/drivedar|app/,()=>`DriveDar è la nostra app: vedi le tue guide, ti alleni ai quiz e leggi le novità della scuola. Si apre dal telefono, senza scaricarla.<br><a class="btn bk" href="../drivedar/">Apri DriveDar</a>`],
   [/ciao|salve|buonasera|buongiorno/,()=>`Ciao! Chiedimi pure: rinnovo, documenti, patenti, orari…`],
   [/grazie/,()=>`Di niente! Ti aspettiamo in Contrada Berbaro.`]];
