@@ -660,7 +660,7 @@ const rpc=async(fn,body)=>{const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method
 const TICK='<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#0E64CF"/><path d="M6.5 12.5l3.6 3.6L17.5 8" stroke="#FECA04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const DOCS=["La patente da rinnovare","Una foto tessera recente","Il codice fiscale"];
 $("#docs").innerHTML=DOCS.map(d=>`<li>${TICK}<span>${esc(d)}</span></li>`).join("");
-const S={lic:"B",exp:"",d:"",t:"",days:[],taken:new Set(),price:""};
+const S={lic:"B",exp:"",d:"",t:"",days:[],soon:null,taken:new Set(),price:""};
 const TITLES={1:"1 · La tua patente",2:"2 · Il giorno",3:"3 · I tuoi dati",4:"Fatto"};
 $("#lic").innerHTML=["AM","A","B","C","D"].map(l=>`<button class="chip${l==="B"?" on":""}" data-l="${l}">${l}</button>`).join("");
 /* prezzi del rinnovo online e limiti d'età: sopra il limite il rinnovo si fa in commissione, quindi solo in sede */
@@ -675,12 +675,14 @@ const WA_RN="https://wa.me/393276943462?text="+encodeURIComponent("Ciao, vorrei 
 async function loadCfg(){try{const r=await fetch(`${SB}/rest/v1/rpc/dd_school_public`,{method:"POST",headers:H,cache:"no-store",body:JSON.stringify({p_school:SCHOOL})});if(!r.ok)return null;return await r.json()}catch(e){return null}}
 async function loadDays(cfg){
   if(cfg===undefined)cfg=await loadCfg();const ren=cfg&&cfg.ren;const td=iso(new Date());
-  S.days=(ren&&Array.isArray(ren.days)?ren.days.slice().sort((a,b)=>a.d<b.d?-1:1):[]).map(x=>({d:x.d,t:x.t||x.t0})).filter(x=>x.t&&x.d>=td&&docsBy(x.d)>=td).slice(0,8);
+  const all=(ren&&Array.isArray(ren.days)?ren.days.slice().sort((a,b)=>a.d<b.d?-1:1):[]).map(x=>({d:x.d,t:x.t||x.t0})).filter(x=>x.t&&x.d>=td);
+  S.days=all.filter(x=>docsBy(x.d)>=td).slice(0,8);S.soon=all.filter(x=>docsBy(x.d)<td)[0]||null;
   if(S.d&&!S.days.some(x=>x.d===S.d)){S.d="";S.t=""}
   const rp=cfg&&Array.isArray(cfg.prices)&&cfg.prices.find(p=>p.k==="rinnovo");S.price=rp?rp.p:"";agePrice();
   drawDays();
 }
 function drawDays(){
+  if(!S.days.length&&S.soon){const x=S.soon;$("#days").innerHTML=`<div class="nodays"><b>Il prossimo medico è troppo vicino</b><span>Il medico viene ${esc(fd(x.d,{weekday:"long",day:"numeric",month:"long"}))} alle ${esc(x.t)}, ma i documenti andavano portati in sede entro ${esc(fd(docsBy(x.d),{weekday:"long",day:"numeric",month:"long"}))}: online non si può più prenotare. Scrivici e vediamo se c'è posto.</span><br><a class="btn bb" style="margin-top:12px" href="${WA_RN}" target="_blank" rel="noopener">Scrivici su WhatsApp</a></div>`;$("#times").innerHTML="";return}
   if(!S.days.length){$("#days").innerHTML=`<div class="nodays"><b>Le prossime date arrivano a breve</b><span>La segreteria le pubblica qui appena il medico conferma.</span><br><a class="btn bb" style="margin-top:12px" href="${WA_RN}" target="_blank" rel="noopener">Chiedi su WhatsApp</a></div>`;$("#times").innerHTML="";return}
   $("#days").innerHTML=S.days.map(x=>`<button class="day${S.d===x.d?" on":""}" data-d="${x.d}"><span class="w">${esc(fd(x.d,{weekday:"long"}))}</span><b>${esc(fd(x.d,{day:"numeric",month:"short"}))}</b><small>ore ${esc(x.t)}</small></button>`).join("");
   $$("#days .day").forEach(b=>b.onclick=()=>{S.d=b.dataset.d;const x=S.days.find(y=>y.d===S.d);S.t=x?x.t:"";drawDays()});

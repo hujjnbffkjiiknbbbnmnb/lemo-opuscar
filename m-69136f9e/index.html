@@ -6897,7 +6897,7 @@ const _r=render;render=function(){const x=_r.apply(this,arguments);try{
 }catch(e){}return x};
 })();
 </script>
-<script id="dd-ver">window.DD_VER="19 dicembre · 15:40";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="19 dicembre · 15:55";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.reload()}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
@@ -7058,6 +7058,11 @@ if(typeof DD_GEST==="undefined"){
     if(!onl())try{localStorage.setItem(RLS,JSON.stringify(RN))}catch(e){}
     return true;
   }
+  /* giorni del medico, prezzi e offerte: li mando direttamente al server e dico subito se sono online */
+  async function pubCfg(s,key,val,okmsg){
+    if(!onl()){toast(okmsg||"Salvato");return true}
+    try{const {error}=await SB.rpc("dd_set_cfg",{p_school:s.id,p_key:key,p_val:val});if(error)throw error;toast(okmsg||"Online: il sito lo mostra già");return true}
+    catch(e){toast("Non è arrivato sul sito: "+((e&&e.message)||"controlla la connessione e riprova"));return false}}
   function renSub(){if(!RN)return "Le patenti dei clienti in scadenza, con promemoria WhatsApp";const n=RN.filter(r=>{const d=rdl(r.data.exp);return d!==null&&d<=30}).length;return n?`${n} da avvisare nei prossimi 30 giorni`:"Nessuna patente in scadenza a breve"}
   /* chi va avvisato: primo avviso a 30 giorni, ultimo a 7 giorni. Solo con consenso e telefono */
   function renNeed(r){const D=r.data;if(!D.ok||!D.phone)return null;const d=rdl(D.exp);if(d===null||d<0||d>30)return null;
@@ -7079,9 +7084,9 @@ if(typeof DD_GEST==="undefined"){
       <div class="row3" style="grid-template-columns:1.4fr 1fr"><label class="vl">Giorno<input class="inp" type="date" id="gd"></label><label class="vl">Ora per tutti<input class="inp" type="time" id="g0" step="300"></label></div>
       <button class="btn y full" id="gadd" style="margin-top:10px">Aggiungi il giorno</button>`};
     const bind=()=>{
-      $$("[data-dx]").forEach(b=>b.onclick=()=>{const R=gR();R.days.splice(+b.dataset.dx,1);save();renDays(s)});
+      $$("[data-dx]").forEach(b=>b.onclick=()=>{const R=gR();R.days.splice(+b.dataset.dx,1);save();pubCfg(s,"days",R.days,"Giorno tolto: il sito è aggiornato");renDays(s)});
       $("#gadd").onclick=()=>{const d=$("#gd").value,t=$("#g0").value;if(!d)return toast("Scegli il giorno");if(!t)return toast("Scrivi l'ora");
-        const R=gR();R.days=R.days.filter(x=>x.d!==d);R.days.push({d,t});save();toast("Fatto: sito e app lo mostrano subito");renDays(s)};
+        const R=gR();R.days=R.days.filter(x=>x.d!==d);R.days.push({d,t});save();pubCfg(s,"days",R.days,"Online: il sito mostra già il giorno");renDays(s)};
     };
     sheet("Giorni del medico",draw(),bind);
   }
@@ -7103,11 +7108,11 @@ if(typeof DD_GEST==="undefined"){
         <button class="btn y full" id="xok" style="margin-top:10px">Fatto</button>${i==null?"":`<button class="btn g full" id="xdel" style="margin-top:8px;color:#C0392B">Togli</button>`}`,()=>{
         $("#xok").onclick=()=>{const o={t:$("#xt").value.trim(),n:$("#xn").value.trim()};if(!o.t)return toast("Scrivi il titolo");
           if(kind==="p"){o.p=$("#xp").value.trim();if(!o.p)return toast("Scrivi il prezzo")}else o.until=$("#xu").value;
-          rf();const lst=kind==="p"?P:O;if(i==null)lst.push(o);else lst[i]=Object.assign(lst[i]||{},o);save();toast("Salvato: sito e app aggiornati");pricesEdit(s)};
-        const d=$("#xdel");if(d)d.onclick=()=>{rf();(kind==="p"?P:O).splice(i,1);save();pricesEdit(s)}})};
+          rf();const lst=kind==="p"?P:O;if(i==null)lst.push(o);else lst[i]=Object.assign(lst[i]||{},o);save();pubCfg(s,kind==="p"?"prices":"offers",lst,"Online: sito e app aggiornati");pricesEdit(s)};
+        const d=$("#xdel");if(d)d.onclick=()=>{rf();(kind==="p"?P:O).splice(i,1);save();pubCfg(s,kind==="p"?"prices":"offers",kind==="p"?P:O,"Tolto: sito e app aggiornati");pricesEdit(s)}})};
     const bind=()=>{$$("[data-pe]").forEach(b=>b.onclick=()=>{rf();one(P,+b.dataset.pe,"p")});$$("[data-oe]").forEach(b=>b.onclick=()=>{rf();one(O,+b.dataset.oe,"o")});
       $("#pad").onclick=()=>{rf();one(P,null,"p")};$("#oad").onclick=()=>{rf();one(O,null,"o")};
-      $("#psv").onclick=()=>{rf();s.cfg.price_note=$("#pnt").value.trim();save();toast("Salvato: sito e app aggiornati");closeSheet()}};
+      $("#psv").onclick=()=>{rf();s.cfg.price_note=$("#pnt").value.trim();save();pubCfg(s,"price_note",s.cfg.price_note,"Online: sito e app aggiornati");closeSheet()}};
     sheet("Prezzi e offerte",draw(),bind);
   }
   /* archivio degli scontrini dei rinnovi */
