@@ -1,0 +1,21 @@
+DRIVEDAR AUTO-PILOT 0.1 - come installarlo sul computer
+
+1. Estrai la cartella dal file zip (tasto destro, "Estrai tutto").
+2. Apri Google Chrome e scrivi in alto: chrome://extensions
+3. In alto a destra attiva "Modalità sviluppatore".
+4. Clicca "Carica estensione non pacchettizzata" e scegli la cartella "drivedar-autopilot".
+5. Apri il Portale dell'Automobilista: a destra compare la linguetta "DriveDar".
+
+COME SI USA
+- In DriveDar Gestione apri la pratica e tocca "Copia tutta la scheda".
+- Sul Portale clicca la linguetta DriveDar, poi "Incolla dagli appunti" e "Usa questi dati".
+- "Compila i campi che riconosco" riempie i campi (si colorano di giallo). Oppure tocca un campo del Portale e premi "Inserisci" accanto al dato.
+- "Salva la cartella sul PC" crea in Download la cartella DriveDar/Cognome_Nome/Rinnovo_patente_data con la scheda.
+- Controlla sempre tutto e premi tu "Invia".
+
+SICUREZZA
+- Non preme mai Invia, Conferma o Avanti.
+- Non scrive in campi password, SPID, CIE o codici.
+- I dati restano solo nel pannello e si cancellano con "Svuota tutto" o dopo 20 minuti.
+- Funziona solo sul sito www.ilportaledellautomobilista.it.
+- Accedi tu al Portale con le tue credenziali: l'estensione non le vede e non le salva.

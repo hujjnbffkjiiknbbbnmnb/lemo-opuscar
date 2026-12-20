@@ -7798,7 +7798,23 @@ profileView=function(){let h=_pv();const u=me();if(!u||isStaff(u))return h;
 @keyframes v5sh{to{background-position:-120% 0}}
 @media (prefers-reduced-motion:reduce){#splash.v4s *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
 </style>
-<script id="dd-ver">window.DD_VER="20 dicembre · 14:05";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-online">(function(){
+/* ragazzi online ora: solo un numero vero, da un identificativo casuale che vive finché la scheda è aperta. Nessun nome, nessun dato personale. */
+var N=0,cid="";
+try{cid=sessionStorage.getItem("dd_cid")||"";if(!cid){cid="c"+Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem("dd_cid",cid)}}catch(e){cid="c"+Math.random().toString(36).slice(2)+Date.now().toString(36)}
+cid=cid.slice(0,40);
+function paint(){var s=document.querySelector("#d14 .stk2");if(!s)return;var o=s.querySelector(".onl");
+ if(N<2){if(o)o.remove();return}
+ var t=N+" online ora";
+ if(!o){o=document.createElement("span");o.className="onl";o.innerHTML='<i class="dot"></i><b></b>';s.insertBefore(o,s.firstChild)}
+ var b=o.querySelector("b");if(b.textContent!==String(N))b.textContent=N;
+ var tx=" online ora";if(o.lastChild===b){o.appendChild(document.createTextNode(tx))}else if(o.lastChild.nodeValue!==tx){o.lastChild.nodeValue=tx}}
+function ping(){try{if(document.visibilityState==="hidden")return;var x=window.__d14sb||(typeof SB!=="undefined"?SB:null);if(!x||!x.rpc)return;
+ Promise.resolve(x.rpc("dd_presence_ping",{p_cid:cid})).then(function(r){if(r&&typeof r.data==="number"){N=r.data;paint()}}).catch(function(){})}catch(e){}}
+try{new MutationObserver(function(){paint()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+setTimeout(ping,2500);setInterval(ping,60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ping()});
+})();</script>
+<script id="dd-ver">window.DD_VER="20 dicembre · 14:10";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.reload()}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
@@ -9010,6 +9026,27 @@ div#d14 .glass,div#d14 .c14,div#d14 .tiles>*,div#d14 .rows>*,div#d14 .stk2>*{bac
 .vq .vw-road{display:none}
 #splash.vsplash{background:radial-gradient(70% 38% at 8% 2%,#FFE35A 0%,rgba(255,227,90,0) 70%),linear-gradient(172deg,#FFEE9A 0%,#FFF3BF 20%,#E4F3FC 60%,#BFE2F8 100%);color:#12294F}
 #splash.vsplash *{color:#12294F}
+
+/* ===== look più adulto: sfondo neutro, schede bianche, un solo colore forte ===== */
+html:not([data-theme=dark]) div#d14{background:#F2F4F8!important;color:#12294F}
+html:not([data-theme=dark]) div#d14 .glass,html:not([data-theme=dark]) div#d14 .c14,html:not([data-theme=dark]) div#d14 .tiles>*,html:not([data-theme=dark]) div#d14 .rows>*,html:not([data-theme=dark]) div#d14 .stk2>*{background:#fff!important;border:1px solid #E1E6EF!important;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 16px rgba(16,24,40,.05)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:not([data-theme=dark]) div#d14 .qk{background:linear-gradient(135deg,#12294F,#1D417F)!important;box-shadow:0 8px 22px rgba(18,41,79,.28)!important}
+html:not([data-theme=dark]) div#d14 .qk-i{background:#FFC800!important}
+html:not([data-theme=dark]) div#d14 .tl-i{background:#E8EEF9!important;color:#12294F!important}
+html:not([data-theme=dark]) div#d14 .stk2 span{background:#fff!important;border:1px solid #E1E6EF!important;color:#41587F}
+html:not([data-theme=dark]) div#d14 .stk2 span.onl{background:#EAF7EF!important;border-color:#BFE5CC!important;color:#17653A}
+div#d14 .stk2 .onl i.dot{width:9px;height:9px;border-radius:50%;background:#1FA45B;display:block;box-shadow:0 0 0 4px rgba(31,164,91,.18)}
+html:not([data-theme=dark]) div#d14 .seg button{background:#E7EBF3!important;color:#41587F!important}
+html:not([data-theme=dark]) div#d14 .seg button.on{background:#12294F!important;color:#fff!important}
+html:not([data-theme=dark]) div#d14 .more>summary{background:#fff!important;border:1px solid #E1E6EF}
+html:not([data-theme=dark]) nav.tabs button.on{background:#E8EEF9!important;box-shadow:none!important;color:#12294F!important}
+html:not([data-theme=dark]) nav.tabs button.on svg{color:#1D5FD0!important}
+html:not([data-theme=dark]) .vy.vz.vq,html:not([data-theme=dark]) .vy.vz{background:transparent!important}
+html:not([data-theme=dark]) #splash.vsplash{background:#F2F4F8!important}
+.vq h1 em{color:#1D5FD0!important}
+.vq-b.o{background:#fff!important;border:1px solid #E1E6EF!important;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 16px rgba(16,24,40,.06)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.vq-sc{background:#fff!important;border:1px solid #E1E6EF!important;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 16px rgba(16,24,40,.05)!important}
+.vq-b.y{background:#FFC800!important;box-shadow:0 6px 16px rgba(255,190,0,.35)!important}
 </style>
 <script id="dd-icons">(function(){
 const S={

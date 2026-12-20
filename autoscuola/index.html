@@ -497,6 +497,22 @@ details[open]>summary:after{content:"\2013"}
 #prezzi .pzc .t{grid-column:1}#prezzi .pzc .p{grid-column:2;grid-row:1/3;font-size:34px;margin:0}#prezzi .pzc .n{grid-column:1;padding-right:0;font-size:14.5px}
 section{padding:48px 0}
 @media(min-width:861px){.hero .hwm{width:380px}section{padding:64px 0}}
+
+/* ---- Ti avvisiamo noi: sezione propria ---- */
+.avl{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.92);color:#0B1B3A;text-decoration:none;font:600 15px/1.3 Jak,sans-serif;box-shadow:0 8px 22px rgba(11,27,58,.14)}
+.avl svg{flex:none;color:#0E64CF}.avl span{flex:1}.avl i{font-style:normal;font-size:24px;color:#0E64CF}
+.avvs{background:linear-gradient(160deg,#0B1B3A,#0E3F86);color:#fff;padding:56px 0}
+.avvg{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.avvh .k{display:inline-block;background:#FECA04;color:#0A0A0A;border-radius:99px;padding:6px 14px;font:800 13px Jak,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.avvh h2{color:#fff;font-size:clamp(28px,5vw,42px);line-height:1.1;margin:14px 0 12px}
+.avvh p{color:#D7E6FA;font-size:17px;line-height:1.5;margin:0 0 14px}
+.avvh p b{color:#FFDA3D}
+.avp{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}
+.avp li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;color:#fff;font-weight:600}
+.avp li b{flex:none;width:32px;height:32px;border-radius:50%;background:#FECA04;color:#0A0A0A;display:grid;place-items:center;font:800 16px Jak,sans-serif}
+.avf{background:rgba(254,202,4,.14);border-left:4px solid #FECA04;border-radius:12px;padding:12px 14px;color:#fff!important}
+.avc{color:#0A0A0A}.avc h3{margin:0 0 4px;font:800 22px Jak,sans-serif}
+@media(max-width:820px){.avvg{grid-template-columns:1fr}.avvs{padding:40px 0}}
 </style>
 </head>
 <body>
@@ -510,7 +526,7 @@ section{padding:48px 0}
 <div class="mpan" id="mpan" onclick="if(event.target.closest('a')){document.body.classList.remove('mo');var b=document.getElementById('mbtn');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Apri il menu')}">
 <a class="mtop" href="#rinnovo">Rinnova la patente<small>Prenoti la visita medica da qui</small></a>
 <div class="mg">Rinnovo della patente</div>
-<a href="#rinnovo">Prenota la visita medica</a><a href="#prezzi">Prezzi del rinnovo</a>
+<a href="#rinnovo">Prenota la visita medica</a><a href="#prezzi">Prezzi del rinnovo</a><a href="#avviso">Ti avvisiamo noi alla scadenza</a>
 <div class="mg">Patente e app</div>
 <a href="#patenti">Le patenti</a><a href="#drivedar">App DriveDar per i quiz</a>
 <div class="mg">L'autoscuola</div>
@@ -526,6 +542,7 @@ section{padding:48px 0}
    <a class="bg" href="#patenti"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5-5.5A2 2 0 0 0 15.600 10H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><span class="tx"><b>Voglio la patente</b><small>AM, A, B, C, D</small></span><i>›</i></a>
    <a class="bg" href="../drivedar/"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span><span class="tx"><b>Sono già allievo</b><small>Guide e quiz con l'app DriveDar</small></span><i>›</i></a>
   </div>
+  <a class="avl" href="#avviso"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/></svg><span><b>Non sai quando scade la patente?</b> Ti avvisiamo noi</span><i>›</i></a>
 </div>
 <svg class="swoosh" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 L0 60 C300 10 700 0 1200 40 L1200 90 Z" fill="#fff"/><path d="M0 62 C300 12 700 2 1200 42" fill="none" stroke="#2E86E8" stroke-width="10"/></svg>
 </div>
@@ -575,16 +592,7 @@ section{padding:48px 0}
     </div>
     <div class="side">
       <div class="card"><h3>Cosa portare</h3><p style="color:var(--m);margin:0 0 6px;font-size:15px">Passa in sede e portali <b>2-3 giorni prima</b> della visita (segreteria aperta Lun–Gio, 17–20). Senza documenti la prenotazione non è valida.</p><ul class="docs" id="docs"></ul></div>
-      <details class="card fold2" id="scad"><summary>Ti avvisiamo noi prima della scadenza</summary>
-        <p style="color:var(--m);margin:0 0 4px;font-size:15px">Scrivi quando scade la patente: 30 giorni prima e poi una settimana prima ti mandiamo un messaggio su WhatsApp con la data. Gratis. <b>Puoi aggiungere anche la scadenza dei tuoi genitori: ti avvisiamo noi!</b></p>
-        <div class="chips" id="swho" style="margin:12px 0 2px"><button type="button" class="chip on" data-w="me">Per me</button><button type="button" class="chip" data-w="fam">Per un genitore o familiare</button></div>
-        <div id="scf"><div id="srelw" style="display:none"><label class="f" for="srel">Chi è?</label><select class="in" id="srel"><option>Mamma</option><option>Papà</option><option>Nonno o nonna</option><option>Altro familiare</option></select></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="f" for="sfn" id="sfnl">Nome</label><input class="in" id="sfn" autocomplete="given-name"></div><div><label class="f" for="sln">Cognome</label><input class="in" id="sln" autocomplete="family-name"></div></div>
-        <label class="f" for="sph" id="sphl">Telefono (WhatsApp)</label><input class="in" id="sph" type="tel" inputmode="tel" autocomplete="tel">
-        <label class="f" for="sex" id="sexl">La patente scade il <small>(è scritta sulla patente)</small></label><input class="in" id="sex" type="date">
-        <label class="chk"><input type="checkbox" id="sok"><span id="sokt">Voglio ricevere il promemoria su WhatsApp. Il numero lo usa solo l'Autoscuola Valenti, per questo.</span></label>
-        <p id="ser" style="color:#C0392B;font-weight:800;min-height:20px;margin:10px 0 0"></p>
-        <button class="btn bk" id="sgo" style="width:100%">Avvisami</button></div>
-      </details>
+
     </div>
   </div>
 <details class="fold" id="mia"><summary>Hai già prenotato? Guarda a che punto è il tuo rinnovo</summary>
@@ -603,6 +611,21 @@ section{padding:48px 0}
 
 
 
+<section id="avviso" class="avvs"><div class="wrap"><div class="avvg">
+  <div class="avvh"><span class="k">Gratis, su WhatsApp</span><h2>Ti avvisiamo noi quando scade la patente</h2>
+   <p>Non devi ricordartelo tu. Scrivi la data di scadenza e ti mandiamo un messaggio <b>30 giorni prima</b> e poi <b>una settimana prima</b>.</p>
+   <ol class="avp"><li><b>1</b><span>Scrivi quando scade (è stampata sulla patente)</span></li><li><b>2</b><span>Ti arriva il promemoria su WhatsApp</span></li><li><b>3</b><span>Prenoti il rinnovo qui, in un minuto</span></li></ol>
+   <p class="avf"><b>Puoi aggiungere anche i tuoi genitori o i nonni:</b> ti avvisiamo noi, così non rischiano la multa.</p></div>
+  <div class="card avc" id="scad"><h3>Avvisami</h3>
+        <div class="chips" id="swho" style="margin:12px 0 2px"><button type="button" class="chip on" data-w="me">Per me</button><button type="button" class="chip" data-w="fam">Per un genitore o familiare</button></div>
+        <div id="scf"><div id="srelw" style="display:none"><label class="f" for="srel">Chi è?</label><select class="in" id="srel"><option>Mamma</option><option>Papà</option><option>Nonno o nonna</option><option>Altro familiare</option></select></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="f" for="sfn" id="sfnl">Nome</label><input class="in" id="sfn" autocomplete="given-name"></div><div><label class="f" for="sln">Cognome</label><input class="in" id="sln" autocomplete="family-name"></div></div>
+        <label class="f" for="sph" id="sphl">Telefono (WhatsApp)</label><input class="in" id="sph" type="tel" inputmode="tel" autocomplete="tel">
+        <label class="f" for="sex" id="sexl">La patente scade il <small>(è scritta sulla patente)</small></label><input class="in" id="sex" type="date">
+        <label class="chk"><input type="checkbox" id="sok"><span id="sokt">Voglio ricevere il promemoria su WhatsApp. Il numero lo usa solo l'Autoscuola Valenti, per questo.</span></label>
+        <p id="ser" style="color:#C0392B;font-weight:800;min-height:20px;margin:10px 0 0"></p>
+        <button class="btn bk" id="sgo" style="width:100%">Avvisami</button></div>
+      </div>
+</div></div></section>
 <section id="patenti"><div class="wrap">
   <div class="sh rv"><span class="k">Le patenti</span><h2>Girala. Questa può essere la tua.</h2><p>Trascinala per girarla, tocca due volte per vedere il retro. Scrivi il tuo nome e scegli una categoria: ti diciamo da che età puoi prenderla e cosa guidi.</p></div>
   <div class="lic3 rv">

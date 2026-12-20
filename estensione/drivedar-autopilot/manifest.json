@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "DriveDar Auto-Pilot",
+  "version": "0.1.0",
+  "description": "Aiuta a compilare le pratiche sul Portale dell'Automobilista con i dati della scheda di DriveDar Gestione. Non preme mai Invia e non tocca password o SPID.",
+  "permissions": ["downloads"],
+  "host_permissions": ["https://www.ilportaledellautomobilista.it/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.ilportaledellautomobilista.it/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
