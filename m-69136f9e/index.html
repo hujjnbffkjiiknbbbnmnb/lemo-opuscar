@@ -6962,7 +6962,7 @@ function chk(refresh){if(busy)return;busy=true;
  }catch(e){busy=false}}
 setTimeout(chk,3000);setInterval(function(){if(document.visibilityState==="visible")chk()},60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")setTimeout(chk,500)});
 })();</script>
-<script id="dd-ver">window.DD_VER="20 dicembre · 16:25";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="20 dicembre · 19:05";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.replace(location.pathname+"?r="+encodeURIComponent(m[1])+location.hash)}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
@@ -7514,8 +7514,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){C.pin=null
 const DK="dd_conti_demo";
 const dget=()=>{try{return JSON.parse(localStorage.getItem(DK))||null}catch(e){return null}};
 const dput=o=>{try{localStorage.setItem(DK,JSON.stringify(o))}catch(e){}};
-function dseed(){let o=dget();if(o)return o;const r=[],t=new Date();const add=(dd,k,a,c,n)=>{const x=new Date(t);x.setDate(x.getDate()-dd);r.push({id:"x"+Math.random().toString(36).slice(2,9),d:iso(x),kind:k,amount:a,cat:c,note:n||""})};
-  add(0,"in",35,"Guide","Sara Verdi");add(0,"in",35,"Guide","Federica Marino");add(1,"out",60,"Carburante","");add(2,"in",120,"Rinnovi","3 rinnovi");add(4,"in",690,"Iscrizioni","Patente B");add(6,"out",550,"Affitto","");add(9,"in",280,"Guide","8 guide");add(12,"out",140,"Bollette","Luce");add(35,"in",1900,"Iscrizioni","");add(40,"out",900,"Stipendi","");
+function dseed(){let o=dget();if(o&&o.rows&&o.rows.some(x=>x&&(x.note==="Sara Verdi"||x.note==="Federica Marino"))){o.rows=[];dput(o)}if(o)return o;const r=[],t=new Date();const add=(dd,k,a,c,n)=>{const x=new Date(t);x.setDate(x.getDate()-dd);r.push({id:"x"+Math.random().toString(36).slice(2,9),d:iso(x),kind:k,amount:a,cat:c,note:n||""})};
   o={pin:null,rows:r};dput(o);return o}
 async function api(fn,args){
   if(!onl()){const o=dseed();
@@ -7659,7 +7658,7 @@ function contiView(){
 /* classifica dei ragazzi */
 const B={rows:null,busy:false};
 async function loadBoard(){if(window.DDLB)window.DDLB();B.busy=true;let rows=[];await 0;
-  if(!onl()){rows=[["Sara Verdi",14,1.4,13],["Luca Bianchi",9,2.1,8],["Chiara Conte",11,2.8,8],["Giovanni Rinaldi",6,3.5,3],["Ludovica Verdi",4,4.2,1],["Danilo Russo",2,6,0]].map(r=>({name:r[0],n:r[1],avg:r[2],ok:r[3],last:new Date(Date.now()-Math.random()*5*864e5).toISOString()}))}
+  if(!onl()){rows=[]}
   else{const s=mySchool(me());const {data}=await SB.rpc("dd_staff_board",{sid:s.id});rows=data&&data.ok?data.rows:[]}
   B.rows=rows;B.busy=false;if(V.tab==="scopri"&&V.sub==="board")render()}
 function boardView(){if(window.DDBV)return window.DDBV(B,loadBoard);if(B.rows===null){if(!B.busy)loadBoard();return `<div class="bar"><div class="grow"><h1>Classifica</h1></div></div><div class="wrap"><p class="note" style="text-align:center;margin-top:30px">Carico la classifica…</p></div>`}
@@ -8247,6 +8246,7 @@ var TP={d:null,tab:"med"};
 var pc=function(w,n){return n?Math.round(100*w/n):0},cl=function(p){return p>=40?"#E5484D":p>=25?"#E39B00":"#16A34A"},fm=function(x){return String(x).replace(".",",")};
 var onl2=function(){return typeof SB!=="undefined"&&SB&&typeof SBX!=="undefined"&&SBX.user};
 window.DDLB=function(){TP.d=null;(async function(){
+ await 0;
  if(onl2()){try{var s=mySchool(me()),r=await SB.rpc("dd_staff_topics",{sid:s.id});TP.d=r.data&&r.data.ok?r.data:{topics:[],students:[]}}catch(e){TP.d={topics:[],students:[]}}}else TP.d={topics:[],students:[]};
  if(V.tab==="scopri"&&V.sub==="board")render()})()};
 window.DDBV=function(B,loadBoard){
@@ -8259,7 +8259,8 @@ window.DDBV=function(B,loadBoard){
   document.querySelectorAll("[data-bt]").forEach(function(e){e.onclick=function(){TP.tab=e.dataset.bt;render()}});
   var g=$("#bgs");if(g)g.onclick=function(){if(typeof gestione==="function")gestione()}});
  var body="";
- if(tab==="med"){
+ if(tab==="med"&&!R.length){body='<div class="glass card"><b>Ancora nessuna simulazione</b><small>'+(z?z+(z===1?' ragazzo non ha':' ragazzi non hanno')+' ancora fatto simulazioni. ':'')+'Qui compaiono i ragazzi appena fanno la prima simulazione d\'esame, con la media dei loro errori.</small></div>'}
+ else if(tab==="med"){
   body='<div class="glass card mvt"><table class="mt bd"><thead><tr><th>#</th><th>Allievo</th><th class="r">Media errori</th><th class="r">Superate</th></tr></thead><tbody>'+
   (R.map(function(r,i){var nm=r.name||r.nick||"Allievo",w=W[nm],ch=(w&&w.weak||[]).map(function(t){var p=pc(t.wrong,t.n);return '<span class="tpc" style="--c:'+cl(p)+'">'+esc(t.topic)+' '+p+'%</span>'}).join("");
    return '<tr><td><span class="rk '+(i<3?"t"+i:"")+'">'+(i+1)+'</span></td><td><b>'+esc(nm)+'</b><small>'+r.n+' simulazioni'+(r.last?' · ultima '+esc(new Date(r.last).toLocaleDateString("it-IT",{day:"numeric",month:"short"})):"")+'</small>'+(ch?'<div style="margin-top:2px"><small style="display:block">Sbaglia di più:</small>'+ch+'</div>':"")+'</td><td class="r"><b class="'+(r.avg<=3?"pos":r.avg<=5?"":"neg2")+'">'+fm(r.avg)+'</b></td><td class="r">'+r.ok+'/'+Math.min(r.n,15)+'</td></tr>'}).join("")||'<tr><td colspan="4" class="note" style="text-align:center;padding:16px">Ancora nessuna simulazione.</td></tr>')+

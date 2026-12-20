@@ -6421,10 +6421,10 @@ function patente(bk){
 const quiz=()=>start(home);
 window.dd14=quiz;
 window.dd14exam=()=>start(startExam);
-window.dd14exam=()=>{const L=LICS[LIC]||LICS.B;return [L.N,Math.round(L.t/60)]};
+window.dd14examInfo=()=>{const L=LICS[mem().lic||userLic()]||LICS.B;return [L.N,Math.round(L.t/60)]};
 window.dd14lics=()=>Object.keys(LICS).map(k=>[k,LICS[k].s]);
 window.dd14setLic=k=>{if(!LICS[k])return;const m=mem();m.lic=k;memW(m);LIC=k};
-window.dd14stats=()=>{try{const m=mem(),L=m.lic||"B",ex=m.ex.filter(x=>(x.l||"B")===L),P=(LICS[L]||LICS.B).pass;
+window.dd14stats=()=>{try{const m=mem(),L=m.lic||userLic(),ex=m.ex.filter(x=>(x.l||"B")===L),P=(LICS[L]||LICS.B).pass;
   const last=ex.slice(-10),pct=last.length?Math.round(last.reduce((a,x)=>a+(1-x.e/(x.n||30)),0)/last.length*100):null;
   return {lic:L,n:ex.length,pass:P,ok:ex.filter(x=>x.e<=P).length,pct,last:last.map(x=>({t:x.t,e:x.e,n:x.n||30})),errs:Object.keys(m.errs[L]||{}).length}}catch(e){return {n:0,pct:null,last:[],ok:0,errs:0,pass:3,lic:"B"}}};
 
@@ -7755,7 +7755,7 @@ gamesView=function(){const u=me(),st=stats();
    <div class="v3seg" id="v3lic">${(window.dd14lics?window.dd14lics():[]).map(([k,n])=>`<button data-ql="${k}" class="${k===(st.lic||"B")?"on":""}">${n}</button>`).join("")}</div>
    <div class="v3s">Scegli</div>
    <button class="v3c v3mode" id="qv1"><span class="ic y1">${I.bolt}</span><div><b>Quiz veloce</b><small>10 domande a caso, ti dice subito se è giusto.</small><span class="pill" style="background:#FFF3C4;color:#7A5A00">Non conta nella media</span></div></button>
-   <button class="v3c v3mode" id="qv2"><span class="ic b1">${I.flag}</span><div><b>Simulazione d'esame</b><small>${(e=>e[0]+" domande in "+e[1]+" minuti")(window.dd14exam?window.dd14exam():[30,20])}, come all'esame vero.</small><span class="pill" style="background:#E3F4FF;color:#0E64CF">Conta nella media</span></div></button>
+   <button class="v3c v3mode" id="qv2"><span class="ic b1">${I.flag}</span><div><b>Simulazione d'esame</b><small>${(e=>e[0]+" domande in "+e[1]+" minuti")(window.dd14examInfo?window.dd14examInfo():[30,20])}, come all'esame vero.</small><span class="pill" style="background:#E3F4FF;color:#0E64CF">Conta nella media</span></div></button>
    <button class="v3c v3mode" id="qv3"><span class="ic c1">${I.redo}</span><div><b>Ripassa e argomenti</b><small>${st.errs?`${st.errs} domande sbagliate da rivedere, e tutte le domande per argomento.`:"Le domande divise per argomento."}</small></div></button>
    ${bars?`<div class="v3s">Le ultime simulazioni</div><div class="v3c"><div class="v3bars">${bars}</div><div class="v3leg"><span>Numero sopra = errori</span><span>Verde = superata</span></div></div>`:""}
    <div class="v3s">Spiegami</div>
@@ -7817,7 +7817,7 @@ function ping(){try{if(document.visibilityState==="hidden")return;var x=window._
 try{new MutationObserver(function(){paint()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 setTimeout(ping,2500);setInterval(ping,60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ping()});
 })();</script>
-<script id="dd-ver">window.DD_VER="20 dicembre · 18:50";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="20 dicembre · 19:05";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.replace(location.pathname+"?r="+encodeURIComponent(m[1])+location.hash)}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
