@@ -6962,7 +6962,7 @@ function chk(refresh){if(busy)return;busy=true;
  }catch(e){busy=false}}
 setTimeout(chk,3000);setInterval(function(){if(document.visibilityState==="visible")chk()},60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")setTimeout(chk,500)});
 })();</script>
-<script id="dd-ver">window.DD_VER="20 dicembre · 18:10";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="20 dicembre · 16:10";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.replace(location.pathname+"?r="+encodeURIComponent(m[1])+location.hash)}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
@@ -8279,5 +8279,22 @@ window.DDBV=function(B,loadBoard){
  '<button class="glass card it" id="bgs" style="width:100%;text-align:left"><div><b>Conferma ragazzi, premi e pareri</b><small>Chi è davvero allievo, premi “0 errori”, segnalazioni</small></div></button></div>'};
 })();
 </script>
+<style id="dd-welcome">
+.vw{background:radial-gradient(70% 38% at 12% 2%,#FFE55C 0,rgba(255,229,92,0) 70%),radial-gradient(80% 45% at 100% 28%,#9FD6F7 0,rgba(159,214,247,0) 72%),linear-gradient(180deg,#FFF3B8 0,#DCEEFB 48%,#EEF6FD 100%)!important;color:#12294F!important}
+.vw::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;left:-90px;top:36%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(255,214,10,.25) 55%,rgba(255,214,10,0) 72%);filter:blur(2px);z-index:0}
+.vw::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:52%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(120,196,244,.35) 55%,rgba(120,196,244,0) 72%);z-index:0}
+.vw .vw-top h1{color:#12294F!important;text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.vw .vw-top h1 span{color:#2F5E9E!important;opacity:1!important}
+.vw .vw-sch{color:#1B5FA8!important}
+.vw .vw-top p{color:#2B3F5E!important}
+.vw .vw-logo{filter:drop-shadow(0 18px 30px rgba(18,41,79,.28))!important}
+.vw .vw-road{opacity:.28!important}
+.vw .vw-mid span{background:rgba(255,255,255,.62)!important;border:1px solid rgba(255,255,255,.95)!important;color:#12294F!important;box-shadow:0 6px 18px rgba(18,41,79,.08),inset 0 1px 0 #fff}
+.vw .vw-b.y{background:linear-gradient(180deg,#FFE55C,#FFC800)!important;color:#12294F!important;box-shadow:0 12px 28px rgba(255,190,0,.42),inset 0 1px 0 rgba(255,255,255,.8)!important}
+.vw .vw-b.g{background:rgba(255,255,255,.7)!important;border:1px solid #fff!important;color:#12294F!important;box-shadow:0 8px 22px rgba(18,41,79,.1),inset 0 1px 0 #fff!important}
+.vw .vw-l{color:#1B5FA8!important}
+.vw .vw-f{color:rgba(18,41,79,.5)!important}
+.vw .vw-kn button{background:rgba(255,255,255,.7)!important;border:1px solid #fff!important;color:#12294F!important}
+</style>
 </body>
 </html>
