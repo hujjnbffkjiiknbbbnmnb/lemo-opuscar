@@ -6897,7 +6897,7 @@ const _r=render;render=function(){const x=_r.apply(this,arguments);try{
 }catch(e){}return x};
 })();
 </script>
-<script id="dd-ver">window.DD_VER="19 dicembre · 16:50";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="20 dicembre · 12:15";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.reload()}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
@@ -7924,6 +7924,139 @@ authView=function(){
     return inside(r.data)};
   $("#gg").onclick=enter;i.onkeydown=e=>{if(e.key==="Enter")enter()};const bk=$("#gb");if(bk)bk.onclick=()=>{G={step:1,pw:"",msg:""};authView()};
 };
+})();
+</script>
+<script id="dd-lock">
+/* Blocco di accesso di Gestione: PIN a 6 numeri e, se il telefono lo permette, impronta o viso.
+   Il PIN non è mai nel codice: sul telefono resta solo un'impronta matematica del PIN (non il PIN). */
+(()=>{
+const KP="dd_lk_",LAST="dd_lk_last",IDLE=30000,LEN=6;
+const enc=new TextEncoder();
+const b64=a=>{let s="";new Uint8Array(a).forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const rm=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const sl=v=>{try{localStorage.setItem(LAST,v)}catch(e){}};
+const who=()=>{try{return typeof me==="function"?me():null}catch(e){return null}};
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+async function hs(pin,salt){const k=await crypto.subtle.importKey("raw",enc.encode(pin),"PBKDF2",false,["deriveBits"]);return b64(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:unb64(salt),iterations:150000},k,256))}
+let last0=null;try{last0=localStorage.getItem(LAST)}catch(e){}
+const t0=Date.now();
+let ov=null,mode="",buf="",first="",msg="",uid=last0||"",unlockedFor="",hiddenAt=0,busy=false,bioOK=false;
+const S=()=>rd(KP+uid)||{};
+try{if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(v=>{bioOK=!!v;if(ov)draw()}).catch(()=>{})}catch(e){}
+const css=document.createElement("style");css.textContent=`
+#ddlk{position:fixed;inset:0;z-index:2147483000;background:linear-gradient(180deg,#FFD21F,#FFC800);color:#12294F;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 20px calc(20px + env(safe-area-inset-bottom));overflow:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#ddlk img.lg{width:84px;height:84px;border-radius:22px;box-shadow:0 8px 22px rgba(18,41,79,.22);margin-bottom:14px}
+#ddlk h1{margin:0 0 4px;font-size:26px;font-weight:800;text-align:center}
+#ddlk p.sb{margin:0 0 16px;font-size:16px;font-weight:600;text-align:center;opacity:.85;max-width:300px;line-height:1.35}
+#ddlk .dt{display:flex;gap:14px;margin:6px 0 8px}
+#ddlk .dt i{width:16px;height:16px;border-radius:50%;border:2.5px solid #12294F;display:block}
+#ddlk .dt i.on{background:#12294F}
+#ddlk .ms{min-height:24px;margin:0 0 8px;font-weight:800;font-size:15px;color:#9B1C1C;text-align:center}
+#ddlk .kp{display:grid;grid-template-columns:repeat(3,76px);gap:14px;margin:4px 0 14px}
+#ddlk .kp button,#ddlk .bt{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#ddlk .kp button{width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.78);color:#12294F;font-size:30px;font-weight:800}
+#ddlk .kp button:active{background:#fff;transform:scale(.96)}
+#ddlk .kp button.em{background:transparent;pointer-events:none}
+#ddlk .kp button.sm{background:transparent;font-size:15px;font-weight:800}
+#ddlk .bt{border:0;border-radius:16px;padding:14px 20px;font-size:17px;font-weight:800;background:#12294F;color:#FFD60A;min-width:240px;margin:4px 0}
+#ddlk .bt.g{background:transparent;color:#12294F;text-decoration:underline;font-size:15px;min-width:0}
+`;document.head.appendChild(css);
+function draw(){
+  if(!ov)return;const s=S();
+  const T={setup1:["Crea il tuo PIN","Scegli "+LEN+" numeri. Ti servirà ogni volta che apri Gestione."],setup2:["Scrivilo ancora","Così siamo sicuri che sia giusto."],unlock:["Gestione bloccata","Scrivi il tuo PIN per entrare."],bio:["Vuoi usare l'impronta?","Più veloce del PIN. Il PIN resta sempre disponibile."]}[mode]||["",""];
+  const dots=Array.from({length:LEN},(_,i)=>`<i class="${i<buf.length?"on":""}"></i>`).join("");
+  const pad=mode==="bio"?"":`<div class="dt" aria-label="PIN">${dots}</div><div class="ms" role="alert">${msg||""}</div>
+    <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}" aria-label="${n}">${n}</button>`).join("")}
+    ${mode==="unlock"&&s.cred?`<button type="button" class="sm" id="lkb" aria-label="Usa l'impronta">Impronta</button>`:`<button type="button" class="em" tabindex="-1" aria-hidden="true"></button>`}
+    <button type="button" data-n="0" aria-label="0">0</button><button type="button" id="lkd" aria-label="Cancella">⌫</button></div>`;
+  const bio=mode==="bio"?`<div class="ms" role="alert">${msg||""}</div><button class="bt" id="lkon">Attiva impronta</button><button class="bt g" id="lklater">Più tardi</button>`:"";
+  const fg=mode==="unlock"?`<button class="bt g" id="lkf">Non ricordo il PIN</button>`:"";
+  ov.innerHTML=`<img class="lg" src="icon-192.png?v=5" alt=""><h1>${T[0]}</h1><p class="sb">${T[1]}</p>${pad}${bio}${fg}`;
+  ov.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>press(b.dataset.n));
+  const d=ov.querySelector("#lkd");if(d)d.onclick=()=>{if(busy)return;buf=buf.slice(0,-1);msg="";draw()};
+  const lb=ov.querySelector("#lkb");if(lb)lb.onclick=bioGet;
+  const on=ov.querySelector("#lkon");if(on)on.onclick=bioSet;
+  const la=ov.querySelector("#lklater");if(la)la.onclick=ok;
+  const f=ov.querySelector("#lkf");if(f)f.onclick=forgot;
+}
+function show(m){
+  mode=m;buf="";first="";msg="";
+  if(!ov){ov=document.createElement("div");ov.id="ddlk";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");document.body.appendChild(ov)}
+  draw();
+  if(m==="unlock"&&S().cred)setTimeout(()=>{if(ov&&mode==="unlock")bioGet(true)},350);
+}
+function hide(){if(ov){ov.remove();ov=null}buf="";first="";msg="";mode=""}
+function ok(){unlockedFor=uid;sl(uid);last0=uid;const s=S();if(s.f||s.until){s.f=0;s.until=0;wr(KP+uid,s)}hide()}
+async function press(n){
+  if(busy||buf.length>=LEN)return;
+  const s=S();
+  if(mode==="unlock"&&s.until&&Date.now()<s.until){msg="Troppi tentativi. Riprova tra "+Math.ceil((s.until-Date.now())/1000)+" secondi.";buf="";return draw()}
+  buf+=n;msg="";draw();
+  if(buf.length<LEN)return;
+  busy=true;
+  try{
+    if(mode==="setup1"){first=buf;buf="";mode="setup2"}
+    else if(mode==="setup2"){
+      if(buf!==first){buf="";first="";mode="setup1";msg="I due PIN erano diversi. Riprova."}
+      else{const salt=b64(rnd(16));const h=await hs(buf,salt);wr(KP+uid,{salt,h,f:0,until:0});buf="";first="";msg="";
+        if(bioOK){mode="bio"}else{busy=false;return ok()}}
+    }else if(mode==="unlock"){
+      const h=await hs(buf,s.salt||"");
+      if(s.h&&h===s.h){busy=false;return ok()}
+      s.f=(s.f||0)+1;if(s.f>=5)s.until=Date.now()+Math.min(600,30*Math.pow(2,s.f-5))*1000;wr(KP+uid,s);
+      buf="";msg=s.until&&Date.now()<s.until?"Troppi tentativi. Riprova tra "+Math.ceil((s.until-Date.now())/1000)+" secondi.":"PIN sbagliato.";
+      try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}
+    }
+  }catch(e){buf="";msg="Qualcosa non ha funzionato. Riprova."}
+  busy=false;draw();
+}
+async function bioSet(){
+  try{
+    const cr=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"DriveDar Gestione",id:location.hostname},user:{id:rnd(16),name:"gestione",displayName:"DriveDar Gestione"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000,attestation:"none"}});
+    const s=S();s.cred=b64(cr.rawId);wr(KP+uid,s);ok();
+  }catch(e){msg="Non sono riuscito ad attivarla. Puoi usare solo il PIN.";draw()}
+}
+async function bioGet(quiet){
+  if(busy)return;const s=S();if(!s.cred)return;
+  try{
+    await navigator.credentials.get({publicKey:{challenge:rnd(32),rpId:location.hostname,allowCredentials:[{type:"public-key",id:unb64(s.cred),transports:["internal"]}],userVerification:"required",timeout:60000}});
+    ok();
+  }catch(e){if(quiet!==true){msg="Impronta non riconosciuta. Scrivi il PIN.";draw()}}
+}
+function forgot(){
+  if(!confirm("Per sicurezza esci da Gestione e rientri con la tua password. Poi crei un PIN nuovo. Vuoi farlo?"))return;
+  rm(KP+uid);rm(LAST);last0=null;unlockedFor="";hide();
+  try{if(typeof logout==="function")logout();else location.reload()}catch(e){location.reload()}
+}
+function poll(){
+  const u=who();
+  if(!u){
+    if(unlockedFor){unlockedFor="";rm(LAST);last0=null}
+    if(ov&&Date.now()-t0>4000){hide()}
+    return;
+  }
+  if(unlockedFor===u.id)return;
+  uid=u.id;
+  if(ov){if(mode==="unlock"&&last0&&last0!==u.id){hide()}else return}
+  const s=S();
+  const viaPassword=!last0||last0!==u.id;
+  if(s.h){if(viaPassword){unlockedFor=u.id;sl(u.id);last0=u.id;return}show("unlock")}
+  else show("setup1");
+}
+if(last0&&rd(KP+last0)&&rd(KP+last0).h){const early=()=>{if(document.body){show("unlock")}else setTimeout(early,30)};early()}
+setInterval(poll,400);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){hiddenAt=Date.now();return}
+  if(unlockedFor&&who()&&hiddenAt&&Date.now()-hiddenAt>IDLE){unlockedFor="";poll()}
+});
+document.addEventListener("keydown",e=>{
+  if(!ov||(mode!=="unlock"&&mode!=="setup1"&&mode!=="setup2"))return;
+  if(/^\d$/.test(e.key))press(e.key);else if(e.key==="Backspace"&&!busy){buf=buf.slice(0,-1);msg="";draw()}
+});
+window.DDLOCK={show:()=>{unlockedFor="";poll()},state:()=>({mode,uid,unlockedFor,has:!!S().h,cred:!!S().cred})};
 })();
 </script>
 </body>
