@@ -6908,7 +6908,30 @@ const _r=render;render=function(){const x=_r.apply(this,arguments);try{
 }catch(e){}return x};
 })();
 </script>
-<script id="dd-ver">window.DD_VER="20 dicembre · 14:10";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-dev">(function(){
+/* massimo 3 telefoni per scuola: il server tiene l'elenco. Se il server non risponde o non conosce la regola, non blocco niente. */
+var K="dd_devid",did="";
+try{did=localStorage.getItem(K)||"";if(!did){var a=new Uint8Array(12);crypto.getRandomValues(a);did="d"+Array.prototype.map.call(a,function(b){return("0"+b.toString(16)).slice(-2)}).join("");localStorage.setItem(K,did)}}catch(e){return}
+var busy=false;
+function lbl(){var u=navigator.userAgent;return/iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?"Android":/Mac/.test(u)?"Mac":/Windows/.test(u)?"Windows":"Telefono"}
+function esc2(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(t){try{return new Date(t).toLocaleDateString("it-IT",{day:"numeric",month:"short"})}catch(e){return""}}
+function off(){var o=document.getElementById("dddv");if(o)o.remove()}
+function block(sc,d){off();var o=document.createElement("div");o.id="dddv";
+ o.style.cssText="position:fixed;inset:0;z-index:2147483600;background:#12294F;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;font-family:inherit;overflow:auto";
+ var list="";if(d.manager&&d.devices&&d.devices.length){list='<div style="width:100%;max-width:360px;margin-top:18px;text-align:left">'+d.devices.map(function(x){return'<div style="display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;margin-top:8px"><div style="flex:1"><b>'+esc2(x.label)+'</b><div style="opacity:.75;font-size:13px">ultimo uso: '+esc2(fmt(x.last))+'</div></div><button data-rm="'+esc2(x.id)+'" style="font:inherit;font-weight:800;border:0;border-radius:11px;padding:10px 14px;background:#FFC800;color:#12294F;cursor:pointer">Togli</button></div>'}).join("")+'</div>'}
+ o.innerHTML='<h1 style="margin:0 0 10px;font-size:24px">Troppi telefoni collegati</h1><p style="margin:0;max-width:330px;line-height:1.45;font-size:16px;opacity:.92">Questa scuola può usare Gestione su '+d.max+' telefoni e ce ne sono già '+d.count+'. '+(d.manager?"Togli un telefono che non usi più, poi questo si collega.":"Chiedi al titolare di toglierne uno, poi riapri l'app.")+'</p>'+list+'<button id="ddrt" style="margin-top:22px;font:inherit;font-weight:800;border:0;border-radius:14px;padding:14px 22px;background:rgba(255,255,255,.16);color:#fff;cursor:pointer">Riprova</button>';
+ document.body.appendChild(o);
+ o.querySelector("#ddrt").onclick=function(){chk()};
+ Array.prototype.forEach.call(o.querySelectorAll("[data-rm]"),function(b){b.onclick=function(){b.disabled=true;Promise.resolve(SB.rpc("dd_device_remove",{sid:sc.id,did:b.dataset.rm})).then(function(){chk()}).catch(function(){b.disabled=false})}})}
+function chk(){if(busy)return;busy=true;
+ try{if(typeof me!=="function"||typeof SB==="undefined"||!SB||!SB.rpc){busy=false;return}
+  var u=me();if(!u){busy=false;return}var sc=mySchool(u);if(!sc||(typeof isStaff==="function"&&!isStaff(u))){busy=false;return}
+  Promise.resolve(SB.rpc("dd_device_check",{sid:sc.id,did:did,lbl:lbl()})).then(function(r){busy=false;var d=r&&r.data;if(d&&d.ok===false)block(sc,d);else off()}).catch(function(){busy=false})
+ }catch(e){busy=false}}
+setTimeout(chk,4000);setInterval(chk,600000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")setTimeout(chk,500)});
+})();</script>
+<script id="dd-ver">window.DD_VER="20 dicembre · 14:35";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.reload()}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
