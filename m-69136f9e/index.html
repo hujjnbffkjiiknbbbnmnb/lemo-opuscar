@@ -2644,8 +2644,18 @@ logo=function(s=40,theme){if(typeof DD_GEST!=="undefined")return `<img src="mark
 
 /* ---------- IA dentro l'app (moderazione) e app per computer ---------- */
 let AI=null,DESK=null,INST="unavailable";
+/* IA tramite il server (dd-ai): la chiave Gemini resta nel segreto di Supabase, mai qui dentro */
+function ddAiShim(){return async(prompt)=>{
+  const u=me(),sc=u&&mySchool(u);if(!sc||typeof SB==="undefined"||!SB||!SB.functions)throw new Error("no");
+  const {data,error}=await SB.functions.invoke("dd-ai",{body:{school:sc.id,mode:"assistant",messages:[{role:"user",content:String(prompt).slice(0,14000)}]}});
+  if(error||!data||!data.ok)throw error||new Error("no");
+  return{text:String(data.text).replace(/\*\*/g,"")}}}
+/* all'IA non mando i nomi veri degli allievi: solo codici, poi rimetto i nomi nella risposta */
+const AIMAP={n:{},c:{},i:0};
+function aiCode(n){if(!n)return n;let k=AIMAP.n[n];if(!k){k="Allievo"+(++AIMAP.i);AIMAP.n[n]=k;AIMAP.c[k]=n}return k}
+function aiBack(t){return String(t||"").replace(/Allievo\d+/g,m=>AIMAP.c[m]||m)}
 (async()=>{
-  if(typeof claude==="undefined"||!claude.use)return;
+  if(typeof claude==="undefined"||!claude.use){AI=ddAiShim();return}
   try{AI=await claude.use("sample")}catch(e){AI=null}
   try{DESK=await claude.use("desktop")}catch(e){DESK=null}
   try{INST=DESK&&DESK.install?await DESK.install.state():"unavailable"}catch(e){}
@@ -3273,12 +3283,12 @@ function aiAnswer(q){
   if(/quanti|allievi/.test(t))return `Hai ${studs.length} allievi confermati.`;
   return null;
 }
-function aiContext(){const u=me(),s=mySchool(u);return JSON.stringify({autoscuola:s.name,oggi:today(),allievi:membersOf(s.id,"allievo").map(x=>({nome:fullname(x),patente:x.lic,stato:STEPS[x.step],semaforo:x.light||""})),
-  guide:db.lessons.filter(l=>l.school===s.id&&l.date>=addDays(today(),-14)).map(l=>({allievo:lname(l),data:l.date,ora:l.time,durata:l.dur,stato:l.status,pagata:!!l.paid}))}).slice(0,12000)}
+function aiContext(){const u=me(),s=mySchool(u);return JSON.stringify({autoscuola:s.name,oggi:today(),allievi:membersOf(s.id,"allievo").map(x=>({nome:aiCode(fullname(x)),patente:x.lic,stato:STEPS[x.step],semaforo:x.light||""})),
+  guide:db.lessons.filter(l=>l.school===s.id&&l.date>=addDays(today(),-14)).map(l=>({allievo:aiCode(lname(l)),data:l.date,ora:l.time,durata:l.dur,stato:l.status,pagata:!!l.paid}))}).slice(0,12000)}
 async function aiAsk(q){
   AIC.push({me:1,t:esc(q)});let a=aiAnswer(q);
   if(a===null&&AI){AIC.push({t:"…",wait:1});aiDraw();
-    try{const r=await AI(`Sei l'assistente di un'autoscuola italiana dentro l'app DriveDar. Rispondi in italiano, breve e pratico, solo con i dati qui sotto. Se i dati non bastano dillo.\nDATI: ${aiContext()}\nDOMANDA: ${q}`,{modelTier:"quick"});AIC.pop();a=esc(r.text).replace(/\n/g,"<br>")}catch(e){AIC.pop();a=null}}
+    try{const r=await AI(`Sei l'assistente di un'autoscuola italiana dentro l'app DriveDar. Rispondi in italiano, breve e pratico, solo con i dati qui sotto. Se i dati non bastano dillo.\nDATI: ${aiContext()}\nDOMANDA: ${q}`,{modelTier:"quick"});AIC.pop();a=esc(aiBack(r.text)).replace(/\n/g,"<br>")}catch(e){AIC.pop();a=null}}
   AIC.push({t:a||"Questo non lo so ancora fare. Prova con una delle domande qui sotto: guide di oggi o domani, pagamenti, fogli rosa, esami, guide obbligatorie, richieste, settimana."});aiDraw();
 }
 function aiDraw(){const b=$("#aib");if(!b)return;b.innerHTML=AIC.map(m=>`<div class="aim ${m.me?"me":""}">${m.t}</div>`).join("");b.scrollTop=b.scrollHeight;const w=document.scrollingElement;w.scrollTop=w.scrollHeight}
@@ -3290,7 +3300,7 @@ function aiView(){
   <div class="wrap"><div class="aibox glass"><div id="aib" class="aib"></div>
   <div class="aichips">${AIQ.map(([k,t])=>`<button class="chip" data-aq="${k}">${t}</button>`).join("")}</div>
   <div class="row" style="margin-top:10px"><input class="inp" id="aiq" placeholder="Scrivi una domanda"><button class="btn y sm" id="ais">${IC.send}</button></div></div>
-  <p class="note" style="margin-top:10px">Le risposte vengono dai dati dell'app (agenda, allievi, pagamenti).${AI?" Per le domande più libere usa anche l'IA di Claude.":""}</p></div>`;
+  <p class="note" style="margin-top:10px">Le risposte vengono dai dati dell'app (agenda, allievi, pagamenti).${AI?" Per le domande più libere usa anche l'IA (i nomi degli allievi non le vengono mai inviati).":""}</p></div>`;
 }
 
 /* ---------- aggiungi alla schermata Home ---------- */
@@ -6897,7 +6907,7 @@ const _r=render;render=function(){const x=_r.apply(this,arguments);try{
 }catch(e){}return x};
 })();
 </script>
-<script id="dd-ver">window.DD_VER="20 dicembre · 12:15";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="20 dicembre · 13:40";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.reload()}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>

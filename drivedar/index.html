@@ -5785,6 +5785,7 @@ function feedback(back){
     };
   });
 }
+const HASAI=()=>{try{const x=sb();return !!(x&&x.functions&&online()&&!DEMO)}catch(e){return false}};
 function reportQ(id){
   if(!online())return toast("La segnalazione funziona nella versione online");
   const r=Q.d[id];if(!r||!confirm("Segnalo questa domanda come sbagliata o poco chiara?"))return;
@@ -6447,9 +6448,13 @@ function run(cfg){
   const finish=()=>{stop();hush();end(cfg,NV?A.map(v=>v===undefined?null:v):ans,Math.round((Date.now()-t0)/1000),Date.now()-t0)};
   const ttl=cfg.title||({exam:"Simulazione d'esame",topic:"Argomento",err:"I miei errori",mine:"Scheda su misura"})[cfg.mode]||"Quiz";
   const FIG=r=>r[3]?`<img class="qi" src="${BASE}i/${r[3]}.png" alt="">${String(r[3])[0]==="g"?`<p class="figno">Figura ridisegnata da noi: nel listato ufficiale era vuota.</p>`:""}`:"";
-  const fbHtml=(r,g)=>`<div class="fb"><b>${g===r[2]?"Giusto.":"Sbagliato."}</b> La risposta è <b>${r[2]?"Vero":"Falso"}</b>.</div><button class="bt" id="nx">${i+1<ids.length?"Avanti":"Fine"}</button><button class="lnk" id="fq">Domanda sbagliata o poco chiara? Segnalala</button>`;
+  const fbHtml=(r,g)=>`<div class="fb"><b>${g===r[2]?"Giusto.":"Sbagliato."}</b> La risposta è <b>${r[2]?"Vero":"Falso"}</b>.</div><button class="bt" id="nx">${i+1<ids.length?"Avanti":"Fine"}</button><button class="lnk" id="fq">Domanda sbagliata o poco chiara? Segnalala</button>${HASAI()?`<button class="bt g" id="spg" data-c="${r[2]?"Vero":"Falso"}" data-g="${g===undefined||g===null?"":g?"Vero":"Falso"}">Spiegami perché</button><div class="fb" id="sptx" hidden></div>`:""}`;
   const navHtml=()=>exam?`<div class="nv"><button id="pv" ${i?"":"disabled"}>‹ Indietro</button><button id="rv">Rivedi</button><button id="fw" class="pri">${i+1<ids.length?"Avanti ›":"Rivedi e consegna"}</button></div>`:(study&&i?`<div class="nv"><button id="pv">‹ Domanda precedente</button></div>`:"");
-  const bindFb=b=>{const nx=b.querySelector("#nx");if(nx)nx.onclick=()=>{i++;show()};const fq=b.querySelector("#fq");if(fq)fq.onclick=()=>reportQ(ids[i])};
+  const bindFb=b=>{const nx=b.querySelector("#nx");if(nx)nx.onclick=()=>{i++;show()};const fq=b.querySelector("#fq");if(fq)fq.onclick=()=>reportQ(ids[i]);
+    const sp=b.querySelector("#spg");if(sp)sp.onclick=async()=>{const t=b.querySelector("#sptx"),r=Q.d[ids[i]];sp.disabled=true;sp.textContent="Ci penso…";
+      try{const {data,error}=await sb().functions.invoke("dd-ai",{body:{mode:"quiz_help",question:r[1],correct:sp.dataset.c,chosen:sp.dataset.g}});
+        if(error||!data||!data.ok)throw error||new Error("no");t.textContent=String(data.text).replace(/\*+/g,"");t.hidden=false;sp.remove()}
+      catch(e){sp.disabled=false;sp.textContent="Spiegami perché";toast("Adesso non riesco a spiegare. Riprova tra poco.")}}};
   const show=()=>{
     if(i>=ids.length)return NV&&exam?review():finish();
     const r=Q.d[ids[i]],g=NV?A[i]:undefined;locked=NV&&study&&g!==undefined;qt=Date.now();
@@ -7793,7 +7798,7 @@ profileView=function(){let h=_pv();const u=me();if(!u||isStaff(u))return h;
 @keyframes v5sh{to{background-position:-120% 0}}
 @media (prefers-reduced-motion:reduce){#splash.v4s *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
 </style>
-<script id="dd-ver">window.DD_VER="20 dicembre · 12:40";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="20 dicembre · 13:40";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.reload()}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
