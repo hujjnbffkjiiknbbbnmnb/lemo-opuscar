@@ -5365,7 +5365,7 @@ const demoSB=(()=>{
       d.tk=a.p_tok;d.pf={nick:a.p_nick,first:a.p_first,st:a.p_claim?"pending":"none",show:a.p_show!==false,share:a.p_share!==false,xp:0,week:0,days:[]};if(a.p_claim)d.staff.unshift({id:"me",first:a.p_first,last:a.p_last,nick:a.p_nick,st:"pending",banned:false,strikes:0,reports:0});sv(d);return ok({nick:a.p_nick,st:d.pf.st})}
     if(n==="qp_nick"){if(profane(a.p_nick))return ko("scegli un altro soprannome");d.pf.nick=a.p_nick;sv(d);return ok(a.p_nick)}
     if(n==="qp_delete"){d.pf=null;d.tk="";d.staff=d.staff.filter(x=>x.id!=="me");sv(d);return ok(null)}
-    if(n==="qp_exam_log"||n==="qp_strike"||n==="qp_report")return ok(null);
+    if(n==="qp_exam_log"||n==="qp_strike"||n==="qp_report"||n==="qp_topic_log")return ok(null);
     if(n==="qp_board"){const K=a.p_kind==="punti"?"settimana":a.p_kind==="serie"?"giorni":a.p_kind;
       const base=[["Luca.V",212,true],["MotoKing",180,false],["Sara_P",150,true],["Giuly_07",96,true],["Pilota77",64,false]],f=K==="giorni"?x=>Math.max(1,Math.round(x/40)):K==="sempre"?x=>x*5:K==="sfide"?x=>Math.round(x/50):x=>x;
       const mine=!d.pf?0:K==="settimana"?(d.pf.week||0):K==="giorni"?streakOf(d.pf.days||[]):K==="sempre"?(d.pf.xp||0):0;
@@ -6584,6 +6584,7 @@ function end(cfg,ans,secs,ms){
   wrong.forEach(i=>E[i]=(E[i]||0)+1);
   ids.forEach(i=>{if(!wrong.includes(i)&&E[i]&&(cfg.mode==="err"||cfg.mode==="mine"))delete E[i]});
   const cs=m.cs[LIC];ids.forEach((id,k)=>{const c=Q.d[id][0];cs[c]=cs[c]||[0,0];cs[c][0]++;if(ans[k]!==Q.d[id][2])cs[c][1]++});
+  const tpc={};ids.forEach((id,k)=>{const nm=Q.c[Q.d[id][0]];if(!nm)return;const t=tpc[nm]=tpc[nm]||[0,0];t[0]++;if(ans[k]!==Q.d[id][2])t[1]++});
   if(cfg.mode==="exam"){m.ex.push({t:Date.now(),e,s:secs,l:LIC,n:ids.length});m.ex=m.ex.slice(-60);m.z=(e===0&&secs>=240)?(m.z||0)+1:0}
   if(!m.dl)m.dl=[];if(!m.dl.includes(today()))m.dl.push(today());m.dl=m.dl.slice(-40);
   if(e===0&&ids.length>=10){if(!m.pd)m.pd=[];if(!m.pd.includes(today()))m.pd.push(today());m.pd=m.pd.slice(-60)}
@@ -6592,6 +6593,7 @@ function end(cfg,ans,secs,ms){
   const n=ids.length,okp=online()&&TK()&&PF&&!PF.banned,pre=PF?(PF.xp||0):0;
   const est=(n-e)+(cfg.mode==="exam"&&e<=PASSL()?(e===0&&secs>=240?25:10):0);
   const xpP=okp?T(sb().rpc("qp_xp_log",{p_tok:TK(),p_kind:cfg.mode,p_lic:LIC,p_n:n,p_errors:e,p_secs:Math.min(7200,secs)}),8000).catch(x=>({error:x})):null;
+  if(xpP)xpP.then(r=>{if(r&&!r.error&&!r.data?.fast&&cfg.mode!=="ch")T(sb().rpc("qp_topic_log",{p_tok:TK(),p_lic:LIC,p_topics:tpc}),6000).catch(()=>{})}).catch(()=>{});
   const passed=cfg.mode==="exam"?e<=PASSL():null,left=DAILY-used();
   const pdN=e===0&&n>=10?pdStreak(m):0,pdCard=pdN?`<div class="glass card c14 trn pdc"><div class="tri">🔥</div><div><b>Sei a ${pdN} ${pdN===1?"giorno":"giorni"} di fila senza errori!</b><small>${pdN===1?"Serie iniziata: torna domani e chiudi un'altra scheda senza errori.":"Domani ne fai "+(pdN+1)+". Basta una scheda da 10 domande o più, a 0 errori."}</small></div></div>`:"";
   const wl=ids.map((id,k)=>[id,k]).filter(([id,k])=>ans[k]!==Q.d[id][2]);
@@ -6663,7 +6665,7 @@ function profilo(back){
     <div class="glass card c14"><b>Cosa vuoi far vedere</b>
       <label class="tgl"><input type="checkbox" id="psh" checked><span><b style="font-size:14.5px">Voglio comparire in classifica</b><small>Gli altri ragazzi vedono solo il soprannome. Se non ti interessa, toglila: i punti li tieni per te.</small></span></label>
 </div>
-    <p class="note">🏫 <b>L'autoscuola vede sempre</b> come ti alleni (schede, media degli errori, punti), anche se non compari in classifica: serve a seguire chi va bene e chi ha bisogno di una mano. Gli altri ragazzi vedono solo il soprannome, e solo se lasci la spunta.</p>
+    <p class="note">🏫 <b>L'autoscuola vede sempre</b> come ti alleni (schede, media degli errori, argomenti in cui sbagli di più, punti), anche se non compari in classifica: serve a seguire chi va bene e chi ha bisogno di una mano. Gli altri ragazzi vedono solo il soprannome, e solo se lasci la spunta.</p>
     <label class="chk"><input type="checkbox" id="ag"><span>Ho almeno 14 anni, oppure un genitore sa che uso l'app e ha letto qui sotto cosa salviamo.</span></label>
     ${INFO}
     <button class="bt" id="go">Crea il profilo</button><button class="bt g" id="rs">Ho già un codice personale</button><button class="bt g" id="bk">Indietro</button>`,b=>{
@@ -6699,7 +6701,7 @@ function profiloView(bk){
     <div class="glass card c14"><b>Privacy</b>
       <label class="tgl"><input type="checkbox" id="tsh" ${PF.show!==false?"checked":""}><span><b style="font-size:14.5px">Compaio in classifica</b><small>Si vede solo il soprannome. Se lo spegni gli altri ragazzi non ti vedono in classifica né nelle sfide a caso: i punti li tieni lo stesso.</small></span></label>
 </div>
-    <p class="note">🏫 L'autoscuola vede sempre come ti alleni (schede, media degli errori, punti), anche se non compari in classifica. Nome e cognome li vede solo la segreteria.</p>
+    <p class="note">🏫 L'autoscuola vede sempre come ti alleni (schede, media degli errori, argomenti in cui sbagli di più, punti), anche se non compari in classifica. Nome e cognome li vede solo la segreteria.</p>
     <div class="glass card c14"><b>Cambia soprannome</b><small>Una volta al giorno.</small><input id="nk" maxlength="16" value="${esc(PF.nick)}" autocomplete="off" autocapitalize="off"><button class="bt" id="cn">Salva</button></div>
     <div class="glass card c14"><b>Il mio codice personale</b><small>Serve per rientrare da un altro telefono. Non darlo a nessuno.</small><div class="code s" id="cdv">••••••••••••••••••••••••</div><button class="bt g" id="sh">Mostra il codice</button></div>
     ${INFO}

@@ -5323,7 +5323,7 @@ const demoSB=(()=>{
       d.tk=a.p_tok;d.pf={nick:a.p_nick,first:a.p_first,st:a.p_claim?"pending":"none",show:a.p_show!==false,share:a.p_share!==false,xp:0,week:0,days:[]};if(a.p_claim)d.staff.unshift({id:"me",first:a.p_first,last:a.p_last,nick:a.p_nick,st:"pending",banned:false,strikes:0,reports:0});sv(d);return ok({nick:a.p_nick,st:d.pf.st})}
     if(n==="qp_nick"){if(profane(a.p_nick))return ko("scegli un altro soprannome");d.pf.nick=a.p_nick;sv(d);return ok(a.p_nick)}
     if(n==="qp_delete"){d.pf=null;d.tk="";d.staff=d.staff.filter(x=>x.id!=="me");sv(d);return ok(null)}
-    if(n==="qp_exam_log"||n==="qp_strike"||n==="qp_report")return ok(null);
+    if(n==="qp_exam_log"||n==="qp_strike"||n==="qp_report"||n==="qp_topic_log")return ok(null);
     if(n==="qp_board"){const K=a.p_kind==="punti"?"settimana":a.p_kind==="serie"?"giorni":a.p_kind;
       const base=[["Luca.V",212,true],["MotoKing",180,false],["Sara_P",150,true],["Giuly_07",96,true],["Pilota77",64,false]],f=K==="giorni"?x=>Math.max(1,Math.round(x/40)):K==="sempre"?x=>x*5:K==="sfide"?x=>Math.round(x/50):x=>x;
       const mine=!d.pf?0:K==="settimana"?(d.pf.week||0):K==="giorni"?streakOf(d.pf.days||[]):K==="sempre"?(d.pf.xp||0):0;
@@ -6096,6 +6096,7 @@ function end(cfg,ans,secs,ms){
   wrong.forEach(i=>E[i]=(E[i]||0)+1);
   ids.forEach(i=>{if(!wrong.includes(i)&&E[i]&&(cfg.mode==="err"||cfg.mode==="mine"))delete E[i]});
   const cs=m.cs[LIC];ids.forEach((id,k)=>{const c=Q.d[id][0];cs[c]=cs[c]||[0,0];cs[c][0]++;if(ans[k]!==Q.d[id][2])cs[c][1]++});
+  const tpc={};ids.forEach((id,k)=>{const nm=Q.c[Q.d[id][0]];if(!nm)return;const t=tpc[nm]=tpc[nm]||[0,0];t[0]++;if(ans[k]!==Q.d[id][2])t[1]++});
   if(cfg.mode==="exam"){m.ex.push({t:Date.now(),e,s:secs,l:LIC,n:ids.length});m.ex=m.ex.slice(-60);m.z=(e===0&&secs>=240)?(m.z||0)+1:0}
   if(!m.dl)m.dl=[];if(!m.dl.includes(today()))m.dl.push(today());m.dl=m.dl.slice(-40);
   memW(m);const newT=checkTro(m);
@@ -6103,6 +6104,7 @@ function end(cfg,ans,secs,ms){
   const n=ids.length,okp=online()&&TK()&&PF&&!PF.banned,pre=PF?(PF.xp||0):0;
   const est=(n-e)+(cfg.mode==="exam"&&e<=PASSL()?(e===0&&secs>=240?25:10):0);
   const xpP=okp?T(sb().rpc("qp_xp_log",{p_tok:TK(),p_kind:cfg.mode,p_lic:LIC,p_n:n,p_errors:e,p_secs:Math.min(7200,secs)}),8000).catch(x=>({error:x})):null;
+  if(xpP)xpP.then(r=>{if(r&&!r.error&&!r.data?.fast&&cfg.mode!=="ch")T(sb().rpc("qp_topic_log",{p_tok:TK(),p_lic:LIC,p_topics:tpc}),6000).catch(()=>{})}).catch(()=>{});
   const passed=cfg.mode==="exam"?e<=PASSL():null,left=DAILY-used();
   const wl=ids.map((id,k)=>[id,k]).filter(([id,k])=>ans[k]!==Q.d[id][2]);
   open("Risultato",`${passed||e===0?MAS():""}${passed!==null?`<div class="res" style="color:${passed?"#2FB45A":"#E5484D"}">${passed?"Promosso":"Bocciato"}</div><p style="text-align:center;margin:6px 0 0"><b>${e}</b> ${e===1?"errore":"errori"} su ${ids.length} · ${Math.floor(secs/60)} min ${secs%60} s</p>`:`<div class="res">${right}/${ids.length}</div><p style="text-align:center;margin:6px 0 0">risposte giuste</p>`}
@@ -6167,7 +6169,7 @@ function profilo(back){
     <div class="glass card c14"><b>Cosa vuoi far vedere</b>
       <label class="tgl"><input type="checkbox" id="psh" checked><span><b style="font-size:14.5px">Voglio comparire in classifica</b><small>Gli altri ragazzi vedono solo il soprannome. Se non ti interessa, toglila: i punti li tieni per te.</small></span></label>
 </div>
-    <p class="note">🏫 <b>L'autoscuola vede sempre</b> come ti alleni (schede, media degli errori, punti), anche se non compari in classifica: serve a seguire chi va bene e chi ha bisogno di una mano. Gli altri ragazzi vedono solo il soprannome, e solo se lasci la spunta.</p>
+    <p class="note">🏫 <b>L'autoscuola vede sempre</b> come ti alleni (schede, media degli errori, argomenti in cui sbagli di più, punti), anche se non compari in classifica: serve a seguire chi va bene e chi ha bisogno di una mano. Gli altri ragazzi vedono solo il soprannome, e solo se lasci la spunta.</p>
     <label class="chk"><input type="checkbox" id="ag"><span>Ho almeno 14 anni, oppure un genitore sa che uso l'app e ha letto qui sotto cosa salviamo.</span></label>
     ${INFO}
     <button class="bt" id="go">Crea il profilo</button><button class="bt g" id="rs">Ho già un codice personale</button><button class="bt g" id="bk">Indietro</button>`,b=>{
@@ -6203,7 +6205,7 @@ function profiloView(bk){
     <div class="glass card c14"><b>Privacy</b>
       <label class="tgl"><input type="checkbox" id="tsh" ${PF.show!==false?"checked":""}><span><b style="font-size:14.5px">Compaio in classifica</b><small>Si vede solo il soprannome. Se lo spegni gli altri ragazzi non ti vedono in classifica né nelle sfide a caso: i punti li tieni lo stesso.</small></span></label>
 </div>
-    <p class="note">🏫 L'autoscuola vede sempre come ti alleni (schede, media degli errori, punti), anche se non compari in classifica. Nome e cognome li vede solo la segreteria.</p>
+    <p class="note">🏫 L'autoscuola vede sempre come ti alleni (schede, media degli errori, argomenti in cui sbagli di più, punti), anche se non compari in classifica. Nome e cognome li vede solo la segreteria.</p>
     <div class="glass card c14"><b>Cambia soprannome</b><small>Una volta al giorno.</small><input id="nk" maxlength="16" value="${esc(PF.nick)}" autocomplete="off" autocapitalize="off"><button class="bt" id="cn">Salva</button></div>
     <div class="glass card c14"><b>Il mio codice personale</b><small>Serve per rientrare da un altro telefono. Non darlo a nessuno.</small><div class="code s" id="cdv">••••••••••••••••••••••••</div><button class="bt g" id="sh">Mostra il codice</button></div>
     ${INFO}
@@ -6960,7 +6962,7 @@ function chk(refresh){if(busy)return;busy=true;
  }catch(e){busy=false}}
 setTimeout(chk,3000);setInterval(function(){if(document.visibilityState==="visible")chk()},60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")setTimeout(chk,500)});
 })();</script>
-<script id="dd-ver">window.DD_VER="20 dicembre · 16:00";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="20 dicembre · 17:10";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.replace(location.pathname+"?r="+encodeURIComponent(m[1])+location.hash)}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
@@ -7656,11 +7658,11 @@ function contiView(){
 }
 /* classifica dei ragazzi */
 const B={rows:null,busy:false};
-async function loadBoard(){B.busy=true;let rows=[];await 0;
+async function loadBoard(){if(window.DDLB)window.DDLB();B.busy=true;let rows=[];await 0;
   if(!onl()){rows=[["Sara Verdi",14,1.4,13],["Luca Bianchi",9,2.1,8],["Chiara Conte",11,2.8,8],["Giovanni Rinaldi",6,3.5,3],["Ludovica Verdi",4,4.2,1],["Danilo Russo",2,6,0]].map(r=>({name:r[0],n:r[1],avg:r[2],ok:r[3],last:new Date(Date.now()-Math.random()*5*864e5).toISOString()}))}
   else{const s=mySchool(me());const {data}=await SB.rpc("dd_staff_board",{sid:s.id});rows=data&&data.ok?data.rows:[]}
   B.rows=rows;B.busy=false;if(V.tab==="scopri"&&V.sub==="board")render()}
-function boardView(){if(B.rows===null){if(!B.busy)loadBoard();return `<div class="bar"><div class="grow"><h1>Classifica</h1></div></div><div class="wrap"><p class="note" style="text-align:center;margin-top:30px">Carico la classifica…</p></div>`}
+function boardView(){if(window.DDBV)return window.DDBV(B,loadBoard);if(B.rows===null){if(!B.busy)loadBoard();return `<div class="bar"><div class="grow"><h1>Classifica</h1></div></div><div class="wrap"><p class="note" style="text-align:center;margin-top:30px">Carico la classifica…</p></div>`}
   const R=B.rows.filter(r=>r.n>0),z=B.rows.filter(r=>!r.n);
   then(()=>{const b=$("#brf");if(b)b.onclick=()=>{B.rows=null;render()}});
   return `<div class="bar"><div class="grow"><h1>Classifica</h1><div class="sub">Simulazioni d'esame dei ragazzi · meno errori = più in alto</div></div><button class="ib g" id="brf" style="width:auto;padding:0 12px;font-weight:800;font-size:13px">Aggiorna</button></div>
@@ -8201,7 +8203,7 @@ if(typeof claude==="undefined"||!claude.use){
   }catch(e){if(e&&e.name==="AbortError")throw new Error("lento");throw e}finally{clearTimeout(tm)}}}
 var _w=aiWhy;aiWhy=function(c){return c==="lento"?"L'IA ci sta mettendo troppo: riprova tra poco.":c==="gemini"?"L'IA di Google ha avuto un problema: riprova tra poco.":_w(c)};
 /* 2) via le funzioni che non servono */
-var _sv=scopriView;scopriView=function(){var h=_sv.apply(this,arguments);if(typeof h!=="string")return h;h=h.replace(/<button class="glass it" id="(o3|o4|p2)">[\s\S]*?<\/button>/g,"");
+var _sv=scopriView;scopriView=function(){var h=_sv.apply(this,arguments);if(typeof h!=="string")return h;h=h.replace(/<button class="glass it" id="(o3|p2)">[\s\S]*?<\/button>/g,"");
  if(h.indexOf('id="r1"')>0&&h.indexOf('id="x1"')<0){h=h.replace('<div class="grp">Altro</div>','<button class="glass it" id="x1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 9"/></svg></span><div><b>Foto dei promossi</b><small>Foto con la scritta Valenti, per sito e social</small></div><span class="ch">›</span></button><div class="grp">Altro</div>');
   then(function(){var b=document.getElementById("x1");if(b)b.onclick=function(){go("ren");setTimeout(function(){var e=document.getElementById("rnpm");if(e)e.click()},600)}})}
  return h};
@@ -8226,5 +8228,44 @@ var _av=aiView;aiView=function(){var h=_av.apply(this,arguments);if(typeof h!=="
    aiDraw()}});
  return h};
 })();</script>
+<script id="dd-board">
+(function(){
+var st=document.createElement("style");st.textContent=".cpro .kpi{grid-template-columns:1fr 1fr 1fr!important}.cpro .kpi .glass.card{padding:12px 10px!important}.cpro .kpi small.dl{font-size:11px}.tps{display:flex;gap:6px;margin:2px 0 12px}.tps button{flex:1;border:0;border-radius:999px;padding:11px 8px;font:800 14px inherit;font-family:inherit;color:#12294F;background:rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 6px rgba(18,41,79,.1)}.tps button.on{background:linear-gradient(180deg,#FFE066,#FFC400);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 -3px 0 rgba(180,120,0,.3) inset,0 4px 10px rgba(180,120,0,.25)}.tpc{display:inline-block;margin:4px 5px 0 0;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:800;line-height:1.5;background:rgba(255,255,255,.75);border:1.5px solid var(--c);color:#12294F}.tpr{padding:13px 14px;border-top:1px solid rgba(18,41,79,.08)}.tpr:first-child{border-top:0}.tpr .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.tpr .t b{font-size:14.5px;color:#12294F}.tpr .t span{font-weight:900;font-size:16px;color:#12294F;white-space:nowrap}.tpbar{height:10px;border-radius:99px;background:rgba(18,41,79,.1);margin:8px 0 5px;overflow:hidden}.tpbar i{display:block;height:100%;border-radius:99px;background:var(--c)}.tpr small{color:#4B5B78}.tpw{display:flex;gap:12px;align-items:flex-start}.tpw small,#bgs small{display:block;margin-top:3px}.tpw .ic2{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(160deg,#FFEB7A,#FFC400);font-size:19px}";document.head.appendChild(st);
+var TP={d:null,tab:"med"};
+var pc=function(w,n){return n?Math.round(100*w/n):0},cl=function(p){return p>=40?"#E5484D":p>=25?"#E39B00":"#16A34A"},fm=function(x){return String(x).replace(".",",")};
+var onl2=function(){return typeof SB!=="undefined"&&SB&&typeof SBX!=="undefined"&&SBX.user};
+window.DDLB=function(){TP.d=null;(async function(){
+ if(onl2()){try{var s=mySchool(me()),r=await SB.rpc("dd_staff_topics",{sid:s.id});TP.d=r.data&&r.data.ok?r.data:{topics:[],students:[]}}catch(e){TP.d={topics:[],students:[]}}}else TP.d={topics:[],students:[]};
+ if(V.tab==="scopri"&&V.sub==="board")render()})()};
+window.DDBV=function(B,loadBoard){
+ if(B.rows===null){if(!B.busy)loadBoard();return '<div class="bar"><div class="grow"><h1>Classifica</h1></div></div><div class="wrap"><p class="note" style="text-align:center;margin-top:30px">Carico la classifica…</p></div>'}
+ var R=B.rows.filter(function(r){return r.n>0}),z=B.rows.length-R.length,D=TP.d,W={};
+ (D&&D.students||[]).forEach(function(x){W[x.name]=x});
+ var tw=0,ta=0;R.forEach(function(r){var k=Math.min(r.n,15);tw+=r.avg*k;ta+=k});
+ var ok=R.filter(function(r){return r.avg<=3&&r.n>=5}).length,tab=TP.tab;
+ then(function(){var b=$("#brf");if(b)b.onclick=function(){B.rows=null;render()};
+  document.querySelectorAll("[data-bt]").forEach(function(e){e.onclick=function(){TP.tab=e.dataset.bt;render()}});
+  var g=$("#bgs");if(g)g.onclick=function(){if(typeof gestione==="function")gestione()}});
+ var body="";
+ if(tab==="med"){
+  body='<div class="glass card mvt"><table class="mt bd"><thead><tr><th>#</th><th>Allievo</th><th class="r">Media errori</th><th class="r">Superate</th></tr></thead><tbody>'+
+  (R.map(function(r,i){var nm=r.name||r.nick||"Allievo",w=W[nm],ch=(w&&w.weak||[]).map(function(t){var p=pc(t.wrong,t.n);return '<span class="tpc" style="--c:'+cl(p)+'">'+esc(t.topic)+' '+p+'%</span>'}).join("");
+   return '<tr><td><span class="rk '+(i<3?"t"+i:"")+'">'+(i+1)+'</span></td><td><b>'+esc(nm)+'</b><small>'+r.n+' simulazioni'+(r.last?' · ultima '+esc(new Date(r.last).toLocaleDateString("it-IT",{day:"numeric",month:"short"})):"")+'</small>'+(ch?'<div style="margin-top:2px"><small style="display:block">Sbaglia di più:</small>'+ch+'</div>':"")+'</td><td class="r"><b class="'+(r.avg<=3?"pos":r.avg<=5?"":"neg2")+'">'+fm(r.avg)+'</b></td><td class="r">'+r.ok+'/'+Math.min(r.n,15)+'</td></tr>'}).join("")||'<tr><td colspan="4" class="note" style="text-align:center;padding:16px">Ancora nessuna simulazione.</td></tr>')+
+  '</tbody></table>'+(z?'<p class="note" style="padding:0 14px 14px">'+z+(z===1?' ragazzo non ha':' ragazzi non hanno')+' ancora fatto simulazioni.</p>':"")+'</div>'+
+  '<p class="note" style="text-align:center">La media guarda le ultime 15 simulazioni. All\'esame di teoria si passa con al massimo 3 errori. Sotto il nome vedi i 3 argomenti in cui quel ragazzo sbaglia di più (percentuale di risposte sbagliate).</p>'}
+ else{
+  var T=D?D.topics:null;
+  if(T===null)body='<p class="note" style="text-align:center;margin-top:20px">Carico gli argomenti…</p>';
+  else if(!T.length)body='<div class="glass card"><b>Ancora pochi dati</b><small>Gli argomenti si raccolgono dalle schede che i ragazzi fanno da oggi. Compaiono qui appena un argomento ha almeno 10 risposte.</small></div>';
+  else{var top=T.slice(0,3);
+   body='<div class="glass card"><div class="tpw"><div class="ic2">📌</div><div><b>Da ripassare in aula</b><small>'+top.map(function(t){return esc(t.topic)+' ('+pc(t.wrong,t.n)+'% sbagliate)'}).join(' · ')+'</small></div></div></div>'+
+   '<div class="glass card mvt" style="padding:0">'+T.map(function(t){var p=pc(t.wrong,t.n);return '<div class="tpr"><div class="t"><b>'+esc(t.topic)+'</b><span>'+p+'%</span></div><div class="tpbar" style="--c:'+cl(p)+'"><i style="width:'+Math.max(3,p)+'%"></i></div><small>'+t.wrong+' sbagliate su '+t.n+' risposte · '+t.students+(t.students===1?' ragazzo':' ragazzi')+'</small></div>'}).join("")+'</div>'+
+   '<p class="note" style="text-align:center">Ultimi 60 giorni, solo ragazzi confermati come allievi. Si vedono gli argomenti con almeno 10 risposte. Più la percentuale è alta, più gli allievi sbagliano.</p>'}}
+ return '<div class="bar"><div class="grow"><h1>Classifica</h1><div class="sub">Come vanno i ragazzi nei quiz · meno errori = più in alto</div></div><button class="ib g" id="brf" style="width:auto;padding:0 12px;font-weight:800;font-size:13px">Aggiorna</button></div>'+
+ '<div class="wrap cpro"><div class="kpi"><div class="glass card"><small>Ragazzi che si allenano</small><b>'+R.length+'</b></div><div class="glass card"><small>Pronti per l\'esame</small><b class="pos">'+ok+'</b><small class="dl">media ≤ 3 errori</small></div><div class="glass card"><small>Media errori</small><b>'+(ta?fm((tw/ta).toFixed(1)):"–")+'</b><small class="dl">su 30 domande</small></div></div>'+
+ '<div class="tps"><button data-bt="med" class="'+(tab==="med"?"on":"")+'">Allievi e medie</button><button data-bt="arg" class="'+(tab==="arg"?"on":"")+'">Argomenti sbagliati</button></div>'+body+
+ '<button class="glass card it" id="bgs" style="width:100%;text-align:left"><div><b>Conferma ragazzi, premi e pareri</b><small>Chi è davvero allievo, premi “0 errori”, segnalazioni</small></div></button></div>'};
+})();
+</script>
 </body>
 </html>
