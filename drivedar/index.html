@@ -5655,7 +5655,7 @@ const MAS=()=>"";
 const LVN=["Pedone","Monopattino","Bici","Motorino","Scooter","Auto","Rally","Pilota","Campione","Leggenda"],LVT=[0,100,250,500,900,1500,2400,3800,6000,9500];
 const lvOf=x=>{let n=0;LVT.forEach((t,k)=>{if(x>=t)n=k});const nx=n+1<LVT.length?LVT[n+1]:null;return{n:n+1,name:LVN[n],nx,pct:nx==null?100:Math.round((x-LVT[n])/(nx-LVT[n])*100)}};
 const SPON={id:"eolo",name:"Le Stanze di Eolo",tag:"Casa vacanze a Marsala, a 500 metri dal mare",logo:BASE+"eolo.webp",phone:"3522771353",phoneTxt:"352 277 1353",mail:"lestanzedieolo@gmail.com",
-  social:[{n:"Apri il sito con Eolo AI",u:"https://claude.ai/artifact/FtqEerW4BrWraC5eUwnPNQ"}] /* altri link: {n:"Instagram",u:"https://..."} */,
+  social:[] /* nessun link al sito: lo sponsor resta solo da vedere */,
   pts:["5 stanze con aria condizionata e angolo cottura","Giardino con area giochi per i bambini","Parcheggio privato dentro la struttura, compreso nel prezzo","A circa 500 metri dal mare"],
   photos:[["eolo-giardino-relax.webp","Il giardino, con zona relax"],["eolo-camera-1.webp","Camera matrimoniale"],["eolo-giardino-giochi.webp","Giardino con area giochi per i bambini"],["eolo-cucina.webp","Angolo cottura con ceramiche siciliane"],["eolo-camera-2.webp","Camera matrimoniale"],["eolo-camera-3.webp","Camera con due letti singoli"]],
   cin:"IT081011C2RSEIN515",cir:"19081011C214040"};
@@ -7816,7 +7816,7 @@ function ping(){try{if(document.visibilityState==="hidden")return;var x=window._
 try{new MutationObserver(function(){paint()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 setTimeout(ping,2500);setInterval(ping,60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ping()});
 })();</script>
-<script id="dd-ver">window.DD_VER="20 dicembre · 18:30";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="20 dicembre · 18:55";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.replace(location.pathname+"?r="+encodeURIComponent(m[1])+location.hash)}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
