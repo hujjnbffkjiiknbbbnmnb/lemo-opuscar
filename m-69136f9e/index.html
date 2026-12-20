@@ -6962,7 +6962,7 @@ function chk(refresh){if(busy)return;busy=true;
  }catch(e){busy=false}}
 setTimeout(chk,3000);setInterval(function(){if(document.visibilityState==="visible")chk()},60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")setTimeout(chk,500)});
 })();</script>
-<script id="dd-ver">window.DD_VER="20 dicembre · 17:10";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="20 dicembre · 18:10";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.replace(location.pathname+"?r="+encodeURIComponent(m[1])+location.hash)}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
@@ -8216,16 +8216,28 @@ async function brand(f){if(!(await wm()))throw new Error("logo");
  x.fillStyle="#2E86E8";x.fillRect(0,H,W,6);var wh=150,ww=Math.round(WM.naturalWidth*wh/WM.naturalHeight);x.drawImage(WM,Math.round((W-ww)/2),H+6+Math.round((F-6-wh)/2),ww,wh);
  return await new Promise(function(ok,ko){c.toBlob(function(b){b?ok(b):ko(new Error("foto"))},"image/jpeg",.9)})}
 var _av=aiView;aiView=function(){var h=_av.apply(this,arguments);if(typeof h!=="string")return h;
- h=h.replace('<button class="btn y sm" id="ais">','<button class="btn g sm" id="aia" aria-label="Allega una foto" title="Allega una foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.3 8.3a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg></button><input type="file" accept="image/*" id="aif" hidden><button class="btn y sm" id="ais">');
- h=h.replace(/(<div class="aichips">)/,'$1<button class="chip" id="aip">Foto con il logo</button>');
+ h=h.replace('<button class="btn y sm" id="ais">','<button class="btn g sm" id="aia" aria-label="Allega una foto" title="Allega una foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.3 8.3a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg></button><button class="btn g sm" id="aic" aria-label="Incolla una foto" title="Incolla una foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="m8 17 3-3 2 2 3-3"/></svg></button><input type="file" accept="image/*" id="aif" hidden><button class="btn y sm" id="ais">');
+ h=h.replace(/(<div class="aichips">)/,'$1<button class="chip" id="aip">Foto con il logo</button><button class="chip" id="aic2">Incolla foto</button>');
  then(function(){var f=document.getElementById("aif"),a=document.getElementById("aia"),p=document.getElementById("aip");if(!f)return;
   if(a)a.onclick=function(){f.click()};if(p)p.onclick=function(){f.click()};
-  f.onchange=async function(){var file=f.files[0];f.value="";if(!file)return;
-   AIC.push({me:1,t:"Foto allegata: "+esc(file.name||"foto")});AIC.push({t:"Sto aggiungendo il logo…"});aiDraw();
+  var work=async function(file,nm){
+   AIC.push({me:1,t:"Foto "+(nm||"incollata")});AIC.push({t:"Sto aggiungendo il logo…"});aiDraw();
    try{var b=await brand(file),u=URL.createObjectURL(b);AIC.pop();
     AIC.push({t:'Fatto: la scritta Valenti è sotto la foto. La foto è rimasta sul tuo telefono, non l\'ho mandata a nessuno.<img class="ddph" src="'+u+'" alt="Foto con il logo"><a class="ddsv" href="'+u+'" download="foto-valenti.jpg">Scarica la foto</a>'});
    }catch(e){AIC.pop();AIC.push({t:e.message==="logo"?"Non riesco a caricare il logo: riprova.":"Questa foto non si riesce a leggere: prova con un'altra."})}
-   aiDraw()}});
+   aiDraw()};
+  f.onchange=function(){var file=f.files[0];f.value="";if(file)work(file,"allegata: "+esc(file.name||"foto"))};
+  var pasteBtn=async function(){
+   try{if(!navigator.clipboard||!navigator.clipboard.read)throw 0;var it=await navigator.clipboard.read(),bl=null;
+    for(var i=0;i<it.length&&!bl;i++){var ty=it[i].types.filter(function(t){return t.indexOf("image/")===0})[0];if(ty)bl=await it[i].getType(ty)}
+    if(!bl){AIC.push({t:"Negli appunti non c'è nessuna foto. Copia una foto (tienila premuta e scegli Copia), poi tocca di nuovo Incolla."});aiDraw();return}
+    work(bl,"incollata")}
+   catch(e){AIC.push({t:"Non riesco a leggere gli appunti da qui. Tieni premuto nel campo di scrittura e scegli Incolla: la foto arriva lo stesso."});aiDraw()}};
+  var c1=document.getElementById("aic"),c2=document.getElementById("aic2");if(c1)c1.onclick=pasteBtn;if(c2)c2.onclick=pasteBtn;
+  var q=document.getElementById("aiq");if(q)q.addEventListener("paste",function(ev){var fl=ev.clipboardData&&ev.clipboardData.files;if(fl&&fl.length&&fl[0].type.indexOf("image/")===0){ev.preventDefault();work(fl[0],"incollata")}});
+  if(!window.DDPST){window.DDPST=1;document.addEventListener("paste",function(ev){if(!document.getElementById("aif"))return;if(ev.target&&ev.target.id==="aiq")return;var fl=ev.clipboardData&&ev.clipboardData.files;if(fl&&fl.length&&fl[0].type.indexOf("image/")===0){ev.preventDefault();var t=document.getElementById("aic");if(t&&window.DDWORK)window.DDWORK(fl[0],"incollata")}})}
+  window.DDWORK=work;
+  }); 
  return h};
 })();</script>
 <script id="dd-board">
