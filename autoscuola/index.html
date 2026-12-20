@@ -453,69 +453,92 @@ section,header,footer,.band{max-width:100vw}
 .gze{grid-column:1/-1;margin:0;padding:22px;border:2px dashed #C9D3E3;border-radius:16px;text-align:center;color:var(--m);font-weight:700}
 .calw{width:100%}
 .vld{margin:14px 0 4px;background:#0B1B3A;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.4;text-align:left}.vld b{display:block;color:#FECA04;font-size:15px;margin-bottom:2px}
+
+/* ===== rifacimento 20 dic: celeste + giallo, pochi blocchi, tutto chiaro ===== */
+#intro .wmk{width:min(400px,80vw);height:auto;animation:wmin .8s cubic-bezier(.2,.9,.3,1.2) both;filter:drop-shadow(0 8px 14px rgba(11,27,58,.18))}
+@keyframes wmin{from{opacity:0;transform:scale(.86) translateY(14px)}to{opacity:1;transform:none}}
+#intro .isub{animation:fadein .6s .6s forwards}
+.hero{background:linear-gradient(180deg,#FECA04 0%,#FFD83A 100%);padding:26px 0 0}
+.hh{position:relative;display:block;text-align:center}
+.hero .hwm{width:min(300px,76vw);height:auto;display:block;margin:0 auto 6px;filter:drop-shadow(0 6px 10px rgba(11,27,58,.15))}
+.hero .hs{margin:0;font:800 13px Jak,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#0A4FA8}
+.hero h1{font-size:clamp(34px,6vw,54px);margin:20px 0 16px;color:var(--k)}
+.big{display:grid;gap:12px;max-width:560px;margin:0 auto}
+.bg{display:flex;align-items:center;gap:14px;background:#fff;color:#0A0A0A;border-radius:22px;padding:16px 18px;text-decoration:none;text-align:left;box-shadow:0 10px 24px rgba(11,27,58,.16);transition:transform .15s}
+.bg:active{transform:scale(.98)}
+.bg .ic{flex:none;width:56px;height:56px;border-radius:18px;background:#E7F1FD;color:#1F6FD0;display:grid;place-items:center}
+.bg .tx{flex:1;display:flex;flex-direction:column;min-width:0}
+.bg b{font:800 21px/1.15 Syne,Jak,sans-serif;color:#0A0A0A}
+.bg small{font-size:15px;color:#3A4A66;margin-top:3px;line-height:1.3}
+.bg i{font-style:normal;font-size:32px;font-weight:800;color:#1F6FD0;line-height:1}
+.bg1{background:#1F6FD0}.bg1 b{color:#fff}.bg1 small{color:#DCEBFF}.bg1 .ic{background:rgba(255,255,255,.2);color:#fff}.bg1 i{color:#FECA04}
+.hero .swoosh{margin-top:28px}
+.bkw{display:block;max-width:760px;margin:0 auto}
+.bkw .side{margin-top:16px}
+.fold,.fold2{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(11,27,58,.08);padding:0}
+.fold{max-width:760px;margin:16px auto 0;border:2px solid #CFE6FB}
+.fold>summary,.fold2>summary{cursor:pointer;list-style:none;padding:18px 20px;font:800 17px/1.3 Jak,sans-serif;display:flex;gap:12px;align-items:center;justify-content:space-between;color:#0A0A0A}
+.fold>summary::-webkit-details-marker,.fold2>summary::-webkit-details-marker{display:none}
+.fold>summary:after,.fold2>summary:after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;background:#1F6FD0;color:#fff;display:grid;place-items:center;font-size:24px;line-height:1}
+details[open]>summary:after{content:"\2013"}
+.fold[open]>*:not(summary){margin-left:18px;margin-right:18px}
+.fold .fp{color:var(--m);margin-top:0;margin-bottom:12px}
+.fold .tk{grid-template-columns:1fr;padding-bottom:18px}
+.fold .tk .card{box-shadow:none;background:#F5F9FF;padding:18px}
+.fold2>*:not(summary){margin-left:20px;margin-right:20px}.fold2[open]{padding-bottom:20px}
+#mia{background:#fff;color:var(--n)}
+.pzw{margin:0 auto 24px;max-width:760px}
+.pzw .h3{font-size:24px;color:var(--k)}
+.pzw .sh{margin-bottom:10px}.pzw .sh p{font-size:16px;margin-top:8px}
+#prezzi{background:none}
+#prezzi .pz{grid-template-columns:1fr;gap:10px;margin-top:14px}
+#prezzi .pzc{display:grid;grid-template-columns:1fr auto;align-items:center;padding:14px 18px;border-radius:20px;column-gap:12px;box-shadow:0 8px 20px rgba(247,181,0,.22)}
+#prezzi .pzc:after,#prezzi .pzc .vt{display:none}
+#prezzi .pzc .t{grid-column:1}#prezzi .pzc .p{grid-column:2;grid-row:1/3;font-size:34px;margin:0}#prezzi .pzc .n{grid-column:1;padding-right:0;font-size:14.5px}
+section{padding:48px 0}
+@media(min-width:861px){.hero .hwm{width:380px}section{padding:64px 0}}
 </style>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><button id="skip">Salta</button>
 <svg class="road2" viewBox="0 0 1400 70" preserveAspectRatio="none"><path d="M0 50 C400 0 900 70 1400 20" fill="none" stroke="#0E64CF" stroke-width="12" stroke-linecap="round"/></svg>
-<div class="sc"><div class="coin"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-2px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-4px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-6px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-8px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-10px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-12px)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-14px)"><img src="stemma.webp" alt=""></div>
-<div class="iw"><span class="b" style="animation-delay:1.00s">V</span><span class="" style="animation-delay:1.08s">A</span><span class="" style="animation-delay:1.16s">L</span><span class="" style="animation-delay:1.24s">E</span><span class="" style="animation-delay:1.32s">N</span><span class="" style="animation-delay:1.40s">T</span><span class="" style="animation-delay:1.48s">I</span></div><div class="isub">Autoscuola · Marsala · dal 2007</div></div></div>
+<div class="sc"><img class="wmk" src="img/valenti-v.png" alt="Valenti" width="662" height="344"><div class="isub">Autoscuola · Marsala · dal 2007</div></div></div>
 <header><div class="wrap hd"><img src="stemma-64.png" alt=""><div class="nm">Valenti<small>Autoscuola · Marsala</small></div>
-<nav><a href="#rinnovo">Rinnovo</a><a href="#mia">La mia prenotazione</a><a href="#prezzi">Prezzi</a><a href="#patenti">Patenti</a><a href="#drivedar">DriveDar</a><a href="#sede">Sede</a><a href="#contatti">Contatti</a></nav>
+<nav><a href="#rinnovo">Rinnovo</a><a href="#patenti">Patenti</a><a href="#drivedar">DriveDar</a><a href="#sede">Sede</a><a href="#contatti">Contatti</a></nav>
 <a class="btn bk" href="#rinnovo">Prenota</a><button class="mbtn" id="mbtn" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="mpan" onclick="var o=document.body.classList.toggle('mo');this.setAttribute('aria-expanded',o);this.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu')"><i></i><i></i><i></i></button></div>
 </header>
 <div class="mpan" id="mpan" onclick="if(event.target.closest('a')){document.body.classList.remove('mo');var b=document.getElementById('mbtn');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Apri il menu')}">
-<a class="mtop" href="#chi">Da dove inizio?<small>Dimmi cosa devi fare e ti guido</small></a>
+<a class="mtop" href="#rinnovo">Rinnova la patente<small>Prenoti la visita medica da qui</small></a>
 <div class="mg">Rinnovo della patente</div>
-<a href="#rinnovo">Prenota la visita medica</a><a href="#mia">La mia prenotazione</a><a href="#come">Come funziona</a><a href="#prezzi">Prezzi</a>
+<a href="#rinnovo">Prenota la visita medica</a><a href="#prezzi">Prezzi del rinnovo</a>
 <div class="mg">Patente e app</div>
 <a href="#patenti">Le patenti</a><a href="#drivedar">App DriveDar per i quiz</a>
 <div class="mg">L'autoscuola</div>
 <a href="#sede">La sede</a><a href="#promossi">Promossi del mese</a><a href="#storia">Chi siamo</a><a href="#contatti">Contatti e orari</a>
 </div>
 
-<div class="hero"><div class="wrap hg">
-  <div>
-    <span class="tag"><i></i>Autoscuola a Marsala · dal 2007</span>
-    <h1>La tua patente, <span class="v">da Valenti.</span></h1>
-    <p class="lead">Tutte le patenti, dalla AM ai camion. Il rinnovo con il medico in sede. E DriveDar, la nostra app per allenarti ai quiz dal telefono. Una famiglia che insegna a guidare a Marsala dal 2007.</p>
-    <div class="ctas"><a class="btn bb" href="#patenti">Prendi la patente</a><a class="btn bk" href="#rinnovo">Rinnova la patente</a><a class="btn bo" href="#drivedar">Allenati con DriveDar</a></div>
-    <a class="hpz" id="hpz" href="#prezzi" hidden></a>
-    <div class="trust">
-      <span><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#0E64CF"/><path d="M6.5 12.5l3.6 3.6L17.5 8" stroke="#FECA04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Medico in sede</span>
-      <span><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#0E64CF"/><path d="M6.5 12.5l3.6 3.6L17.5 8" stroke="#FECA04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>App DriveDar per i quiz</span>
-      <span><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#0E64CF"/><path d="M6.5 12.5l3.6 3.6L17.5 8" stroke="#FECA04" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Dal 2007</span>
-    </div>
+<div class="hero"><div class="wrap hh">
+  <img class="hwm" src="img/valenti-v.png" alt="Valenti Autoscuola" width="662" height="344">
+  <p class="hs">Autoscuola a Marsala · dal 2007</p>
+  <h1>Cosa devi fare?</h1>
+  <div class="big">
+   <a class="bg bg1" href="#rinnovo"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="12" r="2.2"/><path d="M13 10h5M13 14h3"/></svg></span><span class="tx"><b>Rinnovo la patente</b><small>Prenoti la visita medica da qui</small></span><i>›</i></a>
+   <a class="bg" href="#patenti"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.5-5.5A2 2 0 0 0 15.600 10H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></span><span class="tx"><b>Voglio la patente</b><small>AM, A, B, C, D</small></span><i>›</i></a>
+   <a class="bg" href="../drivedar/"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span><span class="tx"><b>Sono già allievo</b><small>Guide e quiz con l'app DriveDar</small></span><i>›</i></a>
   </div>
-  <div class="emb"><div class="glow"></div><div class="tilt" id="tilt"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-1.6px);filter:brightness(0.61)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-3.2px);filter:brightness(0.60)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-4.8px);filter:brightness(0.58)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-6.4px);filter:brightness(0.57)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-8.0px);filter:brightness(0.56)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-9.6px);filter:brightness(0.55)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-11.2px);filter:brightness(0.54)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-12.8px);filter:brightness(0.52)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-14.4px);filter:brightness(0.51)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-16.0px);filter:brightness(0.50)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-17.6px);filter:brightness(0.49)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-19.2px);filter:brightness(0.48)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-20.8px);filter:brightness(0.46)"><img class="l" src="stemma.webp" alt="" style="transform:translateZ(-22.4px);filter:brightness(0.45)"><img src="stemma.webp" width="380" height="380" alt="Stemma Autoscuola Valenti" draggable="false"><div class="shine" id="shine"></div></div><div class="eshadow" id="eshadow"></div></div>
 </div>
-<svg class="swoosh" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 L0 60 C300 10 700 0 1200 40 L1200 90 Z" fill="#fff"/><path d="M0 62 C300 12 700 2 1200 42" fill="none" stroke="#0E64CF" stroke-width="10"/><path d="M0 50 C320 4 720 -6 1200 30" fill="none" stroke="#39B2F2" stroke-width="5"/></svg>
+<svg class="swoosh" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 L0 60 C300 10 700 0 1200 40 L1200 90 Z" fill="#fff"/><path d="M0 62 C300 12 700 2 1200 42" fill="none" stroke="#2E86E8" stroke-width="10"/></svg>
 </div>
-
-<div class="band" aria-hidden="true"><div class="tr"><span>RINNOVO PATENTE ONLINE</span><i>●</i><span>MEDICO IN SEDE</span><i>●</i><span>PATENTE AM · A · B · C · D</span><i>●</i><span>CQC</span><i>●</i><span>MARSALA DAL 2007</span><i>●</i><span>APP DRIVEDAR</span><i>●</i><span>RINNOVO PATENTE ONLINE</span><i>●</i><span>MEDICO IN SEDE</span><i>●</i><span>PATENTE AM · A · B · C · D</span><i>●</i><span>CQC</span><i>●</i><span>MARSALA DAL 2007</span><i>●</i><span>APP DRIVEDAR</span><i>●</i></div></div>
-<section id="chi"><div class="wrap">
-  <div class="sh rv"><span class="k">Inizia da qui</span><h2>Tu cosa devi fare?</h2><p>Tocca la tua situazione: ti diciamo esattamente cosa fare, passo per passo.</p></div>
-  <div class="roles rv">
-    <button class="role" data-r="0"><div class="ri"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="12" r="2.2"/><path d="M13 10h5M13 14h3"/></svg></div><b>Devo rinnovare la patente</b><span>Prenoti la visita da qui</span></button>
-    <button class="role" data-r="1"><div class="ri"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-5.5A2 2 0 0 0 15.6 10H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></div><b>Voglio prendere la patente</b><span>AM, A, B, C, D, CQC</span></button>
-    <button class="role" data-r="2"><div class="ri"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FECA04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div><b>Sono già un allievo</b><span>Guide, quiz e messaggi</span></button>
-  </div>
-  <div class="rpanel" id="rp"></div>
-</div></section>
-
-<section id="come"><div class="wrap">
-  <div class="sh"><span class="k">Il rinnovo Valenti</span><h2>Quattro tappe, zero pensieri</h2><p>Segui la strada: ogni tappa la vedi anche in "La mia prenotazione", aggiornata dalla segreteria.</p></div>
-  <div class="rv road">
-    <svg class="line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C250 0 500 40 750 15 S1000 20 1000 20" fill="none" stroke="#39B2F2" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/></svg>
-    <div class="st"><div class="n">1</div><b>Prenoti online</b><span>Scegli giorno e orario della visita. Ti arriva un codice.</span></div>
-    <div class="st"><div class="n">2</div><b>Porti i documenti</b><span>In segreteria, almeno 2 giorni prima. Prepariamo noi la pratica.</span></div>
-    <div class="st"><div class="n">3</div><b>Visita in sede</b><span>Il medico viene da noi: pochi minuti e hai finito.</span></div>
-    <div class="st"><div class="n">4</div><b>Patente a casa</b><span>La patente nuova te la porta il postino.</span></div>
-  </div>
-</div></section>
 
 <section id="rinnovo"><div class="wrap">
-  <div class="sh"><span class="k">Prenota</span><h2>Prenota il rinnovo in un minuto</h2></div>
+  <div class="sh"><span class="k">Rinnovo patente</span><h2>Prenota il rinnovo in un minuto</h2></div>
+  <div id="prezzi" class="pzw">
+  <div class="sh"><h3 class="h3">Quanto costa il rinnovo</h3><p>Prezzo fisso, tutto compreso. La C dopo i 65 anni e la D dopo i 60 si rinnovano in commissione: passa in sede.</p></div>
+  <div id="pzof"></div>
+  <div class="pz" id="pz"><div class="pzc"><div class="t">Prezzi</div><p class="n">Carico i prezzi…</p></div></div>
+  <p class="pznote" id="pznote"></p>
+</div>
+
   <div class="rv bkw">
     <div class="box" id="bk">
       <div class="bar"><b id="bt">1 · La tua patente</b><div class="dots"><i class="on"></i><i></i><i></i></div></div>
@@ -552,7 +575,7 @@ section,header,footer,.band{max-width:100vw}
     </div>
     <div class="side">
       <div class="card"><h3>Cosa portare</h3><p style="color:var(--m);margin:0 0 6px;font-size:15px">Passa in sede e portali <b>2-3 giorni prima</b> della visita (segreteria aperta Lun–Gio, 17–20). Senza documenti la prenotazione non è valida.</p><ul class="docs" id="docs"></ul></div>
-      <div class="card" id="scad" style="margin-top:16px;border:3px solid #FECA04"><h3>Ti avvisiamo noi prima della scadenza</h3>
+      <details class="card fold2" id="scad"><summary>Ti avvisiamo noi prima della scadenza</summary>
         <p style="color:var(--m);margin:0 0 4px;font-size:15px">Scrivi quando scade la patente: 30 giorni prima e poi una settimana prima ti mandiamo un messaggio su WhatsApp con la data. Gratis. <b>Puoi aggiungere anche la scadenza dei tuoi genitori: ti avvisiamo noi!</b></p>
         <div class="chips" id="swho" style="margin:12px 0 2px"><button type="button" class="chip on" data-w="me">Per me</button><button type="button" class="chip" data-w="fam">Per un genitore o familiare</button></div>
         <div id="scf"><div id="srelw" style="display:none"><label class="f" for="srel">Chi è?</label><select class="in" id="srel"><option>Mamma</option><option>Papà</option><option>Nonno o nonna</option><option>Altro familiare</option></select></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="f" for="sfn" id="sfnl">Nome</label><input class="in" id="sfn" autocomplete="given-name"></div><div><label class="f" for="sln">Cognome</label><input class="in" id="sln" autocomplete="family-name"></div></div>
@@ -561,14 +584,12 @@ section,header,footer,.band{max-width:100vw}
         <label class="chk"><input type="checkbox" id="sok"><span id="sokt">Voglio ricevere il promemoria su WhatsApp. Il numero lo usa solo l'Autoscuola Valenti, per questo.</span></label>
         <p id="ser" style="color:#C0392B;font-weight:800;min-height:20px;margin:10px 0 0"></p>
         <button class="btn bk" id="sgo" style="width:100%">Avvisami</button></div>
-      </div>
+      </details>
     </div>
   </div>
-</div></section>
-
-<section id="mia"><div class="wrap">
-  <div class="sh"><span class="k">La mia prenotazione</span><h2>A che punto è il tuo rinnovo?</h2><p>Scrivi il codice che hai ricevuto e il tuo telefono: vedi la tappa in cui sei, aggiornata dalla segreteria.</p></div>
-  <div class="rv tk">
+<details class="fold" id="mia"><summary>Hai già prenotato? Guarda a che punto è il tuo rinnovo</summary>
+<p class="fp">Scrivi il codice che hai ricevuto e il tuo telefono.</p>
+<div class="rv tk">
     <div class="card">
       <label class="f" for="mc">Codice prenotazione</label><input class="in" id="mc" placeholder="V-XXXXXX" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:2px">
       <label class="f" for="mp">Telefono</label><input class="in" id="mp" type="tel" inputmode="tel" placeholder="Il numero usato per prenotare">
@@ -577,14 +598,10 @@ section,header,footer,.band{max-width:100vw}
     </div>
     <div class="card" id="mt"><p style="color:var(--m);margin:0">Qui vedrai le 4 tappe del tuo rinnovo.</p></div>
   </div>
+</details>
 </div></section>
 
-<section id="prezzi"><div class="wrap">
-  <div class="sh"><span class="k">Prezzi</span><h2>Il rinnovo, tutto compreso.</h2><p>Il rinnovo online ha un prezzo fisso: AM e A 85 €, C e D 150 €, B come indicato qui sotto. La C dopo i 65 anni e la D dopo i 60 si rinnovano in commissione: passa in sede.</p></div>
-  <div id="pzof"></div>
-  <div class="pz" id="pz"><div class="pzc"><div class="t">Prezzi</div><p class="n">Carico i prezzi…</p></div></div>
-  <p class="pznote" id="pznote"></p>
-</div></section>
+
 
 <section id="patenti"><div class="wrap">
   <div class="sh rv"><span class="k">Le patenti</span><h2>Girala. Questa può essere la tua.</h2><p>Trascinala per girarla, tocca due volte per vedere il retro. Scrivi il tuo nome e scegli una categoria: ti diciamo da che età puoi prenderla e cosa guidi.</p></div>
@@ -825,7 +842,7 @@ if($("#age"))$("#age").oninput=()=>{const a=+$("#age").value;$("#res").textConte
 (()=>{const I=$("#intro");if(!I)return;let seen=false;try{seen=sessionStorage.getItem("vintro")}catch(e){}
  const end=()=>{if(!I.isConnected)return;I.classList.add("out");setTimeout(()=>I.remove(),850);try{sessionStorage.setItem("vintro",1)}catch(e){}};
  if(seen||matchMedia("(prefers-reduced-motion:reduce)").matches){I.remove();return}
- $("#skip").onclick=end;I.onclick=end;setTimeout(end,1700)})();
+ $("#skip").onclick=end;I.onclick=end;setTimeout(end,1500)})();
 /* stemma che segue il dito */
 (()=>{const t=$("#tilt"),sh=$("#shine"),sd=$("#eshadow");if(!t)return;
  let rx=0,ry=-14,vx=0,vy=0,drag=false,px=0,py=0,a=0,last=performance.now(),idleW=0;const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
