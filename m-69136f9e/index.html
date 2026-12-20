@@ -6907,7 +6907,7 @@ const _r=render;render=function(){const x=_r.apply(this,arguments);try{
 }catch(e){}return x};
 })();
 </script>
-<script id="dd-ver">window.DD_VER="20 dicembre · 13:40";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="20 dicembre · 14:05";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.reload()}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
@@ -7145,8 +7145,21 @@ if(typeof DD_GEST==="undefined"){
       <label class="f" for="pmn">Nome e cognome</label><input class="inp" id="pmn" maxlength="60" autocomplete="off">
       <label class="f" for="pml">Patente</label><select class="inp" id="pml"><option>B</option><option>AM</option><option>A1</option><option>A2</option><option>A</option></select>
       <label class="f" for="pmf">Foto (facoltativa)</label><input class="inp" id="pmf" type="file" accept="image/*">
+      <div id="pmprev" style="display:none;margin:10px 0;text-align:center"><img id="pmimg" alt="Anteprima con il logo" style="max-width:100%;max-height:340px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.18)"><p class="nt" style="margin:6px 0">Così esce: sotto la foto metto la scritta Valenti.</p><a class="btn g full" id="pmd" download="promosso-valenti.jpg">Scarica la foto col logo</a></div>
       <label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-weight:700"><input type="checkbox" id="pmc" style="width:22px;height:22px;flex:none"><span>Ho il consenso scritto per pubblicare nome e foto</span></label>
       <p class="nt" id="pme" style="color:#C0392B;font-weight:800"></p><button class="btn y full" id="pmg">Pubblica</button><div id="pmlst" style="margin-top:18px"><p class="nt">Carico…</p></div>`,()=>{});
+    /* la foto esce con la scritta Valenti (V celeste) in una fascia bianca sotto: la fa il telefono, la foto non va a nessun altro servizio */
+    const WM=new Image();WM.src="valenti-v.png?v=1";const wmOk=new Promise(r=>{WM.onload=()=>r(true);WM.onerror=()=>r(false)});
+    const brand=async f=>{if(!(await wmOk))throw new Error("logo");
+      const im=await new Promise((ok,ko)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>ok(i);i.onerror=()=>ko(new Error("Foto non leggibile"));i.src=u});
+      const W=1080,k=W/im.naturalWidth,H=Math.min(Math.round(im.naturalHeight*k),1350),F=230,c=document.createElement("canvas");c.width=W;c.height=H+F;const x=c.getContext("2d");
+      x.fillStyle="#fff";x.fillRect(0,0,W,H+F);
+      const sh=H/k;x.drawImage(im,0,Math.max(0,(im.naturalHeight-sh)/2),im.naturalWidth,Math.min(sh,im.naturalHeight),0,0,W,H);
+      x.fillStyle="#2E86E8";x.fillRect(0,H,W,6);
+      const wh=150,ww=Math.round(WM.naturalWidth*wh/WM.naturalHeight);x.drawImage(WM,Math.round((W-ww)/2),H+6+Math.round((F-6-wh)/2),ww,wh);
+      return await new Promise((ok,ko)=>c.toBlob(b=>b?ok(b):ko(new Error("foto")),"image/jpeg",.88))};
+    let pmB=null;const pf=$("#pmf");if(pf)pf.onchange=async()=>{const f=pf.files[0];pmB=null;$("#pmprev").style.display="none";if(!f)return;
+      try{pmB=await brand(f);const u=URL.createObjectURL(pmB);$("#pmimg").src=u;$("#pmd").href=u;$("#pmprev").style.display="block"}catch(e){$("#pme").textContent=e.message==="logo"?"Non riesco a caricare il logo: riprova.":"Foto non leggibile: prova con un'altra."}};
     const shrink=f=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ko(new Error("foto")),"image/jpeg",.82)};im.onerror=()=>ko(new Error("Foto non leggibile"));im.src=u});
     const load=async()=>{const b=$("#pmlst");if(!b)return;try{const {data,error}=await SB.from("dd_promossi").select("*").eq("school_id",s.id).order("created_at",{ascending:false}).limit(60);if(error)throw error;
       b.innerHTML=(data||[]).length?data.map(p=>`<div class="glass tg" style="display:flex;align-items:center;gap:12px">${p.photo?`<img src="${esc(p.photo)}" alt="" style="width:52px;height:52px;border-radius:14px;object-fit:cover">`:`<div style="width:52px;height:52px;border-radius:14px;background:#FECA04;display:grid;place-items:center;font-weight:900">${esc(p.lic)}</div>`}<div class="grow"><b>${esc(p.name)}</b><small>Patente ${esc(p.lic)} · ${esc(new Date(p.month+"-15").toLocaleDateString("it-IT",{month:"long",year:"numeric"}))}</small></div><button class="btn g" data-pdel="${esc(p.id)}" style="padding:8px 12px">Togli</button></div>`).join(""):`<p class="nt">Ancora nessun promosso pubblicato.</p>`;
@@ -7157,10 +7170,10 @@ if(typeof DD_GEST==="undefined"){
       if(n.length<2){er.textContent="Scrivi nome e cognome";return}if(!$("#pmc").checked){er.textContent="Senza consenso scritto non si pubblica";return}
       g.disabled=true;g.textContent="Pubblico…";
       try{let photo=null;const f=$("#pmf").files[0];
-        if(f){const b=await shrink(f),path=s.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";
+        if(f){const b=pmB||await brand(f),path=s.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+".jpg";
           const {error}=await SB.storage.from("promossi").upload(path,b,{contentType:"image/jpeg"});if(error)throw error;photo=SB.storage.from("promossi").getPublicUrl(path).data.publicUrl}
         const {error}=await SB.from("dd_promossi").insert({school_id:s.id,name:n,lic:$("#pml").value,photo,month:mm,consent:true});if(error)throw error;
-        $("#pmn").value="";$("#pmf").value="";$("#pmc").checked=false;toast("Pubblicato");load()}
+        $("#pmn").value="";$("#pmf").value="";pmB=null;$("#pmprev").style.display="none";$("#pmc").checked=false;toast("Pubblicato");load()}
       catch(e){er.textContent="Non riesco a pubblicare. Riprova."}
       g.disabled=false;g.textContent="Pubblica"}
   }
