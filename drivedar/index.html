@@ -7674,7 +7674,7 @@ const _go=go;go=function(v){const u=me();if(u&&!isStaff(u)&&(v==="chat"||(v&&v.t
 const hdr=(small,title,u)=>`<div class="v3h"><div class="lg"><img src="mark.png?v=4" alt=""></div><div class="tt"><small>${small}</small><h1>${title}</h1></div>${u?`<button class="av" data-go="me" aria-label="Profilo">${av(u,40)}</button>`:""}</div>`;
 const dd=d=>{const x=new Date(d+"T12:00:00");return [x.getDate(),MESI[x.getMonth()]]};
 function nextCard(u){const up=myLessons(u).filter(l=>l.status==="prog"&&startOf(l).getTime()+l.dur*60000>Date.now()).sort((a,b)=>startOf(a)-startOf(b));const nx=up[0];
-  if(!nx)return [`<div class="v3next none"><img class="v" src="${VSRC}" alt=""><small>PROSSIMA GUIDA</small><b>Nessuna in programma</b><span>Quando la scuola ti fissa una guida la trovi qui, con il promemoria sul telefono.</span></div>`,up];
+  if(!nx)return [`<div class="v3next none locked"><img class="v" src="${VSRC}" alt=""><small>PROSSIMA GUIDA</small><b>Nessuna in programma</b><span>Quando la scuola ti fissa una guida la trovi qui, con il promemoria sul telefono.</span><div class="ice" role="img" aria-label="Funzione non ancora disponibile"><svg class="lk" viewBox="0 0 64 76" width="64" height="76" aria-hidden="true"><path d="M16 34V22a16 16 0 0 1 32 0v12" fill="none" stroke="#E0A800" stroke-width="7" stroke-linecap="round"/><path d="M16 34V22a16 16 0 0 1 32 0v12" fill="none" stroke="#FECA04" stroke-width="4" stroke-linecap="round"/><rect x="6" y="32" width="52" height="40" rx="11" fill="#FECA04"/><rect x="6" y="32" width="52" height="18" rx="11" fill="#FFE46B" opacity=".55"/><path d="M19 43 L31.5 64 L45 41" fill="none" stroke="#1F6FD0" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 43 L31.5 64 L45 41" fill="none" stroke="#39B2F2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg><b>Non ancora disponibile</b><em>Arriverà presto</em></div></div>`,up];
   return [`<div class="v3next" id="v3nx"><img class="v" src="${VSRC}" alt=""><small>${nx.type==="teoria"?"PROSSIMA LEZIONE":"PROSSIMA GUIDA"}</small><b>${esc(rel(nx))}</b><span>${esc(longDate(nx.date))} · ${nx.time}–${endTime(nx)}</span>
    <div class="who">${nx.type==="guida"?`<i>Con ${esc(fullname(user(nx.instructor)))}</i><i>Patente ${esc(nx.lic||u.lic||"B")}</i>`:`<i>${esc(nx.topic||"Teoria")}</i>`}${nx.place?`<i>${esc(nx.place)}</i>`:""}</div></div>`,up,nx]}
 function lessonList(arr){return arr.map(l=>{const [g,m]=dd(l.date);return `<div class="v3li" data-lid="${esc(l.id)}"><div class="d"><b>${g}</b><small>${m}</small></div><div class="g"><b>${l.type==="teoria"?esc(l.topic||"Teoria"):"Guida · patente "+esc(l.lic||"B")}</b><small>${l.time}–${endTime(l)}${l.type==="guida"&&l.instructor?" · "+esc(fullname(user(l.instructor))):""}</small></div>${l.type==="guida"&&typeof owed==="function"&&owed(l)?`<span class="tg">Da pagare</span>`:""}</div>`}).join("")}
@@ -9047,6 +9047,17 @@ html:not([data-theme=dark]) #splash.vsplash{background:#F2F4F8!important}
 .vq-b.o{background:#fff!important;border:1px solid #E1E6EF!important;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 16px rgba(16,24,40,.06)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .vq-sc{background:#fff!important;border:1px solid #E1E6EF!important;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 16px rgba(16,24,40,.05)!important}
 .vq-b.y{background:#FFC800!important;box-shadow:0 6px 16px rgba(255,190,0,.35)!important}
+
+/* strato di ghiaccio: funzione non ancora disponibile */
+.v3next.locked{min-height:196px;cursor:default}
+.v3next .ice{position:absolute;inset:0;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;
+ background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 55%),radial-gradient(90% 70% at 100% 100%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%),linear-gradient(160deg,rgba(206,240,255,.86),rgba(130,200,244,.72));
+ -webkit-backdrop-filter:blur(7px) saturate(1.25);backdrop-filter:blur(7px) saturate(1.25);border:1.5px solid rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(120,190,235,.55),inset 0 12px 26px rgba(255,255,255,.55),inset 0 -14px 28px rgba(60,150,215,.28)}
+.v3next .ice:before{content:"";position:absolute;inset:0;border-radius:26px;opacity:.55;pointer-events:none;
+ background:linear-gradient(115deg,transparent 0 38%,rgba(255,255,255,.7) 39%,transparent 41% 62%,rgba(255,255,255,.5) 63%,transparent 64%),linear-gradient(62deg,transparent 0 22%,rgba(255,255,255,.5) 23%,transparent 24% 70%,rgba(255,255,255,.4) 71%,transparent 72%)}
+.v3next .ice .lk{position:relative;filter:drop-shadow(0 6px 10px rgba(20,70,130,.35))}
+.v3next .ice b{position:relative;display:block;font-size:18px;line-height:1.2;letter-spacing:0;margin:8px 0 0;color:#0B2A55}
+.v3next .ice em{position:relative;font-style:normal;font-size:14px;font-weight:600;color:#1F4F86}
 </style>
 <script id="dd-icons">(function(){
 const S={
