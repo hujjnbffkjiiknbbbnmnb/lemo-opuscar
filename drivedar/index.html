@@ -7735,7 +7735,7 @@ const KB=[["Limiti di velocità","Se non ci sono cartelli diversi: 50 km/h in ci
  ["Le rotatorie","Di solito ha la precedenza chi è già dentro la rotatoria: chi entra trova il cartello 'Dare precedenza'."],
  ["La distanza di sicurezza","È lo spazio che ti serve per fermarti se chi ti precede frena all'improvviso. Aumenta con la velocità e con la strada bagnata."],
  ["Il foglio rosa","Arriva dopo l'esame di teoria e vale 12 mesi. In questo periodo hai fino a tre tentativi per l'esame di guida, a distanza di almeno un mese l'uno dall'altro."],
- ["L'esame di teoria","Per la patente B sono 30 domande vero/falso in 20 minuti. Passi con al massimo 3 errori."],
+ ["L'esame di teoria","Per la patente B sono 30 domande vero/falso in 20 minuti; per la AM (il motorino) sono 30 domande in 25 minuti. Passi con al massimo 3 errori."],
  ["Cinture e seggiolini","Le cinture vanno allacciate davanti e dietro. I bambini sotto i 150 cm viaggiano sul seggiolino adatto al loro peso e altezza."]];
 const _gv=typeof gamesView==="function"?gamesView:null;
 (()=>{const c=document.createElement("style");c.textContent=".v3seg{display:flex;gap:6px;margin:14px 0 4px;overflow-x:auto;padding:2px}.v3seg button{flex:none;font:inherit;font-weight:800;font-size:13.5px;padding:9px 14px;border-radius:20px;border:2px solid rgba(18,41,79,.16);background:#fff;color:#12294F;cursor:pointer}.v3seg button.on{background:#12294F;border-color:#12294F;color:#fff}";document.head.appendChild(c)})();
@@ -7754,7 +7754,7 @@ gamesView=function(){const u=me(),st=stats();
    <div class="v3seg" id="v3lic">${(window.dd14lics?window.dd14lics():[]).map(([k,n])=>`<button data-ql="${k}" class="${k===(st.lic||"B")?"on":""}">${n}</button>`).join("")}</div>
    <div class="v3s">Scegli</div>
    <button class="v3c v3mode" id="qv1"><span class="ic y1">${I.bolt}</span><div><b>Quiz veloce</b><small>10 domande a caso, ti dice subito se è giusto.</small><span class="pill" style="background:#FFF3C4;color:#7A5A00">Non conta nella media</span></div></button>
-   <button class="v3c v3mode" id="qv2"><span class="ic b1">${I.flag}</span><div><b>Simulazione d'esame</b><small>30 domande in 20 minuti, come all'esame vero.</small><span class="pill" style="background:#E3F4FF;color:#0E64CF">Conta nella media</span></div></button>
+   <button class="v3c v3mode" id="qv2"><span class="ic b1">${I.flag}</span><div><b>Simulazione d'esame</b><small>${LICS[LIC].N} domande in ${Math.round(LICS[LIC].t/60)} minuti, come all'esame vero.</small><span class="pill" style="background:#E3F4FF;color:#0E64CF">Conta nella media</span></div></button>
    <button class="v3c v3mode" id="qv3"><span class="ic c1">${I.redo}</span><div><b>Ripassa e argomenti</b><small>${st.errs?`${st.errs} domande sbagliate da rivedere, e tutte le domande per argomento.`:"Le domande divise per argomento."}</small></div></button>
    ${bars?`<div class="v3s">Le ultime simulazioni</div><div class="v3c"><div class="v3bars">${bars}</div><div class="v3leg"><span>Numero sopra = errori</span><span>Verde = superata</span></div></div>`:""}
    <div class="v3s">Spiegami</div>
@@ -7816,7 +7816,7 @@ function ping(){try{if(document.visibilityState==="hidden")return;var x=window._
 try{new MutationObserver(function(){paint()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 setTimeout(ping,2500);setInterval(ping,60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ping()});
 })();</script>
-<script id="dd-ver">window.DD_VER="20 dicembre · 18:55";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="20 dicembre · 18:35";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.replace(location.pathname+"?r="+encodeURIComponent(m[1])+location.hash)}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
