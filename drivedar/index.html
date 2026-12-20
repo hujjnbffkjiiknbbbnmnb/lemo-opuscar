@@ -5448,7 +5448,7 @@ const ADVK=()=>(typeof NS!=="undefined"?NS:"dd_")+"advoice";
 const advOn=()=>{try{return localStorage.getItem(ADVK())!=="0"}catch(e){return true}};
 function advSay(t){
   if(!TTS||!advOn())return;
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";const vs=speechSynthesis.getVoices().filter(x=>/^it/i.test(x.lang));const v=vs.find(x=>/alice|federica|elsa|paola|isabella|bianca|carla|emma|female|donna/i.test(x.name))||vs.find(x=>/google/i.test(x.name))||vs[0];if(v)u.voice=v;u.rate=.86;u.pitch=1.12;u.volume=.9;speechSynthesis.speak(u)}catch(e){}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";const vs=speechSynthesis.getVoices().filter(x=>/^it/i.test(x.lang));const sc=x=>{const n=x.name+" "+(x.voiceURI||"");let k=0;if(/premium|enhanced|migliorata|siri|neural|natural/i.test(n))k+=6;if(/alice|federica|elsa|paola|isabella|bianca|carla|emma|silvia|chiara|giulia/i.test(n))k+=4;if(/female|donna/i.test(n))k+=2;if(/google/i.test(n))k+=1;if(/luca|diego|cosimo|male|uomo/i.test(n))k-=5;return k};const v=vs.slice().sort((x,y)=>sc(y)-sc(x))[0];if(v)u.voice=v;u.rate=.82;u.pitch=1.02;u.volume=.85;speechSynthesis.speak(u)}catch(e){}
 }
 const SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
 const CHK=y=>`<svg width="17" height="17" viewBox="0 0 24 24" aria-label="${y?"Allievo dell'autoscuola":"Altra scuola o non iscritto"}" style="flex:none"><circle cx="12" cy="12" r="11" fill="${y?"#FFC800":"#9AA1AD"}"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="${y?"#12294F":"#fff"}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -5745,7 +5745,7 @@ function adBreak(fn){
 }
     else phStart(b,2800);
     ADLOCK=true;const ox=ov&&ov.querySelector(".tp .x");if(ox)ox.style.display="none";
-    const VT="Le Stanze di Eolo... la tua casa vacanze a Marsala, a cinquecento metri dal mare. Cinque stanze accoglienti, aria condizionata e parcheggio privato. Ti aspettiamo da marzo.";
+    const VT="Benvenuto a Le Stanze di Eolo... la tua casa vacanze a Marsala, a cinquecento metri dal mare. Cinque stanze accoglienti, con aria condizionata e parcheggio privato. Ti aspettiamo da marzo.";
     const vb=b.querySelector("#vsn");
     const vl=()=>{if(vb){const on=advOn();vb.setAttribute("aria-pressed",on);vb.innerHTML=(on?SPK:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>')+' '+(on?"Voce accesa · tocca per spegnere":"Voce spenta · tocca per accenderla")}};
     vl();if(vb)vb.onclick=()=>{const on=!advOn();try{localStorage.setItem(ADVK(),on?"1":"0")}catch(e){}vl();if(on)advSay(VT);else hush()};
@@ -5758,7 +5758,7 @@ function adBreak(fn){
       const cn=document.getElementById("cn");if(!cn){clearInterval(adT);adT=0;return}
       s--;const bar=document.getElementById("ab");if(bar)bar.style.width=((8-s)/8*100)+"%";const fl=document.getElementById("fl");if(fl)fl.textContent=FEAT[Math.min(FEAT.length-1,Math.floor((8-s)/(8/FEAT.length)))][1];
       if(s<=0){cn.disabled=false;cn.textContent="Continua";clearInterval(adT);adT=0;const sk=document.getElementById("sk");if(sk)sk.style.display="none"}
-      else{cn.textContent="Continua tra "+s+" s";if(s<0){const sk=document.getElementById("sk");if(sk)sk.style.display="block"}}
+      else{cn.textContent="Continua tra "+s+" s";if(8-s>=3){const sk=document.getElementById("sk");if(sk)sk.style.display="block"}}
     },1000);
   });
 }
@@ -7793,7 +7793,7 @@ profileView=function(){let h=_pv();const u=me();if(!u||isStaff(u))return h;
 @keyframes v5sh{to{background-position:-120% 0}}
 @media (prefers-reduced-motion:reduce){#splash.v4s *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}}
 </style>
-<script id="dd-ver">window.DD_VER="19 dicembre · 15:40";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="20 dicembre · 11:30";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.reload()}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
