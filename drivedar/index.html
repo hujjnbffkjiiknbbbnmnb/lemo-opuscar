@@ -7814,7 +7814,7 @@ function ping(){try{if(document.visibilityState==="hidden")return;var x=window._
 try{new MutationObserver(function(){paint()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 setTimeout(ping,2500);setInterval(ping,60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ping()});
 })();</script>
-<script id="dd-ver">window.DD_VER="20 dicembre · 14:10";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="20 dicembre · 15:35";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.reload()}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
