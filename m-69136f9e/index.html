@@ -969,6 +969,31 @@ html[data-theme=dark] .uso-adv .a.g em{background:rgba(48,200,120,.2);color:#6EE
 html[data-theme=dark] .uso-adv .a.r em{background:rgba(255,90,80,.2);color:#FF9B93}
 html[data-theme=dark] .uso-tr.u{color:#6EE3A4}html[data-theme=dark] .uso-tr.d{color:#FF9B93}
 </style>
+<style id="gest-skin">
+#d14 .tp::before{content:"";order:1;flex:none;width:42px;height:42px;border-radius:12px;background:url(mark.png?v=5) center/cover;box-shadow:0 3px 10px rgba(18,41,79,.28)}
+#d14 .tp .x{order:0}#d14 .tp b{order:2}
+html:not([data-theme=dark]) div#d14 .tp .x{background:#fff;color:#0B1B3A;box-shadow:0 3px 10px rgba(18,41,79,.15)}
+html:not([data-theme=dark]) div#d14 .tp b{color:#0B1B3A}
+html:not([data-theme=dark]) div#d14 .big,html:not([data-theme=dark]) div#d14 .glass.big{background:linear-gradient(135deg,#FFE55C,#FECA04)!important;color:#0B1B3A;border:1px solid #fff;box-shadow:0 10px 24px rgba(254,202,4,.38)}
+html:not([data-theme=dark]) div#d14 .big b{color:#0B1B3A}
+html:not([data-theme=dark]) div#d14 .big small{color:#3A4A68}
+html:not([data-theme=dark]) div#d14 .seg{background:rgba(255,255,255,.6);border-radius:16px;padding:4px}
+html:not([data-theme=dark]) div#d14 .seg button{background:transparent;color:#0B1B3A}
+html:not([data-theme=dark]) div#d14 .seg button.on{background:linear-gradient(180deg,#FFE55C,#FECA04);color:#0B1B3A;box-shadow:0 4px 12px rgba(254,202,4,.5)}
+div#d14 .stt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+html:not([data-theme=dark]) div#d14 .stt>div{background:#fff;border:1px solid #CFE8FA;border-top:4px solid #39B2F2;border-radius:16px;padding:12px 14px;box-shadow:0 6px 18px rgba(14,100,207,.1)}
+html:not([data-theme=dark]) div#d14 .stt>div:first-child{border-top-color:#FECA04}
+html:not([data-theme=dark]) div#d14 .stt b{font-size:26px;font-weight:850;color:#0E64CF;display:block;line-height:1.1}
+html:not([data-theme=dark]) div#d14 .stt small{color:#4A5B7A;font-size:12.5px}
+html:not([data-theme=dark]) div#d14 .uso-bars i{background:linear-gradient(180deg,#39B2F2,#0E64CF);opacity:1}
+html:not([data-theme=dark]) div#d14 .uso-bars>div.t i{background:linear-gradient(180deg,#FFE55C,#FECA04);box-shadow:0 0 0 1.5px #0B1B3A inset}
+html:not([data-theme=dark]) div#d14 .uso-rk .uso-b{background:#E3F4FF}
+html:not([data-theme=dark]) div#d14 .uso-rk .uso-b i{background:linear-gradient(90deg,#39B2F2,#0E64CF)}
+html:not([data-theme=dark]) div#d14 .uso-rk .uso-r:first-child .uso-b i{background:linear-gradient(90deg,#FFE55C,#FECA04)}
+html:not([data-theme=dark]) div#d14 .uso-rk .uso-r span{color:#0E64CF}
+html:not([data-theme=dark]) div#d14 .bt:not(.g){background:linear-gradient(180deg,#FFE55C,#FECA04);color:#0B1B3A;box-shadow:0 8px 20px rgba(254,202,4,.4)}
+html:not([data-theme=dark]) div#d14 .bt.g{background:#fff;color:#0E64CF;border:1px solid #CFE8FA}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -6410,6 +6435,7 @@ function board(kind){
 /* ---------- Gestione: premi, ragazzi del quiz, radar scadenze ---------- */
 const mgr=()=>{try{const u=me();return u&&(u.role==="titolare"||u.role==="segreteria")}catch(e){return false}};
 let pendN=null;
+window.gestione=gestione;
 function gestione(){
   open("Quiz e premi",`
     <button class="glass card c14 big" data-a="rag"><b>Ragazzi del quiz</b><small>${pendN?`<b style="display:inline">${pendN}</b> da confermare come allievi. `:""}Conferma chi è davvero allievo, guarda le segnalazioni, sospendi chi scrive parolacce.</small></button>
@@ -7051,7 +7077,7 @@ function chk(refresh){if(busy)return;busy=true;
  }catch(e){busy=false}}
 setTimeout(chk,3000);setInterval(function(){if(document.visibilityState==="visible")chk()},60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")setTimeout(chk,500)});
 })();</script>
-<script id="dd-ver">window.DD_VER="20 dicembre · 19:05";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="21 dicembre · 14:55";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.replace(location.pathname+"?r="+encodeURIComponent(m[1])+location.hash)}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
