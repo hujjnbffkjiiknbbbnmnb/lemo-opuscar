@@ -9189,5 +9189,19 @@ if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
 window.ddIcons=scan;
 })();
 </script>
+<script>/* uso-contatore: conta in modo anonimo, solo se hai accettato le statistiche. Nessun dato personale. Se qualcosa va storto non succede nulla. */
+(function(){try{
+var U=DD_SB.url,K=DD_SB.key,vis=0;
+var A={quick:"quiz_veloce",exam:"simulazione",topics:"per_argomento",errs:"miei_errori",prog:"progressi",board:"classifica",it:"classifica",chal:"sfide",ch:"sfide",rand:"sfida_casuale",friend:"sfida_amico",bot:"sfida_bot",inc:"incroci",pat:"patente_3d",tour:"come_funziona",fb:"parere",scuola:"scuola_apri",spon:"sponsor",claim:"codici",codes:"codici",auto:"audio",snd:"suoni"};
+var T={home:1,community:1,scopri:1,amici:1,me:1};
+function on(){try{if(!(db&&db.consent&&db.consent.stats===true))return false;if(navigator.webdriver||navigator.doNotTrack==="1"||navigator.globalPrivacyControl)return false;try{var u=me();if(u&&/^(titolare|segreteria|istruttore)$/.test(u.role))return false}catch(x){}return true}catch(x){return false}}
+function send(e){try{fetch(U+"/rest/v1/rpc/uso_log",{method:"POST",keepalive:true,headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_app:"ragazzi",p_evento:e})}).catch(function(){})}catch(x){}}
+function visit(){if(vis||!on())return;vis=1;send("visita")}
+document.addEventListener("click",function(ev){try{if(!ev.target||!ev.target.closest)return;visit();setTimeout(visit,600);if(!on())return;
+var b=ev.target.closest("nav.tabs [data-go]");if(b){var k=b.getAttribute("data-go");if(T[k])send("tab_"+k);return}
+var a=ev.target.closest("[data-a]");if(a){var n=A[a.getAttribute("data-a")];if(n)send(n)}}catch(x){}},true);
+setTimeout(visit,2500);
+}catch(x){}})();
+</script>
 </body>
 </html>

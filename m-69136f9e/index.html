@@ -942,6 +942,33 @@ html[data-theme=dark] .vz-kn{background:rgba(91,155,255,.14);border-color:rgba(9
 div#d14 .incb{display:flex;align-items:center;gap:14px}
 #d14 .incb-i{flex:none;width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#FFC800;color:#12294F}
 </style>
+<style id="uso-css">
+.uso-bars{display:flex;align-items:flex-end;gap:4px;height:112px;margin-top:12px}
+.uso-bars>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.uso-bars i{display:block;width:100%;border-radius:7px 7px 3px 3px;background:var(--asph2);opacity:.3}
+.uso-bars>div.t i{background:var(--y);opacity:1;box-shadow:0 0 0 1.5px var(--asph) inset}
+.uso-bars small{font-size:10px;line-height:1;color:var(--muted);margin-top:5px;height:10px}
+.uso-rk{display:grid;gap:12px;margin-top:10px}
+.uso-rk .uso-r{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center}
+.uso-rk .uso-r b{font-size:14.5px;font-weight:700}
+.uso-rk .uso-r span{font-weight:800;font-size:14.5px;white-space:nowrap}
+.uso-rk .uso-b{grid-column:1/3;height:9px;border-radius:99px;background:rgba(17,20,24,.08);overflow:hidden}
+.uso-rk .uso-b i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--asph2),var(--y))}
+.uso-tr{font-size:12px;font-weight:800;margin-left:4px}
+.uso-tr.u{color:#1F8A4C}.uso-tr.d{color:#C0392B}
+.uso-adv{display:grid;gap:8px;margin-top:10px}
+.uso-adv .a{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.6);font-size:14px;line-height:1.4}
+.uso-adv .a em{font-style:normal;font-weight:800;font-size:11.5px;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.uso-adv .a.g em{background:#DDF5E7;color:#17703E}
+.uso-adv .a.r em{background:#FBE1DE;color:#A12B20}
+html[data-theme=dark] .uso-bars i{background:#8FB3FF;opacity:.35}
+html[data-theme=dark] .uso-bars>div.t i{background:var(--y);opacity:1}
+html[data-theme=dark] .uso-rk .uso-b{background:rgba(255,255,255,.12)}
+html[data-theme=dark] .uso-adv .a{background:rgba(255,255,255,.07)}
+html[data-theme=dark] .uso-adv .a.g em{background:rgba(48,200,120,.2);color:#6EE3A4}
+html[data-theme=dark] .uso-adv .a.r em{background:rgba(255,90,80,.2);color:#FF9B93}
+html[data-theme=dark] .uso-tr.u{color:#6EE3A4}html[data-theme=dark] .uso-tr.d{color:#FF9B93}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -6391,9 +6418,10 @@ function gestione(){
     <button class="glass card c14" data-a="radar"><b>Radar scadenze patenti</b><small>Chi deve rinnovare nei prossimi 30 giorni, con il messaggio WhatsApp già pronto.</small></button>
     <button class="glass card c14" data-a="premi"><b>Premi “0 errori”</b><small>Controlla e consegna il codice di un allievo.</small></button>
     <button class="glass card c14" data-a="feed"><b>Pareri dei ragazzi</b><small>Idee, problemi e domande sbagliate segnalate dall'app.</small></button>
-    <button class="glass card c14" data-a="ads"><b>Sponsor</b><small>Quante volte è stato visto Le Stanze di Eolo e quante volte hanno chiamato o scritto.</small></button>`,b=>{
+    <button class="glass card c14" data-a="ads"><b>Sponsor</b><small>Quante volte è stato visto Le Stanze di Eolo e quante volte hanno chiamato o scritto.</small></button>
+    <button class="glass card c14" data-a="uso"><b>Uso delle app</b><small>Quanti entrano ogni giorno nel sito e nell'app dei ragazzi, cosa toccano di più e cosa conviene spingere o rivedere.</small></button>`,b=>{
     b.querySelector('[data-a="rag"]').onclick=()=>ragazzi(pendN?"pending":"all");b.querySelector('[data-a="radar"]').onclick=()=>radar("30");b.querySelector('[data-a="premi"]').onclick=premi;
-    b.querySelector('[data-a="med"]').onclick=()=>medie("act");b.querySelector('[data-a="cls"]').onclick=()=>classifica("w");b.querySelector('[data-a="feed"]').onclick=()=>pareri("new");b.querySelector('[data-a="ads"]').onclick=()=>sponsorStat(30);
+    b.querySelector('[data-a="med"]').onclick=()=>medie("act");b.querySelector('[data-a="cls"]').onclick=()=>classifica("w");b.querySelector('[data-a="feed"]').onclick=()=>pareri("new");b.querySelector('[data-a="ads"]').onclick=()=>sponsorStat(30);b.querySelector('[data-a="uso"]').onclick=()=>usoStat(14,"sito");
   });
 }
 /* classifica completa degli allievi, per la segreteria (sul telefono dei ragazzi si vedono solo i primi 5) */
@@ -6461,6 +6489,67 @@ function sponsorStat(d){
       <div class="seg"><button data-d="7" class="${d===7?"on":""}">7 giorni</button><button data-d="30" class="${d===30?"on":""}">30 giorni</button><button data-d="90" class="${d===90?"on":""}">90 giorni</button></div>
       <p class="note">Un tocco su “Chiama” non vuol dire che la chiamata sia partita o che qualcuno abbia prenotato.</p><button class="bt g" id="bk">Indietro</button>`,b=>{
       b.querySelector("#bk").onclick=gestione;b.querySelectorAll("[data-d]").forEach(el=>el.onclick=()=>sponsorStat(+el.dataset.d));
+    });
+  },e=>toast(errMsg(e)));
+}
+/* ---------- Gestione: come vanno il sito e l'app dei ragazzi. Qui si guardano soltanto i numeri: Gestione non conta niente ---------- */
+const USO_L={
+ sito:{visita:"Aperture del sito",sez_rinnovo:"Sezione Rinnovo patente",sez_avviso:"Sezione Avvisami alla scadenza",sez_patenti:"Sezione Le patenti",sez_drivedar:"Sezione DriveDar",sez_sede:"Sezione La sede",sez_promossi:"Sezione Promossi",sez_storia:"Sezione La storia",sez_contatti:"Sezione Contatti",prenota:"Tocchi su Prenota",avviso_clic:"Tocchi su Avvisami",rinnovo_controlla:"Rinnovo: tocchi su Controlla",rinnovo_conferma:"Rinnovo: tocchi su Conferma",chiama:"Tocchi su Chiama",whatsapp:"Tocchi su WhatsApp",mappa:"Tocchi sulla mappa",apri_drivedar:"Aperture di DriveDar dal sito",ai_apri:"Aperture di Chiedi a Valenti",ai_domanda:"Domande a Chiedi a Valenti",lingua:"Cambi di lingua",patente_3d:"Patente in 3D girata"},
+ ragazzi:{visita:"Aperture dell'app",tab_home:"Scheda Home",tab_community:"Scheda Quiz",tab_scopri:"Scheda La scuola",tab_amici:"Scheda Amici",tab_me:"Scheda Profilo",quiz_veloce:"Quiz veloce",simulazione:"Esame (simulazione)",per_argomento:"Quiz per argomento",miei_errori:"I miei errori",progressi:"Progressi e trofei",classifica:"Classifica dei ragazzi",sfide:"Sfide",sfida_casuale:"Sfida contro uno a caso",sfida_amico:"Sfida contro un amico",sfida_bot:"Sfida contro il bot",incroci:"Incroci",patente_3d:"Patente in 3D",come_funziona:"Come funziona",parere:"Il tuo parere",scuola_apri:"Scheda dell'autoscuola",sponsor:"Sponsor",codici:"Codici premio",audio:"Audio delle domande",suoni:"Suoni"}
+};
+const USO_KEY={sito:["sez_rinnovo","sez_avviso","prenota","avviso_clic","chiama","whatsapp","apri_drivedar","ai_apri"],ragazzi:["tab_community","tab_amici","tab_scopri","quiz_veloce","simulazione","per_argomento","miei_errori","progressi","classifica","sfide","scuola_apri"]};
+function usoStat(d,app){
+  d=d||14;app=app||"sito";
+  const back=`<button class="bt g" id="bk">Indietro</button>`;
+  open("Uso delle app",`<div class="glass card c14"><b>Carico…</b></div>`);
+  T(sb().rpc("uso_stats",{p_days:d}),8000).then(({data,error})=>{
+    if(error)return open("Uso delle app",`<div class="glass card c14"><b>Errore</b><small>${esc(errMsg(error))}</small></div>${back}`,b=>b.querySelector("#bk").onclick=gestione);
+    const S=data||{},L=USO_L[app],ev={},pv={},vis={},att={};
+    (S.eventi||[]).forEach(x=>{if(x.app===app)ev[x.evento]=+x.n});
+    (S.prima||[]).forEach(x=>{if(x.app===app)pv[x.evento]=+x.n});
+    (S.visite||[]).forEach(x=>{if(x.app===app)vis[x.day]=+x.n});
+    (S.attivi||[]).forEach(x=>{att[x.day]=+x.n});
+    const nf=n=>new Intl.NumberFormat("it-IT").format(n);
+    const t0=S.today||new Date().toISOString().slice(0,10),days=[];
+    for(let i=d-1;i>=0;i--){const x=new Date(t0+"T12:00:00");x.setDate(x.getDate()-i);days.push(x.toISOString().slice(0,10))}
+    const vals=days.map(k=>vis[k]||0),mx=Math.max(1,...vals),V=ev.visita||0,Vp=pv.visita||0,oggi=vals[vals.length-1]||0,dn=["D","L","M","M","G","V","S"];
+    const bars=days.map((k,i)=>{const w=new Date(k+"T12:00:00").getDay();return `<div class="${i===days.length-1?"t":""}" title="${k}: ${vals[i]}"><i style="height:${Math.max(3,Math.round(vals[i]/mx*100))}%"></i><small>${d<=14?dn[w]:(w===1?k.slice(8):"")}</small></div>`}).join("");
+    const tr=(n,p)=>p>=5?Math.round((n-p)/p*100):null;
+    const trh=(n,p)=>{const t=tr(n,p);return t===null?"":`<span class="uso-tr ${t>=0?"u":"d"}">${t>=0?"▲":"▼"} ${Math.abs(t)}%</span>`};
+    const keys=Object.keys(L).filter(k=>k!=="visita"),rows=keys.map(k=>({k,n:ev[k]||0,p:pv[k]||0})).sort((a,b)=>b.n-a.n);
+    const zero=rows.filter(r=>r.n===0).map(r=>L[r.k]);
+    const grp=f=>{const t=rows.filter(r=>r.n>0&&f(r.k)).slice(0,8),m=Math.max(1,...t.map(r=>r.n));return t.map(r=>`<div class="uso-r"><b>${esc(L[r.k])}</b><span>${nf(r.n)} ${trh(r.n,r.p)}</span><div class="uso-b"><i style="width:${Math.round(r.n/m*100)}%"></i></div></div>`).join("")};
+    const isG=k=>/^(sez|tab)_/.test(k),rkA=grp(isG),rkB=grp(k=>!isG(k));
+    const adv=[];
+    if(V>=20){
+      const sp=rows.filter(r=>r.n>=5).slice(0,2);
+      sp.forEach(r=>adv.push(["g","Punta su",`${L[r.k]}: ${nf(r.n)} volte su ${nf(V)} aperture. È ciò che attira di più.`]));
+      rows.filter(r=>r.p>=5&&r.n>=10&&(r.n-r.p)/r.p>=.3&&sp.indexOf(r)<0).slice(0,1).forEach(r=>adv.push(["g","In crescita",`${L[r.k]}: +${Math.round((r.n-r.p)/r.p*100)}% rispetto ai ${d} giorni prima.`]));
+      rows.filter(r=>USO_KEY[app].indexOf(r.k)>=0&&r.n/V<(app==="sito"?.03:.05)).sort((a,b)=>a.n-b.n).slice(0,3).forEach(r=>adv.push(["r","Rivedi",`${L[r.k]}: ${r.n?`solo ${nf(r.n)} su ${nf(V)} aperture`:"nessuno la tocca"}. Mettila più in vista o semplificala.`]));
+      rows.filter(r=>r.p>=10&&(r.n-r.p)/r.p<=-.3).slice(0,1).forEach(r=>adv.push(["r","In calo",`${L[r.k]}: ${Math.round((r.n-r.p)/r.p*100)}% rispetto ai ${d} giorni prima.`]));
+    }
+    open("Uso delle app",`<div class="seg"><button data-p="sito" class="${app==="sito"?"on":""}">Sito</button><button data-p="ragazzi" class="${app==="ragazzi"?"on":""}">App ragazzi</button></div>
+      <div class="glass card c14"><b>${app==="sito"?"Sito dell'autoscuola":"DriveDar ragazzi"}</b><small>Ultimi ${d} giorni. Sono conteggi anonimi di aperture e tocchi, non persone: la stessa persona può contare più volte. ${app==="ragazzi"?"Contano solo i ragazzi che hanno accettato le statistiche nei cookie.":"Il sito non usa cookie e non conta chi ha attivo “non tracciare”."}</small></div>
+      <div class="stt"><div><b>${nf(oggi)}</b><small>aperture oggi</small></div><div><b>${nf(V)}</b><small>aperture negli ultimi ${d} giorni ${trh(V,Vp)}</small></div>${app==="ragazzi"?`<div><b>${nf(att[t0]||0)}</b><small>allievi con account, attivi oggi</small></div>`:`<div><b>${nf(V?Math.round(V/d*10)/10:0)}</b><small>aperture al giorno, in media</small></div>`}<div><b>${nf(Math.max(0,...vals))}</b><small>record in un giorno</small></div></div>
+      <div class="glass card c14"><b>Aperture al giorno</b><div class="uso-bars">${bars}</div></div>
+      <div class="glass card c14"><b>${app==="sito"?"Sezioni più viste":"Schede più usate"}</b>${rkA?`<div class="uso-rk">${rkA}</div>`:`<small>Ancora nessun dato.</small>`}</div>
+      <div class="glass card c14"><b>${app==="sito"?"Pulsanti più toccati":"Funzioni più usate"}</b>${rkB?`<div class="uso-rk">${rkB}</div>`:`<small>Ancora nessun dato.</small>`}${zero.length&&V?`<p class="note">Nessuno le ha usate: ${esc(zero.slice(0,8).join(", "))}${zero.length>8?" e altre":""}.</p>`:""}</div>
+      <div class="glass card c14"><b>Cosa spingere e cosa rivedere</b>${adv.length?`<div class="uso-adv">${adv.map(a=>`<div class="a ${a[0]}"><em>${a[1]}</em><span>${esc(a[2])}</span></div>`).join("")}</div>`:`<small>${V<20?"Servono almeno 20 aperture per dare consigli sensati.":"Per ora niente di particolare."}</small>`}
+        <button class="bt" id="uai" style="margin-top:12px">Chiedi all'assistente</button><div id="uao"></div>
+        <p class="note">I consigli sono calcolati dai numeri: sono suggerimenti, non verità.</p></div>
+      <div class="seg"><button data-d="7" class="${d===7?"on":""}">7 giorni</button><button data-d="14" class="${d===14?"on":""}">14 giorni</button><button data-d="30" class="${d===30?"on":""}">30 giorni</button></div>${back}`,b=>{
+      b.querySelector("#bk").onclick=gestione;
+      b.querySelectorAll("[data-d]").forEach(el=>el.onclick=()=>usoStat(+el.dataset.d,app));
+      b.querySelectorAll("[data-p]").forEach(el=>el.onclick=()=>usoStat(d,el.dataset.p));
+      b.querySelector("#uai").onclick=async()=>{
+        const o=b.querySelector("#uao");
+        if(typeof AI==="undefined"||!AI){o.innerHTML=`<p class="note">L'assistente non è ancora collegato.</p>`;return}
+        o.innerHTML=`<p class="note">Sto pensando…</p>`;
+        const righe=rows.filter(r=>r.n||r.p).map(r=>`- ${L[r.k]}: ${r.n} (nei ${d} giorni prima: ${r.p})`).join("\n");
+        const q=`Sei il consulente di un'autoscuola italiana. Questi sono conteggi anonimi degli ultimi ${d} giorni per ${app==="sito"?"il sito dell'autoscuola":"l'app dei ragazzi"}. Aperture: ${V} (nei ${d} giorni prima: ${Vp}).\n${righe||"Nessun tocco registrato."}\nDi' in massimo 6 righe, in italiano semplice, cosa conviene spingere, cosa rivedere o togliere e perché. Usa solo questi numeri, non inventare. Se i dati sono pochi, dillo.`;
+        try{const r=await AI(q,{modelTier:"quick"});o.innerHTML=`<p style="margin:10px 0 0;line-height:1.5">${esc(String(r.text).replace(/\*\*/g,"")).replace(/\n/g,"<br>")}</p>`}
+        catch(e){o.innerHTML=`<p class="note">L'assistente non risponde adesso. Riprova più tardi.</p>`}
+      };
     });
   },e=>toast(errMsg(e)));
 }

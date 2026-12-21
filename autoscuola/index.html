@@ -1073,5 +1073,25 @@ var b=document.getElementById("lgb");if(b){b.textContent=en?"IT":"EN";b.onclick=
 if(en){document.title=EN["Autoscuola Valenti · Marsala · Rinnovo patente online e corsi"];var md=document.querySelector('meta[name=description]');if(md)md.content="Autoscuola Valenti in Marsala since 2007. Renew your licence without queues: book online, bring your documents, medical visit at our office and the new licence comes home. Courses AM, A, B, C, D and CQC.";
  walk(document.body);var busy=false;new MutationObserver(function(ms){if(busy)return;busy=true;ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===3)tr(x);else if(x.nodeType===1)walk(x)});if(m.type==="characterData")tr(m.target);if(m.type==="attributes")attrs(m.target)});busy=false}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 })();</script>
+<script>/* uso-contatore: conta in modo anonimo aperture e tocchi. Nessun cookie, nessun dato personale. Se qualcosa va storto non succede nulla. */
+(function(){try{
+var U="https://zukyunsdujbohfitiocg.supabase.co",K="sb_publishable_kwRar7n6xyJJ3LGWL6Wz9A_VL39Tttr";
+if(!/^https?:$/.test(location.protocol)||/^(localhost|127\.|\[::1\])/.test(location.hostname))return;
+if(navigator.webdriver||navigator.doNotTrack==="1"||navigator.globalPrivacyControl)return;
+if(/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent))return;
+var seen={},rl=false;try{var nv=performance.getEntriesByType("navigation")[0];rl=!!nv&&nv.type==="reload"}catch(x){}
+function send(e,once){try{if(once){if(seen[e]||rl)return;seen[e]=1}
+fetch(U+"/rest/v1/rpc/uso_log",{method:"POST",keepalive:true,headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_app:"sito",p_evento:e})}).catch(function(){})}catch(x){}}
+send("visita",1);
+document.addEventListener("click",function(ev){try{var t=ev.target&&ev.target.closest?ev.target.closest("a,button"):null;if(!t)return;
+var h=t.getAttribute("href")||"",id=t.id||"";
+if(id==="sgo")send("avviso_clic");else if(id==="mg")send("rinnovo_controlla");else if(id==="go")send("rinnovo_conferma");else if(id==="aib")send("ai_apri");else if(id==="lgb")send("lingua");
+else if(/^tel:/i.test(h))send("chiama");else if(/wa\.me|whatsapp/i.test(h))send("whatsapp");else if(/maps|goo\.gl/i.test(h))send("mappa");else if(/drivedar/i.test(h))send("apri_drivedar");else if(h==="#rinnovo"&&/btn/.test(t.className))send("prenota")}catch(x){}},true);
+document.addEventListener("submit",function(ev){try{if(ev.target&&ev.target.id==="aif")send("ai_domanda")}catch(x){}},true);
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){send("sez_"+en.target.id,1);io.unobserve(en.target)}})},{rootMargin:"-30% 0px -30% 0px",threshold:0});
+["rinnovo","avviso","patenti","drivedar","sede","promossi","storia","contatti"].forEach(function(i){var e=document.getElementById(i);if(e)io.observe(e)})}
+var l=document.querySelector("#patenti .lic3");if(l)l.addEventListener("pointerdown",function(){send("patente_3d",1)},{once:true,passive:true});
+}catch(x){}})();
+</script>
 </body>
 </html>
