@@ -994,6 +994,34 @@ html:not([data-theme=dark]) div#d14 .uso-rk .uso-r span{color:#0E64CF}
 html:not([data-theme=dark]) div#d14 .bt:not(.g){background:linear-gradient(180deg,#FFE55C,#FECA04);color:#0B1B3A;box-shadow:0 8px 20px rgba(254,202,4,.4)}
 html:not([data-theme=dark]) div#d14 .bt.g{background:#fff;color:#0E64CF;border:1px solid #CFE8FA}
 </style>
+<style id="home-skin">
+.hm-bar h1{font-size:19px!important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hm-bar .grow{min-width:0}
+.hm-ag .ag-cal{flex:none;width:46px!important;height:auto!important;border-radius:12px;background:#fff!important;border:1px solid #CFE8FA;color:#0E64CF}
+.main:has(.hm) .fab{display:none}
+.main:has(.hm) [data-d14="s"]{display:none!important}
+.hm-bar .sub{font-size:13px}
+.hm{margin:4px 0 6px}
+.hm-st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hm-s{background:#fff;border:1px solid #CFE8FA;border-top:4px solid #39B2F2;border-radius:16px;padding:9px 6px 10px;text-align:center;font-family:inherit;box-shadow:0 6px 16px rgba(14,100,207,.1);cursor:pointer;min-width:0}
+.hm-s:first-child{border-top-color:#FECA04}
+.hm-s b{display:block;font-size:26px;font-weight:850;color:#0E64CF;line-height:1.1}
+.hm-s span{display:block;font-size:11px;line-height:1.2;color:#4A5B7A;font-weight:650;margin-top:3px}
+.hm-s.w{border-top-color:#E5484D}.hm-s.w b{color:#C0392B}
+.hm-h{font-size:12.5px;font-weight:850;letter-spacing:.9px;text-transform:uppercase;color:#4A5B7A;margin:16px 4px 8px}
+.hm-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hm-i{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px 8px;border:0;background:transparent;font-family:inherit;text-decoration:none;cursor:pointer;min-width:0}
+.hm-ic{position:relative;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:#fff;color:#0E64CF;box-shadow:0 6px 16px rgba(14,100,207,.14);border:1px solid #CFE8FA}
+.hm-ic svg{width:25px;height:25px}
+.hm-i.y .hm-ic{background:linear-gradient(135deg,#FFE55C,#FECA04);color:#0B1B3A;border-color:#fff;box-shadow:0 8px 20px rgba(254,202,4,.45)}
+.hm-ic em{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#E5484D;color:#fff;font-style:normal;font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.hm-i b{font-size:11.5px;line-height:1.15;color:#0B1B3A;font-weight:750;text-align:center}
+.hm-ag{display:flex;gap:8px;margin-bottom:8px}
+.hm-b{flex:1;font-family:inherit;font-weight:750;font-size:13px;padding:9px 8px;border-radius:12px;background:#fff;color:#0E64CF;border:1px solid #CFE8FA;cursor:pointer}
+html[data-theme=dark] .hm-s,html[data-theme=dark] .hm-ic,html[data-theme=dark] .hm-b{background:rgba(22,42,92,.78);border-color:rgba(91,155,255,.25)}
+html[data-theme=dark] .hm-s b,html[data-theme=dark] .hm-ic,html[data-theme=dark] .hm-b{color:#9CC4FF}
+html[data-theme=dark] .hm-i b,html[data-theme=dark] .hm-s span,html[data-theme=dark] .hm-h{color:#EAF1FF}
+html[data-theme=dark] .hm-i.y .hm-ic{background:linear-gradient(135deg,#FFE55C,#FECA04);color:#0B1B3A}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -6436,6 +6464,7 @@ function board(kind){
 const mgr=()=>{try{const u=me();return u&&(u.role==="titolare"||u.role==="segreteria")}catch(e){return false}};
 let pendN=null;
 window.gestione=gestione;
+window.usoStat=usoStat;
 function gestione(){
   open("Quiz e premi",`
     <button class="glass card c14 big" data-a="rag"><b>Ragazzi del quiz</b><small>${pendN?`<b style="display:inline">${pendN}</b> da confermare come allievi. `:""}Conferma chi è davvero allievo, guarda le segnalazioni, sospendi chi scrive parolacce.</small></button>
@@ -7077,7 +7106,7 @@ function chk(refresh){if(busy)return;busy=true;
  }catch(e){busy=false}}
 setTimeout(chk,3000);setInterval(function(){if(document.visibilityState==="visible")chk()},60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")setTimeout(chk,500)});
 })();</script>
-<script id="dd-ver">window.DD_VER="21 dicembre · 14:55";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="21 dicembre · 15:20";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.replace(location.pathname+"?r="+encodeURIComponent(m[1])+location.hash)}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
@@ -7880,6 +7909,56 @@ staffToday=function(){let h=_st();const u=me();
   h=h.replace('<button class="ib g" id="td"',btn+'<button class="ib g" id="td"');
   h=h.replace(/(<div class="wrap\s*"[^>]*>)/,`$1<div class="gq"><button class="glass card" id="gtr"><b>Andamento</b><small>Come va la scuola · consigli</small></button><button class="glass card" id="gpb"><b>Pubblica novità</b><small>Arriva come notifica ai ragazzi</small></button><a class="glass card geo" href="../eolo-gestione/"><img src="../stanze-di-eolo/img/logo.png" alt=""><span><b>Le Stanze di Eolo</b><small>Arrivi, pulizie e richieste: stesso accesso</small></span></a></div>${notesBox()}`);
   then(()=>{const b=$("#gmn");if(b)b.onclick=()=>{go({tab:"scopri"});setTimeout(()=>{const q=$("#gsq");if(q)q.focus()},350)};const t=$("#gtr");if(t)t.onclick=()=>go({tab:"scopri",sub:"trend"});const p=$("#gpb");if(p)p.onclick=()=>go("feed")});return h};
+/* ===== Home di Gestione riordinata: numeri in alto, scorciatoie chiare, poi l'agenda ===== */
+const _st9=staffToday;
+staffToday=function(){
+  let h=_st9();const u=me(),s=mySchool(u),mg=canManage(u);
+  if(!u||!s)return h;
+  const T0=today(),base=myLessons(u);
+  const oggi=base.filter(l=>l.date===T0).length;
+  const inc=mg?base.filter(l=>l.type==="guida"&&typeof owed==="function"&&owed(l)).length:0;
+  const pend=mg?db.members.filter(m=>m.school===s.id&&m.status==="pending").length:0;
+  const un=typeof unreadCount==="function"?unreadCount(u):0;
+  const ren=(typeof radN!=="undefined"&&radN!==null)?radN:null;
+  let notes="";
+  h=h.replace(/<div class="gq">[\s\S]*?<\/a><\/div>(<div class="notes">[\s\S]*?)(?=<div class="week glass">)/,(m,n)=>{notes=n;return"<!--hm-->"});
+  if(!notes)return h;
+  const hr=new Date().getHours(),sal=hr<13?"Buongiorno":hr<18?"Buon pomeriggio":"Buonasera";
+  const stat=(id,n,l,cls)=>`<button class="hm-s ${cls||""}" id="${id}"><b>${n}</b><span>${l}</span></button>`;
+  const ic=(id,i,l,badge,cls)=>`<button class="hm-i ${cls||""}" id="${id}"><span class="hm-ic">${i}${badge?`<em>${badge}</em>`:""}</span><b>${l}</b></button>`;
+  const IKh=typeof IK!=="undefined"?IK:{},IXh=typeof IKX!=="undefined"?IKX:{};
+  const top=`<div class="hm">
+    <div class="hm-st">${stat("hs1",oggi,"Guide e lezioni oggi")}${mg?stat("hs2",inc,"Da incassare",inc?"w":""):""}${mg?stat("hs3",pend,"Allievi da confermare",pend?"w":""):""}${mg?stat("hs4",ren===null?"–":ren,"Rinnovi in 30 giorni"):""}</div>
+    <div class="hm-h">Cosa vuoi fare?</div>
+    <div class="hm-g">
+      ${ic("hi1",IC.plus,"Nuova guida",0,"y")}
+      ${ic("hi2",IKh.chat||IC.chat,"Chat",un)}
+      ${ic("hi3",IKh.board||IC.board,"Novità ai ragazzi")}
+      ${mg?ic("hi4",IKh.cup||IC.users,"Quiz e premi",pend):""}
+      ${mg?ic("hi5",IXh.chart||IC.big,"Andamento"):""}
+      ${mg?ic("hi6",IXh.spark||IC.big,"Uso delle app"):""}
+      <a class="hm-i" href="../eolo-gestione/"><span class="hm-ic">${IXh.home||IC.home}</span><b>Le Stanze di Eolo</b></a>
+    </div>
+    <div class="hm-h">Agenda</div></div>`;
+  h=h.replace("<!--hm-->",top);
+  /* barra in alto: saluto e data; i pulsanti "Oggi" e "scritte grandi" scendono accanto all'agenda */
+  const bar=/<div class="bar">[\s\S]*?<\/div>(?=\s*<div class="wrap)/;
+  const mt=h.match(bar);
+  if(mt){
+    const bt=(re)=>{const x=mt[0].match(re);return x?x[0]:""};
+    const td=bt(/<button class="ib g" id="td"[\s\S]*?<\/button>/),bg=bt(/<button class="ib g" id="bg"[\s\S]*?<\/button>/),sr=bt(/<button class="ib g" id="gmn"[\s\S]*?<\/button>/);
+    const nm=(u.first||"").split(" ")[0];
+    h=h.replace(bar,`<div class="bar hm-bar"><div class="grow"><h1>${sal}${nm?", "+esc(nm):""}</h1><div class="sub">${esc(longDate(T0).replace(/^\w/,c=>c.toUpperCase()))} · ${esc(s.name)}</div></div>${sr}</div>`);
+    h=h.replace('<div class="week glass">',`<div class="hm-ag">${td.replace('class="ib g"','class="hm-b"').replace(/<svg[\s\S]*?<\/svg>/,"").replace(/>[^<]*<\/button>/,">Torna a oggi</button>").replace(/style="[^"]*"/,"")}${bg.replace('class="ib g"','class="hm-b"').replace(/title="[^"]*"/,'title="Scritte grandi"').replace(/<svg[\s\S]*?<\/svg>/,"Scritte grandi").replace(/style="[^"]*"/,"")}</div><div class="week glass">`);
+  }
+  /* appunti in fondo, dopo l'agenda; spazio sotto per il pulsante + */
+  h=h.replace(/(\s*<\/div>\s*<button class="fab)/,(m)=>`<div class="hm-h" style="margin-top:18px">Appunti dello staff</div>${notes}<div style="height:110px"></div>${m}`);
+  then(()=>{const f=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+    f("#hs1",()=>{cal.day=T0;render()});f("#hs2",()=>go("community"));f("#hs3",()=>go("people"));f("#hs4",()=>go("ren"));
+    f("#hi1",()=>lessonForm());f("#hi2",()=>go("chat"));f("#hi3",()=>go("feed"));
+    f("#hi4",()=>{if(typeof gestione==="function")gestione()});f("#hi5",()=>go({tab:"scopri",sub:"trend"}));f("#hi6",()=>{if(typeof usoStat==="function")usoStat(14,"sito")})});
+  return h};
+
 
 /* ===== ordine: Oggi · Allievi · Rinnovi · Conti · Altro, con ricerca unica ===== */
 const IKX={
