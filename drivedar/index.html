@@ -4151,8 +4151,8 @@ function welcomeView(){
       <div class="vw-bot">${kn.length?`<div class="vw-kn"><button data-k="${esc(kn[0].k)}">Continua come <b>${esc(kn[0].n)}</b></button></div>`:""}<button class="vw-b y" id="log">Accedi</button><button class="vw-b g" id="reg">Crea un account</button><div class="vw-f">${esc(SINGLE.name)} · ${esc(SINGLE.city)}</div></div></div>`;
   }else{
     const k0=kn.length?kn[0]:null;
-    $("#app").innerHTML=`<div class="vy vz vq">${WROAD}<div class="vq-top">${stemma(true)}<h1>La patente<br><em>si prende qui.</em></h1><p>Allenati sulle domande dell'esame, segui le tue guide e le novità dell'Autoscuola Valenti.</p><div class="vb-ch"><span>Domande ministeriali</span><span>Dal 2007 a Marsala</span></div></div><div class="vb-road" aria-hidden="true"><svg class="vb-car" viewBox="0 0 120 60"><path d="M8 40c0-8 5-12 14-13l12-14c3-4 7-5 12-5h24c6 0 10 2 13 6l9 12c12 1 20 5 20 14v5c0 2-1 3-3 3H11c-2 0-3-1-3-3z" fill="#0E64CF"/><path d="M39 17c1-2 3-3 6-3h10v12H31zM60 14h9c4 0 7 1 9 4l6 8H60z" fill="#E3F4FF"/><circle cx="32" cy="48" r="10" fill="#0A0A0A"/><circle cx="32" cy="48" r="4" fill="#FECA04"/><circle cx="90" cy="48" r="10" fill="#0A0A0A"/><circle cx="90" cy="48" r="4" fill="#FECA04"/><rect x="105" y="33" width="7" height="5" rx="2" fill="#FFDA3D"/></svg></div>
-      <div class="vq-bot">${k0?`<button class="vq-b y" data-k="${esc(k0.k)}">Continua come ${esc(k0.n)}</button>`:`<button class="vq-b y" id="qk">Prova 10 domande</button><small class="vq-sm">Voglio solo allenarmi: gratis, senza iscrizione</small><button class="vq-b o" id="reg">Sono un allievo della scuola</button><small class="vq-sm">Le tue guide, i quiz e i prezzi dell'autoscuola</small>`}
+    $("#app").innerHTML=`<div class="vy vz vq">${WROAD}<div class="vq-top">${stemma(true)}<h1>La patente<br><em>si prende qui.</em></h1><p>Quiz, guide e scadenza della patente: tutto con l'Autoscuola Valenti.</p><div class="vb-ch"><span>Domande ministeriali</span><span>Dal 2007 a Marsala</span></div></div><div class="vb-road" aria-hidden="true"><svg class="vb-car" viewBox="0 0 120 60"><path d="M8 40c0-8 5-12 14-13l12-14c3-4 7-5 12-5h24c6 0 10 2 13 6l9 12c12 1 20 5 20 14v5c0 2-1 3-3 3H11c-2 0-3-1-3-3z" fill="#0E64CF"/><path d="M39 17c1-2 3-3 6-3h10v12H31zM60 14h9c4 0 7 1 9 4l6 8H60z" fill="#E3F4FF"/><circle cx="32" cy="48" r="10" fill="#0A0A0A"/><circle cx="32" cy="48" r="4" fill="#FECA04"/><circle cx="90" cy="48" r="10" fill="#0A0A0A"/><circle cx="90" cy="48" r="4" fill="#FECA04"/><rect x="105" y="33" width="7" height="5" rx="2" fill="#FFDA3D"/></svg></div>
+      <div class="vq-bot">${k0?`<button class="vq-b y" data-k="${esc(k0.k)}">Continua come ${esc(k0.n)}</button>`:`<button class="vq-b y" id="qk">Prova 10 domande</button><small class="vq-sm">Senza iscrizione, parti subito</small>`}${window.scadCard?scadCard():""}${k0?"":`<button class="vq-b o" id="reg">Sono un allievo della scuola</button>`}
       <div class="vq-lk">${k0?`<button id="log">Usa un altro account</button><button id="reg" style="display:none"></button>`:`<button id="log">Ho già un account</button>`}</div></div></div>`;
   }
   $("#reg").onclick=()=>{R=GEST?{step:"role"}:{step:"account",role:"allievo"};authView()};$("#log").onclick=()=>{R={step:"login"};authView()};
@@ -7783,7 +7783,7 @@ feedView=function(){const u=me();if(!u||isStaff(u))return _fv();const s=mySchool
 const _pv=profileView;
 profileView=function(){let h=_pv();const u=me();if(!u||isStaff(u))return h;
   then(()=>{const b=$("#v3rn");if(b){b.onclick=()=>window.ddRinnovo();b.parentElement.appendChild(b);b.style.margin="16px 0 0"}document.body.classList.add("v3")});
-  return h.replace('<div class="wrap">',`<div class="wrap"><button class="v3c v3mode" id="v3rn" style="margin-top:6px"><span class="ic k1">${I.card}</span><div><b>Rinnova la patente</b><small>Per te o per i tuoi genitori: il medico viene in sede.</small></div></button>`)};
+  return h.replace('<div class="wrap">',`<div class="wrap">${window.scadCard?scadCard():""}<button class="v3c v3mode" id="v3rn" style="margin-top:6px"><span class="ic k1">${I.card}</span><div><b>Rinnova la patente</b><small>Per te o per i tuoi genitori: il medico viene in sede.</small></div></button>`)};
 })();
 </script>
 <style id="dd-tplogo">.tp::after{content:"";flex:none;width:38px;height:38px;border-radius:11px;background:url(mark.png?v=4) center/cover;box-shadow:0 4px 12px rgba(11,27,58,.18)}</style>
@@ -9272,5 +9272,105 @@ html div#d14,html:not([data-theme=dark]) div#d14{background:url("data:image/svg+
 @keyframes vbpop{from{transform:translate(0,0) scale(1.2);opacity:1}to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.4);opacity:0}}
 @media(prefers-reduced-motion:reduce){.vb-car{animation:none;left:56%}#d14 .qi,#d14 .qr,.vb-fb{animation:none}}
 </style>
+<style id="valenti-scad">
+.sx{text-align:left;color:#0B1B3A}.sx *{box-sizing:border-box}
+.sx .sx-h{display:flex;align-items:center;gap:12px}.sx .sx-h svg{flex:none;width:44px;height:44px;padding:10px;border-radius:14px;background:#0E64CF;color:#fff}
+.sx .sx-h b{display:block;font-size:19px;line-height:1.18;font-weight:800;color:#0A0A0A}.sx .sx-h small{display:block;font-size:14.5px;line-height:1.35;color:#41587F;font-weight:600;margin-top:2px}
+.sx-d{display:grid;grid-template-columns:1fr 1.28fr 1fr;gap:7px;margin:14px 0 10px}
+.sx select,.sx input[type=text],.sx input[type=tel]{width:100%;height:54px;border:2px solid #C9D8EC;border-radius:14px;background:#fff;color:#0B1B3A;font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;padding:0 12px;margin:0;-webkit-appearance:none;appearance:none}
+.sx select{padding:0 22px 0 11px;font-size:16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230E64CF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 9px center}
+.sx select:focus,.sx input:focus{outline:3px solid #FECA04;border-color:#0E64CF}
+.sx button.sx-b,.sx a.sx-b{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:10px 16px;border-radius:16px;border:0;font-family:inherit;font-weight:800;font-size:18px;line-height:1.2;text-decoration:none;cursor:pointer;background:#0A0A0A;color:#FECA04;box-shadow:0 5px 0 rgba(11,27,58,.22);margin:0 0 12px}
+.sx .sx-b.w{background:#fff!important;color:#0A4FA8!important;border:2px solid #0E64CF!important;box-shadow:none!important}.sx .sx-b:active{transform:translateY(3px)}.sx .sx-b:disabled{opacity:.55}
+.sx-n{background:#0E64CF;color:#fff;border-radius:18px;padding:16px 18px;margin:0 0 14px}.sx-n.y{background:#FECA04;color:#0A0A0A}.sx-n.r{background:#B3261E}
+.sx-n big{display:block;font-size:40px;line-height:1.02;font-weight:800;letter-spacing:-1px}.sx-n span{display:block;font-size:16px;font-weight:650;line-height:1.35}
+.sx-t{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.sx-t button{min-height:48px;border-radius:14px;border:2px solid #C9D8EC;background:#fff;color:#0B1B3A;font-family:inherit;font-weight:750;font-size:15.5px;line-height:1.2;cursor:pointer}.sx-t button.on{background:#0E64CF;border-color:#0E64CF;color:#fff}
+.sx-f{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sx-f .l{grid-column:1/-1}
+.sx label.sx-c{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4;font-weight:600;color:#26395C;margin:12px 0}.sx label.sx-c input{width:24px;height:24px;flex:none;margin:0;accent-color:#0E64CF}.sx label.sx-c a{color:#0A4FA8}
+.sx-e{color:#B3261E;font-weight:800;font-size:15px;margin:0 0 10px;line-height:1.35}.sx-e:empty{display:none}
+.sx-l{display:block;width:100%;background:none;border:0;padding:12px;min-height:44px;color:#0A4FA8;font-family:inherit;font-weight:700;font-size:15.5px;line-height:1.2;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:center}
+.sx-p{font-size:15.5px;line-height:1.45;color:#26395C;margin:0 0 14px;font-weight:550}
+@media(max-width:359px){.sx-d{grid-template-columns:1fr 1fr}.sx-d select:last-child{grid-column:1/-1}}
+.sxc{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#0E64CF;color:#fff;border:0;border-radius:18px;padding:13px 16px;font-family:inherit;cursor:pointer;box-shadow:0 5px 0 #0A3F86}.sxc:active{transform:translateY(3px)}
+.sxc svg{flex:none;width:42px;height:42px;padding:9px;border-radius:13px;background:#FECA04;color:#0A0A0A}.sxc span{flex:1;min-width:0}.sxc b{display:block;font-size:17.5px;font-weight:800;line-height:1.2}.sxc small{display:block;font-size:14px;font-weight:600;line-height:1.3;color:#E3EEFF;margin-top:2px}.sxc i{font-style:normal;font-size:26px;color:#FECA04;font-weight:800}
+.sxc.y{background:#FECA04;color:#0A0A0A;box-shadow:0 5px 0 #C79B00}.sxc.y small{color:#33290A}.sxc.y svg,.sxc.r svg{background:#0A0A0A;color:#FECA04}.sxc.y i{color:#0A0A0A}.sxc.r{background:#B3261E;box-shadow:0 5px 0 #7A1712}.wrap .sxc{margin:6px 0 14px}
+.vq .vb-road{margin-bottom:0}.vq .stm-new{width:min(120px,30vw)!important}.vq h1{margin:14px 0 8px!important}.vq-bot{gap:11px!important}.vq-sm{margin:-3px 0 2px!important}
+.vy.vz.vq,html:not([data-theme=dark]) .vy.vz.vq{background-position:0 calc(100% - 318px),bottom,0 0,0 0!important;background-size:100% 70px,100% 319px,auto,auto!important}
+#sheet .sx{padding:4px 2px 10px}
+@media(max-height:760px){.vb-road{display:none}.vb-ch{display:none}}
+</style>
+<script id="valenti-scad-js">
+/* Scadenza patente veloce: prima la data e la risposta, poi (solo se vuole) nome e numero.
+   La data resta sul telefono, in "valenti_scad", e vale sia sul sito sia su DriveDar. */
+window.vScad=(()=>{
+  const LK="valenti_scad",M=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+  const get=()=>{try{const o=JSON.parse(localStorage.getItem(LK)||"null");return o&&/^\d{4}-\d{2}-\d{2}$/.test(o.d)?o:null}catch(e){return null}};
+  const put=o=>{try{o?localStorage.setItem(LK,JSON.stringify(o)):localStorage.removeItem(LK)}catch(e){}};
+  const noon=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d,12)};
+  const days=s=>{const t=new Date();t.setHours(12,0,0,0);return Math.round((noon(s)-t)/864e5)};
+  const lungo=s=>{const d=noon(s);return d.getDate()+" "+M[d.getMonth()]+" "+d.getFullYear()};
+  const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/></svg>';
+  const frase=n=>n<0?["Scaduta","da "+(-n)+(n===-1?" giorno":" giorni"),"r"]:n===0?["Oggi","è l'ultimo giorno","r"]:n<=120?[n+(n===1?" giorno":" giorni"),"alla scadenza","y"]:n<730?[n+" giorni","alla scadenza",""]:[Math.floor(n/365.25)+" anni","e più alla scadenza",""];
+  const cal=(d,chi)=>"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent((chi?"Scade la patente di "+chi:"Scade la patente")+" - rinnovo Autoscuola Valenti")+"&dates="+(x=>{const p=n=>String(n).padStart(2,"0"),f=q=>q.getFullYear()+p(q.getMonth()+1)+p(q.getDate()),a=noon(x),b=noon(x);b.setDate(b.getDate()+1);return f(a)+"/"+f(b)})(d);
+  /* o: {save(fn,args)->Promise, book(date), privacy, future:true se si chiede la PROSSIMA scadenza, pre:{fn,ln,ph}} */
+  function mount(el,o){
+    let D=null,fam=false;const q=s=>el.querySelector(s),dt=o.future?null:get();
+    const head=(t,s)=>`<div class="sx-h">${BELL}<div><b>${t}</b><small>${s}</small></div></div>`;
+    function ask(v){
+      const y=new Date().getFullYear(),[yy,mm,dd]=v?v.split("-").map(Number):[0,0,0],op=(n,l,s)=>`<option value="${n}"${s?" selected":""}>${l}</option>`;
+      el.innerHTML=`<div class="sx">${o.future?head("Vuoi mettere la prossima scadenza?","Se la sai già, scrivila adesso: tra anni te la ricordiamo noi."):head("Quando scade la tua patente?","Scrivila una volta. A ricordartela pensiamo noi.")}
+       <div class="sx-d"><select aria-label="Giorno">${op("","Giorno",!dd)}${Array.from({length:31},(_,i)=>op(i+1,i+1,dd===i+1)).join("")}</select><select aria-label="Mese">${op("","Mese",!mm)}${M.map((m,i)=>op(i+1,m,mm===i+1)).join("")}</select><select aria-label="Anno">${op("","Anno",!yy)}${Array.from({length:o.future?11:13},(_,i)=>{const a=y+i+(o.future?1:-1);return op(a,a,yy===a)}).join("")}</select></div>
+       <p class="sx-e" role="alert"></p><button type="button" class="sx-b" data-x="ok">${o.future?"Salva la prossima scadenza":"Quanto manca?"}</button>${o.future?"":`<p class="sx-p" style="margin:0;font-size:14px;text-align:center">La trovi sul davanti della patente.</p>`}</div>`;
+      q('[data-x=ok]').onclick=()=>{const [g,m,a]=[...el.querySelectorAll("select")].map(s=>+s.value),er=q(".sx-e");
+        if(!g||!m||!a)return er.textContent="Scegli giorno, mese e anno";
+        const x=new Date(a,m-1,g,12);if(x.getMonth()!==m-1)return er.textContent="Questo giorno non esiste: controlla la data";
+        D=a+"-"+String(m).padStart(2,"0")+"-"+String(g).padStart(2,"0");
+        if(o.future){if(days(D)<=0)return er.textContent="La prossima scadenza deve essere nel futuro";return form()}
+        if(days(D)<-365)return er.textContent="È scaduta da più di un anno: scrivi alla segreteria, ti diciamo come fare";
+        put({d:D});if(o.changed)o.changed(D);res()};
+    }
+    function res(){
+      const n=days(D),[a,b,c]=frase(n),st=get(),avv=st&&st.d===D&&st.r;
+      el.innerHTML=`<div class="sx"><div class="sx-n ${c}"><big>${a}</big><span>${b}${n>=0?" · "+lungo(D):""}</span></div>
+       <p class="sx-p">${n<0?"Con la patente scaduta non puoi guidare. Prenota adesso: la visita si fa in sede e dura pochi minuti.":n<=120?"È il momento giusto: scegli il giorno, il medico viene in sede da noi.":avv?"Fatto: ti scriviamo noi un mese prima e poi una settimana prima.":"Sei a posto. Vuoi che te lo ricordiamo noi, un mese prima e poi una settimana prima?"}</p>
+       ${n<=120?`<button type="button" class="sx-b" data-x="bk">Prenota il rinnovo</button>${avv||n<8?"":`<button type="button" class="sx-b w" data-x="av">Avvisami su WhatsApp</button>`}`:avv?`<a class="sx-b w" href="https://wa.me/?text=${encodeURIComponent("Ho messo la scadenza della patente qui e me la ricorda l'Autoscuola Valenti. Metti anche la tua, ci vuole un attimo: https://hujjnbffkjiiknbbbnmnb.github.io/lemo-opuscar/autoscuola/#avviso")}" target="_blank" rel="noopener">Mandalo a mamma e papà</a>`:`<button type="button" class="sx-b" data-x="av">Avvisami su WhatsApp</button>`}
+       <button type="button" class="sx-l" data-x="ch">Cambia data</button></div>`;
+      const k=q('[data-x=bk]');if(k)k.onclick=()=>o.book(D);const v=q('[data-x=av]');if(v)v.onclick=form;q('[data-x=ch]').onclick=()=>ask(D);
+    }
+    function form(){
+      const p=o.pre||{};
+      el.innerHTML=`<div class="sx">${head(o.future?"Prossima scadenza: "+lungo(D):"Dove ti avvisiamo?",o.future?"Controlla e salva.":"Scade il "+lungo(D)+". Ti basta lasciare il numero.")}
+       <div style="height:14px"></div>${o.future?"":`<div class="sx-t"><button type="button" class="${fam?"":"on"}" data-w="0">È la mia</button><button type="button" class="${fam?"on":""}" data-w="1">Di un familiare</button></div>`}
+       <div class="sx-f">${fam?`<select class="l" aria-label="Chi è?"><option>Mamma</option><option>Papà</option><option>Nonno o nonna</option><option>Altro familiare</option></select>`:""}<input type="text" data-f="n" placeholder="${fam?"Il suo nome":"Nome"}" aria-label="Nome" autocomplete="${fam?"off":"given-name"}" value="${E(p.fn)}"><input type="text" data-f="c" placeholder="${fam?"Il suo cognome":"Cognome"}" aria-label="Cognome" autocomplete="${fam?"off":"family-name"}" value="${E(p.ln)}"><input class="l" type="tel" data-f="t" placeholder="Telefono (WhatsApp)" aria-label="Telefono" autocomplete="tel" inputmode="tel" value="${E(p.ph)}"></div>
+       <label class="sx-c"><input type="checkbox"><span>${fam?"La persona a cui appartiene questo numero è d'accordo a ricevere il promemoria su WhatsApp.":"Voglio il promemoria su WhatsApp."} Il numero lo usa solo l'Autoscuola Valenti, per questo. <a href="${o.privacy}" target="_blank" rel="noopener">Privacy</a></span></label>
+       <p class="sx-e" role="alert"></p><button type="button" class="sx-b" data-x="go">${o.future?"Salva":"Avvisami"}</button><button type="button" class="sx-l" data-x="in">Indietro</button></div>`;
+      el.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{fam=b.dataset.w==="1";o.pre=null;form()});q('[data-x=in]').onclick=()=>o.future?ask(D):res();
+      const go=q('[data-x=go]');go.onclick=async()=>{const v=k=>q(`[data-f=${k}]`).value.trim(),er=q(".sx-e"),n=v("n"),c=v("c"),t=v("t");er.textContent="";
+        if(n.length<2||c.length<2)return er.textContent="Scrivi nome e cognome";if(t.replace(/\D/g,"").length<9)return er.textContent="Controlla il numero di telefono";
+        if(!q(".sx-c input").checked)return er.textContent="Spunta la casella per ricevere il promemoria";
+        go.disabled=true;go.textContent="Salvo…";
+        const a={p_school:"mx82v5b4n46xe",p_first:n,p_last:c,p_phone:t,p_exp:D,p_lic:o.lic||"B",p_consent:true};if(fam)a.p_rel=q(".sx-f select").value;
+        try{await o.save(fam?"dd_add_family_expiry":"dd_add_expiry",a)}catch(x){go.disabled=false;go.textContent=o.future?"Salva":"Avvisami";const m=(x&&x.message)||"";er.textContent=/fetch|network|load failed/i.test(m)||!m?"Connessione assente: riprova tra poco":m;return}
+        if(fam)put(null);else put({d:D,r:1});if(o.changed)o.changed(fam?null:D);
+        el.innerHTML=`<div class="sx"><div class="sx-n"><big>Fatto</big><span>${fam?"La scadenza di "+E(n)+" è salvata":"Ci pensiamo noi"}: ${lungo(D)}</span></div><p class="sx-p">Un mese prima e poi una settimana prima arriva un messaggio su WhatsApp${fam?" al numero che hai lasciato":""}.</p><a class="sx-b w" href="${cal(D,fam?n:"")}" target="_blank" rel="noopener">Aggiungi anche al calendario</a>${o.future?"":`<button type="button" class="sx-l" data-x="al">Aggiungi un altro familiare</button>`}</div>`;
+        const al=q('[data-x=al]');if(al)al.onclick=()=>{fam=true;o.pre=null;D=null;ask()}};
+    }
+    if(dt){D=dt.d;res()}else ask();
+  }
+  return{mount,get,days,lungo,frase,BELL}
+})();
+/* DriveDar: la tessera "scadenza" e il foglio che si apre. Nessun account richiesto. */
+window.scadCard=()=>{const g=vScad.get(),n=g?vScad.days(g.d):0,[a,b,c]=g?vScad.frase(n):[];
+  return `<button type="button" class="sxc ${g?c:""}" data-scad="1">${vScad.BELL}<span><b>${g?(n<0?"Patente scaduta":n===0?"Scade oggi":a+" alla scadenza"):"Quando scade la patente?"}</b><small>${g?(n<=120?"Tocca per prenotare il rinnovo":"La tua patente: "+vScad.lungo(g.d)):"Scrivi la data, ti avvisiamo noi"}</small></span><i>›</i></button>`};
+window.ddScad=()=>sheet("Scadenza patente",'<div id="sxs"></div>',()=>{
+  const re=()=>document.querySelectorAll("[data-scad]").forEach(e=>{const t=document.createElement("div");t.innerHTML=scadCard();e.replaceWith(t.firstElementChild)});
+  const u=typeof me==="function"&&db.session?me():null;
+  vScad.mount(document.getElementById("sxs"),{privacy:"privacy.html",changed:re,pre:u?{fn:u.first,ln:u.last,ph:u.phone||""}:null,
+    save:async(f,a)=>{const {error}=await SB.rpc(f,a);if(error)throw error},
+    book:()=>{closeSheet();window.ddRinnovo?ddRinnovo():window.open("../autoscuola/#rinnovo","_blank","noopener")}})});
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-scad],a[href*="#scad"]');if(t){e.preventDefault();ddScad()}},true);
+{const w=document.querySelector(".vq-bot");if(w&&!w.querySelector("[data-scad]")&&typeof welcomeView==="function")welcomeView()}
+</script>
 </body>
 </html>
