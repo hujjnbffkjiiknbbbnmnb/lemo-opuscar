@@ -5296,7 +5296,7 @@ const FM={
 const sc=(f,v)=>f==="t"?v+(v===1?" giusta":" giuste"):f==="s"?v+" di fila":v+"/10";
 const LV={facile:{n:"Bot facile",a:.62,k:1.35},medio:{n:"Bot medio",a:.8,k:1},difficile:{n:"Bot difficile",a:.93,k:.7}};
 /* messaggio WhatsApp del radar: cambialo qui */
-const RMSG=(n,d)=>`Buongiorno ${n}, sono dell'${SINGLE.name}. La sua patente scade il ${d}. Se vuole, la aiutiamo noi con il rinnovo: ci scriva qui o ci chiami al ${SINGLE.phone}.`;
+const RMSG=(n,d)=>`Buongiorno ${n}, sono dell'${SINGLE.name}. La sua patente scade il ${d}. Rinnovarla con noi è molto più semplice: ci scriva qui o ci chiami al ${SINGLE.phone}.`;
 const waOf=p=>{const ph=String(p).replace(/[^\d+]/g,"");return ph.startsWith("+")?ph.slice(1):ph.startsWith("00")?ph.slice(2):ph.startsWith("3")&&ph.length<=10?"39"+ph:ph};
 const pad=n=>String(n).padStart(2,"0");
 const dmy4=s=>{const [y,m,d]=s.split("-");return d+"/"+m+"/"+y};
@@ -8915,7 +8915,7 @@ if(typeof DD_GEST==="undefined"){
   }
   function renSub(){if(!RN)return "Le patenti dei clienti in scadenza, con promemoria WhatsApp";const n=RN.filter(r=>{const d=rdl(r.data.exp);return d!==null&&d<=60}).length;return n?`${n} da avvisare nei prossimi 60 giorni`:"Nessuna patente in scadenza a breve"}
   function waLink(s,r){let p=String(r.data.phone||"").replace(/\D/g,"");if(p.length===10&&p[0]==="3")p="39"+p;
-    const t=`Ciao ${r.data.first||""}, ti scriviamo da ${s.name}. La tua patente ${r.data.lic||""} scade il ${rfd(r.data.exp)}. Vuoi rinnovarla con noi? Ti aiutiamo con visita medica e pratica. Rispondi a questo messaggio e ti diamo un appuntamento.`;
+    const t=`Ciao ${r.data.first||""}, ti scriviamo da ${s.name}. La tua patente ${r.data.lic||""} scade il ${rfd(r.data.exp)}. Rinnovarla con noi è molto più semplice: prenoti il giorno, fai la visita in sede e la patente nuova ti arriva a casa. Rispondi a questo messaggio e ti diamo un appuntamento.`;
     return "https://wa.me/"+p+"?text="+encodeURIComponent(t)}
 
   function renDays(s){

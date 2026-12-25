@@ -5348,7 +5348,7 @@ const FM={
 const sc=(f,v)=>f==="t"?v+(v===1?" giusta":" giuste"):f==="s"?v+" di fila":v+"/10";
 const LV={facile:{n:"Bot facile",a:.62,k:1.35},medio:{n:"Bot medio",a:.8,k:1},difficile:{n:"Bot difficile",a:.93,k:.7}};
 /* messaggio WhatsApp del radar: cambialo qui */
-const RMSG=(n,d)=>`Buongiorno ${n}, sono dell'${SINGLE.name}. La sua patente scade il ${d}. Se vuole, la aiutiamo noi con il rinnovo: ci scriva qui o ci chiami al ${SINGLE.phone}.`;
+const RMSG=(n,d)=>`Buongiorno ${n}, sono dell'${SINGLE.name}. La sua patente scade il ${d}. Rinnovarla con noi è molto più semplice: ci scriva qui o ci chiami al ${SINGLE.phone}.`;
 const waOf=p=>{const ph=String(p).replace(/[^\d+]/g,"");return ph.startsWith("+")?ph.slice(1):ph.startsWith("00")?ph.slice(2):ph.startsWith("3")&&ph.length<=10?"39"+ph:ph};
 const pad=n=>String(n).padStart(2,"0");
 const dmy4=s=>{const [y,m,d]=s.split("-");return d+"/"+m+"/"+y};
@@ -7331,7 +7331,7 @@ if(typeof DD_GEST==="undefined"){
     const d=rdl(r.data.exp),url="https://hujjnbffkjiiknbbbnmnb.github.io/lemo-opuscar/autoscuola/#rinnovo";
     const fm=!!r.data.rel,hi=fm?"Ciao":`Ciao ${r.data.first||""}`,pt=fm?`la patente ${r.data.lic||""} di ${r.data.first||""} (${String(r.data.rel).toLowerCase()})`:`la tua patente ${r.data.lic||""}`,Pt=fm?`La patente ${r.data.lic||""} di ${r.data.first||""} (${String(r.data.rel).toLowerCase()})`:`La tua patente ${r.data.lic||""}`;
     const t=kind==="last"&&d!==null&&d>=0?`${hi}, ti ricordiamo che ${pt} scade ${d===0?"oggi":d===1?"domani":"tra "+d+" giorni"} (${rfd(r.data.exp)}). Se vuoi rinnovarla con noi, scegli tu il giorno qui: ${url} - ${s.name}`
-      :`${hi}, ti scriviamo da ${s.name}. ${Pt} scade il ${rfd(r.data.exp)}. Vuoi rinnovarla con noi? Ti aiutiamo con visita medica e pratica. Rispondi a questo messaggio, oppure scegli tu il giorno qui: ${url}`;
+      :`${hi}, ti scriviamo da ${s.name}. ${Pt} scade il ${rfd(r.data.exp)}. Rinnovarla con noi è molto più semplice: prenoti il giorno, fai la visita in sede e la patente nuova ti arriva a casa. Rispondi a questo messaggio, oppure scegli tu il giorno qui: ${url}`;
     return "https://wa.me/"+p+"?text="+encodeURIComponent(t)}
 
   function renDays(s){
