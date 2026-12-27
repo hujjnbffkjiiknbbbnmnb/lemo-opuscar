@@ -7337,7 +7337,7 @@ if(typeof DD_GEST==="undefined"){
   function renDays(s){
     /* s.cfg può essere sostituito da un aggiornamento dal server mentre il foglio è aperto: lo rileggo sempre al momento */
     const gR=()=>{s.cfg=s.cfg||{};const R=s.cfg.ren=s.cfg.ren||{days:[]};R.days=(R.days||[]).filter(x=>x.d>=new Date().toISOString().slice(0,10)).map(x=>({d:x.d,t:x.t||x.t0})).sort((a,b)=>a.d<b.d?-1:1);return R};
-    const draw=()=>{const R=gR();return `<p class="nt" style="margin-top:0">Scrivi il giorno e l'ora del medico. Il sito e l'app DriveDar mostrano solo questi giorni, subito. Chi prenota riceve lo scontrino con quell'ora: arrivano tutti all'ora indicata.</p>
+    const draw=()=>{const R=gR();return `<p class="nt" style="margin-top:0">Scrivi il giorno e l'ora del medico. Il sito e l'app DriveDar mostrano solo questi giorni, subito. Chi prenota riceve lo scontrino con quell'ora: arrivano tutti all'ora indicata. Il numero sullo scontrino non fa saltare la fila: l'ordine lo date voi in sede.</p>
       ${R.days.length?R.days.map((x,i)=>`<div class="gdy"><div class="grow"><b>${esc(rfd(x.d))}</b><small>tutti alle ${esc(x.t)}</small></div><button class="btn g" data-dx="${i}" style="color:#C0392B;padding:8px 12px">Togli</button></div>`).join(""):`<div class="gdy"><div class="grow"><b>Nessun giorno</b><small>Finché non ne aggiungi uno, sul sito si legge "Le prossime date arrivano a breve".</small></div></div>`}
       <div class="row3" style="grid-template-columns:1.4fr 1fr"><label class="vl">Giorno<input class="inp" type="date" id="gd"></label><label class="vl">Ora per tutti<input class="inp" type="time" id="g0" step="300"></label></div>
       <button class="btn y full" id="gadd" style="margin-top:10px">Aggiungi il giorno</button>`};
