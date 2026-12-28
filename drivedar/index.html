@@ -1562,7 +1562,7 @@ function lessonForm(edit,presetStudent){
       ${type==="guida"&&canManage(u)?`<div class="row" style="justify-content:space-between;margin:4px 2px 16px"><div><b>Già pagata</b><div class="note">Verde pagata, rossa da pagare</div></div><button class="sw ${l.paid?"on":""}" id="fpd" aria-label="Pagata"></button></div>`:""}
       <div class="err" id="er"></div>
       <button class="btn y full" id="fok">${edit?"Salva e avvisa":"Aggiungi e avvisa"}</button>
-      <p class="note" style="text-align:center;margin-top:10px">${type==="guida"?"L'allievo riceve la guida in chat e i promemoria 2 giorni prima, il giorno prima e 30 minuti prima.":"Gli allievi della patente scelta ricevono i promemoria."}</p>`,()=>{
+      <p class="note" style="text-align:center;margin-top:10px">${type==="guida"?"L'allievo riceve la guida in chat e i promemoria il giorno prima e 30 minuti prima.":"Gli allievi della patente scelta ricevono i promemoria."}</p>`,()=>{
       $$("[data-t]").forEach(b=>b.onclick=()=>{type=b.dataset.t;draw()});
       let dur=+l.dur||60;$$("#fdur .chip").forEach(b=>b.onclick=()=>{dur=+b.dataset.m;$$("#fdur .chip").forEach(x=>x.classList.toggle("on",x===b))});
       let paid=!!l.paid;const p=$("#fpd");if(p)p.onclick=()=>{paid=!paid;p.classList.toggle("on",paid)};
@@ -2602,7 +2602,7 @@ profileView=function(){
     <div class="glass card">${u.role==="allievo"?`<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><b>Lo stato patente</b><div class="note">"In teoria", "Foglio rosa"…</div></div><button class="sw ${u.priv.showStep?"on":""}" data-pv="showStep" aria-label="Mostra stato"></button></div>`:""}
       <div class="row" style="justify-content:space-between"><div><b>La mia autoscuola</b><div class="note">Visibile a chi non è della tua autoscuola</div></div><button class="sw ${u.priv.showSchool?"on":""}" data-pv="showSchool" aria-label="Mostra autoscuola"></button></div></div>`:""}
     <div class="sec">Notifiche</div>
-    <div class="glass card"><div class="note" style="margin-bottom:12px">Guide (2 giorni prima, il giorno prima, 30 minuti prima), novità della scuola e richieste di amicizia.</div><button class="btn g full" id="nt">${IC.bell} Attiva le notifiche del telefono</button></div>
+    <div class="glass card"><div class="note" style="margin-bottom:12px">Guide (il giorno prima e 30 minuti prima), novità della scuola e richieste di amicizia.</div><button class="btn g full" id="nt">${IC.bell} Attiva le notifiche del telefono</button></div>
     <div class="sec">Account</div>
     <div class="glass list"><div class="li click" id="sw">${IC.swap}<b class="grow">Cambia account</b></div><div class="li click" id="rg">${IC.shield}<b class="grow">Regolamento, privacy e cookie</b></div><div class="li click" id="lo">${IC.out}<b class="grow">Esci</b></div></div>
     ${s&&u.role!=="titolare"?`<button class="btn g full" style="margin-top:12px;color:var(--red)" id="lv">Lascia ${esc(s.name)}</button>`:""}
@@ -2677,7 +2677,7 @@ function consoleView(){
 window.addEventListener("hashchange",()=>{if(location.hash==="#console"){V={tab:"console"};render()}});
 
 /* ================= V4 ================= */
-LIC.splice(0,LIC.length,"AM","A1","A2","A","B","BE","C","D","CQC");
+LIC.splice(0,LIC.length,"AM","A1","A2","A","B1","B","B96","BE","C1","C1E","C","CE","D1","D1E","D","DE","CQC");
 const _fix3=fixDb;
 fixDb=function(){_fix3();if(!Array.isArray(db.reports))db.reports=[];db.schools.forEach(s=>{if(!s.regime)s.regime="8"})};
 fixDb();
@@ -4219,7 +4219,7 @@ function faqList(s){
    {k:/patent|corsi|servizi|cosa fate|moto|motorin|scooter|\bam\b|\ba1\b|\ba2\b/,q:"Quali patenti fate?",a:`Patenti ${s.lic.join(", ")}. In più rinnovo patente e corso CQC.`},
    {k:/dove|indirizzo|sede|orari|aperto|apert|segreteria/,q:"Dove siete e quando siete aperti?",a:`${s.addr?"Siamo in "+s.addr+", "+s.city+". ":"Siamo a "+s.city+". "}${s.hours?"Orari: "+s.hours+". ":"Gli orari te li dà la segreteria. "}${ph?"Telefono "+prettyPhone(ph)+".":""}`},
    {k:/prezz|cost[ao]|tariff|pacchett|quanto (costa|si paga|viene|pago|pagare)/,q:"Quanto costa?",a:`${s.price?"Una guida costa "+euro(s.price)+". ":""}Ogni patente e ogni servizio ha il suo prezzo: per un preventivo preciso scrivi alla segreteria${ph?" al "+prettyPhone(ph):""}.`},
-   {k:/guid|prenot|promemoria|agenda|avvis/,q:"Come funzionano le guide?",a:"Le guide le fissa la scuola con te. Nell'app le vedi in Agenda e ricevi un promemoria 2 giorni prima, il giorno prima e 30 minuti prima. Se devi spostarla, scrivi in chat alla segreteria."},
+   {k:/guid|prenot|promemoria|agenda|avvis/,q:"Come funzionano le guide?",a:"Le guide le fissa la scuola con te. Nell'app le vedi in Agenda e ricevi un promemoria il giorno prima e 30 minuti prima. Se devi spostarla, scrivi in chat alla segreteria."},
    {k:/anni|quando esist|da quanto|esperienz|chi siete|storia/,q:"Da quanto esistete?",a:"L'Autoscuola Valenti lavora a Marsala da quasi 20 anni, con personale che ha fino a 30 anni di esperienza."}
   ];
 }
@@ -7826,7 +7826,7 @@ function ping(){try{if(document.visibilityState==="hidden")return;var x=window._
 try{new MutationObserver(function(){paint()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 setTimeout(ping,2500);setInterval(ping,60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ping()});
 })();</script>
-<script id="dd-ver">window.DD_VER="28 dicembre · 20:35";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="29 dicembre · 00:10";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.replace(location.pathname+"?r="+encodeURIComponent(m[1])+location.hash)}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
@@ -8969,7 +8969,7 @@ if(typeof DD_GEST==="undefined"){
       <label class="vl">Nome<input class="inp" id="rf" value="${esc(D.first||"")}"></label>
       <label class="vl">Cognome<input class="inp" id="rl" value="${esc(D.last||"")}"></label>
       <label class="vl">Telefono (WhatsApp)<input class="inp" id="rp" type="tel" inputmode="tel" value="${esc(D.phone||"")}"></label>
-      <label class="vl">Patente<select class="inp" id="rk">${["AM","A","B","C","D","CQC","CE"].map(k=>`<option ${D.lic===k?"selected":""}>${k}</option>`).join("")}</select></label>
+      <label class="vl">Patente<select class="inp" id="rk">${LIC.map(k=>`<option ${D.lic===k?"selected":""}>${k}</option>`).join("")}</select></label>
       <label class="vl">Scade il<input class="inp" id="re" type="date" value="${esc(D.exp||"")}"></label>
       <label class="vl" style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type="checkbox" id="ro" ${D.ok?"checked":""} style="width:22px;height:22px;flex:none;margin-top:2px">Il cliente ha dato il consenso a essere avvisato della prossima scadenza</label>
       <label class="vl">Nota<input class="inp" id="rt" placeholder="Facoltativa" value="${esc(D.note||"")}"></label>
