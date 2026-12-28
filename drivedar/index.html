@@ -3822,6 +3822,7 @@ const _pick9=pickImage;
 pickImage=function(cb,max=1280){_pick9(d=>{squeeze(d,Math.min(max,1280),380000).then(b=>{const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(b)}).catch(()=>cb(d))},Math.min(max,1600))};
 
 /* ---------- accesso ---------- */
+window.afterLogin=afterLogin;window.ddPull=pull;
 async function afterLogin(user){
   SBX.user=user;db.session=user.id;
   await pull(true);
@@ -7825,7 +7826,7 @@ function ping(){try{if(document.visibilityState==="hidden")return;var x=window._
 try{new MutationObserver(function(){paint()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 setTimeout(ping,2500);setInterval(ping,60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ping()});
 })();</script>
-<script id="dd-ver">window.DD_VER="20 dicembre · 19:05";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="28 dicembre · 20:35";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.replace(location.pathname+"?r="+encodeURIComponent(m[1])+location.hash)}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
@@ -9371,6 +9372,45 @@ window.ddScad=()=>sheet("Scadenza patente",'<div id="sxs"></div>',()=>{
     book:()=>{closeSheet();window.ddRinnovo?ddRinnovo():window.open("../autoscuola/#rinnovo","_blank","noopener")}})});
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('[data-scad],a[href*="#scad"]');if(t){e.preventDefault();ddScad()}},true);
 {const w=document.querySelector(".vq-bot");if(w&&!w.querySelector("[data-scad]")&&typeof welcomeView==="function")welcomeView()}
+</script>
+<style id="dd-scheda-css">@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(pop6.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(pop7.woff2) format("woff2")}
+.scr{display:flex;flex-direction:column;gap:14px;font-family:Poppins,system-ui,sans-serif;color:#0c1c40;margin-bottom:14px}
+.scn{display:block;width:100%;text-align:left;border:0;font-family:inherit;background:#0f74c7;color:#fff;border-radius:24px;padding:20px 22px;box-shadow:0 12px 28px rgba(15,116,199,.26)}button.scn{cursor:pointer}
+.scn span{font-size:15px;font-weight:600;display:block}.scn b{display:block;font-size:34px;line-height:44px;font-weight:700;letter-spacing:-1px}.scn b.p{font-size:27px;line-height:38px}.scn i{font-style:normal;font-size:15.5px;line-height:23px;display:block}
+.scw{background:#fff;border-radius:22px;box-shadow:0 2px 14px rgba(12,28,64,.07);padding:18px 20px}
+.scl{display:flex;justify-content:space-between;align-items:flex-end}.scl span{font-size:15px;font-weight:600;color:#0b62ad}.scl b{display:block;font-size:34px;line-height:42px;font-weight:700;letter-spacing:-1px}.scl em{font-style:normal;font-size:14px;line-height:24px}
+.scb{height:12px;border-radius:6px;background:#eaf1fa;margin-top:12px;overflow:hidden}.scb i{display:block;height:12px;border-radius:6px;background:#ffcf10}.scw p{margin:10px 0 0;font-size:14px;line-height:20px}
+.sct{display:flex;justify-content:space-between;font-size:15px;font-weight:600;color:#0b62ad;margin-bottom:6px}
+.scs{display:flex;align-items:center;gap:12px;min-height:36px;font-size:15px}.scs.ok{font-weight:700}.scs u{width:22px;height:22px;box-sizing:border-box;border-radius:50%;border:2px solid #0f74c7;display:flex;align-items:center;justify-content:center;flex:none;background:#fff}.scs.ok u{background:#0f74c7}.scs em{margin-left:auto;font-style:normal;font-weight:400;font-size:13.5px}
+.lesson .pay.tt{color:#0A4FA8;background:#E3F4FF!important}.lesson .pay.tt::before{content:"Nel totale"}
+</style>
+<script id="dd-scheda">
+(()=>{
+if(typeof DD_GEST!=="undefined"||typeof SB==="undefined"||!SB||typeof studentHome!=="function")return;
+let M=null,at=0,who="";
+const eur=n=>{n=Math.round((+n||0)*100)/100;return n.toLocaleString("it-IT",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" €"};
+const ST=[["visita","Visita medica"],["teoria","Teoria superata"],["rosa","Foglio rosa"],["obbl","Guide obbligatorie"],["esame","Esame di guida"]];
+const durT=d=>+d===60?"1 ora":+d===120?"2 ore":+d===90?"1 ora e mezza":d+" minuti";
+const quando=l=>{const t=today();const g=l.date===t?"Oggi":l.date===addDays(t,1)?"Domani":parse(l.date).toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"});return g.replace(/^\w/,c=>c.toUpperCase())+", "+l.time};
+async function load(){const u=me();if(!u||isStaff(u)||!SBX.user)return;if(who!==u.id){M=null;who=u.id}else if(Date.now()-at<45000)return;at=Date.now();
+  try{const {data,error}=await SB.rpc("dd_sch_mine");if(error)return;const a=JSON.stringify(M);M=data||null;if(JSON.stringify(M)!==a&&V.tab==="home")render()}catch(e){}}
+const _ow=typeof owed==="function"?owed:null;if(_ow)owed=l=>M&&M.total!=null?false:_ow(l);
+function box(u){const nx=myLessons(u).filter(l=>l.status==="prog"&&startOf(l).getTime()+l.dur*60000>Date.now()).sort((a,b)=>startOf(a)-startOf(b))[0];
+  const fat=db.lessons.filter(l=>l.student===u.id&&l.type==="guida"&&l.status==="fatta").length;
+  let h=nx?`<button class="scn" id="v3nx"><span>${nx.type==="teoria"?"La tua prossima lezione":"La tua prossima guida"}</span><b>${esc(quando(nx))}</b><i>${durT(nx.dur)}${nx.instructor&&user(nx.instructor)?", con "+esc(user(nx.instructor).first):""}${nx.place?", "+esc(nx.place):""}</i></button>`
+   :`<div class="scn"><span>La tua prossima guida</span><b class="p">Ancora da fissare</b><i>Appena la scuola la fissa la trovi qui, e ti avvisiamo il giorno prima e 30 minuti prima.</i></div>`;
+  if(M&&M.total!=null){const r=Math.max(0,M.total-M.paid),p=M.total>0?Math.min(100,M.paid/M.total*100):100;
+   h+=`<div class="scw"><div class="scl"><div><span>${r?"Ti resta da pagare":"Hai pagato tutto"}</span><b>${eur(r?r:M.paid)}</b></div><em>${r?`su ${eur(M.total)}`:""}</em></div><div class="scb" role="img" aria-label="Pagato ${Math.round(p)}%"><i style="width:${p}%"></i></div>${M.incl?`<p>Comprende ${esc(M.incl)}</p>`:""}</div>`}
+  if(M){const S=M.steps||{};h+=`<div class="scw"><div class="sct"><span>Il tuo percorso</span><span>${fat===1?"1 guida fatta":fat+" guide fatte"}</span></div>${ST.map(([k,t])=>{const s=S[k]||{};return `<div class="scs ${s.ok?"ok":""}"><u>${s.ok?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>':""}</u>${t}${s.d?`<em>${k==="rosa"?"scade ":""}${esc(s.d)}</em>`:""}</div>`}).join("")}</div>`}
+  return `<div class="scr">${h}</div>`}
+const _sh=studentHome;studentHome=function(){const u=me();let h=_sh();load();const a=h.indexOf('<div class="v3next'),b=h.indexOf('<div class="v3ready">');
+  if(a>=0&&b>a)h=h.slice(0,a)+box(u)+h.slice(b);return h};
+const _ls=lessonSheet;lessonSheet=function(l){const r=_ls.apply(this,arguments);try{if(M&&M.total!=null)document.querySelectorAll("#sheet .tag.r").forEach(t=>{if(t.textContent==="Da pagare"){t.className="tag n";t.textContent="Nel totale"}})}catch(e){}return r};
+const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(M&&M.total!=null)document.querySelectorAll(".lesson .pay.no").forEach(p=>p.className="pay tt")}catch(e){}return x};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){at=0;load()}});
+/* il QR della scheda serve all'autoscuola */
+})();
 </script>
 </body>
 </html>
