@@ -1557,7 +1557,7 @@ function lessonForm(edit,presetStudent){
       :`<div class="field"><label>Argomento</label><input id="ft" value="${esc(l.topic)}" placeholder="Es. Segnali di pericolo"></div>
         <div class="field"><label>Per la patente</label><select id="fl"><option value="">Tutte</option>${s.lic.map(x=>`<option ${l.lic===x?"selected":""}>${x}</option>`).join("")}</select></div>`}
       <div class="two"><div class="field"><label>Giorno</label><input id="fd" type="date" value="${l.date||cal.day||today()}"></div><div class="field"><label>Ora</label><input id="fh" type="time" step="900" value="${l.time||"15:00"}"></div></div>
-      <div class="field"><label>Durata</label><div class="chips" id="fdur">${[30,45,60,90].map(m=>`<button class="chip ${(+l.dur||60)===m?"on":""}" data-m="${m}">${m} min</button>`).join("")}</div></div>
+      <div class="field"><label>Durata</label><div class="chips" id="fdur">${[30,60,120,180].map(m=>`<button class="chip ${(+l.dur||60)===m?"on":""}" data-m="${m}">${m<60?m+" min":m/60+(m===60?" ora":" ore")}</button>`).join("")}</div></div>
       <div class="field"><label>Ritrovo (facoltativo)</label><input id="fp" value="${esc(l.place)}" placeholder="Es. davanti all'autoscuola"></div>
       ${type==="guida"&&canManage(u)?`<div class="row" style="justify-content:space-between;margin:4px 2px 16px"><div><b>Già pagata</b><div class="note">Verde pagata, rossa da pagare</div></div><button class="sw ${l.paid?"on":""}" id="fpd" aria-label="Pagata"></button></div>`:""}
       <div class="err" id="er"></div>
@@ -3206,7 +3206,7 @@ function quickBook(preset,opt){
       sheet(mv?"Sposta la guida":"Fissa una guida",`${head(3)}<div class="bk-sum glass">${av(x,56)}<div class="grow"><b style="font-size:19px">${esc(fullname(x).trim())}</b><div class="note">Patente ${esc(x.lic)}${B.guest?" · senza app":""}</div></div></div>
         <div class="glass list" style="margin-top:12px">
           <button class="li click" id="bdy"><span class="pic">${IC.cal}</span><div class="grow" style="text-align:left"><b>${o.w==="Oggi"||o.w==="Domani"?o.w+", ":""}${esc(longDate(B.day))}</b><div class="s">${B.time} – ${e2}</div></div><span class="note">Cambia</span></button>
-          <div class="li"><span class="pic">${ICd.clock}</span><div class="grow"><b>Quanto dura?</b><div class="bk-dur" style="margin:8px 0 0">${[30,45,60,90,120].map(m=>`<button class="${B.dur===m?"on":""}" data-m="${m}">${m<60?m+" min":m===60?"1 ora":m===90?"1 ora e ½":"2 ore"}</button>`).join("")}</div></div></div>
+          <div class="li"><span class="pic">${ICd.clock}</span><div class="grow"><b>Quanto dura?</b><div class="bk-dur" style="margin:8px 0 0">${[30,60,120,180].map(m=>`<button class="${B.dur===m?"on":""}" data-m="${m}">${m<60?m+" min":m===60?"1 ora":m===120?"2 ore":"3 ore"}</button>`).join("")}</div></div></div>
           ${teach.length>1?`<div class="li"><span class="pic">${ICd.user}</span><div class="grow"><b>Istruttore</b><div class="chips" style="margin-top:8px">${teach.map(t=>`<button class="chip ${B.ins===t.id?"on":""}" data-i="${t.id}">${esc(t.first)}</button>`).join("")}</div></div></div>`:""}
         </div>
         <div class="err" id="er" style="margin-top:10px"></div>
@@ -7178,7 +7178,7 @@ function fgOpen(sid){
     const nm=fgNorm(r.student_name),mine=fgNorm(u.last);
     const nameBad=!!nm&&!(mine&&nm.includes(mine));
     const S={date:last.date,time:last.time||"",dur:last.minutes||60,mod:FGM[last.kind]||"",ins:matchIns(last.instructor)||(T.length===1?T[0].id:""),pick:{}};
-    const dur=m=>m<60?m+" min":m===60?"1 ora":m===90?"1 ora e ½":"2 ore";
+    const dur=m=>m<60?m+" min":m===60?"1 ora":m===120?"2 ore":"3 ore";
     const draw=()=>{
       const oth=others.map((x,i)=>`<label class="rw"><input type="checkbox" data-o="${i}" ${S.pick[i]?"checked":""}><span>${esc(fgDmy(x.date))}${x.time?" · "+x.time:""}${x.kind?" · "+esc(x.kind):""}</span></label>`).join("");
       const okForm=/^\d{4}-\d{2}-\d{2}$/.test(S.date)&&/^\d{2}:\d{2}$/.test(S.time)&&S.ins;
@@ -7191,8 +7191,8 @@ function fgOpen(sid){
          ${has?`<div class="w">Questa guida (${esc(fgDmy(last.date))}) c'è già nell'app per ${esc(u.first)}: non la inserisco un'altra volta.</div>`:`
          <label class="f">DATA<input type="date" id="fgd" value="${esc(S.date)}"></label>
          <label class="f">ORA DI INIZIO${S.time?"":" · non letta: scrivila tu"}<input type="time" id="fgt" value="${esc(S.time)}"></label>
-         <label class="f">QUANTO È DURATA</label><div class="ch" id="fgu">${[30,45,60,90,120].map(x=>`<button data-u="${x}" class="${S.dur===x?"on":""}">${dur(x)}</button>`).join("")}</div>
-         <label class="f">TIPO DI GUIDA</label><div class="ch" id="fgm">${[["urbana","Urbana"],["extra","Extraurbana"],["autostrada","Autostrada"],["notte","Notturna"],["veicolo","Veicolo"],["","Non so"]].map(([k,t])=>`<button data-m="${k}" class="${S.mod===k?"on":""}">${t}</button>`).join("")}</div>
+         <label class="f">QUANTO È DURATA</label><div class="ch" id="fgu">${[30,60,120,180].map(x=>`<button data-u="${x}" class="${S.dur===x?"on":""}">${dur(x)}</button>`).join("")}</div>
+         <label class="f">TIPO DI GUIDA</label><div class="ch" id="fgm">${[["urbana","Urbana"],["extra","Extraurbana"],["autostrada","Autostrada"],["notte","Notturna"],["veicolo","Comandi auto"],["","Non so"]].map(([k,t])=>`<button data-m="${k}" class="${S.mod===k?"on":""}">${t}</button>`).join("")}</div>
          <label class="f">ISTRUTTORE${S.ins?"":" · scegli chi ha guidato"}</label><div class="ch" id="fgi">${T.map(t=>`<button data-i="${t.id}" class="${S.ins===t.id?"on":""}">${esc(t.first)}</button>`).join("")}</div>`}
         </div>
         ${others.length?`<details class="c"><summary>Altre guide della scheda non presenti nell'app (${others.length})</summary><p><small>Se vuoi, inseriscile insieme alla prima: usano la stessa durata e lo stesso istruttore.</small></p>${oth}</details>`:""}
@@ -7826,7 +7826,7 @@ function ping(){try{if(document.visibilityState==="hidden")return;var x=window._
 try{new MutationObserver(function(){paint()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 setTimeout(ping,2500);setInterval(ping,60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")ping()});
 })();</script>
-<script id="dd-ver">window.DD_VER="29 dicembre · 00:10";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
+<script id="dd-ver">window.DD_VER="29 dicembre · 01:00";(()=>{let hid=Date.now();const chk=async()=>{try{const r=await fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"});const t=await r.text();const m=/window\.DD_VER="([^"]+)"/.exec(t);
  if(!m||m[1]===window.DD_VER)return;let tried=null;try{tried=sessionStorage.getItem("dd_ver_try")}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem("dd_ver_try",m[1])}catch(e){}
  try{if(typeof flush==="function")await flush()}catch(e){}location.replace(location.pathname+"?r="+encodeURIComponent(m[1])+location.hash)}catch(e){}};
  document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(Date.now()-hid>3000)chk()});setTimeout(chk,5000)})();(()=>{const _r=render;render=function(){const x=_r.apply(this,arguments);try{const w=document.querySelector("#app .wrap");if(w&&!w.querySelector(".ddv")&&(V.tab==="scopri"||V.tab==="community"))w.insertAdjacentHTML("beforeend",`<p class="ddv" style="text-align:center;font-size:12px;color:#6B83A8;margin:18px 0 90px">Versione del ${window.DD_VER}</p>`)}catch(e){}return x}})();</script>
@@ -9391,7 +9391,7 @@ if(typeof DD_GEST!=="undefined"||typeof SB==="undefined"||!SB||typeof studentHom
 let M=null,at=0,who="";
 const eur=n=>{n=Math.round((+n||0)*100)/100;return n.toLocaleString("it-IT",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" €"};
 const ST=[["visita","Visita medica"],["teoria","Teoria superata"],["rosa","Foglio rosa"],["obbl","Guide obbligatorie"],["esame","Esame di guida"]];
-const durT=d=>+d===60?"1 ora":+d===120?"2 ore":+d===90?"1 ora e mezza":d+" minuti";
+const durT=d=>+d===60?"1 ora":+d===120?"2 ore":+d===180?"3 ore":+d===90?"1 ora e mezza":d+" minuti";
 const quando=l=>{const t=today();const g=l.date===t?"Oggi":l.date===addDays(t,1)?"Domani":parse(l.date).toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"});return g.replace(/^\w/,c=>c.toUpperCase())+", "+l.time};
 async function load(){const u=me();if(!u||isStaff(u)||!SBX.user)return;if(who!==u.id){M=null;who=u.id}else if(Date.now()-at<45000)return;at=Date.now();
   try{const {data,error}=await SB.rpc("dd_sch_mine");if(error)return;const a=JSON.stringify(M);M=data||null;if(JSON.stringify(M)!==a&&V.tab==="home")render()}catch(e){}}
