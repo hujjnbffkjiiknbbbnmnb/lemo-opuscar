@@ -1,6 +1,6 @@
 /* Gestione: si apre subito dalla copia sul telefono e intanto controlla se c'è una versione nuova.
    In memoria ci sono solo i file dell'app, mai i dati di allievi e conti. */
-const C="gestione-29-dicembre-11-15",F=["./","jsqr.js?v=1","scheda-logo.png","app.bin?v=29-dicembre-11-15","icone.webp","pop4.woff2","pop6.woff2","pop7.woff2","mark-s.png"];
+const C="gestione-29-dicembre-11-45",F=["./","jsqr.js?v=1","scheda-logo.png","app.bin?v=29-dicembre-11-45","icone.webp","pop4.woff2","pop6.woff2","pop7.woff2","mark-s.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(F.map(u=>c.add(new Request(u,{cache:"reload"})).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("gestione-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!=="GET"||u.origin!==location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;
