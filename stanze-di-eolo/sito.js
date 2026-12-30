@@ -10,7 +10,7 @@ function foto(i){vi=(i+FO.length)%FO.length;$('vi').src=src(FO[vi]);$('vi').alt=
 q('.fo').forEach(b=>b.onclick=()=>{$('vw').showModal();foto(+b.dataset.i)});q('#vh button').forEach((b,i)=>b.onclick=()=>foto(i));$('vp').onclick=()=>foto(vi-1);$('vn').onclick=()=>foto(vi+1);$('vc').onclick=()=>$('vw').close();
 $('vw').addEventListener('keydown',e=>{if(e.key=='ArrowLeft')foto(vi-1);if(e.key=='ArrowRight')foto(vi+1)});let tx=0;$('vi').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('vi').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)foto(vi+(d<0?1:-1))});
 /* ---------- casa in 3D: 40 fotogrammi renderizzati, da girare col dito */
-const CA=window.Casa($,q,()=>T,calm);let lato=1;const PT={prato:()=>[T.F[0],T.j2,'prato'],giochi:()=>[T.F[6],T.gt,'giochi'],campetto:()=>[T.F[7],T.cz,'campetto'],parcheggio:()=>[T.li,T.pt,'']};
+const CA=window.Casa($,q,()=>T,calm);let lato=1;const PT={prato:()=>[T.F[0],T.j2,'prato'],giochi:()=>[T.F[6],T.gt,'giochi'],campetto:()=>[T.F[7],T.cz,'campetto'],parcheggio:()=>[T.li,T.pt,''],orto:()=>[T.or,T.ot,''],ingresso:()=>[T.ig,T.it,'']};
 function stanza(k,gira){lato=k;const n=typeof k=='number';q('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==k));CA.scegli(k,gira);const d=n?[k==1?T.s2:T.s5,k==1?T.s3:T.s6,'']:PT[k]();$('s-t').textContent=d[0];$('s-p').textContent=d[1];$('s-i').hidden=!d[2];if(d[2])$('s-i').src=`img/${d[2]}.webp`;$('s-b').hidden=!n}
 q('.seg button').forEach(b=>b.onclick=()=>stanza(+b.dataset.s,1));CA.tocca=k=>stanza(k,1);$('s-b').onclick=()=>{$('st'+lato).checked=true;rie();$('prenota').scrollIntoView()};
 /* ---------- mappa vera della costa */
