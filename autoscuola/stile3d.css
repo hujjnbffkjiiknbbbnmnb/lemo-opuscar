@@ -1,0 +1,50 @@
+/* Autoscuola Valenti 3D: il mondo sta dietro, i contenuti sono fogli che ci scorrono sopra */
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:linear-gradient(#ffc800,#ffe48a) fixed!important}
+#w{position:fixed;inset:0;width:100%;height:100%;height:100lvh;z-index:-1}
+header{position:fixed!important;left:0;right:0;top:10px;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0 12px;box-shadow:none!important}
+header .hd{height:64px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-radius:22px;padding:0 10px 0 12px;box-shadow:0 12px 34px rgba(140,92,0,.2),inset 0 0 0 1px rgba(255,255,255,.7);max-width:1100px}
+header .btn{box-shadow:none!important}.mpan{top:0!important;padding-top:88px!important}body.mo header .hd{background:#fff}
+section{background:none!important;padding:0 14px!important;margin:0 auto min(62vh,560px)!important;max-width:1160px}
+section>.wrap{background:#fff;border-radius:34px;padding:clamp(24px,4.4vw,60px) clamp(18px,4vw,56px)!important;box-shadow:0 2px 0 #fff inset,0 34px 80px rgba(140,92,0,.26),0 6px 16px rgba(140,92,0,.1);max-width:1132px}
+.sh .k,.k{display:none!important}.sh h2,.avvh h2,#drivedar h2,.avvs h2,#rinnovo .sh h2,.itx h2{font-size:clamp(31px,5vw,60px)!important;line-height:1.03!important;letter-spacing:-.03em!important;text-wrap:balance}
+#rinnovo .wrap>.sh{max-width:none!important;margin-left:0!important}
+.btn{border-radius:18px!important;box-shadow:0 10px 22px rgba(11,27,58,.16)!important;min-height:54px}.btn:active{transform:scale(.97)!important}
+.box,.card,.cinfo,.pzc{box-shadow:none!important;border-radius:26px!important}.box{border:2px solid #e3eaf6}.side .card,.cinfo{background:#f3f7fe!important}.bar{background:var(--b)!important}.bar .dots i.on{background:var(--y)!important}
+.rv{opacity:1!important;transform:none!important}
+/* apertura */
+.apre{position:relative;min-height:100vh;min-height:100svh;margin:0 auto min(48vh,420px);max-width:1160px;padding:clamp(96px,15vh,140px) 20px clamp(26px,6vh,60px);display:flex;flex-direction:column}
+.apre h1{font:800 clamp(38px,5.9vw,84px)/1 Arch,sans-serif;letter-spacing:-.04em;color:#0a0a0a;max-width:7.6em;text-wrap:balance}.apre p{font-weight:700;font-size:clamp(17px,2vw,22px);margin:14px 0 0;color:#0a0a0a}
+.apre .lg{position:absolute;inset:34% 0 20%;cursor:grab;touch-action:pan-y}.ap2{position:relative;margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}.ap2 .btn{min-height:60px;font-size:17px;padding:0 28px}@media(max-width:600px){.ap2 .btn{flex:1 1 100%}}
+.no3d{display:none}.no .no3d{display:block;width:min(70vw,360px);margin:30px auto}
+#scelta .big{max-width:none!important;display:grid;gap:12px;grid-template-columns:1fr 1fr}#scelta .big>*{margin:0!important}#scelta .bg{box-shadow:none!important;border-radius:24px!important;background:#f3f7fe}#scelta .bg1{background:var(--b)!important;color:#fff!important}#scelta .bg1 *{color:inherit!important}#scelta .sxh{background:#fff6cf;border-radius:24px}@media(max-width:760px){#scelta .big{grid-template-columns:1fr}}
+/* avviso */
+.avvs>.wrap{background:linear-gradient(150deg,#0a57cf,#0a3f9f)!important;color:#fff;box-shadow:0 34px 80px rgba(6,40,110,.35)!important}.avvs .card{color:var(--n);background:#fff!important}
+/* patenti */
+#ar{width:100%;height:40px;accent-color:var(--b);margin:0}#ao{font:800 30px Arch;color:var(--b);margin-left:6px}.cats button{transition:.2s}.cats button.puo{background:var(--y);border-color:var(--y)}.cats button.on{background:var(--b)!important;border-color:var(--b)!important}
+/* incrocio */
+#incrocio>.wrap{padding:0!important;overflow:hidden;display:grid;grid-template-columns:7fr 5fr;background:linear-gradient(160deg,#0f69e4,#0a49b4);color:#fff}#ic{display:block;width:100%;height:100%;min-height:clamp(440px,68vh,680px);touch-action:pan-y;cursor:pointer;background:#ffcf30}.itx{padding:clamp(22px,3.4vw,46px);display:flex;flex-direction:column;gap:16px;justify-content:center}.itx p{margin:0;font-size:17px}#fb{min-height:6em;font-weight:700}
+.ab{display:flex;flex-wrap:wrap;gap:8px}.ab button{min-height:52px;border:0;border-radius:16px;padding:8px 16px;font:700 16px Jak;background:#fff;color:#0a0a0a;display:flex;align-items:center;gap:10px;cursor:pointer}.ab i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2)}.ab button:disabled{opacity:.4}.inx{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-weight:700}
+@media(max-width:860px){#incrocio>.wrap{grid-template-columns:1fr}#ic{min-height:0;height:min(54vh,480px)}}
+/* telefono con i quiz veri */
+.ddg{display:grid!important;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}@media(max-width:860px){.ddg{grid-template-columns:1fr!important}}.ddl li{box-shadow:none!important;background:#f3f7fe!important}
+.telw{perspective:1600px;padding:10px 0 30px}.tel{width:min(326px,80vw);aspect-ratio:326/690;margin:0 auto;border-radius:54px;background:#0d0f16;padding:11px;transform:rotateY(var(--ry,-14deg)) rotateX(var(--rx,4deg));box-shadow:-1px 0 0 #7b8496,-3px 1px 0 #596072,-6px 2px 0 #343a49,-9px 3px 0 #1c202b,-38px 60px 80px rgba(11,27,58,.34);transition:transform .2s ease-out}
+.sch{height:100%;border-radius:44px;overflow:hidden;background:#f3f6fe;display:flex;flex-direction:column}.hdq{background:var(--y);padding:26px 20px 14px;font:800 20px/1.1 Arch;border-bottom:4px solid var(--b);display:flex;justify-content:space-between;align-items:center;color:#0a0a0a}.hdq img{width:38px}.bdq{padding:14px;flex:1;display:flex;flex-direction:column;gap:10px;color:#0a0e1c}.bdq .prq{height:8px;border-radius:9px;background:#d9e3f6}.prq i{display:block;height:100%;border-radius:9px;background:var(--b);transition:width .3s}.bdq .sg{width:120px;height:120px;margin:auto;border-radius:16px;object-fit:contain;background:#fff;padding:6px}.bdq .dm{background:#fff;border-radius:16px;padding:14px;font-weight:700;font-size:16px;line-height:1.4}.vf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vf button,.avq{min-height:54px;border:0;border-radius:15px;font:700 16px Jak;background:var(--b);color:#fff;cursor:pointer}.vf button+button{background:#0a0a0a;color:var(--y)}.avq{background:var(--y);color:#0a0a0a;width:100%}.riq{border-radius:15px;padding:12px 14px;font-size:15px;line-height:1.4;font-weight:700;background:#dff5e6;color:#0b5a2b}.riq.no_{background:#fde3de;color:#8d1c0c}
+/* sede: viaggio fra le foto vere */
+#sede{height:440vh;max-width:none!important}#sede .fx{position:sticky;top:0;height:100vh;height:100svh;max-width:1132px;margin:0 auto;display:flex;flex-direction:column;padding:104px 6px 24px;pointer-events:none}#sede .di{align-self:center;margin:auto 0 14px;background:#fff;border-radius:18px;padding:13px 26px;font:800 20px Arch;color:#0a0a0a;transition:opacity .25s}
+#sede .gph{display:flex!important;gap:8px;justify-content:center;pointer-events:auto}#sede .gph figure{width:74px!important;height:58px!important;margin:0;border-radius:14px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 20px rgba(140,92,0,.3);cursor:pointer;flex:none;aspect-ratio:auto}#sede .gph img{width:100%;height:100%;object-fit:cover}#sede .gph figcaption{display:none}#sede .gph figure::after{display:none}
+.no #sede{height:auto}.no #sede .fx{position:static;height:auto}.no #sede .gph{flex-wrap:wrap}.no #sede .gph figure{width:46%!important;height:180px!important}
+.gzt{box-shadow:none!important}#contatti .ct a,#contatti .ct div{background:#f3f7fe;box-shadow:none}#contatti .ct a:first-child{background:var(--b);color:#fff}#contatti .ct a:first-child b{color:#fff}.sponsor{background:#fff6cf!important}#storia .stats div{border-radius:24px}
+#contatti{margin-bottom:40px!important}footer{position:relative;border-radius:34px 34px 0 0}
+.ant{position:fixed;left:12px;bottom:12px;z-index:44;max-width:min(300px,56vw);background:#0a0a0a;color:#fff;border-radius:16px;padding:10px 14px;font-size:13px;line-height:1.35}
+@media(max-width:860px){section>.wrap{border-radius:28px}.nm small{display:none!important}}
+
+html,body{overflow-x:clip!important}
+.avvh h2,.avvs h2,.itx h2{font-size:clamp(29px,3.5vw,46px)!important}
+#scelta .sx,#scelta .sxh,#scelta .sxh>*{box-shadow:none!important}
+@media(max-width:860px){.sh h2,#drivedar h2,#rinnovo .sh h2{font-size:clamp(25px,7.2vw,40px)!important}header .hd{gap:8px;padding:0 9px}header .hd .btn{padding:0 14px;min-height:46px}.lgb{padding:8px;min-width:38px}.mbtn{width:44px}.ai-b{font-size:0!important;gap:0!important;padding:7px!important}.ai-b img{width:46px;height:46px}}
+
+#sede .sh h2{font-size:clamp(28px,4.2vw,50px)!important;max-width:9em}@media(max-width:860px){#sede .gph{justify-content:flex-start}#sede .gph figure{width:66px!important}#sede .di{font-size:17px;padding:12px 20px}}
+
+@media(min-width:861px){#sede .gph{justify-content:flex-start}}
+#sede .sh h2{max-width:10.6em}@media(min-width:861px){#sede .di{align-self:flex-start}}
