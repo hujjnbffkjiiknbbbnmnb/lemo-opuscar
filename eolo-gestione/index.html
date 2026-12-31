@@ -362,12 +362,12 @@ BIND.oggi=()=>{$$("[data-rm]").forEach(b=>b.onclick=()=>{const r=b.dataset.rm,x=
 
 
 /* tempo per rispondere: lo stesso scritto sullo scontrino dell'ospite */
-const ORE=()=>(S.CF&&S.CF.ore)||3,manca=r=>new Date(r.created_at).getTime()+ORE()*3600e3-Date.now();
+const ORE=()=>(S.CF&&S.CF.ore)||3,diNotte=r=>{const h=+new Date(r.created_at).toLocaleString("en-GB",{hour:"2-digit",hour12:false,timeZone:"Europe/Rome"})%24;return h>=23||h<5},oreR=r=>diNotte(r)?Math.max(6,ORE()):ORE(),manca=r=>new Date(r.created_at).getTime()+oreR(r)*3600e3-Date.now();
 /* Richieste */
-function timer(r){const lim=new Date(r.created_at).getTime()+ORE()*3600e3,l=lim-Date.now();
+function timer(r){const lim=new Date(r.created_at).getTime()+oreR(r)*3600e3,l=lim-Date.now();
   if(r.status!=="nuova")return `<div class="timer"><small>${r.status==="accettata"?"Accettata":r.status==="rifiutata"?"Rifiutata":"Annullata"}</small></div>`;
   if(l<=0)return `<div class="timer late"><b>Scaduta</b><small>da ${Math.round(-l/3600e3*10)/10} ore</small></div>`;
-  const h=Math.floor(l/3600e3),m=Math.floor(l%3600e3/60e3);return `<div class="timer ${l<3600e3?"late":l<ORE()*1800e3?"soon":"okk"}"><b>${h} h ${pad(m)}</b><small>per rispondere</small></div>`}
+  const h=Math.floor(l/3600e3),m=Math.floor(l%3600e3/60e3);return `<div class="timer ${l<3600e3?"late":l<oreR(r)*1800e3?"soon":"okk"}"><b>${h} h ${pad(m)}</b><small>${diNotte(r)?"di notte: 6 ore":"per rispondere"}</small></div>`}
 function reqView(){const k=(S.reqQ||"").toLowerCase().trim();const L=S.R.filter(r=>S.reqF==="tutte"||r.status===S.reqF).filter(r=>!k||[r.name,r.phone,r.code,r.guest_code,r.email].some(x=>String(x||"").toLowerCase().includes(k)));if(S.reqF==="nuova")L.sort((a,b)=>manca(a)-manca(b));else if(S.reqF==="accettata")L.sort((a,b)=>a.d_from<b.d_from?-1:1);
   const nw=S.R.filter(r=>r.status==="nuova").length,acc=S.R.filter(r=>r.status==="accettata"),inc=acc.reduce((a,r)=>a+(+r.price||0),0);
   return `<div class="top"><h1>Richieste</h1><div class="seg"><button data-f="nuova" class="${S.reqF==="nuova"?"on":""}">Nuove</button><button data-f="accettata" class="${S.reqF==="accettata"?"on":""}">Accettate</button><button data-f="tutte" class="${S.reqF==="tutte"?"on":""}">Tutte</button></div><div class="sub">Quelle inviate dal sito arrivano qui, la più urgente in alto. L'ospite ha uno scontrino con lo stesso numero e sa che rispondi entro ${ORE()} ore.</div></div><input class="in" id="rq" type="search" placeholder="Cerca per nome, telefono o numero (E-…)" value="${esc(S.reqQ||"")}" style="margin-bottom:14px">
