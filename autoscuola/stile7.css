@@ -1,0 +1,15 @@
+/* carattere del marchio: inclinato e pieno come "Valenti" e "Autoscuola" nel logo */
+@font-face{font-family:Arch;src:url(fonts/kanit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+h1,h2,h3,.h3,.nm,.itx h2,.hdq{letter-spacing:-.018em!important}
+.apre h1{letter-spacing:-.025em!important;line-height:.93!important;width:max-content;max-width:100%}.tit3:not(.no) .apre h1{color:transparent!important}
+.sh h2,.avvh h2,#drivedar h2,#rinnovo .sh h2,#auto h2,.gin h2{color:var(--no)!important;text-shadow:.012em .014em 0 #0b57d6,.024em .028em 0 #0b57d6,.036em .042em 0 #0b57d6,.048em .056em 0 #0943a8,.06em .07em 0 #0943a8,.09em .16em .16em rgba(8,40,110,.22)}
+.itx h2,.avvs h2,#avviso h2{color:#fff!important;text-shadow:.012em .014em 0 #0b57d6,.024em .028em 0 #0b57d6,.036em .042em 0 #0b57d6,.048em .056em 0 #06398f,.06em .07em 0 #06398f}
+.esp b{text-shadow:.01em .012em 0 #0b57d6,.02em .024em 0 #0b57d6,.03em .036em 0 #0943a8,.04em .048em 0 #0943a8;letter-spacing:-.03em!important}.esp div+div b{text-shadow:.01em .012em 0 #ffcb1f,.02em .024em 0 #ffcb1f,.03em .036em 0 #e0a400,.04em .048em 0 #e0a400}
+section>.wrap{transform-origin:50% 0}
+#scia{position:fixed;inset:0;width:100vw;height:100vh;z-index:25;pointer-events:none}html.chiuso,html.chiuso body{overflow:hidden}
+#por{--p:0;position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(circle at 50% 34%,#ffe07a,#ffcb1f 46%,#ffb800);transition:opacity .7s,transform .9s cubic-bezier(.6,0,.2,1),visibility .9s;padding:24px}#por.via{opacity:0;visibility:hidden;transform:scale(1.7)}
+.pol{display:grid;justify-items:center;gap:18px;width:min(460px,88vw)}.pst{width:min(48vw,220px);border-radius:26%;box-shadow:0 30px 60px rgba(120,70,0,.34)}
+.pvi{position:relative;width:100%;height:26px;margin-top:54px;border-radius:99px;background:#d99a00;box-shadow:inset 0 4px 8px rgba(90,50,0,.35)}.pvi i{position:absolute;inset:0;border-radius:99px;background:repeating-linear-gradient(90deg,#fff 0 22px,transparent 22px 44px) 0 50%/100% 3px no-repeat,#0b57d6;clip-path:inset(0 calc(100% - var(--p)*100%) 0 0 round 99px)}.pvi img{position:absolute;height:58px;width:auto;bottom:15px;left:calc(var(--p)*(100% - 78px))}
+#pcc{font:700 clamp(54px,11vw,84px)/1 Arch;color:#0a0a0c;font-variant-numeric:tabular-nums;text-shadow:.012em .014em 0 #0b57d6,.024em .028em 0 #0b57d6,.036em .042em 0 #0b57d6,.048em .056em 0 #0943a8}.pbt{display:grid;gap:10px;width:min(330px,82vw);opacity:0;visibility:hidden;transform:translateY(14px);transition:.5s}.pronta .pbt{opacity:1;visibility:visible;transform:none}.pronta #pcc{display:none}.pbt .btn{justify-content:center;width:100%}
+.aud{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer;color:var(--no);padding:0}.aud svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.aud .a{display:none}.aud[aria-pressed=true] .a{display:block}.aud[aria-pressed=true] .z{display:none}
+@media(max-width:860px){.aud{width:40px;height:44px}header .hd{gap:4px!important}header .hd b,header .hd .bn{font-size:15px}}

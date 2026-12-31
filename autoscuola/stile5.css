@@ -1,5 +1,5 @@
 /* Autoscuola Valenti, versione definitiva: bianco, blu e giallo del marchio */
-@font-face{font-family:Arch;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+
 :root{--gi:#ffcb1f;--bl:#0b57d6;--no:#0a1428;--gr:#eff4fc;--R:clamp(28px,3.4vw,48px)}
 body{color:var(--no)}h1,h2,h3,.h3,.nm,.itx h2,.hdq{font-family:Arch,sans-serif!important;font-stretch:112%;font-weight:720!important;letter-spacing:-.035em!important}
 .sh h2,.avvh h2,.avvs h2,#drivedar h2,#rinnovo .sh h2,.itx h2,.gin h2,#sede .sh h2{font-size:clamp(33px,5.2vw,76px)!important;line-height:1!important;max-width:12em;text-wrap:balance;color:inherit!important}.avvh h2,.itx h2{font-size:clamp(32px,3.9vw,56px)!important}.sh p{font-size:18px;max-width:36em}
