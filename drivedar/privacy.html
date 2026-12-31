@@ -30,7 +30,7 @@ a{color:#1F4FA8}
 <section>
 <h2>Chi è il titolare</h2>
 <p>Il titolare del trattamento è <b>Autoscuola Valenti</b>, Marsala (TP), tel. 327 694 3462.</p>
-<p>Ragione sociale: <span class="todo">DA COMPLETARE</span> · Partita IVA: <span class="todo">DA COMPLETARE</span> · Email per la privacy: <span class="todo">DA COMPLETARE</span></p>
+<p>Per la privacy scrivi su WhatsApp o chiama la segreteria allo stesso numero.</p><p class="lg" hidden></p>
 </section>
 
 <section>
@@ -90,7 +90,7 @@ a{color:#1F4FA8}
 <li>Vai su <b>Profilo</b> e scorri in fondo.</li>
 <li>Tocca <b>Elimina il mio account</b> e conferma.</li>
 </ol>
-<p>Se non riesci ad accedere, scrivi all'email per la privacy qui sopra o chiama la segreteria: eliminiamo i tuoi dati entro 30 giorni.</p>
+<p>Se non riesci ad accedere, scrivi su WhatsApp o chiama la segreteria al 327 694 3462: eliminiamo i tuoi dati entro 30 giorni.</p>
 </section>
 
 <section>
@@ -100,5 +100,5 @@ a{color:#1F4FA8}
 
 <footer>DriveDar · Autoscuola Valenti · Marsala</footer>
 </main>
-</body>
+<script>fetch("https://zukyunsdujbohfitiocg.supabase.co/rest/v1/rpc/sito_config_public",{method:"POST",headers:{apikey:"sb_publishable_kwRar7n6xyJJ3LGWL6Wz9A_VL39Tttr","Content-Type":"application/json"},body:'{"p_sito":"autoscuola"}'}).then(function(r){return r.json()}).then(function(j){var l=(j&&j.legale)||{},t=[l.nome,l.piva&&"Partita IVA "+l.piva,l.email].filter(Boolean).join(" · ");document.querySelectorAll(".lg").forEach(function(e){e.textContent=t;e.hidden=!t})}).catch(function(){})</script></body>
 </html>
