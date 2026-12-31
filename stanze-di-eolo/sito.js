@@ -91,7 +91,7 @@ function stato(t){const W=innerWidth,H=innerHeight,port=W<861,y=scrollY,h=cl(y/H
  const vo=V3?cl((sv-.12)/.3)*(1-cl((sv-8.72)/.2)):0;v3.style.opacity=vo;v3.style.visibility=vo>0?'visible':'hidden';
  if(M){const A=Math.max(1,H*1.05/W>1?1:W/Math.min(W,H*1.05)),V=H/Math.min(W,H*1.05);
   if(z>0){const S=port?.66:.5;M.d=1;M.sx=0;M.sz=S;M.o=port?.06:-.02;M.sy=S*(port?.66:.55)+(1-cl(z))*.45-cl((z-1.05)/.95)*S*(port?1.5:1.35);M.al=1.5}
-  else{M.d=LU+(.2-LU)*cl(h*1.5);const S=port?Math.min(.62,V*.31):.36;M.sz=S;M.sx=port?0:A*.52*(1-h);M.o=port?V*.14*(1-h):0;const alto=port?V*.86-S-M.o-.13:V*.755-S-M.o+.02;M.sy=-S*1.1+(alto+S*1.1)*s+h*1.3;M.al=1.5+h*.7}
+  else{M.d=LU+(.2-LU)*cl(h*1.5);const S=port?Math.min(.62,V*.31,Math.max(.26,(document.querySelector('.he h1').offsetTop-82)/innerWidth)):.36;M.sz=S;M.sx=port?0:A*.52*(1-h);M.o=port?V*.25*(1-h):0;const alto=port?V*.86-S-M.o-.13:V*.755-S-M.o+.02;M.sy=-S*1.1+(alto+S*1.1)*s+h*1.3;M.al=1.5+h*.7}
   M.mx+=(tm[0]-M.mx)*.05}
  ca.forEach(c=>{const r=c.parentNode.getBoundingClientRect(),a=cl((H*.3-r.top)/(H*.24)),b=cl((r.bottom-H*.92)/(H*.2)),k=Math.min(a,b);c.style.opacity=k;c.style.visibility=k>.01?'visible':'hidden';if(!calm)c.style.transform=`perspective(1100px) rotateX(${((1-a)*16-(1-b)*16).toFixed(2)}deg)`});
  if(!calm){const r=rs.getBoundingClientRect();if(r.top<H&&r.bottom>0)q('.rv',rs).forEach(c=>{const b=c.getBoundingClientRect(),m=cl((b.left+b.width/2-W/2)/W,-1,1);c.style.transform=`perspective(1200px) rotateY(${(-m*38).toFixed(1)}deg) translateZ(${(-Math.abs(m)*150).toFixed(0)}px)`})}
