@@ -71,4 +71,4 @@ function entra(msg){$("#g").innerHTML='<div class="c"><img src="mark-s.png" alt=
   try{if(await sess()){const n=await chiave();if(n)return await apri(n)}entra()}catch(e){if(rd()){$("#g").innerHTML='<div class="c"><img src="mark-s.png" alt=""><h1>Connessione assente</h1><p>Controlla internet e riprova.</p><button id="gr">Riprova</button></div>';$("#gr").onclick=()=>location.reload()}else entra()}})();
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
-</script></body></html>
+</script><script src="sito-pannello.js?v=1"></script></body></html>
