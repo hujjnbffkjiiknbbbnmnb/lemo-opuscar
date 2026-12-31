@@ -1,0 +1,22 @@
+/* prima schermata: uno studio giallo, il logo, una frase, due tasti */
+.apre{padding:0 24px max(22px,env(safe-area-inset-bottom))!important;margin-bottom:min(30vh,280px)!important;justify-content:flex-end}.apre .lg{inset:76px 0 46%!important}
+.ap2{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;width:min(480px,100%)!important;gap:12px!important}
+.apre h1{font:700 clamp(42px,11.6vw,54px)/.98 Arch!important;letter-spacing:-.03em!important;text-wrap:balance;text-shadow:none!important}.apre .esp1{font:600 18px/1.4 Jak!important;margin:2px 0 8px!important}
+.ap2 .btn{flex:1 1 100%!important;min-height:62px;border-radius:18px!important;font:700 19px Jak!important;box-shadow:none!important}.ap2 .bk{background:var(--no)!important;color:#fff!important}.ap2 .bw{background:#fff!important;color:var(--no)!important}
+.apre .aug{display:none!important}.ap2 .ape{font:600 15.5px/1.4 Jak!important;padding:6px 0 0!important;max-width:none!important;align-items:flex-start!important}.ape i{width:9px!important;height:9px!important;margin-top:.45em}.ap2 .avb{background:#fff!important;border-radius:16px;padding:14px 16px;font:600 16px/1.4 Jak!important}
+@media(min-width:861px){.apre{padding:0 32px 11vh!important;max-width:1200px}.apre .lg{inset:12% 0 10% 46%!important}.ap2{width:min(520px,46%)!important}.apre h1{font-size:clamp(56px,5.6vw,84px)!important}.apre .esp1{font-size:21px!important;margin-bottom:16px!important}.ap2 .btn{flex:1 1 0!important}}
+@media(max-height:680px) and (max-width:860px){.apre h1{font-size:36px!important}.ap2 .btn{min-height:54px}.apre .lg{inset:66px 0 54%!important}}
+/* in cima niente barra bianca: compare quando si scende */
+header .hd,header .hd .btn,.lgb,#aib{transition:background .3s,box-shadow .3s,opacity .3s,visibility .3s!important}
+body:not(.giu):not(.mo) header .hd{background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}body:not(.giu) header .hd .btn{display:none!important}body:not(.giu):not(.mo) header .hd :is(img,.nm){opacity:0}header .nm{flex:1}body:not(.giu) #aib{opacity:0;visibility:hidden;pointer-events:none}
+header .nm{font-size:22px}.lgb{border:0!important;background:none!important;box-shadow:none!important;font:700 16px Jak!important;color:var(--no)!important}.mbtn{background:none!important;box-shadow:none!important}
+/* titoli puliti */
+h1,h2,h3,.esp b,#pcc,.sh h2,.avvh h2,#drivedar h2,#rinnovo .sh h2,#auto h2,.gin h2,.itx h2,.avvs h2,#avviso h2,.esp div+div b{text-shadow:none!important}
+/* menu: un elenco */
+.mpan{background:#fff!important;padding:96px 22px 40px!important}.mpg{display:block!important;transform:none!important}.mpw{max-width:620px!important}
+.mpan .cs,.mpan .cs.g,.mpan .cs.w{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:18px;min-height:64px!important;padding:12px 4px!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--no)!important;border-bottom:1px solid #e3e8f1!important;transform:none!important;opacity:1!important;transition:none!important}
+.mpan .cs:active{translate:0!important;background:#f2f6fd!important}.mpan .cs svg{width:28px!important;height:28px!important;color:#0b57d6;flex:none}.mpan .cs b{font:700 21px/1.2 Arch!important;letter-spacing:-.015em!important}.mpan .cs small{display:block!important;font:500 15px/1.3 Jak!important;margin:1px 0 0!important;color:#56627a;opacity:1!important}
+.mpb{grid-template-columns:1fr 1fr;margin-top:24px!important}.mpan .mpb :is(a,button){min-height:58px!important;border-radius:16px!important;background:#0b57d6!important;color:#fff!important;font:700 18px Jak!important;border:0;cursor:pointer}.mpan .mpb a+a{background:var(--no)!important}.mpan .mpb #aud{grid-column:1/-1;width:auto;height:auto;border-radius:16px!important;background:#eef3fb!important;color:var(--no)!important;display:flex;align-items:center;justify-content:center;gap:10px}
+/* blocchi con lo stesso raggio e la stessa aria */
+#scelta .bg,#scelta .sxh{border-radius:22px!important}
+#scelta .sxh{background:#eef3fb!important}#scelta .sxh button{background:#0b57d6!important;color:#fff!important;border-radius:14px!important;box-shadow:none!important}.pzc{box-shadow:none!important}
