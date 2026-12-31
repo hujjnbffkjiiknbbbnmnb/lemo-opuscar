@@ -200,5 +200,5 @@ function garage(){const cv=$('au');if(!cv)return;let r;try{r=new T.WebGLRenderer
   document.documentElement.style.setProperty('--nt',no.toFixed(3));[...pu.children].forEach((q,i)=>q.className=Math.round(p)==i?'on':'');const D=Math.max(W*1.4/Math.min(cam.aspect,1.9),W*.72)/(2*Math.tan(13*Math.PI/180));cam.position.set(0,W*.36,D);cam.lookAt(0,W*.262,0);r.render(sc,cam)}
  new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){on=true;GG[cu].forEach(g=>g.car());t0=performance.now();requestAnimationFrame(gir)}else if(!v)on=false},{rootMargin:'200px'}).observe(cv);window.__aut={vai:i=>document.querySelectorAll('[data-au]')[i].click(),lato:i=>{pt=i;tocc=1}}}
 /* tutto quello che sta piu in basso si costruisce solo quando ti avvicini */
-const pigro=(id,f)=>{const e=$(id);if(!e||!e.hasAttribute('data-ex')&&getComputedStyle(e).display=='none')return;const o=new IntersectionObserver(x=>{if(x.some(q=>q.isIntersecting)){o.disconnect();try{f()}catch(z){console.error(z)}}},{rootMargin:'900px 0px'});o.observe(e)};
+const pigro=(id,f)=>{const e=$(id);if(!e||getComputedStyle(e).display=='none')return;const o=new IntersectionObserver(x=>{if(x.some(q=>q.isIntersecting)){o.disconnect();try{f()}catch(z){console.error(z)}}},{rootMargin:'900px 0px'});o.observe(e)};
 if(R)mondo();pigro('auto',garage);pigro('guida',guida);pigro('incrocio',incrocio);
