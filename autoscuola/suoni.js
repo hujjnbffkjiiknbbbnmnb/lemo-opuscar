@@ -19,4 +19,8 @@
  if(mem('av_su')!='0'){const f=e=>{if(e.target.closest&&e.target.closest('#aud'))return;removeEventListener('pointerup',f);S.metti(true)};addEventListener('pointerup',f)}
  if(window.Scia)Scia(['255,255,255','226,236,255','255,246,214'],calm);
  const gi=()=>document.body.classList.toggle('giu',scrollY>innerHeight*.45);gi();addEventListener('scroll',gi,{passive:true});
+ /* le sezioni in piu si aprono una alla volta, dall'elenco o dal menu */
+ const EX=[...document.querySelectorAll('[data-ex]')],apri=(id,v)=>{const e=document.getElementById(id);if(!e||!e.hasAttribute('data-ex'))return false;EX.forEach(x=>x.classList.toggle('ap',x===e));document.querySelectorAll('.elx a').forEach(a=>a.setAttribute('aria-current',a.hash=='#'+id));requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo({top:e.getBoundingClientRect().top+scrollY-84,behavior:v?'smooth':'auto'})));return true};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&apri(a.hash.slice(1),1)){e.preventDefault();history.replaceState(null,'',a.hash)}});addEventListener('hashchange',()=>apri(location.hash.slice(1)));if(location.hash)apri(location.hash.slice(1));
+ const pz=document.getElementById('pzg'),pr=document.getElementById('promossi'),vu=()=>pr.toggleAttribute('data-vuoto',!pz.querySelector('.gzc'));if(pz&&pr){vu();new MutationObserver(vu).observe(pz,{childList:true})}
 })();

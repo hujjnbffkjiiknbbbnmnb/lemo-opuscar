@@ -1,0 +1,13 @@
+/* percorso corto: sei blocchi, il resto si apre a richiesta */
+[data-ex]:not(.ap),[data-vuoto]{display:none!important}
+section{margin-bottom:min(18vh,150px)!important}.apre{margin-bottom:min(20vh,180px)!important}
+body:not(.no) #sede{height:270vh!important}body:not(.no) .finale{height:170vh!important}.finale .btn,.finale button{display:none!important}
+#scelta .big{grid-template-columns:1fr!important;gap:12px!important}@media(min-width:861px){#scelta .big{grid-template-columns:repeat(3,1fr)!important}}
+#altro>.wrap{padding-bottom:18px!important}.elx{margin-top:14px}
+.elx .cs{display:flex;align-items:center;gap:18px;min-height:72px;padding:12px 4px;color:var(--no);text-decoration:none;border-top:1px solid #e3e8f1}.elx .cs svg{width:28px;height:28px;flex:none;color:#0b57d6}.elx .cs span{flex:1}.elx .cs b{display:block;font:700 20px/1.2 Arch;letter-spacing:-.015em}.elx .cs small{display:block;font:500 15.5px/1.35 Jak;color:#56627a;margin-top:2px}.elx .cs::after{content:"";width:9px;height:9px;border:solid #0b57d6;border-width:2.5px 2.5px 0 0;rotate:45deg;margin:0 8px;flex:none}[dir=rtl] .elx .cs::after{rotate:-135deg}.elx .cs[aria-current=true]{color:#0b57d6}.elx .cs:focus-visible{outline:3px solid #0b57d6;outline-offset:2px;border-radius:12px}
+@media(min-width:861px){.elx{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}}
+/* meno colori insieme: carte bianche, blu solo per agire */
+#avviso>.wrap,.avvs{box-shadow:none!important}.pzc{background:#eef3fb!important;color:var(--no)!important}
+#rinnovo h3,#patenti h3,.h3{font-family:Jak!important;font-style:normal!important;font-weight:700!important;letter-spacing:-.01em!important}
+footer{padding-bottom:96px!important}
+.elx .cs svg{fill:none!important;stroke:currentColor!important;stroke-width:2.2!important;stroke-linecap:round;stroke-linejoin:round}
