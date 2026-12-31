@@ -19,4 +19,8 @@
  if(mem('av_su')!='0'){const f=e=>{if(e.target.closest&&e.target.closest('#aud'))return;removeEventListener('pointerup',f);S.metti(true)};addEventListener('pointerup',f)}
  if(window.Scia)Scia(['255,255,255','226,236,255','255,246,214'],calm);
  const gi=()=>document.body.classList.toggle('giu',scrollY>innerHeight*.45);gi();addEventListener('scroll',gi,{passive:true});
+ /* dove sei: nome della tappa e macchinina che avanza sulla barra */
+ const TP=[...document.querySelectorAll('.tap span')],via=document.querySelector('.via');let att=0,ult='';const dove=()=>{att=0;const H=document.documentElement.scrollHeight-innerHeight;via&&via.style.setProperty('--p',Math.min(1,Math.max(0,scrollY/H)));let c='';for(const t of TP){const e=document.getElementById(t.dataset.t);if(e&&e.offsetHeight&&e.getBoundingClientRect().top<innerHeight*.45)c=t.dataset.t}const f=document.getElementById('fin');if(f&&f.getBoundingClientRect().top<innerHeight*.45)c='';if(c!==ult){ult=c;document.body.dataset.tappa=c;TP.forEach(t=>t.classList.toggle('si',t.dataset.t===c))}};
+ addEventListener('scroll',()=>{if(!att)att=requestAnimationFrame(dove)},{passive:true});addEventListener('resize',dove);dove();
+ const pz=document.getElementById('pzg'),pr=document.getElementById('promossi');if(pz&&pr){const vu=()=>pr.toggleAttribute('data-vuoto',!pz.querySelector('.gzc'));vu();new MutationObserver(vu).observe(pz,{childList:true})}
 })();

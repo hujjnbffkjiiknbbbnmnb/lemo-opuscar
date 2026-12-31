@@ -1,0 +1,12 @@
+/* stesso viaggio di prima, con la tappa sempre in vista */
+[data-vuoto]{display:none!important}
+header .hd{position:relative;overflow:hidden}
+.tap{display:none;font:600 13.5px/1.1 Jak;letter-spacing:0;color:#0b57d6;margin-top:2px}.tap span{display:none}.tap span.si{display:block}
+body.giu[data-tappa]:not([data-tappa=""]) .nm small{display:none!important}body.giu[data-tappa]:not([data-tappa=""]) .tap{display:block}
+.via{position:absolute;left:30px;right:30px;bottom:0;height:3px;background:rgba(11,87,214,.16);border-radius:3px;opacity:0;transition:opacity .3s}.via>i{position:absolute;inset:0;background:#0b57d6;border-radius:3px;transform:scaleX(var(--p,0));transform-origin:0 50%}[dir=rtl] .via>i{transform-origin:100% 50%}body.giu .via{opacity:1}
+#sede .sh h2{background:#fff;width:fit-content;padding:14px 22px;border-radius:22px}@media(max-width:860px){#sede .sh{margin:0}#sede .sh h2{font-size:19px!important;line-height:1.2!important;padding:9px 18px;border-radius:99px;max-width:none!important;white-space:nowrap}#sede .sh h2 br{display:none}}
+body[data-tappa=sede] .ai-b{opacity:0;pointer-events:none}.ai-b{transition:opacity .25s}
+footer .su{float:right}[dir=rtl] footer .su{float:left}@media(max-width:860px){footer .su{float:none;display:flex;width:100%;margin-bottom:22px}}
+footer{padding-bottom:90px!important}
+#scelta .sxh{margin-top:2px}
+footer .su{color:#07122a!important;background:#fff!important}
