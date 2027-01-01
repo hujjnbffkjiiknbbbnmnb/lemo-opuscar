@@ -5964,7 +5964,7 @@ function avgView(){
   <div class="av3"><div><b>${allEx.length}</b><small>simulazioni fatte</small></div><div><b>${ne}</b><small>errori da ripassare</small></div><div><b>${seen.toLocaleString("it-IT")}</b><small>domande viste su ${Q.d.length.toLocaleString("it-IT")}</small></div></div>
   ${weak.length?`<div class="glass card c14"><b>Dove sbagli di più</b>${weak.map(c=>{const p=Math.round(cs[c][1]/cs[c][0]*100);return `<div class="avw"><span>${esc(Q.c[c])}</span><div class="rt2 s"><i style="width:${Math.max(4,p)}%"></i></div><em>${p}%</em></div>`}).join("")}<button class="bt g" id="wkb">Allenati sui punti deboli</button></div>`:""}
   ${allEx.length?`<div class="glass card c14"><b>Storico simulazioni</b>${allEx.slice(-8).reverse().map(x=>`<div class="rl2"><span>${fd(x.t)}</span><b>${x.e} ${x.e===1?"errore":"errori"}</b><em class="${x.e<=L?"p":"f"}">${x.e<=L?"Promosso":"Bocciato"}</em></div>`).join("")}</div>`:""}
-  <p class="note">Il giudizio (Ottimo, Idoneo, Quasi pronto) lo calcoliamo noi sulla media degli errori delle ultime 15 simulazioni d'esame (come per l'esame vero): non è un voto del Ministero e non garantisce l'esame. Dati solo su questo telefono.</p>
+  <p class="note">Il giudizio (Ottimo, Idoneo, Quasi pronto) lo calcoliamo noi sulla media degli errori delle ultime 15 simulazioni d'esame (come per l'esame vero): non è un voto del Ministero e non garantisce l'esame. Se hai un profilo, la tua media la vede anche l'autoscuola.</p>
   <button class="bt" id="avs">Fai una simulazione</button><button class="bt g" id="bk">Indietro</button>`,b=>{
     b.querySelector("#bk").onclick=home;b.querySelector("#avs").onclick=startExam;
     const w=b.querySelector("#wkb");if(w)w.onclick=startMine;
