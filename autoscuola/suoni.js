@@ -23,5 +23,4 @@
  const TP=[...document.querySelectorAll('.tap span')],via=document.querySelector('.tprog>i');let att=0,ult='';const dove=()=>{att=0;const H=document.documentElement.scrollHeight-innerHeight;via&&(via.style.width=Math.min(100,Math.max(0,scrollY/H*100))+'%');let c='';for(const t of TP){const e=document.getElementById(t.dataset.t);if(e&&e.offsetHeight&&e.getBoundingClientRect().top<innerHeight*.45)c=t.dataset.t}const f=document.getElementById('fin');if(f&&f.getBoundingClientRect().top<innerHeight*.45)c='';if(c!==ult){ult=c;document.body.dataset.tappa=c;TP.forEach(t=>t.classList.toggle('si',t.dataset.t===c))}};
  addEventListener('scroll',()=>{if(!att)att=requestAnimationFrame(dove)},{passive:true});addEventListener('resize',dove);dove();
  const pz=document.getElementById('pzg'),pr=document.getElementById('promossi');if(pz&&pr){const vu=()=>pr.toggleAttribute('data-vuoto',!pz.querySelector('.gzc'));vu();new MutationObserver(vu).observe(pz,{childList:true})}
- const a2=document.querySelector('.ap2');if(a2){const fo=()=>document.documentElement.style.setProperty('--fo',a2.offsetHeight+'px');fo();new ResizeObserver(fo).observe(a2)}
 })();
