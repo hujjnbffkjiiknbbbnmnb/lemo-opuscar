@@ -7,7 +7,7 @@ body.giu[data-tappa]:not([data-tappa=""]) .nm small{display:none!important}body.
 #sede .sh h2{background:#fff;width:fit-content;padding:14px 22px;border-radius:22px}@media(max-width:860px){#sede .sh{margin:0}#sede .sh h2{font-size:19px!important;line-height:1.2!important;padding:9px 18px;border-radius:99px;max-width:none!important;white-space:nowrap}#sede .sh h2 br{display:none}}
 body[data-tappa=sede] .ai-b{opacity:0;pointer-events:none}.ai-b{transition:opacity .25s}
 footer .su{float:right}[dir=rtl] footer .su{float:left}@media(max-width:860px){footer .su{float:none;display:flex;width:100%;margin-bottom:22px}}
-footer{padding-bottom:90px!important}
+footer{padding-bottom:44px!important;box-shadow:0 60vh 0 60vh #07122a;clip-path:inset(0 0 -60vh 0 round 34px 34px 0 0)}
 #scelta .sxh{margin-top:2px}
 footer .su{color:#07122a!important;background:#fff!important}
 /* apertura da manifesto: logo nella luce, una frase, due tasti */
@@ -27,3 +27,4 @@ footer .su{color:#07122a!important;background:#fff!important}
 html,body{overflow-x:clip!important}section,.wrap,.avvg>*,.pzc,.card{min-width:0;max-width:100%}#guida{left:auto;right:auto}
 @media(max-width:400px){#avviso>.wrap{padding-left:16px!important;padding-right:16px!important}.avvg{gap:20px}.avvg>*{width:100%}}
 #sede{height:300vh!important}
+body.pie #aib{opacity:0!important;visibility:hidden;pointer-events:none}
