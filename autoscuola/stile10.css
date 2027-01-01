@@ -28,3 +28,4 @@ html,body{overflow-x:clip!important}section,.wrap,.avvg>*,.pzc,.card{min-width:0
 @media(max-width:400px){#avviso>.wrap{padding-left:16px!important;padding-right:16px!important}.avvg{gap:20px}.avvg>*{width:100%}}
 #sede{height:300vh!important}
 body.pie #aib{opacity:0!important;visibility:hidden;pointer-events:none}
+.fst b[hidden]{display:none}
