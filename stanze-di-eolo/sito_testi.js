@@ -1,6 +1,8 @@
 // Testi del sito in 10 lingue
 window.TX={
  "it": {
+  "nA": "Sono la 1 e la 2. Accanto c'è la Hall.",
+  "nB": "Sono la 3, la 4 e la 5. La 5 è quella senza tettoia.",
   "b0": "Cinque stanze, un giardino,\nil mare a 500 metri",
   "b1": "Come si prenota",
   "b2": "Scegli le date",
@@ -115,6 +117,8 @@ window.TX={
   ]
  },
  "en": {
+  "nA": "Rooms 1 and 2, with the Hall next door.",
+  "nB": "Rooms 3, 4 and 5. Room 5 is the one without a canopy.",
   "b0": "Five rooms, a garden,\nthe sea 500 metres away",
   "b1": "How to book",
   "b2": "Choose your dates",
@@ -229,6 +233,8 @@ window.TX={
   ]
  },
  "es": {
+  "nA": "Son la 1 y la 2. Al lado está la Hall.",
+  "nB": "Son la 3, la 4 y la 5. La 5 es la que no tiene tejadillo.",
   "b0": "Cinco habitaciones, un jardín,\nel mar a 500 metros",
   "b1": "Cómo reservar",
   "b2": "Elige las fechas",
@@ -343,6 +349,8 @@ window.TX={
   ]
  },
  "de": {
+  "nA": "Zimmer 1 und 2. Daneben liegt die Hall.",
+  "nB": "Zimmer 3, 4 und 5. Zimmer 5 hat kein Vordach.",
   "b0": "Fünf Zimmer, ein Garten,\ndas Meer 500 Meter entfernt",
   "b1": "So buchst du",
   "b2": "Daten wählen",
@@ -457,6 +465,8 @@ window.TX={
   ]
  },
  "fr": {
+  "nA": "Ce sont la 1 et la 2. La Hall est juste à côté.",
+  "nB": "Ce sont la 3, la 4 et la 5. La 5 est celle sans auvent.",
   "b0": "Cinq chambres, un jardin,\nla mer à 500 mètres",
   "b1": "Comment réserver",
   "b2": "Choisissez vos dates",
@@ -571,6 +581,8 @@ window.TX={
   ]
  },
  "pt": {
+  "nA": "São o 1 e o 2. Ao lado fica a Hall.",
+  "nB": "São o 3, o 4 e o 5. O 5 é o que não tem telheiro.",
   "b0": "Cinco quartos, um jardim,\no mar a 500 metros",
   "b1": "Como reservar",
   "b2": "Escolhe as datas",
@@ -685,6 +697,8 @@ window.TX={
   ]
  },
  "ru": {
+  "nA": "Это комнаты 1 и 2. Рядом холл.",
+  "nB": "Это комнаты 3, 4 и 5. У комнаты 5 нет навеса.",
   "b0": "Пять комнат, сад,\nморе в 500 метрах",
   "b1": "Как забронировать",
   "b2": "Выберите даты",
@@ -799,6 +813,8 @@ window.TX={
   ]
  },
  "zh": {
+  "nA": "1号和2号房，旁边是大厅。",
+  "nB": "3号、4号和5号房。5号房没有遮阳棚。",
   "b0": "五间客房，一座花园，\n离海500米",
   "b1": "如何预订",
   "b2": "选择日期",
@@ -913,6 +929,8 @@ window.TX={
   ]
  },
  "ja": {
+  "nA": "1号室と2号室。隣がホールです。",
+  "nB": "3、4、5号室。5号室にはひさしがありません。",
   "b0": "5つの部屋と庭、\n海まで500メートル",
   "b1": "ご予約の流れ",
   "b2": "日付を選ぶ",
@@ -1027,6 +1045,8 @@ window.TX={
   ]
  },
  "ar": {
+  "nA": "الغرفتان 1 و2، وبجانبهما القاعة (Hall).",
+  "nB": "الغرف 3 و4 و5. الغرفة 5 هي التي بلا مظلة.",
   "b0": "خمس غرف وحديقة،\nوالبحر على بعد 500 متر",
   "b1": "كيف تحجز",
   "b2": "اختر التواريخ",
