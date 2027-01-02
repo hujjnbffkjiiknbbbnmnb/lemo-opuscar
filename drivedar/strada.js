@@ -98,7 +98,7 @@ window.Strada=function(cv,o={}){
   const g=cv.getContext("webgl",{antialias:false,alpha:false,powerPreference:"low-power",preserveDrawingBuffer:!!o.ferma});
   const st={d:0,s:.5,v:.5,m:0,mm:0,h:.56,hh:.56,on:true};
   const nul={vai(){},giusto(){},sbagliato(){},orizzonte(){},pausa(){}};
-  if(!g){cv.style.background="linear-gradient(#091B4D,#2A5AA8 22%,#F98D46 40%,#FFC906 46%,#2B2F45 47%,#1C2033)";return nul}
+  if(!g){cv.style.background="linear-gradient(#091B4D,#2A5AA8 10%,#F98D46 24%,#FFC906 30%,#2B2F45 31%,#1C2033)";return nul}
   const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(x));return x};
   const P=g.createProgram();g.attachShader(P,sh(g.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));g.attachShader(P,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(P);
   if(!g.getProgramParameter(P,g.LINK_STATUS))return nul;
